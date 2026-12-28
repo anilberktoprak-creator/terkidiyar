@@ -95,7 +95,7 @@ hf_iz:hafiye hf_kilik:meczup hf_kagit:hafiye hf_yevmiye:hafiye eg_sofra:nine eg_
 seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_kutahya:asker dersim_var:oduncukadin dr_duvar:ihtiyar dr_firin:koylu dr_duzgun:ihtiyar elmali_var:- el_yanar:kadin el_kaya:coban el_yalinli:nine`.split(/\s+/)){const i=s.indexOf(':');KART[s.slice(0,i)]=s.slice(i+1)}
 const KIMDEN={kadi:'kadi_',molla:'molla_'},DOSTTAN={ayici:'ayici_'};
 // kartın kadrosu: [anahtar, tip, hazır çizim]
-function kimler(k){if(!k||k.pir)return[];if(k.dost)return[['d:'+k.dost,DOSTTAN[k.dost]||k.dost]];if(k.gorev&&k.yuz)return[['g:'+k.gorev,'',()=>yuzlu(k.yuz)]];const q=KART[k.id],L=[];if(k.kim&&(!q||q[0]==='+'))L.push(['k:'+k.kim,KIMDEN[k.kim]||k.kim]);if(q&&q!=='-')for(const t of(q[0]==='+'?q.slice(1):q).split(','))if(t)L.push([k.id+':'+t,t]);return L}
+function kimler(k){if(!k||k.pir)return[];if(k.dost)return[['d:'+k.dost,DOSTTAN[k.dost]||k.dost]];if(k.gorev&&k.yuz)return[['g:'+k.gorev,'',()=>yuzlu(k.yuz)]];const q=KART[k.id]||k.kd,L=[];if(k.kim&&(!q||q[0]==='+'))L.push(['k:'+k.kim,KIMDEN[k.kim]||k.kim]);if(q&&q!=='-')for(const t of(q[0]==='+'?q.slice(1):q).split(','))if(t)L.push([k.id+':'+t,t]);return L}
 
 // ——— HAYVAN ——— başı, kuyruğu, kulağı ayrı oynar. Kukla ile aynı dilden anlar
 const HD={kafa:0,kx:0,cok:0,zip:0,sal:0,kul:0,kol:0,agiz:0,kuy:.35,don:0};
