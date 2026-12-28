@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i),oku=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return 1}catch(e){return 0}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Tam ekran bir sayfa açıkken arkadaki sahne, rüzgâr ve kar durur
-window.ORTULU=()=>window.SONSAHNE?.acikMi()||['agac','anadolu','sozluk'].some(i=>!$(i).hidden);
+window.ORTULU=()=>window.SONSAHNE?.acikMi()||window.MENAKIB?.acikMi()||['agac','anadolu','sozluk'].some(i=>!$(i).hidden);
 const A={muzik:.6,efekt:.6,buyuk:false,...oku('terkidiyar_ayar')};delete A.hareket;
 // rüzgâr: çizgiler ve savrulan yapraklar
 function ruzgar(cv,adet,cizgiSay,acikMi){const g=cv.getContext('2d');let W=0,H=0,son=0,don=0;
@@ -18,7 +18,7 @@ const GOZ=[1,2,3],K=n=>'terkidiyar_kayit'+n,suren=()=>{const s=OYUN.durum();retu
 const ozet=k=>`${esc(k.ad)}, ${k.d|0}. devir, ${esc(OYUN.yer(k))}<small>${k.zaman?new Date(k.zaman).toLocaleString('tr',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):''}</small>`;
 let ek='ana',eminlik='';
 function ciz(){const L=$('liste');let h='';const v=suren();
- if(ek==='ana')h=`${v?`<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>`:''}<button class="${v?'':'bas'}" data-m="yeni">${eminlik==='yeni'?'Süren oyun silinsin mi? Bir daha bas':'Yeni oyun'}</button>${v?'<button data-m="kaydet">Kaydet</button>':''}<button data-m="egitim">Eğitim</button><button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="ayar">Ayarlar</button><button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button><button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
+ if(ek==='ana')h=`${v?`<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>`:''}<button class="${v?'':'bas'}" data-m="yeni">${eminlik==='yeni'?'Süren oyun silinsin mi? Bir daha bas':'Yeni oyun'}</button>${v?'<button data-m="kaydet">Kaydet</button>':''}<button data-m="egitim">Eğitim</button><button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="ayar">Ayarlar</button><button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length?`<button data-m="raf">Menakıbname rafı</button>`:''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
  if(ek==='kaydet'||ek==='yukle')h=`<h2>${ek==='kaydet'?'Nereye kaydedilsin?':'Kaydı yükle'}</h2>${GOZ.map(n=>{const k=oku(K(n));return`<button data-n="${n}" ${!k&&ek==='yukle'?'disabled':''}>${eminlik==='g'+n?'Üzerine yazılsın mı? Bir daha bas':k?ozet(k):n+'. kayıt boş'}</button>`}).join('')}<button data-m="ana">Geri</button>`;
  if(ek==='ayar')h=`<h2>Ayarlar</h2><label class="satir">Müzik<input id="a-muzik" type="range" min="0" max="1" step=".05" value="${A.muzik}"></label><label class="satir">Rüzgâr ve efektler<input id="a-efekt" type="range" min="0" max="1" step=".05" value="${A.efekt}"></label><label class="satir">Büyük yazı<input id="a-buyuk" type="checkbox" ${A.buyuk?'checked':''}></label><label class="satir">Hareketler<input id="a-canli" type="checkbox" ${AZ?'':'checked'}></label>${v?`<button data-m="kapi">Yolun kapısı: ${OYUN.zorAd()}</button>`:''}<button data-m="ana">Geri</button>`;
  if(ek==='kapi')h=`<h2>Yolun kapısı</h2><div class="kapiayar">${OYUN.zorSec('kapi')}</div><button data-m="ayar">Geri</button>`;
@@ -33,6 +33,7 @@ $('liste').addEventListener('click',ev=>{const b=ev.target.closest('button');if(
  else if(m==='devam')kapat();
  else if(m==='hikaye')hikaye();
  else if(m==='himmet')HIMMET.ac();
+ else if(m==='raf'){$('giris').inert=true;MENAKIB.rafAc(()=>{$('giris').inert=false;git('ana');$('liste').querySelector('[data-m=raf]')?.focus({preventScroll:true})})}
  else if(m==='basarim')BASARIM.ac(()=>git('ana'));
  else if(m==='egitim'){eminlik='';kapat();EGITIM.basla(ac)}
  else if(m==='sozluk')SOZLUK_.ac();
@@ -54,7 +55,7 @@ C.addEventListener('click',ev=>{const c=ev.target.closest('button')?.dataset.c;i
 C.addEventListener('input',ev=>{if(ev.target.id==='c-ses'){A.muzik=+ev.target.value;uygula()}else SES.sirala(ev.target.checked)});
 addEventListener('pointerdown',ev=>{if(!ev.target.closest('#calar'))C.classList.remove('acik')});
 $('menu').addEventListener('click',()=>{SES.bas();ac()});
-addEventListener('keydown',ev=>{if(INTRO.acikMi()||SOZLUK_.acikMi()||HIMMET.acikMi()||BASARIM.acikMi())return;if(ev.key==='Escape'){if($('giris').hidden||$('giris').classList.contains('kapan'))ac();else if(ek!=='ana')git('ana');else if(suren())kapat()}});
+addEventListener('keydown',ev=>{if(INTRO.acikMi()||SOZLUK_.acikMi()||HIMMET.acikMi()||BASARIM.acikMi()||MENAKIB.acikMi())return;if(ev.key==='Escape'){if($('giris').hidden||$('giris').classList.contains('kapan'))ac();else if(ek!=='ana')git('ana');else if(suren())kapat()}});
 // İlk açılışta önce hikâye gelir, sonra başlık ekranı
 function hikaye(){$('giris').inert=true;SES.yer('hikaye');INTRO.ac(()=>{SES.yer('ana');$('giris').inert=false;git('ana')})}
 uygula();ac();if(!INTRO.gorulmus())hikaye();
