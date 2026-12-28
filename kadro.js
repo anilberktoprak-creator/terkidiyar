@@ -215,5 +215,5 @@ function is(a,sn=3){if(window.AZ)return;const d=[...L.values()].filter(q=>q.key[
  else if(a==='dustu'){H?.oyna('sin');d.forEach((q,i)=>q.k.oyna(i%2?'tasa':'gul',.6+i*.2))}
  else if(a.startsWith('sar_')){H?.oyna('koklar');d[0]?.k.oyna('tasa',.4)}
  else{H?.oyna('ilgi',.5);d.forEach((q,i)=>q.k.oyna(ras(['bak','kalp','gul']),1.2+i*.3))}}
-window.KADRO={ciz,is,kimler,KART,T,ciziv,yuzlu,EL,Hayvan,hayvanCiz,Oyuncu,sag,bosalt,L,hal:()=>[...L.values()].map(a=>[a.key,Math.round(a.x),a.giden])};
+window.KADRO={yeniden:()=>{if(sonO)ciz(sonO)},ciz,is,kimler,KART,T,ciziv,yuzlu,EL,Hayvan,hayvanCiz,Oyuncu,sag,bosalt,L,hal:()=>[...L.values()].map(a=>[a.key,Math.round(a.x),a.giden])};
 }

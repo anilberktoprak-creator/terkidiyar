@@ -1,9 +1,9 @@
 // BÜYÜYEN SAHNE: pir gelince, isyan çıkınca, semah dönülünce ya da deyiş söylenince üstteki resim öne çıkar.
-// Resmin kendisi taşınır, yerine aynı boyda boş bir kutu konur; bitince geri döner. Yalnız geniş ekranda.
+// Resmin kendisi taşınır, yerine aynı boyda boş bir kutu konur; bitince geri döner. Geniş ekranda ve telefonda.
 {
 const o=document.getElementById('orta'),kis=(x,a,b)=>Math.max(a,Math.min(b,x));
 let yer=null,perde=null,saat=0,kalici=false,bitince=null,yazi=null,no=0;
-const olur=()=>!window.AZ&&innerWidth>=1080&&innerHeight>=560&&document.getElementById('giris').hidden&&!window.ORTULU?.()&&!window.OYUN?.egit.var();
+const olur=()=>!window.AZ&&(window.TEL||innerWidth>=1080&&innerHeight>=560)&&document.getElementById('giris').hidden&&!window.ORTULU?.()&&!window.OYUN?.egit.var();
 const fark=(a,b)=>`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`;
 // sure: kaç ms dursun, 0 ise kapat() denene dek durur. ad: altta yazan başlık. son: kapanınca yapılacak iş
 function ac({sure=2400,ad='',ofke=false,son=null}={}){
@@ -11,9 +11,10 @@ function ac({sure=2400,ad='',ofke=false,son=null}={}){
  if(!olur())return false;
  const a=o.getBoundingClientRect();if(!a.width)return false;
  no++;yer=document.createElement('div');yer.className='ortayer';yer.style.height=a.height+'px';yer.style.marginBottom=getComputedStyle(o).marginBottom;
- perde=document.createElement('div');perde.className='ortaperde'+(ofke?' ofke':'');document.body.append(perde);o.before(yer);
- const w=Math.min(innerWidth*.88,innerHeight*.76*1000/460),h=w*.46;
- o.classList.add('buyuk');Object.assign(o.style,{left:(innerWidth-w)/2+'px',top:kis((innerHeight-h)*.42,16,200)+'px',width:w+'px',height:h+'px'});
+ perde=document.createElement('div');perde.className='ortaperde'+(ofke?' ofke':'');(window.TEL?o.closest('main'):document.body).append(perde);o.before(yer);
+ // telefonda resim enine sığmaz: boyuna büyür, kişiler de onunla büyür
+ const dik=window.TEL&&innerHeight>innerWidth,w=dik?o.closest('main').clientWidth:Math.min(innerWidth*.88,innerHeight*.76*1000/460),h=dik?w*(ofke?.72:.95):w*.46;
+ o.classList.add('buyuk');Object.assign(o.style,{left:(dik?0:(innerWidth-w)/2)+'px',top:kis((innerHeight-h)*.42,16,200)+'px',width:w+'px',height:h+'px'});
  kalici=!sure;bitince=son;if(ad)baslik(ad);
  o.animate([{transform:fark(a,o.getBoundingClientRect()),transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:520,easing:'cubic-bezier(.2,.85,.25,1)'});
  if(sure)saat=setTimeout(kapat,sure+520);return true}

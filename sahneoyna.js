@@ -6,7 +6,7 @@ let W=0,H=0,O=1,ad='',P=[],arka=null,parca=null,koyu=null,kiv=[],hazir=false,son
 let K=1;// parça resminin 1000 birimlik sahneye göre keskinliği
 const rs=(im,x,y,w,h,...d)=>g.drawImage(im,x*K,y*K,w*K,h*K,...d);
 const kis=(x,a,b)=>Math.max(a,Math.min(b,x)),yum=u=>u*u*(3-2*u);
-const boy=()=>{const w=orta.clientWidth,h=orta.clientHeight;if(!w||!h)return;O=Math.min(innerWidth<700?1.5:1.75,devicePixelRatio||1);W=w;H=h;cv.width=Math.round(w*O);cv.height=Math.round(h*O);son=0};new ResizeObserver(boy).observe(orta);new IntersectionObserver(e=>gor=e[e.length-1].isIntersecting).observe(orta);
+const boy=()=>{const w=orta.clientWidth,h=orta.clientHeight;if(!w||!h)return;O=Math.min(EN()<700?1.5:1.75,devicePixelRatio||1);W=w;H=h;cv.width=Math.round(w*O);cv.height=Math.round(h*O);son=0};new ResizeObserver(boy).observe(orta);new IntersectionObserver(e=>gor=e[e.length-1].isIntersecting).observe(orta);
 const res=u=>RS[u]??=new Promise((r,y)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{delete RS[u];y()};i.src=u});
 // MEVSİM: aynı resim kışın kar tutar, baharda çiçek açar, güzün sararır. Resim yüklenince bir kez boyanır
 const IKLIMSIZ=new Set([...IC,'kar']),MB=new Map();
@@ -71,7 +71,7 @@ function pencereler(t){const L=PENCERE[ad];if(!L)return;g.globalCompositeOperati
   // kapının önüne düşen ışık
   if(b>=1.2){g.save();g.translate(x,y+30*b);g.scale(1,.3);const z=g.createRadialGradient(0,0,0,0,0,62*b);z.addColorStop(0,'#ffb04a77');z.addColorStop(1,'#ff8a2a00');g.fillStyle=z;g.fillRect(-62*b,-62*b,124*b,124*b);g.restore()}});g.globalCompositeOperation='source-over';g.globalAlpha=1}
 const VAK={sabah:['#fff0e0','#ffb27a',.2],ogle:['#ffffff','#ffffff',0],aksam:['#ffd6bd','#ff8a5a',.3],gece:['#6f82cc','#2a3a8a',1]};
-function kare(ms,d){const t=ms/1000,o=Math.max(W/1000,H/460),x0=(W-1000*o)/2,y0=(H-460*o)*(ad==='kadi'?(H<140?.5:.8):.97);g.setTransform(O*o,0,0,O*o,O*x0,O*y0);g.drawImage(arka,0,0,1000,460);
+function kare(ms,d){const t=ms/1000,o=Math.max(W/1000,H/460),x0=(W-1000*o)*(window.TEL?0:.5),y0=(H-460*o)*(ad==='kadi'?(H<140?.5:.8):.97);g.setTransform(O*o,0,0,O*o,O*x0,O*y0);g.drawImage(arka,0,0,1000,460);
  const r=.5+.5*Math.sin(t*.45)*Math.sin(t*.17+1),A=P.filter(p=>p.t==='f'),gece=!IC.has(ad)&&v==='gece';
  if(koyu&&A.length)for(const p of P){if(p.t!=='k'&&p.t!=='h')continue;const a=A[0],fx=a.x+a.w/2,yn=p.x+p.w/2<fx?-1:1,n=1.62+.07*Math.sin(t*8.1+p.f)+.05*Math.sin(t*13);g.globalAlpha=.3+.07*Math.sin(t*9.7+p.f);const w=p.w*n,h=p.h*n;rs(koyu,p.sx,p.sy,p.w,p.h,p.x+p.w/2+yn*(44+5*Math.sin(t*6.3+p.f))-w/2,p.y+p.h-h-8,w,h);g.globalAlpha=1}
  for(const p of P)CIZ[p.t]?.(p,t,r);

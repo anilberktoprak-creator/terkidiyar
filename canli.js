@@ -33,7 +33,7 @@ function zarYolu(i){const K=46,V=[0,.36,.62,.8,.91,1],Z=[0,92,44,17,5],y0=-150-M
  return[A,G,V.slice(1,5)]}
 function zarAt(yer,z,yazi){const d=document.createElement('div'),harita=yer.id==='tahta',B=yer.getBoundingClientRect(),kis=(x,a,b)=>Math.max(a,Math.min(b,x));d.className='zarlar zsah'+(harita?' zhar':'');
  // zar hep görünen yere düşer: yürüyüşte haritanın, seçimde ekranın ortasına
- {const dar=innerWidth<620,x=harita&&!dar?kis(B.left+B.width/2,150,innerWidth-150):innerWidth/2,y=harita&&!dar?kis(B.top+B.height*.52,150,innerHeight-130):innerHeight*.47;d.style.setProperty('--zx',x+'px');d.style.setProperty('--zy',y+'px')}
+ {const dar=EN()<620,x=harita&&!dar?kis(B.left+B.width/2,150,innerWidth-150):innerWidth/2,y=harita&&!dar?kis(B.top+B.height*.52,150,innerHeight-130):innerHeight*.47;d.style.setProperty('--zx',x+'px');d.style.setProperty('--zy',y+'px')}
  d.innerHTML=`<div>${z.map(kup).join('')}</div>${yazi?`<p>${yazi}</p>`:''}`;document.querySelectorAll('.zarlar').forEach(e=>e.remove());document.body.append(d);if(!AZ)d.querySelectorAll('.zyer').forEach((y,i)=>{const k=y.querySelector('.kup'),s=y.querySelector('s'),[A,G,V]=zarYolu(i),o={duration:1380,delay:i*85,fill:'both',easing:'linear'};k.style.animation=s.style.animation='none';k.animate(A,o);s.animate(G,o);
   V.forEach((v,n)=>setTimeout(()=>{if(!d.isConnected)return;const r=s.getBoundingClientRect();toz(r.left+r.width/2,r.top+r.height/2,[9,6,4,2][n],[90,64,40,24][n]);if(n&&n<3)window.SES?.efekt('adim')},i*85+v*1380));
   setTimeout(()=>{if(d.isConnected){y.classList.add('durdu');const[x,q]=orta(k);kivilcim(x,q+18,7,110)}},i*85+1400)});return d}

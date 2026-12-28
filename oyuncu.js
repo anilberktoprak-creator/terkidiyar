@@ -129,4 +129,6 @@ TABAN.hayvan=function(c,t,d){const v=this.h;if(!v.p||this.a<=.01)return;const o=
   else if(ad.startsWith('kol')){c.save();don(c,(ad==='kol1'?-1:1)*(this.kol||0)*(108+10*sin(t*5)),ad==='kol1'?110:30,66);par(c,v,ad);c.restore()}
   else{c.save();if(kr)kr();else{c.translate(70,160);c.scale(1+.006*ne,1+.014*ne);c.translate(-70,-160)}par(c,v,ad);c.restore()}}
  c.restore()};
-return{kur,kisi,bas,hazirla:L=>Promise.all(L.map(([t,s])=>bas(t,s))),stok:()=>[...bas_.entries()].map(([a,v])=>[a,v.c?.width,v.c?.height])}})();
+// ilk açılışta film kendiliğinden başlar; kişilerin çizimleri (avlu.js) sayfanın sonunda yüklenir, onu bekle
+const dosyalar=document.readyState==='loading'?new Promise(ok=>document.addEventListener('DOMContentLoaded',ok,{once:true})):0;
+return{kur,kisi,bas,hazirla:async L=>{await dosyalar;return Promise.all(L.map(([t,s])=>bas(t,s)))},stok:()=>[...bas_.entries()].map(([a,v])=>[a,v.c?.width,v.c?.height])}})();

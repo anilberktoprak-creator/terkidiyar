@@ -6,7 +6,7 @@ const{tak,yerDolu,esyaCiz,nisanCiz,giyilir,ses,tazele}=O,$=i=>document.getElemen
 const KIME={bas:'başına',boyun:'boynuna',bel:'beline',el:'eline',sirt:'sırtına',koyun:'koynuna',ayak:'ayağına'};
 const buyuk=s=>s[0].toLocaleUpperCase('tr')+s.slice(1),yeri=n=>ESYALAR[n]?.[0]||'';
 const ustundeki=y=>O.S.tk.filter(n=>yeri(n)===y),dolu=y=>yerDolu(y)>=YERLER[y][1];
-const pencere=()=>$('defterim'),SOZ='Eşyayı tut, vücudundaki yerine sürükle. Takmadığın eşya işe yaramaz.';
+const pencere=()=>$('defterim'),SOZ=(window.TEL?'Eşyaya dokun ya da basılı tutup vücudundaki yerine sürükle.':'Eşyayı tut, vücudundaki yerine sürükle.')+' Takmadığın eşya işe yaramaz.';
 let soz='',yeni='';
 
 // ÇİZİM: her yuva kendi satırında, adı yanında
@@ -41,27 +41,30 @@ function hedefNe(x,y){const e=document.elementFromPoint(x,y),n=T.n,yr=yeri(n);if
  const f=e.closest('.dfig');if(f){const U=ustundeki(yr);return!dolu(yr)?['koy',`${buyuk(KIME[yr])} tak`,'',f]:U.length===1?['koy','Yer değiştir',U[0],f]:['dolu','Yeri dolu']}
  return['','']}
 function basla(ev){if(ev.button||!ev.isPrimary||T)return;yut=0;const b=ev.target.closest('[data-tak],[data-cik]');if(!b||b.disabled)return;
- T={b,id:ev.pointerId,x:ev.clientX,y:ev.clientY,n:b.dataset.tak||b.dataset.cik,takili:!!b.dataset.cik,dokun:ev.pointerType==='touch'}}
+ T={b,id:ev.pointerId,x:ev.clientX,y:ev.clientY,n:b.dataset.tak||b.dataset.cik,takili:!!b.dataset.cik,dokun:ev.pointerType==='touch'};
+ // parmakla: kısa bir basılı tutuş eşyayı kaldırır, hemen kaydırmak listeyi kaydırır
+ if(T.dokun){const t=T;t.sx=t.x;t.sy=t.y;t.tut=setTimeout(()=>{if(T===t&&!t.g&&kaldir()){navigator.vibrate?.(15);goster()}},260)}}
 function kaldir(){if(!izin()){T=null;yut=1;return false}
  const p=pencere(),g=T.g=document.createElement('div');g.className='dtut';g.innerHTML=`${esyaCiz(T.n)}<span><b>${T.n}</b><em></em></span>`;p.append(g);p.classList.add('tasiyor');T.b.classList.add('kalkti');
  try{T.b.setPointerCapture(T.id)}catch(e){}
  if(T.takili)p.querySelector('.dheybe').classList.add('acikyer');else p.querySelectorAll('.dyer').forEach(e=>e.classList.add(e.dataset.yer!==yeri(T.n)?'sonuk':e.dataset.ust?'degisir':'acikyer'));
  ses('tik');T.saat=requestAnimationFrame(kaydir);return true}
 function yurut(ev){if(!T||ev.pointerId!==T.id)return;const dx=ev.clientX-T.x,dy=ev.clientY-T.y;
- if(!T.g){if(Math.hypot(dx,dy)<6||T.dokun&&Math.abs(dy)>Math.abs(dx))return;if(!kaldir())return}
+ if(!T.g){if(Math.hypot(dx,dy)<(T.dokun?10:6))return;if(T.dokun&&Math.abs(dy)>Math.abs(dx)){clearTimeout(T.tut);T=null;return}clearTimeout(T.tut);if(!kaldir())return}
  T.sx=ev.clientX;T.sy=ev.clientY;goster()}
 function goster(){const q=hedefNe(T.sx,T.sy),y=yeri(T.n);T.g.style.transform=`translate(${T.sx+12}px,${T.sy+10}px)`;
  T.g.dataset.is=q[0];T.g.querySelector('em').textContent=q[1]||(T.takili?'Heybeye sürükle':YERLER[y][0]+(dolu(y)?' yer dolu':' yer boş'));
  if(T.isik!==q[3]){T.isik?.classList.remove('ustunde');q[3]?.classList.add('ustunde');T.isik=q[3]}}
 // Kenara yaklaşınca pencere kendi kayar
 function kaydir(){if(!T?.g)return;const k=pencere().querySelector('.dkutu'),r=k.getBoundingClientRect(),v=T.sy<r.top+44?-8:T.sy>r.bottom-44?8:0;if(v){const o=k.scrollTop;k.scrollTop+=v;if(o!==k.scrollTop)goster()}T.saat=requestAnimationFrame(kaydir)}
-function birak(){const t=T;T=null;if(!t?.g)return;cancelAnimationFrame(t.saat);yut=1;setTimeout(()=>yut=0,300);t.g.remove();const p=pencere();p.classList.remove('tasiyor');t.b.classList.remove('kalkti');
+function birak(){const t=T;T=null;clearTimeout(t?.tut);if(!t?.g)return;cancelAnimationFrame(t.saat);yut=1;setTimeout(()=>yut=0,300);t.g.remove();const p=pencere();p.classList.remove('tasiyor');t.b.classList.remove('kalkti');
  p.querySelectorAll('.sonuk,.degisir,.acikyer,.ustunde').forEach(e=>e.classList.remove('sonuk','degisir','acikyer','ustunde'))}
-function bitir(ev){if(!T||ev.pointerId!==T.id)return;if(!T.g){T=null;return}
+function bitir(ev){if(!T||ev.pointerId!==T.id)return;if(!T.g){clearTimeout(T.tut);T=null;return}
  T.sx=ev.clientX;T.sy=ev.clientY;const q=hedefNe(T.sx,T.sy),n=T.n;birak();if(q[0]&&!izin())return;
  if(q[0]==='koy')koy(n,q[2]);else if(q[0]==='cikar')cikar(n);else if(q[0]==='dolu')yerYok(n);else if(q[0]==='yanlis')soyle(`${n} ${KIME[yeri(n)]} takılır, ${KIME[q[2]]} değil.`)}
 const o=pencere();
 o.addEventListener('pointerdown',basla);addEventListener('pointermove',yurut);addEventListener('pointerup',bitir);
+addEventListener('touchmove',ev=>{if(T?.g)ev.preventDefault()},{passive:false});o.addEventListener('contextmenu',ev=>{if(ev.target.closest('[data-tak],[data-cik]'))ev.preventDefault()});
 addEventListener('pointercancel',ev=>{if(T&&ev.pointerId===T.id)birak()});addEventListener('blur',birak);
 // Sürükleme bitince gelen tıklama eşyayı yeniden takıp çıkarmasın, pencereyi kapatmasın
 o.addEventListener('click',ev=>{if(yut){yut=0;ev.stopImmediatePropagation();ev.preventDefault()}},true);

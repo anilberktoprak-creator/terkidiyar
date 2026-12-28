@@ -1,4 +1,5 @@
-/* TELEFON SÜRÜMÜ: tek ekran. Üstte ölçüler, ortada harita ya da kart, altta sekmeler. Sayfa hiç kaymaz */
+/* TELEFON KATMANI: index.html telefonda bunu da giyer (telefon.js, mobil.js). Tek ekran, sayfa kaymaz.
+   Üstte ölçüler, altta sekmeler. Yazı ve seçimler kendi boyu kadar yer alır, kalan yeri resim doldurur: yolda harita, kartta sahne */
 :root{--ust:52px;--nav:58px;--alt-b:env(safe-area-inset-bottom,0px);--ust-b:env(safe-area-inset-top,0px)}
 html,body{height:100%;overflow:clip!important;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{position:fixed!important;inset:0;margin:0!important}button,.kare,#panel,#mnav{-webkit-user-select:none;user-select:none}
@@ -44,23 +45,38 @@ main>#panel #kunye>#mheybe#mheybe{display:flex!important;flex-wrap:wrap;gap:8px 
 header h1,header>p{display:none!important}header #agdugme,header #gvdugme{display:none!important}header{color:#fff}header>button,header .mdug{display:flex!important;align-items:center;gap:14px;width:100%;min-height:54px;margin:0 0 7px!important;padding:0 16px!important;background:#ffffff12!important;border:0;box-shadow:none!important;border-radius:6px 16px!important;color:#fff!important;font-size:18px!important;font-weight:700;text-align:left}
 header>button svg,header .mdug svg{width:26px;height:26px;flex:none;color:#f0c86a}header #calar{position:static!important;margin:0 0 7px!important;width:100%}header #calar .c-ac{width:100%;min-height:54px;padding:0 16px!important;background:#ffffff12!important;border-radius:6px 16px;font-size:17px}header #calar .c-ac span{display:block!important;max-width:none!important}header #calar .c-ac span::before{content:"Müzik: "}header #calar .c-panel{position:static!important;width:auto!important;max-width:none!important;margin-top:7px;box-shadow:none!important}
 #msay{position:fixed;inset:0;z-index:33;background:#12284a;color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:calc(64px + var(--ust-b)) 18px calc(30px + var(--alt-b));font-size:17px;line-height:1.45}#msay[hidden]{display:none}#msay h2{position:fixed;top:0;left:0;right:0;margin:0;padding:calc(12px + var(--ust-b)) 70px 10px 18px;background:#0b1a33;color:#f0c86a;font-size:25px;box-shadow:0 2px 0 #e0a92e}#msay .mkapa{position:fixed;top:calc(6px + var(--ust-b));right:10px;min-height:44px;padding:0 14px;background:#b5352a;color:#fff;font-weight:700;border-radius:4px 14px;z-index:1}#msay ul{margin:0;padding-left:20px;list-style:disc}#msay li{margin-bottom:9px}#msay a{color:#ffd76a}#msay .altic{position:static!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;background:none!important;padding:0!important;color:#fff!important}
-/* harita */
-main .cerceve{order:2;flex:none;width:100%!important;max-width:none!important;position:relative;margin:0!important}
-.m-kart .cerceve,.m-yeni .cerceve{display:none!important}
-#tahta{border-radius:0!important;box-shadow:0 2px 0 #e0a92e!important;width:100%}#tahta .resim,#tahta .ruyares{border-radius:0!important}#kenar{display:none!important}
-.kare{width:7.6%!important}.kare .kac{font-size:15px!important;min-width:22px;height:22px;line-height:22px}
-.kare::after{content:"";position:absolute;inset:-7px;border-radius:50%}
-#mevsim{top:4px!important;left:4px!important;font-size:12.5px!important;padding:2px 9px!important;transform:none!important}#andugme{top:auto!important;bottom:5px!important;right:5px!important;left:auto!important;min-height:36px!important;padding:0 10px!important;font-size:14px!important;transform:none!important}#gorevs{display:none!important}
-#mbuyut{position:absolute;left:5px;bottom:5px;z-index:9;width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:50%;background:#0b1a33e0;color:#ffd76a;box-shadow:0 0 0 2px #e0a92e}#mbuyut svg{width:22px;height:22px}
-/* büyük harita: parmakla gezilir */
-.m-buyuk .cerceve{flex:1 1 0!important;min-height:0;overflow:auto!important;overscroll-behavior:contain;display:block!important;scrollbar-width:none;touch-action:pan-x pan-y}.m-buyuk .cerceve::-webkit-scrollbar{display:none}
-.m-buyuk #tahta{height:100%!important;width:auto!important;aspect-ratio:1.6!important}.m-buyuk .yaprak{display:none!important}.m-buyuk .kare{width:5.6%!important}.m-buyuk .kare>span:not(.tas){display:block!important;font-size:14px!important}.m-buyuk #mbuyut{position:fixed;left:8px;bottom:8px;width:auto;height:44px;padding:0 14px 0 10px;border-radius:22px;grid-auto-flow:column;gap:7px;font-weight:700;z-index:11}.m-buyuk #andugme{position:absolute}.m-buyuk .ytas{width:5%!important}
-#mbuyut span{display:none}.m-buyuk #mbuyut span{display:inline}
+/* harita: boşta kalan yerin hepsi. Boyu ekrana uyar, eni taşar; parmakla gezilir, dervişi kendi izler */
+#mharita{order:2;flex:1000 1 0;min-height:200px;position:relative;overflow:hidden;box-shadow:0 2px 0 #e0a92e;background:#0b1a33}
+.m-kart #mharita,.m-yeni #mharita{display:none}
+main .cerceve{position:absolute!important;inset:0;width:100%!important;max-width:none!important;margin:0!important;overflow:auto!important;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x pan-y;display:block!important}.cerceve::-webkit-scrollbar{display:none}
+main #tahta{height:100%!important;width:auto!important;min-width:100%;aspect-ratio:1.6!important}
+main #tahta .kare{width:5.6%!important}main #tahta .kare>span:not(.tas){display:block!important;font-size:13.5px!important}
+/* bütün harita: ekrana sığar */
+.m-genel .cerceve{display:grid!important;align-content:center}.m-genel main #tahta{height:auto!important;width:100%!important}.m-genel main #tahta .kare{width:7.6%!important}.m-genel main #tahta .kare>span:not(.tas){display:none!important}
+/* haritanın üstünde duranlar haritayla kaymaz */
+#mhust{position:absolute;inset:0;z-index:9;pointer-events:none}#mhust>*{pointer-events:auto}
+#mhust #mevsim{position:absolute;top:6px!important;left:6px!important;right:auto;font-size:14px!important;padding:3px 11px!important;transform:none!important;max-width:calc(100% - 12px);box-sizing:border-box}
+#mhust #hava{left:6px;top:42px;min-height:34px}
+#mhust #mevbil{position:absolute;left:6px;right:6px;top:42px;width:auto;max-width:none;transform:none;z-index:3}
+#mhust #andugme{position:absolute;top:auto;left:auto;right:8px;bottom:8px;min-height:44px;padding:0 14px;font-size:15px;transform:none}
+#mbuyut{position:absolute;left:8px;bottom:8px;height:44px;padding:0 14px 0 10px;display:flex;align-items:center;gap:7px;border-radius:22px;background:#0b1a33e8;color:#ffd76a;box-shadow:0 0 0 2px #e0a92e;font-weight:700;font-size:15px}#mbuyut svg{width:22px;height:22px}
+/* Harita sekmesi: kart açıkken de haritaya bakılır */
+.m-buyuk #mharita{display:block}.m-buyuk .yaprak{display:none!important}
 /* sahne ve kart */
-main .yaprak{order:3;flex:1 1 0;min-height:0;display:flex!important;flex-direction:column;margin:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;background:none!important}
-#orta{flex:0 0 clamp(84px,19vh,190px)!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;border:0!important;box-shadow:0 2px 0 #e0a92e!important}
-.m-harita #orta{display:none!important}.m-yeni #orta{flex-basis:clamp(70px,15vh,140px)!important}
-#olay.kutu{flex:1 1 0!important;min-height:0;margin:0!important;border-radius:0!important;padding:10px 12px 0!important;overflow-y:auto!important;overscroll-behavior:contain;box-shadow:none!important;font-size:17px!important;line-height:1.36!important;scrollbar-width:none;box-sizing:border-box}#olay::-webkit-scrollbar{display:none}
+main .yaprak{order:3;flex:0 1 auto;max-height:66%;min-height:0;display:flex!important;flex-direction:column;margin:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;background:none!important}
+.m-kart main .yaprak,.m-yeni main .yaprak{flex:1 1 0;max-height:none}
+#orta{flex:1000 1 0!important;height:auto;min-height:clamp(120px,21vh,190px)!important;max-height:min(calc(var(--kam,.62)*min(100vw,520px)),44vh)!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;border:0!important;box-shadow:0 2px 0 #e0a92e!important}
+#orta .zem{background-position-x:0!important}
+.m-harita #orta{display:none!important}.m-yeni #orta{flex:0 0 clamp(80px,15vh,140px)!important;min-height:0!important}
+.m-ince #orta{min-height:84px!important}
+#orta.buyuk{max-height:none!important;min-height:0!important;border-radius:0!important}.ortayer{flex:none!important}
+/* ölçerken yapışan parçalar yerinde sayılır */
+.m-olc #olay .ana,.m-olc #olay>.sec{position:relative!important}
+/* kişi sahnede dururken karttaki büyük yüzü yinelenmez */
+@media(orientation:portrait){.m-kisi #olay .yuz.iri{display:none}}
+/* konakta bir iş yapılınca sahne haritanın önünde açılır, harita yerinden oynamaz */
+@media(orientation:portrait){.m-harita.m-is #orta{display:block!important;position:absolute;left:0;right:0;bottom:100%;height:min(58vw,300px);z-index:10;animation:mis .3s;box-shadow:0 -2px 0 #e0a92e,0 2px 0 #e0a92e!important}}@keyframes mis{from{opacity:0;transform:translateY(24px)}}
+#olay.kutu{flex:1 1 auto!important;min-height:0;margin:0!important;border-radius:0!important;padding:10px 12px 0!important;overflow-y:auto!important;overscroll-behavior:contain;box-shadow:none!important;font-size:18px!important;line-height:1.36!important;scrollbar-width:none;box-sizing:border-box}#olay::-webkit-scrollbar{display:none}
 #olay h2{font-size:24px!important;line-height:1.1;margin:0 0 5px!important}#olay .yer{font-size:14.5px;line-height:1.2}#olay p{margin:0 0 8px}#olay .yuz.iri{width:74px!important;height:74px!important}
 .m-harita #olay h2{display:none}.m-harita #olay .yer{font:400 22px/1.15 Rakkas,serif!important;margin:0 0 3px!important}
 #olay .uc,#olay .uc.isler{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:0 0 8px!important}#olay .uc button{min-height:48px!important;padding:5px 6px!important;font-size:16px!important;line-height:1.12!important}#olay .uc small{font-size:12.5px!important;line-height:1.12}
@@ -76,12 +92,11 @@ main .yaprak{order:3;flex:1 1 0;min-height:0;display:flex!important;flex-directi
 #olay>details[open]>:not(summary){position:fixed;left:12px;right:12px;bottom:12px;z-index:20;margin:0!important;padding:14px 16px;background:#12284a;color:#fff;border-radius:6px 18px;box-shadow:0 0 0 2px #e0a92e,0 0 0 100vmax #060d1c9c;font-size:16px;max-height:60vh;overflow:auto}
 #olay:has(>details) h2,#olay:has(>details) .yer{padding-right:42px}
 /* uzun kartta önce resim incelir, yazı küçülmez */
-.m-ince #orta{flex-basis:64px!important}.m-cokince #orta{flex-basis:0!important;box-shadow:none!important}
 .m-serbest #olay>.sec{position:static!important}
 #olay .sec button.tut,#olay .uc button.tut,#olay .yollar button.tut{background:#ffe9b0!important;box-shadow:0 0 0 3px #d69a2a!important}#olay button{touch-action:manipulation;-webkit-touch-callout:none}
 #mipucu{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--ust) + var(--ust-b) + 10px);z-index:16;width:max-content;max-width:88vw;background:#0b1a33;color:#fff;padding:9px 16px;border-radius:4px 16px;box-shadow:0 0 0 2px #e0a92e,0 8px 20px #0009;font-size:16px;line-height:1.3;text-align:center;pointer-events:none;animation:mdede .3s}#mipucu[hidden]{display:none}
 #olay .yapilar{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important}#olay .yapilar button{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;gap:0 10px!important;align-items:center!important;text-align:left!important;min-height:56px!important;padding:6px 10px!important}#olay .yapilar button>svg{grid-area:1/1/3/2!important;width:42px!important;height:42px!important}#olay .yapilar button>span{grid-area:1/2!important;font-size:17px!important;text-align:left!important}#olay .yapilar button>small{grid-area:2/2!important;font-size:14px!important;line-height:1.2;text-align:left!important}#olay .yapilar button>small.bd{grid-area:1/3/3/4!important;display:flex!important;gap:4px;max-width:104px;flex-wrap:wrap;justify-content:flex-end;margin:0!important}
-#olay .huylar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}#olay .finres{max-height:22vh;object-fit:cover;width:100%}
+#olay .huylar{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}#olay .finres{max-height:22vh;object-fit:cover;width:100%}
 #olay .ipucu{display:none!important}
 #mdaha{position:absolute;left:50%;z-index:5;transform:translateX(-50%);pointer-events:none;background:#0b1a33dd;color:#ffd76a;font-size:13px;font-weight:700;padding:2px 12px;border-radius:12px;transition:opacity .2s}#mdaha[hidden]{display:none}
 /* Dede'nin sözü: alttan çıkan balon */
@@ -97,16 +112,36 @@ main .yaprak{order:3;flex:1 1 0;min-height:0;display:flex!important;flex-directi
 .ucan{z-index:20!important}
 #defterim nav{display:grid!important;grid-template-columns:repeat(3,1fr) auto;gap:5px!important}#defterim nav button{padding:4px 4px!important;font-size:17px!important;min-height:46px;margin:0!important}#defterim nav [data-kapa]{padding:4px 12px!important}
 /* bir iş yapılınca sahne haritanın altında açılır, yola çıkınca kapanır */
-@media(orientation:portrait){.m-harita.m-is #orta{display:block!important}}
 /* yan çevrilmiş telefon: harita solda, kart sağda */
 @media(orientation:landscape) and (max-height:520px){:root{--ust:44px;--nav:42px;--hk:min(54vw,calc((100vh - 88px)*1.6))}
 body main,body main:has(#panel),body main:has(>#kunye:not([hidden])){width:100%!important;flex-direction:row!important}
-body main .cerceve,body.m-kart main .cerceve{display:block!important;width:var(--hk)!important;height:auto!important;flex:none!important;align-self:flex-start}body.m-buyuk main .cerceve{flex:1 1 0!important;align-self:stretch;width:auto!important}body.m-yeni main .cerceve{display:none!important}
-body.m-buyuk #tahta{height:auto!important;width:100%!important}
-body main .yaprak{min-width:0;height:auto}body #orta,body.m-kart #orta{display:none!important}
+body #mharita,body.m-kart #mharita{display:block!important;width:var(--hk)!important;flex:none!important;min-height:0;align-self:stretch}body.m-buyuk #mharita{flex:1 1 0!important;width:auto!important}body.m-yeni #mharita{display:none!important}
+body main .yaprak{min-width:0;height:auto;flex:1 1 0!important;max-height:none}body #orta,body.m-kart #orta{display:none!important}
 #mportre{height:38px;width:36px}#panel .kume button{min-height:38px!important;grid-template-columns:auto auto!important;justify-content:center;gap:0 5px!important}#panel .kume button b,#panel .kume button.st b{grid-area:1/2!important}#panel .kume .c{grid-area:2/1/3/3!important}
 #mnav{padding-inline:0}#mnav button{display:flex;justify-content:center;align-items:center;gap:7px;padding:0;font-size:14px}#mnav svg{width:22px;height:22px}#mnav b{position:static}#mdede{bottom:12px}#olay .huylar{grid-template-columns:repeat(3,minmax(0,1fr))!important}#giris .liste{margin:0!important}
 #giris .kunyelogo{margin:0 0 10px!important}#giris .kunyelogo .amblem{width:74px!important}#giris .kunyelogo .alt{max-width:none!important;font-size:14.5px!important}
 #agac .anic,#anadolu .anic{flex-direction:row!important}#agac .ankutu,#anadolu .ankutu{max-width:none!important}#ag-bil,#an-bil{flex:0 0 40%;max-height:none}#ag-har{min-height:520px}}
 
 @media(orientation:landscape){#makam{display:grid;grid-template-columns:41% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}#makam[hidden]{display:none}#makam .b-ust{grid-column:1/3;grid-template-columns:auto minmax(0,1fr) auto;padding-block:5px}#makam .b-ad p{display:none}#makam .b-kapilar{grid-column:2;grid-row:1}#makam .b-kapilar button{min-height:40px;padding:4px 2px 2px}#makam .b-sahne{grid-column:1;grid-row:2;min-height:0}#makam ol{grid-column:2;grid-row:2/4;width:calc(100% - 20px);height:100%}#makam .b-bil{grid-column:1;grid-row:3}#makam li button{inset:5px 0 0}#makam li::before{height:5px}#makam li button b{font-size:15.5px}#makam li .b-cerag{width:19px;height:22px}}
+
+/* başarım haberi: ince bir şerit, ölçülerin altında */
+#bhaber{top:calc(var(--ust) + var(--ust-b) + 8px);width:max-content;max-width:calc(100vw - 24px);grid-template-columns:30px auto;gap:10px;padding:5px 18px 6px 10px;transform:translate(-50%,-260%)}#bhaber.git{transform:translate(-50%,-260%)}#bhaber .b-cerag{width:28px;height:34px}#bhaber small{font-size:13px}#bhaber b{font-size:18px}#bhaber span{display:none}
+.m-son #orta{display:none!important}
+/* ağaç penceresinde iki sekme varsa başlık yerine onlar durur */
+#agac .anust:has(#ag-sek:not([hidden]))>h2{display:none}#ag-sek{flex:1 1 auto!important}#ag-sek button{flex:1 1 0;padding:2px 6px;min-height:46px}
+/* eşya penceresi: derviş solda, yerleri sağda, heybe altta */
+#d-ic:has(>.dyerler){grid-template-columns:104px minmax(0,1fr)!important;gap:14px 12px!important}
+#d-ic>.dfig{display:block!important;position:sticky;top:6px;padding:8px 2px 2px!important;border-radius:56px 56px 6px 6px}#d-ic>.dfig svg{height:auto;max-height:46vh}
+#d-ic>.dyerler{gap:6px!important}#d-ic>.dheybe{grid-column:1/-1}
+.dyerler .dyer{grid-template-columns:minmax(0,1fr)!important;gap:0!important}.dyerler .dyer>:not(small){grid-column:1!important}.dyerler .dyer>small{font-size:13px;line-height:1.15}
+.dyerler .dyer button{grid-template-columns:32px 1fr;gap:9px;padding:3px 9px!important;min-height:44px;font-size:14px;line-height:1.15}.dyerler .dyer button .es{width:32px;height:32px}.dyerler .dyer button b{font-size:16px}.dyerler .dyer .bos{min-height:44px;padding:4px 12px}
+#defterim [data-tak],#defterim [data-cik]{-webkit-touch-callout:none}
+@media(orientation:landscape){#defterim .dkutu{max-width:none!important}#d-ic:has(>.dyerler){grid-template-columns:130px minmax(0,1fr) minmax(0,1.1fr)!important}#d-ic>.dheybe{grid-column:auto}}
+#mhust #mevbil{z-index:6}
+@media(orientation:portrait){.dysoz{right:4%;left:4%;width:auto;top:5%;translate:none;padding:10px 14px}.dysoz p{font-size:22px}
+#ritim .rtdavul{height:min(58%,210px);align-self:start;justify-self:end;margin:10px 4% 0 0}#ritim .rtust{min-width:0}}
+main>.ortaperde{display:block!important}
+.rtust b{white-space:nowrap}
+@media(max-width:379px){#defterim nav button{font-size:14.5px!important;padding:4px 2px!important}#defterim .dkutu{padding-inline:12px!important}}
+/* yan çevrilmiş telefonda kart açılınca haritanın yerine sahne gelir */
+@media(orientation:landscape) and (max-height:520px){body.m-kart:not(.m-buyuk):not(.m-son) #mharita{display:none!important}body.m-kart:not(.m-son) main .yaprak{flex-direction:row!important}body.m-kart:not(.m-son) #orta{display:block!important;flex:0 0 46%!important;max-height:none!important;min-height:0!important;box-shadow:2px 0 0 #e0a92e!important}body.m-kart #olay.kutu{min-width:0;flex:1 1 0!important}body.m-kart:not(.m-son) #mdaha{left:73%}.m-kisi #olay .yuz.iri{display:none}}
