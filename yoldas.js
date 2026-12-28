@@ -43,7 +43,7 @@ D('ayici','Ayıcı’nın dileği','Ayıcı ormanın kıyısında durmuş, koklu
 ['“Gelmemesi daha güzel” de',{h:2,o:1,e:'Ayının zili'},'Düşündü. “Evet,” dedi. “O zaman gerçekten salmışım.” Zili sana verdi.']])];
 const AY={durmus:['“Ben dirliksiz kaldım, yönsüz kalmam. Siz yürüyün, ben kendi yolumu keserim.”'],gulbahar:['Kazanını sırtlamış. “Sofrayı kurdum, siz masaya vurdunuz. Başka ağızlar da var.”'],mirza:['“Yüzünü yanlış okumuşum,” diyor. Duvardaki resmini siliyor.'],saban:['Azık torbası hazır, ayakkabısı ayağında. “Ben kötü adam değilim,” diyor kimse sormadan. “Ama korkuyorum. Korkan adama güvenilmez.”'],ayici:['Hiçbir şey demiyor. Eli havada boş bir zinciri tutar gibi duruyor.']};
 KARTLAR.ayrilik=Object.entries(DOST_).map(([id,d])=>({id:'git_'+id,dost:id,b:d.kisa+' gidiyor',x:`Ateş söndü, ${d.kisa} hâlâ ayakta. ${AY[id][0]}`,n:'Küsen yoldaş, Şüphen yüksekse ayrılırken seni ele verebilir. Şaban her zaman verebilir.',c:[
-['Postunu ikiye böl, yarısını ser',{r:-2,dost:[id,'kal']},'Yarım posta iki kişi sığmaz. Sığdınız.'],
+['Postunu ikiye böl, yarısını ser',{r:-1,dost:[id,'kal']},'Yarım posta iki kişi sığmaz. Sığdınız.'],
 ['“Kal. Haklıydın”',['dil',8],{dost:[id,'kal']},'Bunu duymayı beklemiyordu. Çöktü, ateşe bir odun attı.',{dost:[id,'git']},'Söz geç geldi. Sırtı çoktan dönüktü.'],
 ['Helalleş, yol ver',{h:1,dost:[id,'helal']},'Sarıldınız. Hakkını helal etti. Yol ikiye ayrıldı, ikisi de yoldu.']]}));
 KARTLAR.mulk=[
