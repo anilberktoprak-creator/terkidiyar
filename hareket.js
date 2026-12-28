@@ -39,15 +39,19 @@ function kare(t,d){g.setTransform(O*kk,0,0,O*kk,0,0);g.clearRect(0,0,1600,1000);
 
 // KENARDAN SIZAN KOR ve havada gezen harfler
 const kc=document.createElement('canvas');kc.id='kenar';kc.setAttribute('aria-hidden','true');document.body.append(kc);document.body.insertAdjacentHTML('beforeend','<div id="korhale" aria-hidden="true"></div>');
-const q=kc.getContext('2d'),HARF='ابجدهوزحطيكلمنسعفصقرشتثخذضظغپچژگ';let kw=0,kh=0,kor=0,sev=0,parca=[];
-const kboy=()=>{kw=innerWidth;kh=innerHeight;kc.width=kw;kc.height=kh};addEventListener('resize',kboy);kboy();
+const q=kc.getContext('2d'),HARF='ابجدهوزحطيكلمنسعفصقرشتثخذضظغپچژگ';let kw=0,kh=0,kor=0,sev=0,parca=[],kenarlik;
+const kboy=()=>{kw=innerWidth;kh=innerHeight;kc.width=kw;kc.height=kh;kenarlik=q.createLinearGradient(0,0,kw,0);for(const[u,r]of[[0,'#000'],[.17,'#0000'],[.83,'#0000'],[1,'#000']])kenarlik.addColorStop(u,r)};addEventListener('resize',kboy);kboy();
 const kenarX=()=>{const u=Math.pow(Math.random(),1.7)*.17;return(Math.random()<.5?u:1-u)*kw};
 const SEV={0:0,1:0,2:9,3:26,4:42,r:26};
 const yeniP=hf=>({h:hf?HARF[Math.random()*HARF.length|0]:'',x:kenarX(),y:kh+rn(0,60),v:hf?rn(16,34):rn(34,96),b:hf?rn(24,50):rn(1.4,3.6),f:rn(0,9),o:0,s:hf?rn(11,19):rn(5,9),d:rn(-.4,.4)});
-function korKare(t,d){sev+=(SEV[kor]-sev)*Math.min(1,d*1.2);q.clearRect(0,0,kw,kh);if(sev<.5&&!parca.length)return;const ist=Math.round(sev*(kw<700?.5:1)),hf=kor>=3||kor==='r';if(parca.length<ist&&Math.random()<d*14)parca.push(yeniP(hf&&Math.random()<.34));
- parca=parca.filter(p=>(p.o+=d/p.s)<1&&p.y>-60);q.textAlign='center';q.textBaseline='middle';for(const p of parca){p.y-=p.v*d;p.x+=Math.sin(t*1.2+p.f)*(p.h?7:16)*d;const a=Math.min(1,p.o*6,(1-p.o)*3);if(p.h){q.save();q.translate(p.x,p.y);q.rotate(p.d+.18*Math.sin(t*.6+p.f));q.globalAlpha=a*.62;q.font=`${p.b}px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif`;q.shadowColor='#ff6a1a';q.shadowBlur=14;q.fillStyle='#ffc46a';q.fillText(p.h,0,0);q.restore()}else{q.globalAlpha=a*(.6+.4*Math.sin(t*7+p.f));q.fillStyle='#ff8a3a';q.beginPath();q.arc(p.x,p.y,p.b*2.3,0,TAU);q.globalAlpha*=.3;q.fill();q.globalAlpha=a;q.fillStyle='#ffdf9a';q.beginPath();q.arc(p.x,p.y,p.b,0,TAU);q.fill()}}q.globalAlpha=1}
+// boşken katman hiç durmasın: tam ekran maskeli tuval görünmese de her karede ekranı yorar
+const korGor=v=>{const s=v?'':'none';if(kc.style.display!==s)kc.style.display=s};korGor(false);
+function korKare(t,d){sev+=(SEV[kor]-sev)*Math.min(1,d*1.2);if(sev<.5&&!parca.length)return korGor(false);korGor(true);q.clearRect(0,0,kw,kh);const ist=Math.round(sev*(kw<700?.5:1)),hf=kor>=3||kor==='r';if(parca.length<ist&&Math.random()<d*14)parca.push(yeniP(hf&&Math.random()<.34));
+ parca=parca.filter(p=>(p.o+=d/p.s)<1&&p.y>-60);q.textAlign='center';q.textBaseline='middle';for(const p of parca){p.y-=p.v*d;p.x+=Math.sin(t*1.2+p.f)*(p.h?7:16)*d;const a=Math.min(1,p.o*6,(1-p.o)*3);if(p.h){q.save();q.translate(p.x,p.y);q.rotate(p.d+.18*Math.sin(t*.6+p.f));q.globalAlpha=a*.62;q.font=`${p.b}px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif`;q.shadowColor='#ff6a1a';q.shadowBlur=14;q.fillStyle='#ffc46a';q.fillText(p.h,0,0);q.restore()}else{q.globalAlpha=a*(.6+.4*Math.sin(t*7+p.f));q.fillStyle='#ff8a3a';q.beginPath();q.arc(p.x,p.y,p.b*2.3,0,TAU);q.globalAlpha*=.3;q.fill();q.globalAlpha=a;q.fillStyle='#ffdf9a';q.beginPath();q.arc(p.x,p.y,p.b,0,TAU);q.fill()}}q.globalAlpha=1;
+ // ortaya doğru solma tuvalin içinde yapılır; CSS maskesi büyük ekranda her karede pahalıya geliyor
+ q.globalCompositeOperation='destination-in';q.fillStyle=kenarlik;q.fillRect(0,0,kw,kh);q.globalCompositeOperation='source-over'}
 
-let son=0,kay=-999;addEventListener('scroll',()=>kay=performance.now(),{passive:true});(function don(t){requestAnimationFrame(don);if(t-son<31||t-kay<140)return;if(kapali()||window.ORTULU?.()){if(son){son=0;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);q.clearRect(0,0,kw,kh)}return}const d=son?Math.min(.1,(t-son)/1000):.03;son=t;if(gor&&D&&W)kare(t/1000,d);korKare(t/1000,d)})(0);
+let son=0,kay=-999;addEventListener('scroll',()=>kay=performance.now(),{passive:true});(function don(t){requestAnimationFrame(don);if(t-son<31||t-kay<140)return;if(kapali()||window.ORTULU?.()){if(son){son=0;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);q.clearRect(0,0,kw,kh);korGor(false)}return}const d=son?Math.min(.1,(t-son)/1000):.03;son=t;if(gor&&D&&W)kare(t/1000,d);korKare(t/1000,d)})(0);
 
 // KUM: rüyaya girerken harita dağılır, uyanırken geri toplanır
 const RES={};const resim=b=>RES[b]??=Object.assign(new Image(),{src:b==='tokat'?'harita.webp':`harita_${b}.webp`});
