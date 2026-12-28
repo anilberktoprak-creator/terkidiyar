@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i),oku=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return 1}catch(e){return 0}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Tam ekran bir sayfa açıkken arkadaki sahne, rüzgâr ve kar durur
-window.ORTULU=()=>['agac','anadolu','sozluk'].some(i=>!$(i).hidden);
+window.ORTULU=()=>window.SONSAHNE?.acikMi()||['agac','anadolu','sozluk'].some(i=>!$(i).hidden);
 const A={muzik:.6,efekt:.6,buyuk:false,...oku('terkidiyar_ayar')};delete A.hareket;
 // rüzgâr: çizgiler ve savrulan yapraklar
 function ruzgar(cv,adet,cizgiSay,acikMi){const g=cv.getContext('2d');let W=0,H=0,son=0,don=0;
