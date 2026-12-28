@@ -13,6 +13,7 @@ Tarayıcıda açılır, kurulum istemez. Telefonda kendiliğinden telefon sürü
 - Yedi derviş, her birinin kendi gücü
 - Yedi diyar: Tokat, Sivas, Dersim, Kırşehir, Ankara, Seyitgazi, Elmalı
 - Üç yüzden fazla olay, on beş ayrı son
+- Yedi dervişin her birine özel hikâyeler, düşler ve kendi yetenek ağacı
 - Üç zorluk: Tarikat, Marifet, Hakikat
 - Açtıkça yeşeren bir hayat ağacı
 - Dört kapı, kırk makam: kırk başarım
