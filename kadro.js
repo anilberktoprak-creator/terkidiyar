@@ -28,6 +28,7 @@ kurek:()=>sap('M190 420V120',7)+`<path d="M176 420h28l6 84h-40z" fill="#a4683a" 
 odun:()=>`<g transform="translate(186 296) rotate(-12)"><path d="M-44-12h88v14h-88zM-38 2h84v14h-84zM-46-26h82v14h-82z" fill="#8f5530" ${c2()}/><path d="M-6-28v46" stroke="#e0a92e" stroke-width="5"/></g>`,
 cuval:()=>`<path d="M168 292q-34 60 20 66 52-6 18-66z" fill="#d9b98a" ${c2()}/><path d="M170 296q18 10 34 0" stroke="#7a4a30" stroke-width="5" fill="none"/>`,
 kitap:()=>`<path d="M160 268h52v44h-52z" fill="#1f5a52" ${c2()}/><path d="M166 312h46v7h-46z" fill="#f3ead8" ${c2(2)}/>`,
+saz:()=>`<g transform="rotate(-34 186 290)"><path d="M182 296V92" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M182 296V92" stroke="#7a4526" stroke-width="8" stroke-linecap="round"/><path d="M170 96h24M172 110h20M173 124h18" stroke="#f0bd3a" stroke-width="5" stroke-linecap="round"/><path d="M182 272q-46 16-42 66 6 44 42 44t42-44q4-50-42-66z" fill="#c98a4a" ${c2(3)}/><path d="M154 330q28-14 56 0" stroke="#8f5530" stroke-width="3" fill="none"/><circle cx="182" cy="318" r="7" fill="#3a2420"/><path d="M177 366V100M182 366V98M187 366V100" stroke="#fff3d0" stroke-width="1.600"/><path d="M186 268q18 8 10 26" stroke="#c22f25" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
 tesbih:()=>`<g fill="#7a2018" ${c2(1.6)}>${Array.from({length:12},(_,i)=>`<circle cx="${n1(188+14*S(i*.524))}" cy="${n1(318+24*Math.cos(i*.524))}" r="5"/>`).join('')}</g>`};
 
 // ——— KİŞİLER ——— yüz tarifi portrelerle aynı, sahnede de aynı kişi olduğu belli olsun
@@ -75,6 +76,10 @@ meczup:()=>g_().kisi({ten:'#d9a47c',kol:'#d9a47c',govde:GIYSI.post('#a4683a','#c
 hafiye:()=>yuzlu({deri:'#d9a47c',sac:'#3a2a24',biyik:1,bas:'#4a5560'},{kol:'#4a5560',govde:GIYSI.kaftan('#4a5560','#2a3038','#8b98a3'),el:'fener'}),
 odulcu:()=>yuzlu({deri:'#dda277',sac:'#4a3428',biyik:1,bas:'#1f4e8c'},{el:'tepsi'}),
 lohusa:()=>yuzlu({deri:'#e3b48c',sac:'#5a3420',yazma:'#dc93a4'},{kol:'#1f5a52',govde:GIYSI.yelek('#1f5a52','#c9463a','#7a5bb0'),el:'cocuk'}),
+asik_dertli:()=>yuzlu({deri:'#cf9468',sakal:'#e8e2da',kulah:'#8f5530'},{kol:'#7a5bb0',govde:GIYSI.kaftan('#7a5bb0','#f3ead8'),el:'saz'}),
+asik_zohre:()=>yuzlu({deri:'#d59a6c',sac:'#2b1526',yazma:'#c9302a'},{kol:'#1f7a6a',govde:GIYSI.yelek('#1f7a6a','#7a2018','#c98a4a'),el:'saz'}),
+asik_veli:()=>yuzlu({deri:'#b5764a',sakal:'#4a3428',tac:'#efe6d2'},{kol:'#3d5a4a',govde:GIYSI.kaftan('#3d5a4a','#f3ead8','#e0a92e'),el:'saz'}),
+hayalci:()=>yuzlu({deri:'#a4683a',sac:'#1f181b',biyik:1,bas:'#e0a92e'},{kol:'#8e1d16',govde:GIYSI.kaftan('#8e1d16','#1f5a52','#e0a92e'),el:'fener'}),
 oduncukadin:()=>yuzlu({deri:'#d9a47c',sac:'#3a2420',yazma:'#c9463a'},{kol:'#1f4e8c',govde:GIYSI.yelek('#1f4e8c','#e0a92e','#5d6b4a'),el:'odun'}),
 harabi:()=>g_().kisi({ten:'#e0ae82',kol:'#1f2f5c',govde:GIYSI.kaftan('#1f2f5c','#f3ead8'),yuz:basCiz({ten:'#e0ae82',biyik:'#2a1a18',kas:'#2a1a18',kupe:0}),bas:`<path d="M108 52q-4-46 42-48 46 2 42 48-42-14-84 0z" fill="#1f2f5c" ${cz()}/><path d="M106 50q44-18 90 0l12 12q-54-16-106 0z" fill="#131d3a" ${cz()}/><circle cx="150" cy="26" r="6" fill="#e0a92e"/>`,el:EL.kagit()})};
 const BOYU={cocuk:.64,kiz:.86,genc:.94,cocuk2:.58},HAYV={geyik:.86,'köpek':.84,'ayı':.92,kurt:.9};
@@ -95,7 +100,7 @@ hf_iz:hafiye hf_kilik:meczup hf_kagit:hafiye hf_yevmiye:hafiye eg_sofra:nine eg_
 seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_kutahya:asker dersim_var:oduncukadin dr_duvar:ihtiyar dr_firin:koylu dr_duzgun:ihtiyar elmali_var:- el_yanar:kadin el_kaya:coban el_yalinli:nine`.split(/\s+/)){const i=s.indexOf(':');KART[s.slice(0,i)]=s.slice(i+1)}
 const KIMDEN={kadi:'kadi_',molla:'molla_'},DOSTTAN={ayici:'ayici_'};
 // kartın kadrosu: [anahtar, tip, hazır çizim]
-function kimler(k){if(!k||k.pir)return[];if(k.dost)return[['d:'+k.dost,DOSTTAN[k.dost]||k.dost]];if(k.gorev&&k.yuz)return[['g:'+k.gorev,'',()=>yuzlu(k.yuz)]];const q=KART[k.id]||k.kd,L=[];if(k.kim&&(!q||q[0]==='+'))L.push(['k:'+k.kim,KIMDEN[k.kim]||k.kim]);if(q&&q!=='-')for(const t of(q[0]==='+'?q.slice(1):q).split(','))if(t)L.push([k.id+':'+t,t]);return L}
+function kimler(k){if(!k||k.pir)return[];if(k.cat)return k.cat.map(d=>['d:'+d,DOSTTAN[d]||d]);if(k.dost)return[['d:'+k.dost,DOSTTAN[k.dost]||k.dost]];if(k.gorev&&k.yuz)return[['g:'+k.gorev,'',()=>yuzlu(k.yuz)]];const q=KART[k.id]||k.kd,L=[];if(k.kim&&(!q||q[0]==='+'))L.push(['k:'+k.kim,KIMDEN[k.kim]||k.kim]);if(q&&q!=='-')for(const t of(q[0]==='+'?q.slice(1):q).split(','))if(t)L.push([k.id+':'+t,t]);return L}
 
 // ——— HAYVAN ——— başı, kuyruğu, kulağı ayrı oynar. Kukla ile aynı dilden anlar
 const HD={kafa:0,kx:0,cok:0,zip:0,sal:0,kul:0,kol:0,agiz:0,kuy:.35,don:0};
@@ -150,7 +155,7 @@ let sonO=null,ro=0;new ResizeObserver(()=>{if(!sonO||!$('giris').hidden)return;c
 function ciz(o){sonO=o;if(!window.AVLU||!window.DOST_&&typeof DOST_==='undefined')return;const{S:s,k}=o,ne=o.ne,kartta=ne==='kart'||ne==='sonuc'||ne==='bedel';kap();pirle(o);hayvanla(o);
  if(o.yeni||o.pir||ne==='kap'||ne==='son'){bosalt();sonAn='';return}
  const an=o.kon+'|'+o.dus,yeniYer=!sonAn||sonAn.split('~')[0]!==an,evre=ne+(kartta?s.kart:''),yeniEvre=sonAn!==an+'~'+evre+'~'+s.adim;sonAn=an+'~'+evre+'~'+s.adim;
- const W=sag(),anl=kartta?kimler(k):[],dostlar=o.dus?[]:s.dost.map(d=>['d:'+d.id,DOSTTAN[d.id]||d.id]),ist=new Map();
+ const W=sag(),anl=kartta?kimler(k):[],dostlar=o.dus||kartta&&(k?.zn||k?.ack)?[]:s.dost.map(d=>['d:'+d.id,DOSTTAN[d.id]||d.id]),ist=new Map();
  if(kartta&&s.kart==='son'&&dostlar.length)anl.length=0;
  const ton=k?.kim&&ne==='kart'?s.iz[k.kim]?.ton:'',gn=kis((W-1000)/420),nd=dostlar.filter(q=>!anl.some(w=>w[0]===q[0])).length,ax=o.dus?620:496+gn*(130+34*nd);
  anl.forEach((q,i)=>ist.set(q[0],{q,x:i?ax+(HAYV[q[1]]?150:112)+gn*34:ax+(HAYV[q[1]]?20:0),ana:i?2:1}));
