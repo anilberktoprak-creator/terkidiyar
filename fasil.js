@@ -244,8 +244,10 @@ function hayal(O,bit){const NS='http://www.w3.org/2000/svg';
  w.addEventListener('click',ev=>{if(mesgul)return;if(ev.target.closest('[data-hz]'))return;ileri()});window.SES?.kis?.(.35);ileri()}
 
 // ——— 5. NEREDE KALMIŞTIK ———
+// Güncede semah, yapı, açılan kapı da yazar: satır bir kartın adı ve o kartın seçimiyse [satır, kart, seçim] döner
+const kartSatiri=t=>{for(const k of u.kartlar()){if(!k?.b||!Array.isArray(k.c)||!String(t).startsWith(k.b+': '))continue;const n=t.slice(k.b.length+2);if(k.c.some(c=>c[0]===n))return[t,k.b,n]}return null};
 function kaldik(s){if(!s||s.f==='yeni'||s.f==='son'||!s.adim)return'';const B=BOLGE[s.bol]||BOLGE.tokat,yr=(B.kareler?.[s.kon]?.[0]||'').replace('- ',''),duz=t=>String(t).replace(/[“”]/g,'').replace(/[.:,]+$/,'');
- const kart=s.f==='kart'||s.f==='sonuc'||s.f==='bedel',g=(s.gun||[]).map(t=>/^(.{3,48}?): (.{3,})$/.exec(t)).find(m=>m&&!/^(Yara|Son|Görev)/.test(m[1]));
+ const kart=s.f==='kart'||s.f==='sonuc'||s.f==='bedel',g=(s.gun||[]).map(kartSatiri).find(Boolean);
  const bir=g?`En son “${kac(duz(g[1]))}” çıkmıştı karşına, sen de “${kac(duz(g[2]))}” demiştin; ${s.kon?`şimdi ${B.ad} diyarında, ${yr} durağındasın.`:`şimdi ${B.ad} diyarının başındasın.`}`:`${B.ad} diyarında${s.kon?`, ${yr} durağında`:'n yola çıkmak üzere'} kalmıştın.`;
  let iki='';const al=Object.keys(s.gv?.al||{}).filter(i=>GOREV[i]?.bol===s.bol),id=al.find(i=>GOREV[i].ana)||al[0];
  if(s.zn)iki=s.zn.ac?'Açlıktan yığılmıştın, seni doyuran ocağın başındasın.':'Kaledesin, çıkışı arıyorsun.';
