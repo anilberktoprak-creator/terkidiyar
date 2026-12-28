@@ -5,6 +5,7 @@
 #tahta .gravur{opacity:calc(var(--kor)*.45)}#orta .gravur{opacity:calc(var(--kor)*.5)}
 #orta .zem,#orta.mvc[data-mv] .zem{filter:sepia(calc(var(--kor)*.32)) brightness(calc(1 - .26*var(--kor))) contrast(calc(1 + .18*var(--kor)))}
 /* GECE: ay ışığı insanların kenarına da vurur */
+[data-vakit=sabah] #tahta .vak{background:#fff1e2}[data-vakit=aksam] #tahta .vak{background:#ffd8c0}
 [data-vakit=gece] #orta>svg{filter:brightness(.9) saturate(.92) drop-shadow(var(--ayx,1.7px) -1.1px 0 #cfdcffcc)}
 [data-vakit=gece] #orta .zem,[data-vakit=gece] #orta.mvc[data-mv] .zem{filter:sepia(calc(var(--kor)*.3)) brightness(calc(1 - .2*var(--kor))) contrast(calc(1 + .16*var(--kor)))}
 .duste #orta .zem{filter:none!important}
@@ -32,7 +33,7 @@
 .rtsira .v{background:#f0bd3a;box-shadow:0 0 0 2px #2a1a18}.rtsira .tam{background:#fff3c4;box-shadow:0 0 0 2px #2a1a18,0 0 12px 3px #ffd76a}.rtsira .v::after{content:"✓"}
 .rtsira .y{background:#c22f25;box-shadow:0 0 0 2px #2a1a18;color:#fff}.rtsira .y::after{content:"×"}
 #ritim.oldu .rtust{background:#1f5c3a}#ritim.olmadi .rtust{background:#8e1d16}
-#olay .semb{grid-template-columns:repeat(3,minmax(0,1fr))}#olay .semb .ritb:not(:disabled){background:#f0bd3a;box-shadow:0 0 0 2px #8e1d16}
+#olay .uc.isler.semb{grid-template-columns:repeat(3,minmax(0,1fr))!important}#olay .uc.isler.semb:not(:has(.ritb)){grid-template-columns:1fr 1fr!important}#olay .semb .ritb:not(:disabled){background:#f0bd3a;box-shadow:0 0 0 2px #8e1d16}
 
 /* DEYİŞ */
 .dizek{display:grid;gap:3px;margin:10px 0 14px;padding:9px 16px;background:#fff8e2;border-left:5px solid #b8741a;border-radius:3px 16px;color:#2a1a18}
@@ -47,7 +48,7 @@
 .dyliste [aria-pressed=true]{background:#ffd98a;box-shadow:0 0 0 3px #8e1d16,0 3px 0 #8e1d16}.dyliste i{position:absolute;right:12px;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#8e1d16;color:#fff;font:800 18px/1 "Alegreya Sans",sans-serif}
 .dysag{display:grid;gap:14px}.dysag ol{list-style:none;margin:0;padding:18px 20px;background:#16345e;color:#fff6dc;border-radius:3px 20px;box-shadow:0 0 0 3px #e0a92e,0 0 0 5px #2a1a18;font:400 24px/1.55 Rakkas,serif;text-align:center}
 .dysag .bos{opacity:.45}.dysag .ben{color:#ffd24a}.dyne{display:grid;gap:6px;min-height:92px;align-content:start}.dyne>b{font-size:19px;color:#8e1d16}.dyuyak{font-weight:800;color:#2f5510}
-.dyalt{display:grid;grid-template-columns:1fr 2fr;gap:14px;margin-top:18px}.dyalt .ana:disabled{opacity:.5}
+.dyalt{position:sticky;bottom:-26px;padding:10px 0 26px;margin-bottom:-26px;background:linear-gradient(#f1e2c200,#f1e2c2 14px);display:grid;grid-template-columns:1fr 2fr;gap:14px;margin-top:8px}.dyalt .ana:disabled{opacity:.5}
 .dysoz{position:absolute;right:4%;top:50%;translate:0 -50%;z-index:3;width:min(54%,720px);padding:2.4% 3%;background:#0b1a33d9;border-radius:6px 28px;box-shadow:0 0 0 3px #e0a92e;text-align:center;pointer-events:none}
 .dysoz p{margin:.18em 0;font:400 clamp(24px,2.9vw,44px)/1.25 Rakkas,serif;color:#fff6dc;animation:dize .9s both}.dysoz p:last-child{color:#ffd24a}
 @keyframes dize{from{opacity:0;transform:translateY(14px)}}
