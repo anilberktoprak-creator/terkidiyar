@@ -1,6 +1,6 @@
 // HİMMETİ ÜSTÜMÜZDE OLANLAR: ilham verenlere teşekkür. Gece, yürüyen derviş, yukarı akan adlar
 {
-const ADLAR=['Emin Alper','Emre Kayış','Ömer Lütfi Barkan','Ahmet Yaşar Ocak','Cemal Söyleyen','Ali Can Meydan','Bartu Bölükbaşı'];
+const ADLAR=['Ezel Akay','Emin Alper','Emre Kayış','Ömer Lütfi Barkan','Ahmet Yaşar Ocak','Cemal Söyleyen','Ali Can Meydan','Bartu Bölükbaşı'];
 const SEMSE=`<svg class="h-semse" viewBox="-60 -60 120 120" aria-hidden="true">${Array.from({length:12},(_,j)=>`<path transform="rotate(${j*30})" d="M-8-24Q-12-40 0-56 12-40 8-24z" fill="${j%2?'#e0a92e':'#c9463a'}" stroke="#2a1a18" stroke-width="2"/>`).join('')}<circle r="24" fill="#f3dfb0" stroke="#2a1a18" stroke-width="2.500"/><circle r="12" fill="#1f7a5a" stroke="#2a1a18" stroke-width="2.500"/></svg>`;
 let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
 const kok=document.createElement('div');kok.id='himmet';kok.hidden=true;kok.tabIndex=-1;kok.setAttribute('role','dialog');kok.setAttribute('aria-modal','true');kok.setAttribute('aria-label','Himmeti üstümüzde olanlar');
