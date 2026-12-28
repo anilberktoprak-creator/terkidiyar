@@ -82,8 +82,12 @@ const EGRI=(P)=>{const o=[];for(let i=1;i<P.length-2;i++){const[a,b,c,e]=[P[i-1]
 // SIĞDIR: geniş ekranda her şey tek bakışta dursun, sayfa aşağı kaymasın. Önce resim incelir, sonra kart azıcık küçülür, yetmezse kart kendi içinde kayar
 const alt=$('alt');for(const e of alt.querySelectorAll('details')){const k=document.createElement('div');k.className='altic';k.append(...[...e.childNodes].filter(n=>n.nodeName!=='SUMMARY'));e.append(k);e.addEventListener('toggle',()=>{if(e.open&&EN()>=1080)alt.querySelectorAll('details').forEach(x=>x!==e&&(x.open=false))})}
 addEventListener('pointerdown',ev=>{if(EN()>=1080&&!ev.target.closest?.('#alt'))alt.querySelectorAll('details[open]').forEach(e=>e.open=false)});
-function sigdir(){const o=$('olay'),h=$('orta');o.style.zoom=o.style.maxHeight=o.style.overflowY=h.style.minHeight='';h.closest('main>div').style.minHeight='';if(EN()<1080||document.body.offsetWidth<1080)return;document.documentElement.style.setProperty('--pan',$('panel').offsetHeight+'px');const son=()=>scrollY+alt.getBoundingClientRect().top-6,dip=e=>scrollY+e.getBoundingClientRect().bottom,sinir=innerHeight-alt.offsetHeight-10;
- const st=h.closest('main>div');st.style.setProperty('min-height',Math.max(300,sinir-scrollY-st.getBoundingClientRect().top)+'px','important');if(dip(o)>sinir+1)h.style.minHeight='64px';for(let z=.97;dip(o)>sinir+1&&z>=.879;z-=.03)o.style.zoom=z.toFixed(2);if(dip(o)>sinir+1){const z=+o.style.zoom||1,u=scrollY+o.getBoundingClientRect().top;o.style.maxHeight=Math.max(220,(sinir-u))/z+'px';o.style.overflowY='auto';o.scrollTop=0}
+function sigdir(){const o=$('olay'),h=$('orta'),st=h.closest('main>div'),SIK=['sik','sik2','sahnesiz'];o.style.zoom=o.style.maxHeight=o.style.overflowY=h.style.minHeight=st.style.minHeight='';st.classList.remove(...SIK);if(EN()<1080||document.body.offsetWidth<1080)return;document.documentElement.style.setProperty('--pan',$('panel').offsetHeight+'px');const dip=()=>scrollY+o.getBoundingClientRect().bottom,sinir=innerHeight-alt.offsetHeight-10,tasar=()=>dip()>sinir+1;
+ st.style.setProperty('min-height',Math.max(300,sinir-scrollY-st.getBoundingClientRect().top)+'px','important');
+ // Kart kaydırmadan sığsın: önce resim kısalır, sonra boşluklar, sonra yazı biraz, sonra seçimler yan yana, en son resim kalkar. Kaydırma son çaredir
+ const kucul=(a,z)=>{for(;tasar()&&a>=z-.001;a-=.03)o.style.zoom=a.toFixed(2)};
+ if(tasar())h.style.minHeight='64px';if(tasar())st.classList.add('sik');kucul(.97,.94);if(tasar()){st.classList.add('sik2');kucul(.91,.88)}if(tasar()){st.classList.add('sahnesiz');h.style.minHeight='0'}kucul(.85,.79);
+ if(tasar()){const z=+o.style.zoom||1,u=scrollY+o.getBoundingClientRect().top;o.style.maxHeight=Math.max(220,(sinir-u))/z+'px';o.style.overflowY='auto';o.scrollTop=0}
 }
 addEventListener('resize',sigdir);$('olay').addEventListener('toggle',sigdir,true);document.fonts?.ready.then(sigdir);
 // mevsim dönünce yeni harita eskisinin üstüne yavaşça açılır
