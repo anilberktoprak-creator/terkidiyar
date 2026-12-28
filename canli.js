@@ -42,7 +42,7 @@ function ucur(liste){if(AZ)return;liste.forEach(([a,f],i)=>{const h=document.que
  const bas=f>0?[x1,y1]:[x2,y2],bit=f>0?[x2,y2]:[x2,y2+70];b.animate([{transform:`translate(${bas[0]}px,${bas[1]}px) scale(.5)`,opacity:0},{transform:`translate(${(bas[0]+bit[0])/2+(f>0?40:0)}px,${(bas[1]+bit[1])/2-(f>0?40:0)}px) scale(1.25)`,opacity:1,offset:.45},{transform:`translate(${bit[0]}px,${bit[1]}px) scale(.7)`,opacity:f>0?1:0}],{duration:720,delay:250+i*130,easing:'cubic-bezier(.4,0,.3,1)',fill:'both'}).onfinish=()=>{b.remove();const y=document.querySelector(`#olcu [data-o=${a}]`);if(!y||document.hidden)return;y.animate([{transform:'none'},{transform:f>0?'scale(1.18)':'translateX(-5px)'},{transform:f>0?'none':'translateX(5px)'},{transform:'none'}],{duration:330});if(f>0){const[q,w]=orta(y);kivilcim(q,w,7,100)}window.SES?.efekt(f>0?'dolu':'bos')}})}
 // yazı kelime kelime belirir
 const belirt=t=>AZ?t:String(t).split(' ').map((w,i)=>`<span class="kel" style="animation-delay:${120+Math.min(i*20,1200)}ms">${w}</span>`).join(' ');
-function soz(y){if(AZ)return;const o=document.getElementById('orta');o.querySelector('.soz')?.remove();const s=document.createElement('div');s.className='soz';s.textContent=y;o.append(s);setTimeout(()=>s.remove(),1700)}
+function soz(y){if(AZ)return;if(/Hav|Homm|Hırr/.test(y))setTimeout(()=>window.KUKLA?.is('hayvanca'),0);const o=document.getElementById('orta');o.querySelector('.soz')?.remove();const s=document.createElement('div');s.className='soz';s.textContent=y;o.append(s);setTimeout(()=>s.remove(),1700)}
 window.CANLI={toz,kivilcim,halka,orta,zarAt,ucur,belirt,soz,get az(){return AZ}};
 }
 

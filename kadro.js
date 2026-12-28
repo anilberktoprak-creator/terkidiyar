@@ -11,24 +11,25 @@ J.tasa=[[0,{on:[190,62,1,0],ar:[78,300,1,0],bas:7,bak2:.8,kas:1.2}],[2.2]];
 
 // ——— ELDEKİLER ——— avucun yeri (186,288)
 const c2=(w=2.6)=>cz(w),sap=(d,w=8)=>`<path d="${d}" stroke="${INK}" stroke-width="${w+5}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#7a4a30" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
-const EL={
+// dikili: yere basan sırık ya da kucakta tutulan şey, tutan el jest yaparken onu sallamaz
+const dik=s=>`<g class="dikili">${s}</g>`,EL={
 balta:()=>sap('M186 330V200')+`<path d="M184 206q34-22 48 6-6 26-46 20z" fill="#c9d2d8" ${c2()}/>`,
 cekic:()=>sap('M186 320V232')+`<path d="M164 220h44v24h-44z" fill="#8b98a3" ${c2()}/>`,
-asa:()=>sap('M192 596V150',7),
-degnek:()=>sap('M194 596Q188 380 192 176q2-34-22-26',7),
+asa:()=>dik(sap('M192 596V150',7)),
+degnek:()=>dik(sap('M194 596Q188 380 192 176q2-34-22-26',7)),
 kepce:()=>sap('M186 330V214',6)+`<path d="M164 196q22 26 44 0 0 30-22 30t-22-30z" fill="#a4683a" ${c2()}/>`,
 testi:()=>`<path d="M170 296q-20 40 0 62h34q20-22 0-62z" fill="#c9634a" ${c2()}/><path d="M176 280h22v18h-22z" fill="#b5532f" ${c2()}/>`,
 fener:()=>`<path d="M186 290v16" ${c2()} /><path d="M170 306h32l6 40h-44z" fill="#ffd76a" ${c2()}/><path d="M166 306h40l-20-14z" fill="#5a3420" ${c2()}/><circle cx="186" cy="328" r="26" fill="#ffc45a" opacity=".35"/>`,
 kilic:()=>`<path d="M190 296l64 108q-2 14-14 10L178 304z" fill="#dfe7ec" ${c2()}/><path d="M172 304l28-16" stroke="#e0a92e" stroke-width="9" stroke-linecap="round"/>`,
-mizrak:()=>sap('M192 596V60',6)+`<path d="M192 14l14 46h-28z" fill="#c9d2d8" ${c2()}/>`,
+mizrak:()=>dik(sap('M192 596V60',6)+`<path d="M192 14l14 46h-28z" fill="#c9d2d8" ${c2()}/>`),
 kagit:()=>`<path d="M166 266h42v52h-42z" fill="#f3ead8" ${c2()} transform="rotate(-8 186 290)"/><path d="M174 280l24-3M175 290l24-3M176 300l16-2" stroke="${INK}" stroke-width="2"/>`,
-tepsi:()=>`<ellipse cx="196" cy="280" rx="46" ry="12" fill="#c98a4a" ${c2()}/><path d="M162 276q34-44 68 0z" fill="#fdf6e8" ${c2()}/>`,
-cocuk:()=>`<path d="M160 262q-8 44 26 50 38-6 26-50z" fill="#fdf6e8" ${c2()}/><circle cx="188" cy="258" r="17" fill="#e0ae82" ${c2()}/><path d="M182 260q6 5 12 0" ${c2(2)} fill="none"/>`,
-kurek:()=>sap('M190 420V120',7)+`<path d="M176 420h28l6 84h-40z" fill="#a4683a" ${c2()}/>`,
-odun:()=>`<g transform="translate(186 296) rotate(-12)"><path d="M-44-12h88v14h-88zM-38 2h84v14h-84zM-46-26h82v14h-82z" fill="#8f5530" ${c2()}/><path d="M-6-28v46" stroke="#e0a92e" stroke-width="5"/></g>`,
+tepsi:()=>`<g class="dikili"><ellipse cx="196" cy="280" rx="46" ry="12" fill="#c98a4a" ${c2()}/><path d="M162 276q34-44 68 0z" fill="#fdf6e8" ${c2()}/></g>`,
+cocuk:()=>`<g class="dikili"><path d="M160 262q-8 44 26 50 38-6 26-50z" fill="#fdf6e8" ${c2()}/><circle cx="188" cy="258" r="17" fill="#e0ae82" ${c2()}/><path d="M182 260q6 5 12 0" ${c2(2)} fill="none"/></g>`,
+kurek:()=>dik(sap('M190 510V120',7)+`<path d="M176 504h28l6 92h-40z" fill="#a4683a" ${c2()}/>`),
+odun:()=>`<g class="dikili" transform="translate(186 296) rotate(-12)"><path d="M-44-12h88v14h-88zM-38 2h84v14h-84zM-46-26h82v14h-82z" fill="#8f5530" ${c2()}/><path d="M-6-28v46" stroke="#e0a92e" stroke-width="5"/></g>`,
 cuval:()=>`<path d="M168 292q-34 60 20 66 52-6 18-66z" fill="#d9b98a" ${c2()}/><path d="M170 296q18 10 34 0" stroke="#7a4a30" stroke-width="5" fill="none"/>`,
 kitap:()=>`<path d="M160 268h52v44h-52z" fill="#1f5a52" ${c2()}/><path d="M166 312h46v7h-46z" fill="#f3ead8" ${c2(2)}/>`,
-saz:()=>`<g transform="rotate(-34 186 290)"><path d="M182 296V92" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M182 296V92" stroke="#7a4526" stroke-width="8" stroke-linecap="round"/><path d="M170 96h24M172 110h20M173 124h18" stroke="#f0bd3a" stroke-width="5" stroke-linecap="round"/><path d="M182 272q-46 16-42 66 6 44 42 44t42-44q4-50-42-66z" fill="#c98a4a" ${c2(3)}/><path d="M154 330q28-14 56 0" stroke="#8f5530" stroke-width="3" fill="none"/><circle cx="182" cy="318" r="7" fill="#3a2420"/><path d="M177 366V100M182 366V98M187 366V100" stroke="#fff3d0" stroke-width="1.600"/><path d="M186 268q18 8 10 26" stroke="#c22f25" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
+saz:()=>`<g class="dikili" transform="rotate(-34 186 290)"><path d="M182 296V92" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M182 296V92" stroke="#7a4526" stroke-width="8" stroke-linecap="round"/><path d="M170 96h24M172 110h20M173 124h18" stroke="#f0bd3a" stroke-width="5" stroke-linecap="round"/><path d="M182 272q-46 16-42 66 6 44 42 44t42-44q4-50-42-66z" fill="#c98a4a" ${c2(3)}/><path d="M154 330q28-14 56 0" stroke="#8f5530" stroke-width="3" fill="none"/><circle cx="182" cy="318" r="7" fill="#3a2420"/><path d="M177 366V100M182 366V98M187 366V100" stroke="#fff3d0" stroke-width="1.600"/><path d="M186 268q18 8 10 26" stroke="#c22f25" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
 tesbih:()=>`<g fill="#7a2018" ${c2(1.6)}>${Array.from({length:12},(_,i)=>`<circle cx="${n1(188+14*S(i*.524))}" cy="${n1(318+24*Math.cos(i*.524))}" r="5"/>`).join('')}</g>`};
 
 // ——— KİŞİLER ——— yüz tarifi portrelerle aynı, sahnede de aynı kişi olduğu belli olsun
@@ -107,22 +108,24 @@ const HD={kafa:0,kx:0,cok:0,zip:0,sal:0,kul:0,kol:0,agiz:0,kuy:.35,don:0};
 const HJ={ilgi:[[0,{kafa:-7,kul:1,kuy:.8}],[1.6]],koklar:[[0,{kafa:24,kx:4,kuy:.5}],[1.8,{kafa:12}],[2.3]],hopla:[[0,{zip:1,kuy:1.4,kafa:-8,kul:.6}],[1.5,{kuy:1.2}],[2.4]],sin:[[0,{cok:1,kafa:14,kul:-1,kuy:0}],[2.2,{kafa:4,kul:-.4,kuy:.2}],[3]],
 havla:[[0,{kafa:-30,agiz:1,kol:1,kul:-.7,kuy:.9}],[2.1,{kafa:-6}],[2.6]],sema:[[0,{sal:1,kuy:1.2,kol:1,kafa:-6}]],konus:[[0,{kafa:-12,agiz:1,kuy:1}],[.4,{kafa:0}],[.6,{kafa:-12,agiz:1,kuy:1}],[1]]};
 const HES={kalp:'ilgi',gul:'hopla',cosku:'hopla',selam:'hopla',alkis:'hopla',kork:'sin',utan:'sin',kiz:'havla',sersem:'sin',tasa:'sin',nefir:'havla',dusun:'koklar'};
-class Hayvan{constructor(kok,o={}){this.kok=kok;this.o=o;const q=c=>kok.querySelector(c);this.K=q('.h-kafa');this.Y=q('.h-kuyruk');this.B=q('.h-govde');this.U=q('.h-kulak');this.A=q('.h-agiz');this.L=[...kok.querySelectorAll('.h-kol')];this.B4=[...kok.querySelectorAll('.h-bacak')];this.D4=this.B4.map(e=>e.querySelector('.h-alt'));this.G=q('.h-goz');kok.classList.add('hayvanli');
+class Hayvan{constructor(kok,o={}){this.kok=kok;this.o=o;const q=c=>kok.querySelector(c);this.K=q('.h-kafa');this.Y=q('.h-kuyruk');this.B=q('.h-govde');this.U=q('.h-kulak');this.A=q('.h-agiz');this.L=[...kok.querySelectorAll('.h-kol')];this.B4=[...kok.querySelectorAll('.h-bacak')];this.D4=this.B4.map(e=>e.querySelector('.h-alt'));this.G=q('.h-goz');this.P=[...kok.querySelectorAll('.h-pati')];kok.classList.add('hayvanli');
   this.t=Math.random()*20;this.d={...HD};this.v={};this.temel={};this.poz={};this.sira=[];this.bos=this.t+2+Math.random()*4;this.f=0;this.adg=0;KUKLA.ekle(this);this.ciz()}
  durus(){return this}birak(){this.sira=[];this.poz={};return this}konus(){this.oyna('konus');return this}adim(f,g){this.f=f;this.adg=g}sil(){KUKLA.cikar(this)}
  oyna(j,ge=0){const L=HJ[HES[j]||j]||(typeof j==='string'?HJ.ilgi:null);if(!L||window.AZ)return this;this.sira=this.sira.filter(q=>q[0]<=this.t+ge);for(const[t,m]of L)this.sira.push([this.t+ge+t,m||{}]);this.bos=this.t+ge+5+Math.random()*6;return this}
  ilerle(d){this.t+=d;while(this.sira.length&&this.t>=this.sira[0][0])this.poz=this.sira.shift()[1];if(!this.sira.length&&this.t>this.bos){this.bos=this.t+5+Math.random()*7;if(!Object.keys(this.poz).length&&!this.adg)this.oyna(ras(['ilgi','koklar','ilgi']))}
   const h={...HD,...this.poz};for(const a in HD){let v=this.v[a]||0,x=this.d[a];const n=Math.ceil(d/.017);for(let i=0;i<n;i++){v+=((h[a]-x)*90-v*15)*d/n;x+=v*d/n}this.d[a]=x;this.v[a]=v}this.ciz()}
  ciz(){const m=this.d,t=this.t,o=this.o.tur,P=o==='geyik'?[104,60]:o==='ayı'?[70,46]:[88,76],ne=S(t*2.1),y=(e,s)=>e?.setAttribute('transform',s),z=m.zip>.05?m.zip*16*Math.abs(S(t*7)):0,sl=m.sal*S(t*3.6),a=this.adg;
-  y(this.kok.querySelector('.h-tum'),`translate(${n1(sl*7)} ${n1(-z-a*3*Math.abs(S(this.f)))}) rotate(${n1(sl*5)} 70 160)`);
+  y(this.kok.querySelector('.h-tum'),`translate(${n1(sl*7)} ${n1(-z-a*3*Math.abs(S(this.f)))}) rotate(${n1(sl*5+(this.P.length?a*5*S(this.f):0))} 70 160)`);
+  // ayı iki ayak üstünde yalpalar: ağırlık bir yana geçince öteki ayak kalkar
+  this.P.forEach((e,i)=>{const k=a*Math.max(0,(i?-1:1)*S(this.f));y(e,`translate(${n1((i?-1:1)*k*3)} ${n1(-k*10)}) rotate(${n1((i?1:-1)*k*9)} ${i?107:33} 160)`)});
   y(this.B,`translate(0 ${n1(m.cok*9)}) translate(70 160) scale(${(1+.006*ne).toFixed(3)} ${(1+.014*ne-.07*m.cok).toFixed(3)}) translate(-70 -160)`);
   y(this.K,`translate(${n1(m.kx)} ${n1(m.cok*13-ne*1.3)}) rotate(${n1(m.kafa+1.6*S(t*.9)+sl*5+(m.agiz>.3?2.4*S(t*13):0))} ${P[0]} ${P[1]})`);
-  const kp=o==='geyik'?[20,58]:o==='ayı'?[20,120]:[18,82];y(this.Y,`translate(0 ${n1(m.cok*9)}) rotate(${n1((6+16*m.kuy)*S(t*(3+6*m.kuy))-m.cok*24)} ${kp[0]} ${kp[1]})`);
+  const kp=o==='geyik'?[20,58]:o==='ayı'?[20,120]:[18,82];y(this.Y,`translate(0 ${n1(m.cok*(9+.07*(160-kp[1])))}) rotate(${n1((6+16*m.kuy)*S(t*(3+6*m.kuy))-m.cok*24)} ${kp[0]} ${kp[1]})`);
   const kl=o==='geyik'?[114,6]:[88,44];y(this.U,`rotate(${n1(-m.kul*14+((t*.37)%1<.05?10*S(t*40):0))} ${kl[0]} ${kl[1]})`);
   if(this.A)this.A.style.opacity=m.agiz>.3&&S(t*15)>-.3?1:0;if(this.G)y(this.G,(t%4.1)<.13?'translate(0 0) scale(1 .1)':'');if(this.G&&(t%4.1)<.13)this.G.style.opacity=0;else if(this.G)this.G.style.opacity=1;
   this.L.forEach((e,i)=>y(e,`translate(0 ${n1(m.cok*7)}) rotate(${n1((i?-1:1)*(m.kol*(108+10*S(t*5+i))))} ${i?110:30} 66)`));
   // bacak öne giderken dizden bükülür, basarken düzelir
-  this.B4.forEach((e,i)=>{const q=i%2?1:-1,f=this.f+(i>1?1:0),l=this.D4[i];y(e,a?`rotate(${n1(q*17*S(f)*a)} ${e.dataset.x} ${e.dataset.y})`:'');y(l,a?`rotate(${n1(Math.max(0,-q*Math.cos(f))*34*a)} ${l.dataset.x} ${l.dataset.y})`:'')})}}
+  this.B4.forEach((e,i)=>{const q=i%2?1:-1,f=this.f+(i>1?1:0),l=this.D4[i];const c=m.cok>.01?`translate(0 160) scale(1 ${(1-.17*m.cok).toFixed(3)}) translate(0 -160) `:'';y(e,a?`${c}rotate(${n1(q*17*S(f)*a)} ${e.dataset.x} ${e.dataset.y})`:c);y(l,a?`rotate(${n1(Math.max(0,-q*Math.cos(f))*34*a)} ${l.dataset.x} ${l.dataset.y})`:'')})}}
 const hayvanCiz=(t,o)=>`<g transform="scale(${o})"><g transform="translate(-70 -160)"><ellipse cx="72" cy="161" rx="66" ry="8" fill="#3a2a20" opacity=".28"/>${HAY[t]}</g></g>`;
 
 // ——— SAHNEDEKİLER ———
@@ -209,9 +212,12 @@ function pirle(o){const e=$('pir'),s=o.S;if(!o.pir){if(pid){P?.sil();P=null;pid=
  else if(ev==='sonuc'){const kt=s.sonuc?.ok===false;P.oyna(kt?'dusun':'kalp',.4);P.oyna(kt?'hayir':j[1],2.6);setTimeout(()=>pid===id&&P?.konus(2.4),2600);const n=e.querySelector('.pnur');n?.classList.add('parla');setTimeout(()=>n?.classList.remove('parla'),1700);D?.oyna(kt?'utan':'kalp',1.6)}}
 
 // ——— YANINDAKİ HAYVAN ———
-let H=null,ht='';
-function hayvanla(o){const e=$('hayvan'),t=o.S.p||'';if(t!==ht||t&&!e.firstChild){H?.sil();H=null;ht=t;e.innerHTML='';if(t&&HAY[t]){e.innerHTML='<g></g>';e.firstChild.innerHTML=hayvanCiz(t,1);H=new Hayvan(e,{tur:t,acik})}}
- const kartta=['kart','sonuc','bedel'].includes(o.ne);e.firstChild?.setAttribute('transform',`translate(${kartta?394:392} 442) scale(${({geyik:.95,'ayı':.92})[t]||.88})`);
+let H=null,ht='',hx=0,hh=0,hv=0,hf=0,hyer='';
+// yeni konağa dervişin ardından yürüyerek gelir
+const hkoy=()=>$('hayvan').firstChild?.setAttribute('transform',`translate(${n1(hx)} 442) scale(${({geyik:.95,'ayı':.92})[ht]||.88})`);
+function hyuru(d){const u=hh-hx;if(Math.abs(u)<1){if(hv){hv=0;H.adim(0,0);hx=hh;hkoy()}return}const h=kis(Math.abs(u)/50,.3);hv=Math.min(hv+d*900,290);hx+=Math.sign(u)*Math.min(Math.abs(u),hv*h*d);hf+=d*8.5*Math.max(.5,h);H.adim(hf,h);hkoy()}
+function hayvanla(o){const e=$('hayvan'),t=o.S.p||'',ilk=!hyer,yer=o.kon+'|'+o.dus,yeni=hyer!==yer||t!==ht;hyer=yer;if(t!==ht||t&&!e.firstChild){H?.sil();H=null;ht=t;e.innerHTML='';if(t&&HAY[t]){e.innerHTML='<g></g>';e.firstChild.innerHTML=hayvanCiz(t,1);H=new Hayvan(e,{tur:t,acik});H.once=hyuru}}
+ const kartta=['kart','sonuc','bedel'].includes(o.ne);hh=kartta?394:392;if(H&&yeni&&!ilk&&!window.AZ&&acik()){hx=hh-270;hv=0}else if(yeni||window.AZ||Math.abs(hh-hx)<3)hx=hh;hkoy();
  if(H&&!window.AZ&&o.ne==='sonuc'&&H.an!==o.S.adim+o.S.kart){H.an=o.S.adim+o.S.kart;H.oyna(o.S.sonuc?.ok===false?'sin':'hopla',.6)}}
 // dervişin işine yanındakiler de katılır
 function is(a,sn=3){if(window.AZ)return;const d=[...L.values()].filter(q=>q.key[0]==='d'&&!q.giden);

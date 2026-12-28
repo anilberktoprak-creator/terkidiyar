@@ -111,7 +111,7 @@ bas(){ses('bos');DK.oyna('kasi')},kupe(){ses('dolu');DK.oyna('duy')},tavk(){ses(
 teber(){ses('kart');sal('.a-ic',2.6,700)},deynek(){ses('adim');can('.a-ic',['none','translateY(-14px)','none'],260)},
 keskul(){ses('tik');DK.oyna('keskul');const[x,y]=yerel(300,262);parcacik(`<circle r="${11*K+1}" fill="#e0a92e" stroke="#2a1a18" stroke-width="1.500"/>`,[{transform:`translate(${x+30*K}px,${y-190*K}px)`,opacity:1},{transform:`translate(${x+14*K}px,${y-230*K}px)`,opacity:1,offset:.35},{transform:`translate(${x}px,${y}px)`,opacity:1}],700)},
 etek(){ses('olmadi');can('.a-ic',['none','translateX(16px) rotate(2deg)','translateX(12px)','none'],700)},gogus(){ses('adim');can('.a-ic',['none','scale(1.03,1.012)','none','scale(1.03,1.012)','none'],900)},
-don(){ses('sema');can('.a-ic',['none','scaleX(-1)','none','scaleX(-1)','none','scaleX(-1)','none'],2700,{o:'50% 100%'})},ayak(){IS.don()}};
+don(){ses('sema');DK.sema(2.7,3)},ayak(){IS.don()}};
 
 // ——— SÖZ ———
 let soz=null,saat=0,mesgul=false,nesil=0;const gelen=[],bekleyen=[];
