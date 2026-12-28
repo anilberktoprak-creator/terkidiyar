@@ -47,7 +47,7 @@ html.az :is(.goz,.eteg,.kesk,.pnur){animation:none!important}
 .pirsah b{width:60vmin;height:60vmin;margin:-30vmin;background:radial-gradient(#fff,#ffe9a8 22%,#ff9a3a88 46%,#0000 70%);animation:pyay 2.6s cubic-bezier(.2,.7,.3,1) both}@keyframes pyay{0%,12%{transform:scale(0);opacity:0}24%{transform:scale(.18);opacity:1}50%{transform:scale(1);opacity:1}to{transform:scale(2.6);opacity:0}}
 .pirsah s{width:40vmin;height:40vmin;margin:-20vmin;border:3px solid #ffe08a;animation:phalka 2.6s ease-out both}@keyframes phalka{0%,26%{transform:scale(0);opacity:0}34%{opacity:1}to{transform:scale(5);opacity:0}}
 /* Hâl yükselince */
-#kenar{position:fixed;inset:0;width:100%;height:100%;z-index:11;pointer-events:none;mix-blend-mode:screen;-webkit-mask:linear-gradient(90deg,#000,#0000 17%,#0000 83%,#000);mask:linear-gradient(90deg,#000,#0000 17%,#0000 83%,#000)}
+#kenar{position:fixed;inset:0;width:100%;height:100%;z-index:11;pointer-events:none;mix-blend-mode:screen}
 #korhale{position:fixed;inset:0;z-index:11;pointer-events:none;opacity:0;transition:opacity 1.8s;mix-blend-mode:screen;box-shadow:inset 0 0 14vmin #ff5a1a66,inset 0 0 4vmin #ff9a3a77;animation:korne 3.8s ease-in-out infinite alternate}@keyframes korne{from{filter:brightness(.6)}to{filter:brightness(1.25)}}:root[data-kor="2"] #korhale{opacity:.18}:root[data-kor="3"] #korhale{opacity:.6}:root[data-kor="4"] #korhale,:root[data-kor=r] #korhale{opacity:1}
 .kumson .ruyares{transition:none!important}
 @media(max-width:700px){#kenar,#korhale{mix-blend-mode:normal;animation:none}:root[data-kor="4"] #korhale,:root[data-kor=r] #korhale{opacity:.7}}
