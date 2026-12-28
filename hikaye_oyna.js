@@ -13,7 +13,8 @@ let ISIK,DUMAN,NUR,GOLGE;const lekeler=()=>{ISIK||(ISIK=leke(255,168,70),DUMAN=l
 // --- oyuncunun dervişi: aynı parçalara tarayıcıda ayrılır
 const PARCA='.bacak,.ayak,.arkol,.kesk,.bas2,#kol';const oyn={};
 const MAF={bacaka:[.5,.02],bacakb:[.5,.02],ayaka:[.5,.1],ayakb:[.5,.1],arkol:[.85,.03],kesk:[.2,.02],bas2:[.5,.9],kol:[0,.6]};
-function dervis(tip){return oyn[tip]||(oyn[tip]=(async()=>{const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 -80 300 700');s.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:700px;visibility:hidden';s.innerHTML=`<g>${dervisSvg(tip)}</g>`;document.body.append(s);const kr=s.getBoundingClientRect(),L=[...s.querySelectorAll('path,circle,ellipse,rect,line,polygon')],S=[];
+let giysi=[];
+function dervis(tip,tk=giysi){giysi=tk;const ad_=tip+'|'+tk;return oyn[ad_]||(oyn[ad_]=(async()=>{const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 -80 300 700');s.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:700px;visibility:hidden';s.innerHTML=`<g>${dervisSvg(tip,{tk})}</g>`;document.body.append(s);const kr=s.getBoundingClientRect(),L=[...s.querySelectorAll('path,circle,ellipse,rect,line,polygon')],S=[];
  for(const e of L){const a=e.closest(PARCA),ad=a?(a.id==='kol'?'kol':a.classList[0]+(a.classList[1]||'')):'',l=S.at(-1);if(l&&l.a===a&&S.length>1)l.L.push(e);else S.push({a,ad,L:[e]})}
  const sonuc=[];for(const q of S){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const e of q.L){const r=e.getBoundingClientRect();x0=min(x0,r.left-kr.left);y0=min(y0,r.top-kr.top);x1=max(x1,r.right-kr.left);y1=max(y1,r.bottom-kr.top)}x0=Math.floor(x0-4);y0=Math.floor(y0-4);x1=Math.ceil(x1+4);y1=Math.ceil(y1+4);
   let mx=0,my=0;if(q.a){const r=q.a.getBoundingClientRect(),m=MAF[q.ad]||[.5,1];mx=r.left-kr.left+r.width*m[0];my=r.top-kr.top+r.height*m[1]}
