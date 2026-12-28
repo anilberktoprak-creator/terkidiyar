@@ -1,2 +1,38 @@
-# terkidiyar
-Terk-i Diyar: 1519 Tokat'ında başlayan, Kalenderi dervişlerinin yolunu anlatan bir masa ve rol yapma oyunu. Yedi diyar, kırk makam, hayat ağacı ve İstanbul'a uzanan bir yol. Kaygusuz Abdal'dan Hubyar semahına, Anadolu'nun heterodoks mirasından ilhamla. Bir Zebercet oyunu.
+# Terk-i Diyar
+
+Tokat, 1519. Kaşını, saçını, adını bıraktın. Geriye yol kaldı.
+
+Terk-i Diyar, bir Kalenderi dervişinin yolculuğunu anlatan bir masa ve rol yapma oyunudur. Zar atar, yolunu seçer, karşına çıkan olaylarda karar verirsin. Yol Tokat’ta başlar, Anadolu’dan geçip İstanbul’a uzanır.
+
+**[Oyunu oyna](https://anilberktoprak-creator.github.io/terkidiyar/)**
+
+Tarayıcıda açılır, kurulum istemez. Telefonda kendiliğinden telefon sürümü gelir.
+
+## Oyunda neler var
+
+- Yedi derviş, her birinin kendi gücü
+- Yedi diyar: Tokat, Sivas, Dersim, Kırşehir, Ankara, Seyitgazi, Elmalı
+- Üç yüzden fazla olay, on beş ayrı son
+- Üç zorluk: Tarikat, Marifet, Hakikat
+- Açtıkça yeşeren bir hayat ağacı
+- Dört kapı, kırk makam: kırk başarım
+- Yol üstünde pirler, uykunun ardında düşler
+- Bilmediğin sözleri anlatan bir Kalenderi sözlüğü
+
+## Nasıl başlarım
+
+İlk kez oynuyorsan açılış ekranından eğitime gir, Muharrem Dede yolu gösterir. Oyun, ilerlemeni kendi tarayıcında saklar.
+
+## Kaynaklar
+
+Olaylar ve konuşmalar kurmacadır. Tarihî kişiler, topluluklar ve kavramlar için yararlanılan kaynaklar oyunun içinde, “Dayandığı kaynaklar” bölümünde yazar.
+
+## Himmeti üstümüzde olanlar
+
+Emin Alper, Emre Kayış, Ömer Lütfi Barkan, Ahmet Yaşar Ocak, Cemal Söyleyen, Ali Can Meydan, Bartu Bölükbaşı.
+
+## Yapım
+
+Oyun, yapay zekâ yardımıyla yapıldı: kod ve çizimler Claude ile, müzikler ve sesler ElevenLabs ile.
+
+Bir Zebercet oyunu.
