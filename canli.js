@@ -1,12 +1,12 @@
 // Dokunuş hissi: tıklayınca kıvılcım, zar küpleri, ölçülere uçan ışıklar
 {
-const cv=document.createElement('canvas');cv.id='kivilcim';cv.setAttribute('aria-hidden','true');document.body.append(cv);const g=cv.getContext('2d');let P=[],don=0,W,H,son=0;
+const cv=document.createElement('canvas');cv.id='kivilcim';cv.setAttribute('aria-hidden','true');cv.hidden=true;document.body.append(cv);const g=cv.getContext('2d');let P=[],don=0,W,H,son=0;
 const boy=()=>{const o=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*o;cv.height=H*o;g.setTransform(o,0,0,o,0,0)};addEventListener('resize',boy);boy();
 const yildiz=(x,y,r,a)=>{g.beginPath();for(let i=0;i<16;i++){const q=i%2?r*.74:r,z=a+i*Math.PI/8;i?g.lineTo(x+q*Math.cos(z),y+q*Math.sin(z)):g.moveTo(x+q*Math.cos(z),y+q*Math.sin(z))}g.closePath()};
 function kare(t){const d=Math.min(.05,(t-(son||t))/1000);son=t;g.clearRect(0,0,W,H);P=P.filter(p=>(p.o+=d/p.s)<1);
  for(const p of P){const k=1-p.o;g.globalAlpha=Math.min(1,k*1.7);if(p.h){if(p.o<0)continue;g.globalAlpha=Math.min(1,k*1.8);yildiz(p.x,p.y,p.b*(1-k*k*k)+6,p.o*.9*p.yon);g.lineJoin='round';g.strokeStyle='#2b1526';g.lineWidth=4+7*k;g.stroke();g.strokeStyle=p.r;g.lineWidth=1.5+5*k;g.stroke()}else if(p.t){p.x+=p.vx*d;p.y+=p.vy*d;p.vx*=.95;p.vy=p.vy*.94+p.a*d;g.globalAlpha=k*.62;g.fillStyle=p.r;g.beginPath();g.arc(p.x,p.y,p.b*(1.9-k),0,7);g.fill()}else{p.x+=p.vx*d;p.y+=p.vy*d;p.vy+=p.a*d;p.vx*=.985;g.fillStyle='#2b1526';g.beginPath();g.arc(p.x,p.y,p.b*k+1.7,0,7);g.fill();g.fillStyle=p.r;g.beginPath();g.arc(p.x,p.y,p.b*k+.4,0,7);g.fill()}}
- g.globalAlpha=1;if(P.length)requestAnimationFrame(kare);else{don=0;g.clearRect(0,0,W,H)}}
-const baslat=()=>{if(W!==innerWidth||H!==innerHeight)boy();if(!don){don=1;son=0;requestAnimationFrame(kare)}};
+ g.globalAlpha=1;if(P.length)requestAnimationFrame(kare);else{don=0;g.clearRect(0,0,W,H);cv.hidden=true}}
+const baslat=()=>{if(W!==innerWidth||H!==innerHeight)boy();if(!don){don=1;son=0;cv.hidden=false;requestAnimationFrame(kare)}};
 const RENK=['#ffd76a','#f0bd3a','#ff8a4d','#fff3c4','#c22f25'];
 const kivilcim=(x,y,n=12,guc=150)=>{if(AZ)return;for(let i=0;i<n;i++){const a=Math.random()*6.3,v=guc*(.3+Math.random()*.7);P.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a)-guc*.35,a:260,b:2.5+Math.random()*3.5,s:.6+Math.random()*.5,o:0,r:RENK[Math.random()*5|0]})}baslat()};
 const halka=(x,y,b=60,r='#ffd76a',gec=0,yon=1)=>{if(AZ)return;P.push({h:1,x,y,b,s:.75,o:-gec,r,yon});baslat()};

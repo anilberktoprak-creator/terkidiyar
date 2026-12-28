@@ -51,7 +51,7 @@ function korKare(t,d){sev+=(SEV[kor]-sev)*Math.min(1,d*1.2);if(sev<.5&&!parca.le
  // ortaya doğru solma tuvalin içinde yapılır; CSS maskesi büyük ekranda her karede pahalıya geliyor
  q.globalCompositeOperation='destination-in';q.fillStyle=kenarlik;q.fillRect(0,0,kw,kh);q.globalCompositeOperation='source-over'}
 
-let son=0,kay=-999;addEventListener('scroll',()=>kay=performance.now(),{passive:true});(function don(t){requestAnimationFrame(don);if(t-son<31||t-kay<140)return;if(kapali()||window.ORTULU?.()){if(son){son=0;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);q.clearRect(0,0,kw,kh);korGor(false)}return}const d=son?Math.min(.1,(t-son)/1000):.03;son=t;if(gor&&D&&W)kare(t/1000,d);korKare(t/1000,d)})(0);
+let son=0,kay=-999;addEventListener('scroll',()=>kay=performance.now(),{passive:true});(function don(t){requestAnimationFrame(don);if(t-son<(window.HAFIF?64:31)||t-kay<140)return;if(kapali()||window.ORTULU?.()){if(son){son=0;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);q.clearRect(0,0,kw,kh);korGor(false)}return}const d=son?Math.min(.1,(t-son)/1000):.03;son=t;if(gor&&D&&W)kare(t/1000,d);korKare(t/1000,d)})(0);
 
 // KUM: rüyaya girerken harita dağılır, uyanırken geri toplanır
 const RES={};const resim=b=>{const u=haritaYolu(b,mv);return RES[u]??=Object.assign(new Image(),{src:u})};
