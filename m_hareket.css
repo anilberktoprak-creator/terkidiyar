@@ -13,6 +13,8 @@
 /* yürüyüş */
 .gezgin{position:absolute;left:0;top:0;z-index:8;pointer-events:none;will-change:transform}.gezgin .gz{display:block;transition:transform .22s}.gezgin .tas{display:block}.gezgin svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 1.500px #fff6dc) drop-shadow(0 3px 2px #0006)}
 .bacak,.eteg,.arkol,.kesk,.ayak{transform-box:fill-box;transform-origin:50% 0}.arkol{transform-origin:85% 0}.kesk{transform-origin:20% 0}
+/* Avluda ve himmet ekranında adımı kod atar, dönme noktasını kendi verir; buradaki nokta üstüne binmesin */
+#a-gelen :is(.bacak,.ayak,.arkol),#h-derv :is(.bacak,.arkol,.kesk){transform-box:view-box;transform-origin:0 0}
 .yuruyen .bacak.a,.yuruyen .bacak.b{animation:adimla .46s ease-in-out infinite alternate}.yuruyen .bacak.b{animation-direction:alternate-reverse}@keyframes adimla{from{transform:rotate(-19deg)}to{transform:rotate(19deg)}}
 .yuruyen .ayak.a,.yuruyen .ayak.b{animation:ayakla .46s ease-in-out infinite alternate}.yuruyen .ayak.b{animation-direction:alternate-reverse}@keyframes ayakla{from{transform:translate(-16px,-15px)}to{transform:translate(16px,0)}}
 .yuruyen .govde2{transform-box:fill-box;transform-origin:50% 100%;animation:salin .23s ease-in-out infinite alternate}@keyframes salin{from{transform:rotate(2.500deg)}to{transform:rotate(3.500deg) translateY(-13px)}}
