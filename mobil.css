@@ -96,6 +96,8 @@ main .yaprak{order:3;flex:1 1 0;min-height:0;display:flex!important;flex-directi
 #bilgi{max-width:calc(100vw - 20px)!important}
 .ucan{z-index:20!important}
 #defterim nav{display:grid!important;grid-template-columns:repeat(3,1fr) auto;gap:5px!important}#defterim nav button{padding:4px 4px!important;font-size:17px!important;min-height:46px;margin:0!important}#defterim nav [data-kapa]{padding:4px 12px!important}
+/* bir iş yapılınca sahne haritanın altında açılır, yola çıkınca kapanır */
+@media(orientation:portrait){.m-harita.m-is #orta{display:block!important}}
 /* yan çevrilmiş telefon: harita solda, kart sağda */
 @media(orientation:landscape) and (max-height:520px){:root{--ust:44px;--nav:42px;--hk:min(54vw,calc((100vh - 88px)*1.6))}
 body main,body main:has(#panel),body main:has(>#kunye:not([hidden])){width:100%!important;flex-direction:row!important}
