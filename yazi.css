@@ -1,0 +1,8 @@
+/* YAZI: başlık, kişi adı ve şiir Rakkas; geri kalan her şey, düğmeler dahil, Alegreya. Boylar 15, 17, 21, 28, 34; daha büyüğü yalnız perde ve kapak.
+   Rakkas'ın aslında İ harfi yoktur, buradaki dosyaya eklendi: Google’daki hâliyle değiştirme. Alegreya’nın rakamları düz (lining) olanlarla değişti. Lisans: yazi_lisans.txt */
+@font-face{font-family:Rakkas;font-weight:400;font-style:normal;font-display:swap;src:url(yazi_rakkas.woff2) format('woff2')}
+@font-face{font-family:Alegreya;font-weight:400;font-style:normal;font-display:swap;src:url(yazi_alegreya_400.woff2) format('woff2')}
+@font-face{font-family:Alegreya;font-weight:400;font-style:italic;font-display:swap;src:url(yazi_alegreya_400i.woff2) format('woff2')}
+@font-face{font-family:Alegreya;font-weight:500;font-style:normal;font-display:swap;src:url(yazi_alegreya_500.woff2) format('woff2')}
+@font-face{font-family:Alegreya;font-weight:700;font-style:normal;font-display:swap;src:url(yazi_alegreya_700.woff2) format('woff2')}
+@font-face{font-family:Alegreya;font-weight:800;font-style:normal;font-display:swap;src:url(yazi_alegreya_800.woff2) format('woff2')}
