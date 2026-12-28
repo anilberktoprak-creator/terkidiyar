@@ -202,3 +202,8 @@ body:has(#agac:not([hidden]),#anadolu:not([hidden]),#sozluk:not([hidden])) main 
 .gy-sal{transform-box:fill-box;transform-origin:50% 0;animation:gysal 3.1s ease-in-out infinite alternate}@keyframes gysal{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 .gy-alev{transform-box:fill-box;transform-origin:50% 100%;animation:gyalev .5s ease-in-out infinite alternate}@keyframes gyalev{from{transform:scale(1,.92)}to{transform:scale(.94,1.12)}}
 html.az .gy-sal,html.az .gy-alev{animation:none}@media(prefers-reduced-motion:reduce){.gy-sal,.gy-alev{animation:none}}
+
+/* bekleyiş dokununca geçilir */
+body.gecilir,body.gecilir main{cursor:pointer}body.gecilir #olay button{pointer-events:none}
+#gecnot{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));translate:-50% 0;z-index:26;margin:0;padding:6px 16px;border-radius:99px;background:#2a1a18d9;color:#fdf1f3;font:500 16px/1.3 "Alegreya Sans",sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}body.gecilir #gecnot.var{opacity:1}.tel #gecnot{bottom:calc(76px + env(safe-area-inset-bottom))}
+#liste .alt[role=status]{margin:4px 0 8px;max-width:44ch}
