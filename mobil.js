@@ -14,9 +14,10 @@ const cer=document.querySelector('.cerceve');
 // harita kendi kutusunda durur; mevsim, hava ve düğmeler haritayla birlikte kaymaz
 const mhar=el('div',{id:'mharita'}),hust=el('div',{id:'mhust'});cer.before(mhar);mhar.append(cer,hust);for(const k of['mevsim','mevbil','hava','andugme'])hust.append($(k));
 // dervişi, yol seçerken de dervişle gidilebilecek durakları ortaya alır
-const ortala=yumusak=>{const b=$('tahta').querySelector('.kare.burada'),L=[...$('tahta').querySelectorAll('.kare.hedef')];if(b)L.push(b);if(!L.length)return;const x=L.map(e=>e.offsetLeft),a=Math.min(...x),z=Math.max(...x),W=cer.clientWidth,sol=z-a<W-60||!b?(a+z)/2:kis(b.offsetLeft,z-W/2+30,a+W/2-30);cer.scrollTo({left:sol-W/2,behavior:yumusak&&!window.AZ?'smooth':'auto'})},kis=(v,a,b)=>Math.max(Math.min(a,b),Math.min(Math.max(a,b),v));
+const yatay=matchMedia('(orientation:landscape) and (max-height:520px) and (min-width:540px)');
+const ortala=yumusak=>{const b=$('tahta').querySelector('.kare.burada'),L=[...$('tahta').querySelectorAll('.kare.hedef')];if(b)L.push(b);if(!L.length)return;const x=L.map(e=>e.offsetLeft),a=Math.min(...x),z=Math.max(...x),W=cer.clientWidth,sol=z-a<W-60||!b?(a+z)/2:kis(b.offsetLeft,z-W/2+30,a+W/2-30);const Y=L.map(e=>e.offsetTop),H_=cer.clientHeight,ya=Math.min(...Y),yz=Math.max(...Y),ust=yz-ya<H_-70||!b?(ya+yz)/2:kis(b.offsetTop,yz-H_/2+35,ya+H_/2-35);cer.scrollTo({left:sol-W/2,top:ust-H_/2,behavior:yumusak&&!window.AZ?'smooth':'auto'})},kis=(v,a,b)=>Math.max(Math.min(a,b),Math.min(Math.max(a,b),v));
 // yürürken harita dervişin peşinden kayar
-let izle=0;const pesinden=()=>{const g=$('tahta').querySelector('.gezgin');if(!g){izle=0;return}const r=g.getBoundingClientRect(),c=cer.getBoundingClientRect(),d=r.left+r.width/2-c.left-c.width/2;cer.scrollLeft+=d*.12;izle=requestAnimationFrame(pesinden)};
+let izle=0;const pesinden=()=>{const g=$('tahta').querySelector('.gezgin');if(!g){izle=0;return}const r=g.getBoundingClientRect(),c=cer.getBoundingClientRect(),d=r.left+r.width/2-c.left-c.width/2;cer.scrollLeft+=d*.12;cer.scrollTop+=(r.top+r.height/2-c.top-c.height/2)*.12;izle=requestAnimationFrame(pesinden)};
 new MutationObserver(()=>{if(!izle&&$('tahta').querySelector('.gezgin'))izle=requestAnimationFrame(pesinden)}).observe($('tahta'),{childList:true});
 // harita kutusunun boyu değişince derviş ortada kalsın
 new ResizeObserver(()=>ortala()).observe(cer);
@@ -68,10 +69,12 @@ function boy(o){B.classList.add('m-olc');let y=0;for(const e of o.children)if(e.
 // sahnenin kamerası: karede kim varsa en sağdakine kadar gösterir. Az kişi varsa resim uzar, kişiler yaklaşır
 function kamera(s,hal){let x=300;if(hal==='kart'&&s.f!=='son'){const L=[...KADRO.L.values()].filter(a=>!a.giden);for(const a of L)x=Math.max(x,a.hedef+(a.asil?.ana?150:90));if(s.p)x=Math.max(x,480);if(['kart','sonuc','bedel'].includes(s.f)&&$('pir').firstChild)x=Math.max(x,800);B.classList.toggle('m-kisi',L.some(a=>a.asil?.ana))}else x=1000;R.style.setProperty('--kam',(460/Math.max(470,Math.min(1000,x))).toFixed(3))}
 function olc(){const s=S(),f=s.f,hal=f==='yeni'?'yeni':['zar','yol'].includes(f)?'harita':'kart',o=$('olay');for(const h of['yeni','harita','kart'])B.classList.toggle('m-'+h,h===hal);B.classList.toggle('m-son',f==='son');if(buyuk&&hal!=='harita')buyut(false);
- const an=f+s.kart+s.adim;if(an!==onceki){onceki=an;o.scrollTop=0;ipSil()}o.style.maxHeight='';o.style.zoom='';kamera(s,hal);B.classList.remove('m-ince','m-serbest');
+ const an=f+s.kart+s.adim;if(an!==onceki){onceki=an;o.scrollTop=0;ipSil()}o.style.maxHeight='';o.style.zoom='';kamera(s,hal);B.classList.remove('m-ince','m-ince2','m-sozsuz','m-serbest');
  // sığmazsa sırayla: yazı bir tık küçülür, resim incelir. Ondan sonrası kayar; resim hiç kaybolmaz
- if(hal!=='yeni'){const tas=()=>boy(o)>o.clientHeight+3;for(const z of[.97,.94])if(tas())o.style.zoom=z;if(tas())B.classList.add('m-ince');const sc=o.querySelector(':scope>.sec');if(tas()&&sc&&sc.offsetHeight>o.clientHeight*.62)B.classList.add('m-serbest')}
- dahaBak();if(hal==='harita')ortala(1)}
+ if(hal!=='yeni'){const tas=()=>boy(o)>o.clientHeight+3;if(yatay.matches&&hal==='kart'){seritle();for(const c of['m-ince','m-ince2','m-sozsuz'])if(tas()){B.classList.add(c);seritle()}}for(const z of yatay.matches?[.97,.94,.91]:[.97,.94])if(tas())o.style.zoom=z;if(tas()&&!yatay.matches)B.classList.add('m-ince');const sc=o.querySelector(':scope>.sec');if(tas()&&sc&&sc.offsetHeight>o.clientHeight*.62)B.classList.add('m-serbest')}
+ if(yatay.matches&&hal==='kart')seritle();dahaBak();if(hal==='harita')ortala(1)}
+// yatay kartta seçim şeridi resmin altından da geçer: resmin eni ve şeridin boyu stile bildirilir
+function seritle(){const o=$('olay'),z=+o.style.zoom||1,c=o.querySelector(':scope>.sec,:scope>.ana');R.style.setProperty('--resp',(parseFloat(getComputedStyle(o).paddingLeft)-14)+'px');R.style.setProperty('--secy',(c?c.getBoundingClientRect().height:0)+'px')}
 HAREKET.sigdir=()=>{olc();dedeSoz();tutSoyle()};addEventListener('resize',()=>requestAnimationFrame(olc));$('olay').addEventListener('toggle',olc,true);document.fonts?.ready.then(olc);
 // yol seçerken büyük haritadan basılırsa harita küçülür
 $('tahta').addEventListener('click',ev=>{if(buyuk&&ev.target.closest('.kare.hedef'))requestAnimationFrame(()=>buyut(false))},true);
