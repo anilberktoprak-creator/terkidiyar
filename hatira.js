@@ -257,7 +257,7 @@ window.HATIRA={NIYET,bagla:o=>{u=o},
  yakala(){if(S.znd||S.zrl===2)return 0;S.znd=1;S.zn={b:0,don:S.f==='kart'?S.kart:''};S.f='kart';S.kart=rasgele(ZN1);S.gk[S.kart]=1;S.ruya=null;S.izci=null;S.sem=null;S.r=Math.max(2,S.r);let g=0;for(const a of['A','K','T','D']){const y=Math.ceil(S.mz[a]/2);S.mz[a]-=y;g+=y}
   S.not=`Yakalandın. Seni kaleye götürdüler${g?', heybendeki malzemenin yarısını aldılar':''}. Bu bir kere olur, ikincisinde kapı açılmaz.`;gun('Yakalandın, kaleye götürüldün');return 1},
  // Zindandaki kart bitince sıradaki. 1 dönerse kart kuruldu
- zindan(){const z=S.zn;if(!z)return 0;z.b++;S.r=Math.max(1,S.r);if(z.b<3){S.kart=z.b===1?rasgele(ZN2):'zn_cikis';S.gk[S.kart]=1;S.f='kart';S.not='';return 1}
+ zindan(){const z=S.zn;if(!z)return 0;if(z.ac)return FASIL.aclik();z.b++;S.r=Math.max(1,S.r);if(z.b<3){S.kart=z.b===1?rasgele(ZN2):'zn_cikis';S.gk[S.kart]=1;S.f='kart';S.not='';return 1}
   S.zn=null;S.s=Math.min(7,S.s);S.r=Math.max(2,S.r);S.f='zar';S.yapt=[];S.not='Kale arkanda kaldı. Yol bıraktığın yerde duruyor.';if(z.don){S.f='kart';S.kart=z.don}return 1},
  // Seçim yapıldı: hatırlanacaksa yaz, niyeti bozduysa bozulur. m: yoldaşların tepkisi
  secildi(k,i,e,ok,L){const m=S.sonuc.m||[];

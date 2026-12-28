@@ -1,7 +1,7 @@
 // SAHNELER: her insan, ağaç, tente, bayrak, ateş ayrı bir parça; kendi huyunca kıpırdar
 {
 const zem=document.getElementById('zem'),orta=document.getElementById('orta'),cv=document.createElement('canvas');cv.id='zemcan';cv.setAttribute('aria-hidden','true');zem.append(cv);
-const g=cv.getContext('2d'),TAU=Math.PI*2,RS={},IC=new Set(['kadi','pazar','magara','ruya','r_agac','r_ates','r_sehir','r_av','r_kopru','r_kulhan','zindan']),GOLGE=new Set(['zindan','magara','r_kulhan','r_ates']);
+const g=cv.getContext('2d'),TAU=Math.PI*2,RS={},IC=new Set(['kadi','pazar','magara','ruya','r_agac','r_ates','r_sehir','r_av','r_kopru','r_kulhan','zindan','ocak']),GOLGE=new Set(['zindan','magara','r_kulhan','r_ates']);
 let W=0,H=0,O=1,ad='',P=[],arka=null,parca=null,koyu=null,kiv=[],hazir=false,son=0,gor=true,v='ogle',vk=0;
 let K=1;// parça resminin 1000 birimlik sahneye göre keskinliği
 const rs=(im,x,y,w,h,...d)=>g.drawImage(im,x*K,y*K,w*K,h*K,...d);

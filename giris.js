@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i),oku=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return 1}catch(e){return 0}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Tam ekran bir sayfa açıkken arkadaki sahne, rüzgâr ve kar durur
-window.ORTULU=()=>window.SONSAHNE?.acikMi()||window.MENAKIB?.acikMi()||['agac','anadolu','sozluk'].some(i=>!$(i).hidden);
+window.ORTULU=()=>window.SONSAHNE?.acikMi()||window.MENAKIB?.acikMi()||window.FASIL?.acikMi()||['agac','anadolu','sozluk'].some(i=>!$(i).hidden);
 const A={muzik:.6,efekt:.6,buyuk:false,...oku('terkidiyar_ayar')};delete A.hareket;
 // rüzgâr: çizgiler ve savrulan yapraklar
 function ruzgar(cv,adet,cizgiSay,acikMi){const g=cv.getContext('2d');let W=0,H=0,son=0,don=0;
@@ -26,8 +26,8 @@ async function dosyaOku(f){gelen=null;dosyaNot='';try{if(f.size>4e6)throw 0;cons
 function dosyaAc(){const q=gelen;gelen=null;const m=oku('terkidiyar_makam')||{},g=oku('terkidiyar_gorulen')||{};
  // Çerağlar birleşir: iki cihazda yananların hepsi kalır
  if(q.makam&&typeof q.makam==='object'){BASARIM.birles(q.makam)}if(q.gorulen&&typeof q.gorulen==='object'){for(const k in q.gorulen)g[k]=Math.max(+g[k]||0,+q.gorulen[k]||0);yaz('terkidiyar_gorulen',g)}
- MENAKIB.birles(q.raf);OYUN.yukle(q.oyun);OYUN.kaydet();kapat()}
-let ek='ana',eminlik='';
+ MENAKIB.birles(q.raf);OYUN.yukle(q.oyun);OYUN.kaydet();kapat();OYUN.hatirlat()}
+let ek='ana',eminlik='',surdu=0;// sayfa açıldıktan sonra ilk “Devam et”te Muharrem Dede hatırlatır
 function ciz(){const L=$('liste');let h='';const v=suren();
  if(ek==='ana')h=`${v?`<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>`:''}<button class="${v?'':'bas'}" data-m="yeni">${eminlik==='yeni'?'Süren oyun silinsin mi? Bir daha bas':'Yeni oyun'}</button>${v?'<button data-m="kaydet">Kaydet</button>':''}<button data-m="egitim">Eğitim</button><button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="ayar">Ayarlar</button><button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length?`<button data-m="raf">Menakıbname rafı</button>`:''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
  if(ek==='kaydet'||ek==='yukle')h=`<h2>${ek==='kaydet'?'Nereye kaydedilsin?':'Kaydı yükle'}</h2>${GOZ.map(n=>{const k=oku(K(n));return`<button data-n="${n}" ${!k&&ek==='yukle'?'disabled':''}>${eminlik==='g'+n?'Üzerine yazılsın mı? Bir daha bas':k?ozet(k):n+'. kayıt boş'}</button>`}).join('')}${ek==='kaydet'?'<button data-m="indir">Dosya olarak indir<small>Başka bir cihazda sürdürmek ya da saklamak için</small></button>':gelen?`<button class="bas" data-m="dosyaac">${v?'Süren oyunun yerine bunu aç':'Bunu aç'}<small>${ozet({...gelen.oyun,zaman:gelen.zaman})}</small></button>`:'<button data-m="dosya">Dosyadan aç<small>Başka bir cihazda indirdiğin kayıt</small></button><input id="a-dosya" type="file" accept=".json,application/json" hidden>'}${dosyaNot?`<p class="alt" role="status">${dosyaNot}</p>`:''}<button data-m="ana">Geri</button>`;
@@ -40,8 +40,8 @@ let perde=0;const kapat=()=>{setTimeout(()=>{KADRO.yeniden();HAREKET.sigdir()});
 const ac=()=>{EGITIM.bitir();clearTimeout(perde);$('giris').classList.remove('kapan');$('giris').hidden=false;$('giris').append($('calar'));for(const e of document.querySelectorAll('header,main,#alt'))e.inert=true;document.body.style.overflow='hidden';git('ana');esGiris();SES.yer('ana')};
 $('liste').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const m=b.dataset.m,n=b.dataset.n;
  if(m!=='cikis')SES.bas();
- if(n){const k=oku(K(n));if(ek==='yukle'){OYUN.yukle(k);kapat()}else if(k&&eminlik!=='g'+n){eminlik='g'+n;ciz();$('liste').querySelector(`[data-n="${n}"]`).focus()}else if(yaz(K(n),{...OYUN.durum(),zaman:Date.now()})){eminlik='';ciz();$('liste').querySelector(`[data-n="${n}"]`).focus()}else b.textContent='Tarayıcı kaydetmeye izin vermedi'}
- else if(m==='devam')kapat();
+ if(n){const k=oku(K(n));if(ek==='yukle'){OYUN.yukle(k);kapat();OYUN.hatirlat()}else if(k&&eminlik!=='g'+n){eminlik='g'+n;ciz();$('liste').querySelector(`[data-n="${n}"]`).focus()}else if(yaz(K(n),{...OYUN.durum(),zaman:Date.now()})){eminlik='';ciz();$('liste').querySelector(`[data-n="${n}"]`).focus()}else b.textContent='Tarayıcı kaydetmeye izin vermedi'}
+ else if(m==='devam'){kapat();if(!surdu){surdu=1;OYUN.hatirlat()}}
  else if(m==='indir')indir();
  else if(m==='dosya')$('a-dosya').click();
  else if(m==='dosyaac')dosyaAc();
@@ -51,7 +51,7 @@ $('liste').addEventListener('click',ev=>{const b=ev.target.closest('button');if(
  else if(m==='basarim')BASARIM.ac(()=>git('ana'));
  else if(m==='egitim'){eminlik='';kapat();EGITIM.basla(ac)}
  else if(m==='sozluk')SOZLUK_.ac();
- else if(m==='yeni'){if(suren()&&eminlik!=='yeni'){eminlik='yeni';ciz();$('liste').querySelector('[data-m=yeni]').focus()}else{OYUN.yeni();kapat()}}
+ else if(m==='yeni'){if(suren()&&eminlik!=='yeni'){eminlik='yeni';ciz();$('liste').querySelector('[data-m=yeni]').focus()}else{surdu=1;OYUN.yeni();kapat()}}
  else if(m==='cikis'){SES.sustur();git('cikis')}
  else if(m==='don')git('ana');else git(m)});
 $('liste').addEventListener('change',ev=>{if(ev.target.id==='a-dosya'&&ev.target.files[0])dosyaOku(ev.target.files[0])});
@@ -70,7 +70,7 @@ C.addEventListener('click',ev=>{const c=ev.target.closest('button')?.dataset.c;i
 C.addEventListener('input',ev=>{if(ev.target.id==='c-ses'){A.muzik=+ev.target.value;uygula()}else SES.sirala(ev.target.checked)});
 addEventListener('pointerdown',ev=>{if(!ev.target.closest('#calar'))C.classList.remove('acik')});
 $('menu').addEventListener('click',()=>{SES.bas();ac()});
-addEventListener('keydown',ev=>{if(INTRO.acikMi()||SOZLUK_.acikMi()||HIMMET.acikMi()||BASARIM.acikMi()||MENAKIB.acikMi())return;if(ev.key==='Escape'){if($('giris').hidden||$('giris').classList.contains('kapan'))ac();else if(ek!=='ana')git('ana');else if(suren())kapat()}});
+addEventListener('keydown',ev=>{if(INTRO.acikMi()||SOZLUK_.acikMi()||HIMMET.acikMi()||BASARIM.acikMi()||MENAKIB.acikMi()||FASIL.acikMi())return;if(ev.key==='Escape'){if($('giris').hidden||$('giris').classList.contains('kapan'))ac();else if(ek!=='ana')git('ana');else if(suren())kapat()}});
 // İlk açılışta önce hikâye gelir, sonra başlık ekranı
 function hikaye(){$('giris').inert=true;SES.yer('hikaye');INTRO.ac(()=>{SES.yer('ana');$('giris').inert=false;git('ana')})}
 uygula();ac();if(!INTRO.gorulmus())hikaye();
