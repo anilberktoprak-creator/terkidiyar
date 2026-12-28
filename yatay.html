@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- YATAY OYNA: telefon ekranı kendisi dönmezse (iPhone, uygulama içi tarayıcı, dönme kilidi) oyun bu sayfanın içinde yan durur.
+     Telefon gerçekten yan çevrilince oyun düz durur, yeniden dikilince yine yan döner. -->
+<html lang="tr"><head><meta charset="utf-8"><title>Terk-i Diyar</title><meta name="claude:search" content="Terk-i Diyar oyununun telefonda yan ekranda oynanan sayfası. Oyunu ekranı enine kullanacak biçimde gösterir."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1a33"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b1a33;color:#fff;font:18px/1.45 system-ui,sans-serif;overscroll-behavior:none}
+#kap{position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#olmadi{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:28px;text-align:center;background:#0b1a33}#olmadi[hidden]{display:none}#olmadi p{margin:0;max-width:24em}#olmadi a{background:#b5352a;color:#fff;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:4px 16px}</style></head>
+<body><div id="kap"><iframe name="yatay-oyun" title="Terk-i Diyar" allow="autoplay; fullscreen; screen-wake-lock"></iframe></div>
+<div id="olmadi" hidden><p>Ekran buradan çevrilemedi. Telefonunun otomatik döndürme ayarını açıp telefonu yan çevirirsen oyun yine yan ekrana geçer.</p><a href="index.html#telefon">Oyuna dön</a></div>
+<script>{
+const k=document.getElementById('kap'),f=k.firstElementChild,ic=()=>{try{return f.contentDocument}catch{return null}};
+// yazı yazılırken klavye ekranı kısaltır; o sırada yön değişmiş sayılmaz
+const yaziyor=()=>/INPUT|TEXTAREA/.test(ic()?.activeElement?.tagName);
+let en=0;
+function yerles(){const w=k.clientWidth,h=k.clientHeight;if(w===en&&yaziyor())return;en=w;const dik=h>w;f.style.width=(dik?h:w)+'px';f.style.height=(dik?w:h)+'px';f.style.transform=dik?`translateX(${w}px) rotate(90deg)`:''}
+yerles();addEventListener('resize',yerles);
+f.addEventListener('load',()=>{if(!ic()?.getElementById('giris'))document.getElementById('olmadi').hidden=false});
+addEventListener('message',e=>{if(e.source===f.contentWindow&&e.data==='dik')location.replace('index.html#telefon')});
+f.src='index.html#telefon';
+}</script></body></html>
