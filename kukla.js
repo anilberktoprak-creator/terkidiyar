@@ -139,7 +139,7 @@ nefir(){D.oyna('nefir')},baskin(){D.oyna([[0,{on:[222,136,-1,0],nef:1,kas:-.7}],
 hayrat(){D.oyna('topla')},topla(){D.oyna('topla')},ortak(){D.oyna('ac2');D.oyna('kalp',1.9)},yara(){D.oyna('yara')},
 sema(sn){D.birak().oyna([[0,JEST.sema[0][1]],[sn,{}]])},dustu(){D.birak().oyna('dustu')}};
 const YERI=()=>document.getElementById('zem')?.dataset.y;
-window.KUKLA={Kukla,JEST,jestSec,dervis:dervisKukla,giydir,temiz,ekle:k=>KU.add(k),cikar:k=>KU.delete(k),yap:(kok,tip)=>new Kukla(kok,KILIK[tip]?{ten:KILIK[tip].ten,kol:KILIK[tip].kolRenk||KILIK[tip].ten,nefir:tip==='nefirci'}:{kese:tip==='tuccar'}),adimla,
+window.KUKLA={Kukla,JEST,DUR,ELCIZ,YUMRUK,EKMEK,zaman:d=>saat+=d,jestSec,dervis:dervisKukla,giydir,temiz,ekle:k=>KU.add(k),cikar:k=>KU.delete(k),yap:(kok,tip)=>new Kukla(kok,KILIK[tip]?{ten:KILIK[tip].ten,kol:KILIK[tip].kolRenk||KILIK[tip].ten,nefir:tip==='nefirci'}:{kese:tip==='tuccar'}),adimla,
  is(a,x){if(!D||window.AZ)return;temiz();window.KADRO?.is(a,x);const f=IS[a.startsWith('sar_')?'yara':a];if(!f)return;document.body.classList.add('m-is');f(a==='sema'?x:YERI())},
  // zar sonucu: hangi huyla denediysen ona göre sevinir ya da bozulur
  sonuc(ok,h,yarim){if(!D||window.AZ)return;temiz();D.oyna(ok?yarim?'kasi':{cesaret:'yigit',dil:'soyle'}[h]||'cosku':{cesaret:'kork',dil:'utan'}[h]||'sersem')},
