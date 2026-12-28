@@ -122,7 +122,7 @@ const dervisKukla=(kok,tip,ek={})=>{const k=KILIK[tip]||KILIK.meczup;return new 
 
 // ——— OYUN İÇİNDEKİ SAHNE ———
 let D=null,gelen=null;const orta=()=>document.getElementById('orta'),acik=()=>document.getElementById('giris').hidden&&!window.INTRO?.acikMi()&&!window.FINAL?.acikMi()&&!window.ORTULU?.();
-function giydir(kok,tip){D?.sil();D=dervisKukla(kok,tip,{acik,yan:document.getElementById('nisan')})}
+function giydir(kok,tip,ek={}){D?.sil();D=dervisKukla(kok,tip,{acik,...(ek.kol?ek:{}),yan:document.getElementById('nisan')})}
 const temiz=()=>{if(gelen){gelen.g.remove();gelen.k.sil();gelen=null}D?.birak().durus();D?.ekmek(0)};
 // biri yürüyüp dervişin yanına gelir, işini görür, döner gider. Zamanlar geldiği andan sayılır
 function gel(tip,is){const K=window.AVLU?.KIM[tip];if(!K||window.AZ||!D)return 0;const g=document.createElementNS(NS,'g'),d=document.getElementById('dervis'),o=.6*(K.o||1),x0=1090,x1=tip==='cocuk'?384:416;g.id='komsu';g.innerHTML=K.c();d.before(g);const k=new Kukla(g,{acik,...(KILIK[tip]?{ten:KILIK[tip].ten,kol:KILIK[tip].kolRenk||KILIK[tip].ten}:{})}),G=gelen={g,k};
