@@ -30,7 +30,7 @@ Olaylar ve konuşmalar kurmacadır. Tarihî kişiler, topluluklar ve kavramlar i
 
 ## Himmeti üstümüzde olanlar
 
-Emin Alper, Emre Kayış, Ömer Lütfi Barkan, Ahmet Yaşar Ocak, Cemal Söyleyen, Ali Can Meydan, Bartu Bölükbaşı.
+Ezel Akay, Emin Alper, Emre Kayış, Ömer Lütfi Barkan, Ahmet Yaşar Ocak, Cemal Söyleyen, Ali Can Meydan, Bartu Bölükbaşı.
 
 ## Yapım
 

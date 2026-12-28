@@ -11,7 +11,7 @@ let u=null;// oyun.js bağlar: {uygula, etkiYaz, S}
 const S=new Proxy({},{get:(_,a)=>u?.S[a],set:(_,a,v)=>(u.S[a]=v,true)});
 const N='Bu sahne kurmacadır.',kos=(f,c)=>(c.kos=f,c);
 // ——— 1. ZİNDAN ———
-const zk=(id,b,x,c,kd='-')=>({id,b,x,c,kd,n:'Uygunsuz görülen dervişlerin tutuklanıp sorguya çekildiği, kimisinin sürüldüğü arşiv belgelerinde geçer. Bu kale ve bu kaçış kurmacadır.',ozl:1,zn:1,yr:'magara'});
+const zk=(id,b,x,c,kd='-')=>({id,b,x,c,kd,n:'Uygunsuz görülen dervişlerin tutuklanıp sorguya çekildiği, kimisinin sürüldüğü arşiv belgelerinde geçer. Bu kale ve bu kaçış kurmacadır.',ozl:1,zn:1,yr:'zindan'});
 KARTLAR.zindan=[
 zk('zn_oda','Taş oda','Kapı arkandan kapandı. Avuç içi kadar bir pencere var, içinde tek bir yıldız. Az sonra duvarın öbür yanından biri vuruyor: iki uzun, bir kısa. Nefir gibi.',[
 ['Sen de vur: iki uzun, bir kısa',{h:1,zk:1},'Bir süre ses çıkmadı. Sonra vuruşlar başka bir havaya geçti. Sabaha kadar konuştunuz, tek kelime etmeden.'],
@@ -116,6 +116,71 @@ h('bostan',['cellat',[1]],'Elini açan adam','Bir bostanda iri bir adam, soğan 
 ['Yanına çök, bir sıra da sen aç',{h:2,G:1,r:1},'Yan yana dört el. Hangisinin ne yaptığını toprak ayırmadı.'],
 ['Elini bir daha tut',{h:3},'Bu sefer hemen söyledi: “Benim.”'],
 ['Kasabanın onu aradığını söyle',{o:1,s:-1,h:1},'“Bulamazlar,” dedi. “Benim yüzüme kimse bakmamıştı.”']],'cellat'),
+// mülk kavgasından ve sık uğranan yerlerden dönenler
+h('cit',['m_cit',[1]],'Çitin külü','Eski çitin yerinde bir bekçi oturuyor, önünde küçük bir ateş. “Beni buraya çiti beklemeye koydular,” diyor. “Çit yok. Maaş var. Vicdanım da var, onu da akşamları bekliyorum.”',[
+['Ateşine bir odun at',{h:1,y:1},'“Bu da mı çitten?” dedi. “Hepsi çitten,” dedin. Isındınız.'],
+['“Yolu bekle, geçene selam ver”',{o:2,G:1},'Ertesi gün selam verdi. Köylüler korkup üç gün başka yoldan geçti, sonra alıştı.'],
+['Maaşını sor',['dil',7],{A:2,k:1},'“Yarısı senin,” dedi, “işi sen yaptın.” Haklı buldun, aldın.',{k:1},'“Az,” dedi. İkiniz de olmayan çite baktınız.']],'asker'),
+h('ambar',['m_ambar',[1,2]],'Boş ambar','Mührü kırılan o ambarın kapısı ardına kadar açık. İçeride buğday yok, çocuklar var, bir de tahtaya kömürle çizilmiş harfler. “Tane koyacak yer kalmadı,” diyor ihtiyar öğretmen, “biz de bunları koyduk.”',[
+['En arkaya otur',{h:2,n:1},'“Kaç yaşındasın?” dedi yanındaki. Söyledin. “Geç kalmışsın,” dedi, tebeşirini böldü.'],
+['Tahtaya bir harf de sen yaz',['dil',7],{o:2,h:1},'Çocuklar okudu: “Aç.” İki anlama da geliyordu, ikisi de doğruydu.',{k:1,h:1},'Harfin bacağı ters çıktı. Çocuklar düzeltti, sevindiler.'],
+['Azığını sıraya bırak',{r:-1,G:2,o:1},'Önce en küçük aldı, sonra hasta olan. Kimse öğretmemişti, ambardan kalmış.']],'cocuk,ihtiyar'),
+h('pinar',['m_kopru',[1,2]],'Kilidin sahibi','Pınar başında bir adam, avucuyla su içiyor. Boynunda, ipin ucunda kocaman bir kilit. “Su kaçtı,” diyor. “Kilit kaldı. Satmaya çıktım, kimsenin kapısı yok bu tarafta.”',[
+['Kilidi al, demirini kullan',{D:2,h:1},'Boynu hafifledi. Üç kere eğilip suya baktı, dengesini aradı.'],
+['“Anahtarı nerede?”',{h:2,k:1},'Aradı, buldu, çevirdi. Kilit açıldı. Boynundan düşünce anladı ne taşıdığını.'],
+['Avcuna su dök',{G:1,h:1,y:1},'“Kaça?” dedi alışkanlıkla. Sonra yüzünü yıkadı, uzun uzun.']],'tuccar'),
+h('golge',['m_golge',[1]],'İstifa eden bekçi','Bir ağaç dikiyor. Fidan dizine gelmiyor, gölgesi bir kaşık kadar. “Gölge beklerdim, bıraktım,” diyor. “Şimdi gölgeyi kendim yapacağım. Kırk yıl sürermiş.” Sandalyesini de getirmiş.',[
+['Fidana su taşı',{h:2,t:1},'Beş testi. Gölge bir parmak uzadı, ya da güneş kaydı.'],
+['Kaşık kadar gölgeye başını koy',{h:1,k:2},'Yalnız burnun serinledi. “Müşteri memnun,” dedi, para istemedi.'],
+['“Kırk yıl sonra kime?”',['dil',7],{o:2,h:1},'“Kim yorulursa,” dedi. Sandalyeyi yola çevirdi.',{h:1},'“Bana,” dedi. Sonra yaşını hesapladı, güldü.']],'asker'),
+h('kira',['m_kira',[0,1,3]],'İhtiyarın kapısı','Kendi evinden atılmak istenen o ihtiyar kapıda. Kapıyı menteşesinden söküp yere yatırmış, üstünü silmiş. “Kapıyı beklemekten yoruldum,” diyor. “Sofra oldu. Geç, otur. Kira yok.”',[
+['Kapıya otur, ye',{r:3},'Tokmağı tabakların arasında duruyordu. Biri tuz istedi, sen tokmağı çaldın.'],
+['Komşuları çağır',{o:2,G:1},'Kapı yetmedi. İki komşu da kendi kapısını söküp getirdi.'],
+['“Gece üşümüyor musun?”',{h:2,y:1},'“İlk gece üşüdüm,” dedi. “İkinci gece biri geldi, sonra öteki. Şimdi terliyoruz.”']],'ihtiyar'),
+h('kiraz',['m_kira',[2]],'“Yolun açık olsun”','Yol kenarında eşyalarıyla bir ihtiyar: bir sandık, bir yatak, bir kapı. Evi yok, kapısını almış. Seni tanıyor. “Yolun açık olsun demiştim,” diyor. “Benimki de açıldı.”',[
+['Sandığı sırtına al, beraber yürü',{r:-1,h:2,y:1},'Üç konak taşıdın. Kapıyı kendisi taşıdı, kimseye vermedi.'],
+['Kapıyı bir duvara beraber takın',['cesaret',8],{o:2,h:1},'Yıkık bir duvardı, artık bir evdi. Kapıyı çaldın, “buyur,” dedi.',{h:1,G:1},'Duvar kapıdan önce yoruldu. Kapıyı yatırıp üstünde uyudunuz.'],
+['Başını eğip yine geç',{h:-2},'Bu sefer hiçbir şey demedi. Daha ağırdı.']],'ihtiyar'),
+h('yolekini',['m_tohum',[0,1]],'Yolun ekini','Yolun iki yanında ekin, tam yolun kıvrıldığı gibi kıvrılıyor. Tahsildar ortasında durmuş, defteri açık. “Tarla mı bu, yol mu?” diyor. “Yola vergi var, tarlaya vergi var. İkisi birden olana yok.”',[
+['“O zaman yaz: yok”',['dil',7],{o:2,s:-1},'Yazdı. Köylü o yıl “yok”tan altı çuval buğday kaldırdı.',{k:1,o:1},'“Yok diye bir hane açamam,” dedi. Sayfayı boş bıraktı, o da oldu.'],
+['Bir başak kopar, ağzında ezerek geç',{r:2,h:1},'Süt gibiydi. Tahsildar da bir tane kopardı, kimse görmedi sandı.'],
+['Biçmeye yardım et',{r:2,o:1},'Hayatında ilk defa yolu biçtin. Arkandan yol açıldı.']],'tahsildar,koylu'),
+h('senet',['m_senet',[0,1]],'Uyanan bekçi','O uyuyan bekçi şimdi uyumuyor. Bir ağacın altında on kişiyi uyutuyor: ağır ağır konuşuyor, gözleri kapanıyor herkesin. “Rüyada senet geçmiyor,” diyor sana fısıldayarak. “Orada herkesin tarlası var.”',[
+['Sen de uzan',{h:3},'Rüyanda bir tarlan vardı. Kapısı yoktu, sen içindeydin.'],
+['Uyuyanların yanına azık bırak',{r:-1,G:2,h:1},'Uyananlar buldu. “Rüyadan kalma,” dediler, bölüştüler.'],
+['“Uyanınca ne olacak?”',['dil',8],{g:1,o:2},'Birinin gözü açıldı. “Uyanınca,” dedi, “aynı tarlayı isteyeceğiz.”',{h:1},'“Şşt,” dediler on ağızdan.']],'asker,koylu'),
+h('susan',['m_dilsizkoy',[0,1]],'Konuşan köy','Susmuş köyden bir çocuk yolunu kesiyor. O zaman parmağıyla “sus” yapan çocuk. Şimdi hiç susmuyor: tarlayı nasıl bölüştüklerini, kimin ağladığını, kâhyanın nereye gittiğini tek nefeste anlatıyor.',[
+['Sonuna kadar dinle',{h:2,o:1},'Akşam oldu. “Baştan anlatayım mı?” dedi. Anlattı.'],
+['Parmağınla “sus” yap',{k:1,h:1,G:1},'Bir an durdu, sonra o kadar güldü ki bütün köy çıkıp ne oldu diye sordu.'],
+['Duyduğunu öteki köylere götür',{o:3,s:1},'Hikâye senden hızlı yürüdü. Üçüncü köyde sana anlattılar.']],'cocuk'),
+h('elizi',['sv_han',[0,1]],'Elini arayan','Avcu kırmızı topraklı bir kadın önünde duruyor, elini tutup kendi eline ölçüyor. “Han duvarında elimin yanında bir el vardı,” diyor. “Giderken yoktu. Yalnız dönmedim o gün, kimmiş diye merak ettim.”',[
+['Elini elinde bırak, beraber yürü',{h:2,y:1},'Bir konak boyunca konuşmadınız. El de bir selamdır, uzun süreni daha iyi.'],
+['Sürgünü sor',{o:2,h:1},'“Oraya da el bastık,” dedi. “Şimdi iki duvarda birden varız.”'],
+['“Benimki daha küçüktü”',['cezbe',7],{k:1,h:2},'Ölçtü. Sahiden küçüktü. “Terk ede ede,” dedi, güldünüz.',{k:1},'Ölçtü. Değildi.']],'kadin'),
+h('delik',['kr_delik',[0]],'Taştan doğan','Yolda bir delikanlı boynuna sarılıyor. “Kardeşim!” diyor yanındakilere. “Aynı taştan doğduk.” Kayaya sıkışan sıska çocuk büyümüş, hâlâ sıska. Yanındakiler sana bakıp akrabalık arıyor.',[
+['“Büyüğü benim”',{k:1,h:2},'“Hayır,” dedi, “önce ben çıktım.” Haklıydı, sen itmiştin.'],
+['Sofrasına otur',{r:3},'Az yedi. “Bir daha sıkışırım diye,” dedi. Alışkanlık.'],
+['Bölüğe al',{y:1,h:1},'O günden sonra dar yerlerden önce o geçti, sonra sana elini uzattı.']],'genc'),
+h('malya',['kr_malya',[0,1]],'Malya’nın ekmeği','Bir çiftçi seni yolundan çeviriyor, koltuğunda sıcak bir ekmek. “O ovadan,” diyor. “Bu yıl biçtik. Kimse ilk lokmayı almıyor. Sen başlasan?” Arkasında bütün köy, hiçbiri ekmeğe bakmıyor.',[
+['Böl, ilk lokmayı ye',{r:2,h:2},'Ekmek ekmekti. Köy nefesini bıraktı, eller uzandı.'],
+['İlk lokmayı ovaya bırak',{h:2,o:1,t:1},'Bir karınca geldi, sonra yüzlercesi. “Kabul ettiler,” dedi çiftçi.'],
+['Yemekten önce adlarını say',['dil',8],{g:1,o:2,h:1},'Bilmiyordun. Köylüler tamamladı. Meğer hepsi biliyormuş, kimse söylemiyormuş.',{h:2},'İki adda kaldın. İhtiyar bir kadın geri kalanını içinden saydı, dudağından okudunuz.']],'koylu,kadin'),
+h('kosk',['w_kosk',[1,2]],'Köşkün bekçisi','Viran köşkü bekleyen adam bir fırının önünde, un içinde. “Maaşı kestiler,” diyor. “Ben de rahat ettim. Kırk yıl neyi beklediğimi buldum: hamurun kabarmasını.”',[
+['Bir ekmek al',{r:3},'Üstünde kurbağa biçiminde bir leke vardı. “Hepsinde çıkıyor,” dedi. “Havuzdan olacak.”'],
+['Yanında bir gece hamur bekle',{h:2,r:1},'Kabaran bir şeyi beklemek, çöken bir şeyi beklemekten başkaymış.'],
+['“Köşkten bir şey kaldı mı?”',{T:2,h:1},'“Eşiği,” dedi. “Onu kimse taşıyamadı.” Sen taşıdın.']],'usta'),
+h('oglan',['e_koylu',[0,1]],'Askerden dönen','Meclisi basan köylü yanında bir delikanlıyla geliyor. Oğlan zayıf, başı tıraşlı, ayakları yara. “İşte,” diyor babası, “o gün konuştuğunuz sır. Yürüyerek geldi.”',[
+['Ayaklarını yıka',{h:3},'Su karardı, sonra duruldu. Oğlan uyudu, sen suyu dökmeye kıyamadın.'],
+['Ne gördüğünü sor',{g:1,o:2},'“Karşıda da babamın aynısı vardı,” dedi. Kimse başka bir şey sormadı.'],
+['Kaçaksa sakla',['cesaret',8],{g:2,y:1,s:1},'Üç gün aradılar. Başı tıraşlıydı, yüzü tıraşlandı, bölükte bir eksik bir fazla kim bilecek.',{s:2,y:1},'Az daha buluyorlardı. Babası “benim oğlum yok” dedi, sesi titremedi.']],'koylu,genc'),
+h('bekci',['e_baskin',[0]],'Üşüyen bekçi','Gece kapına üç kere vuruluyor. Aynı fener, aynı öksürük. Bu sefer elinde bir testi var. “Devriyedeyim,” diyor gece bekçisi. “Sizi arıyorum. Resmen. Bulamadım diye yazacağım, önce bir ısınayım.”',[
+['Ateşin başında yer aç',{s:-2,h:1},'“Hiçbir iz yok,” diye yazdı, mürekkebi sizin ateşinizde çözüp.'],
+['Devriyenin yolunu sor',['dil',7],{tf:-3,s:-1},'Çubukla küllere çizdi. Sonra külü karıştırdı: “Bunu görmediniz.”',{s:-1},'“Onu bilsem üşümezdim,” dedi.'],
+['Feneri sen taşı, bir tur at',{k:1,G:1,h:1},'Köpekler havlamadı, herkes rahat uyudu. İşi kolay sandın, sabaha karşı anladın.']],'asker'),
+h('kurklu',['w_mal',[0,1,2]],'Kürklü adam','Yolun ortasında kaşı gözü yerinde, sırtında kürk, senin yüzünle biri oturuyor. Kürk eprimiş. “Heybende yer yok dedin, çıktım,” diyor. “Dünyayı dolaştım. Kimse almadı. Ne yapacağız?”',[
+['Kürkünü ateşe at, yanına al',{h:3,y:1},'İki kişi oturdunuz, bir kişi kalktı. Hangisi, bölük anlamadı.'],
+['Kürkü bir üşüyene ver',{G:2,o:1,h:1},'Çıkarınca küçücük kaldı, bir çocuk kadar. Elinden tuttun, yok oldu.'],
+['“Biraz daha dolaş”',['cezbe',8],{h:2,k:1},'“Peki,” dedi, ilk defa söz dinledi. Uzaklaşırken ikiniz de aynı anda dönüp baktınız.',{A:1,h:-1},'Cebinden bir akçe çıkardı, avcuna koydu. Avcun kapandı.']],'-'),
 h('komsu',['zn_cikis',[0,1,2,3,4]],'İki uzun, bir kısa','Gece kapına vuruluyor: iki uzun, bir kısa. Açıyorsun. Yüzünü hiç görmediğin biri. Sesini duyunca tanıyorsun. “Duvarın öbür yanı,” diyor. “Bu yandan daha kısaymışsın.”',[
 ['İçeri al, sofraya oturt',{h:2,y:1},'Yemekte ikiniz de sırtınızı duvara verdiniz. Alışkanlık.'],
 ['Arkasındaki atlıları savuştur',['cesaret',8],{g:2,o:1,y:1},'“Burada yalnız duvar var,” dedin. Doğruydu, arkasında da o vardı.',{s:2,y:1},'İnanmadılar ama gittiler. Dönmek üzere.'],
@@ -199,7 +264,7 @@ window.HATIRA={NIYET,bagla:o=>{u=o},
   if(k.id==='zn_cikis'&&S.zn?.kom)HATIRA.koy('ht_komsu',i);
   for(const h of KARTLAR.hatira)if(h.kay[0]===k.id&&k.id!=='zn_cikis'&&h.kay[1].includes(i)&&ok!==false)HATIRA.koy(h.id,i);
   if(!S.ny||k.ozl&&!k.cat)return;const b=HATIRA.bozar(k.c[i],e)||S.ny.id==='gonul'&&m.some(q=>q[1]<0);if(b)bozuldu(L)},
- koy(id,i){if((S.hatg||[]).includes(id)||(S.hat||[]).some(q=>q.h===id))return;const k=KARTLAR.hatira.find(h=>h.id===id);S.hat=[...(S.hat||[]),{h:id,i,a:S.adim,b:S.bol,y:S.yil,d:S.yil+'-'+S.d,ne:id==='ht_komsu'?'':HEPSI_(k.kay[0]).c[i][0]}]},
+ koy(id,i){if((S.hatg||[]).includes(id)||(S.hat||[]).some(q=>q.h===id))return;const k=KARTLAR.hatira.find(h=>h.id===id);S.hat=[...(S.hat||[]),{h:id,i,a:S.adim,b:S.bol,y:S.yil,d:S.yil+'-'+S.d,ne:id==='ht_komsu'?'':window.OYUN.bilgi(k.kay[0]).c[i][0]}]},
  // Bu seçim tutulan niyeti bozar mı
  bozar(c,e){const n=S.ny?.id;if(!n||!c)return 0;e=e||(Array.isArray(c[1])?c[2]:c[1]);if(n==='el')return e.g>0;if(n==='bas')return!!e.bac||e.s<0&&(e.h<0||e.k<0)||e.r>0&&e.h<0;return 0},
  boz(id,L){if(S.ny?.id===id)bozuldu(L)},
@@ -221,5 +286,4 @@ window.HATIRA={NIYET,bagla:o=>{u=o},
  tarafYaz(k,i){const ad=q=>DOST_[q].kisa,[[a],[b]]=HATIRA.taraf(k,0);return i===0?`${ad(a)} bağlanır, ${ad(b)} küser. `:i===1?`${ad(b)} bağlanır, ${ad(a)} küser. `:'Tutarsa ikisi de memnun, tutmazsa ikisi de küser. '},
  // Kartın üstündeki etiket: bu olay nereden geliyor
  etiket(k){if(k.zn)return`Zindan, ${(S.zn?.b||0)+1}/3`;if(k.cat)return'İki yoldaş, iki istek';if(k.id==='niyet')return`${S.d}. devir`;if(!k.kay)return'';const q=S.hatn;if(q?.h!==k.id)return'Bir zamanlar';return`${BOLGE[q.b]?.ad||''}, ${q.y}. ${q.ne?'O gün: '+q.ne.replace(/[“”]/g,''):'Kaledeki o geceler'}`}};
-const HEPSI_=id=>Object.values(KARTLAR).flat().find(k=>k.id===id);
 }

@@ -83,6 +83,7 @@ const M={
 'ht_borek':'Sahte şeyh hakiki börekçi olmuş. Cübbesini kısaltmış, önünde kuyruk varmış.',
 'ht_tarla':'Açtığı tarlanın unundan ekmek yemiş, dişine kendi ayıklamadığı bir taş gelmiş.',
 'ht_bostan':'Cellatlığı bırakan adamı bir bostanda bulmuş. Soğanların başını kaldırıyormuş, alışamamış.',
+ht_cit:'Söktüğü çitin bekçisi yıllarca yerinde oturmuş. Çit yokmuş, maaş varmış.',ht_ambar:'Mührünü kırdığı ambarda çocuklar harf öğrenirmiş. Tane koyacak yer kalmamış.',ht_pinar:'Pınarın kilidini boynunda taşıyan bir adama rastlamış. Su kaçmış, kilit kalmış.',ht_golge:'Gölge bekçiliğinden istifa eden adam bir fidan dikmiş. Gölgesi kaşık kadarmış, sandalyesi hazırmış.',ht_kira:'Evinden çıkarılmayan ihtiyar kapısını söküp sofra yapmış. Tokmağını tuz istemeye çalarlarmış.',ht_kiraz:'Bir kere başını eğip geçtiği ihtiyarı yolda bulmuş, sırtında kapısı varmış.',ht_yolekini:'Döktüğü tohumdan yol boyunca ekin çıkmış. Tahsildar buraya ne yazacağını hâlâ düşünürmüş.',ht_senet:'Senedi boş çıkan bekçi, köylüye rüya gördürür olmuş. Rüyada herkesin tarlası varmış.',ht_susan:'Susmuş köyün çocuğu bir gün konuşmaya başlamış, bir daha durduran olmamış.',ht_elizi:'Han duvarında elinin yanına el bastığı kadın onu bulmuş, elini eline ölçmüş.',ht_delik:'Aynı kayadan sıkışıp çıktığı çocuk büyümüş, ona kardeşim dermiş. Büyüğünün kim olduğu davalıktır.',ht_malya:'Malya’nın buğdayından ekmek pişmiş, ilk lokmayı ona vermişler. Kimse yemeden önce çok susmuşlar.',ht_kosk:'Viran köşkün bekçisi fırıncı olmuş. Ekmeklerinin üstünde kurbağa çıkarmış.',ht_oglan:'Askere yazılan oğlan yürüyerek dönmüş. Ayaklarını derviş yıkamış.',ht_bekci:'Onu aramaya çıkan gece bekçisi ateşinin başında ısınmış, “bulamadım” diye yazmış.',ht_kurklu:'Yolda kendi yüzüyle, kürk içinde bir adama rastlamış. İki kişi oturmuşlar, bir kişi kalkmış.',
 'ht_komsu':'Bir gece kapısı iki uzun, bir kısa çalınmış. Zindan komşusuyla ilk defa yüz yüze gelmişler, ikisi de öbürünü uzun boylu sanırmış.',
 // yoldaşlar
 'gel:durmus':'Kınını yastık yapmış eski bir sipahi, Dirliksiz Durmuş, yoluna katılmış.','gel:gulbahar':'Köyü yanmış, kazanı yanmamış Gülbahar Bacı yoluna katılmış. O günden sonra bölüğün sofrası olmuş.','gel:mirza':'Duvarlara, taşlara, bir de uyuyan bir eşeğe harf yazan Mirza yoluna katılmış.','gel:saban':'Köse Şaban sofraya oturmuş, sofra kalkmış, Şaban kalkmamış. Böylece yoldaş olmuşlar.','gel:ayici':'“Siz nereye?” diyen Ayıcı’ya “hiçbir yere” demiş. Ayıcı da orayı ararmış.',
@@ -129,13 +130,15 @@ function kur(s){const ad=s.ad||'Üryan',B=[];
  if(yp>1)son.push(`Arkasında ${yp} çatı kalmış, hiçbirinde adı yazmazmış.`);
  return{ad,tip:s.tip,tk:s.tk||[],son:s.son,sonad:(typeof SONLAR!=='undefined'&&SONLAR[s.son]?.[0])||'',don:s.don||0,y0:B[0]?.y||1519,y1:s.yil,bab,bitis:son}}
 // ——— RAF ———
-const RAF='terkidiyar_raf',raf=()=>{try{const v=JSON.parse(localStorage.getItem(RAF)||'[]');return Array.isArray(v)?v:[]}catch{return[]}};
+const RAF='terkidiyar_raf',yazi=a=>Array.isArray(a)&&a.every(t=>typeof t==='string'),duz=v=>Array.isArray(v)?v.filter(k=>k&&yazi(k.bitis)&&Array.isArray(k.bab)&&k.bab.every(b=>b&&yazi(b.L))):[],raf=()=>{try{const v=JSON.parse(localStorage.getItem(RAF)||'[]');return duz(v)}catch{return[]}};
 function kaldir(s){if(!s||s.f!=='son'||window.OYUN.egit.var())return;const no=[s.ad,s.tip,s.son,s.adim,s.yil,s.don||0].join('|'),L=raf();if(L.some(k=>k.no===no))return;try{localStorage.setItem(RAF,JSON.stringify([{no,t:Date.now(),...kur(s)},...L].slice(0,24)))}catch{}}
+// Kayıt dosyasından gelen kitaplar raftakilere eklenir
+function birles(v){const L=raf(),y=duz(v).filter(k=>!L.some(q=>q.no===k.no));if(y.length)try{localStorage.setItem(RAF,JSON.stringify([...L,...y].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,24)))}catch{}}
 // ——— SAYFA ———
 const kok=document.createElement('div');kok.id='menakib';kok.hidden=true;kok.setAttribute('role','dialog');kok.setAttribute('aria-modal','true');kok.setAttribute('aria-label','Menakıbname');document.body.append(kok);
 let acik=0,donus=null,odak=null;
 const yuz=(k,c='')=>`<svg class="mn-yuz ${c}" viewBox="40 -40 260 330" aria-hidden="true">${dervisSvg(KIM[k.tip]?k.tip:'meczup',{tk:k.tk||[]}).replace(/ id="kol"/,'')}</svg>`;
-const kitapCiz=k=>`<article class="mn-kitap"><header>${yuz(k)}<div><small>Menâkıb-ı</small><h2>${esc(k.ad)}</h2><p>${esc(KIM[k.tip]||'Derviş')}, ${k.y0===k.y1?k.y0:k.y0+'–'+k.y1}${k.don?`, ${k.don+1}. donunda`:''}. ${esc(k.sonad)}</p></div></header>
+const kitapCiz=k=>`<article class="mn-kitap"><div class="mn-bas">${yuz(k)}<div><small>Menâkıb-ı</small><h2>${esc(k.ad)}</h2><p>${esc(KIM[k.tip]||'Derviş')}, ${k.y0===k.y1?k.y0:k.y0+'–'+k.y1}${k.don?`, ${k.don+1}. donunda`:''}. ${esc(k.sonad)}</p></div></div>
 <p class="mn-ilk">Bu kitap, ${esc(k.ad)} adıyla bilinen bir dervişin yolunu anlatır. Yazan orada değilmiş, orada olanlardan dinlemiş, onlar da yarısını unutmuş. Kalan yarısı aşağıdadır.</p>
 ${k.bab.length?k.bab.map((b,i)=>`<section><h3>${sira(i)} bâb<small>${esc(b.ad)}, ${b.y}</small></h3><p>${[b.g,...b.L].filter(Boolean).map((t,j)=>esc((j?AGIZ[(i*3+j)%AGIZ.length]:'')+t)).join('</p><p>')}</p></section>`).join(''):'<section><p>Bu kitabın ilk yaprakları yolda ıslanmış. Râvi yalnız sonunu okuyabilmiş.</p></section>'}
 <section><h3>Son bâb<small>${esc(k.sonad)}</small></h3><p>${k.bitis.filter(Boolean).map(esc).join('</p><p>')}</p></section>
@@ -147,5 +150,5 @@ function ac(f){acik=1;odak=document.activeElement;donus=f;kok.hidden=false;kok.q
 function kapat(){if(!acik)return;acik=0;kok.hidden=true;kok.innerHTML='';donus?.();if(odak?.isConnected)odak.focus({preventScroll:true})}
 kok.addEventListener('click',ev=>{const d=ev.target.closest('button')?.dataset.mn;if(!d)return;window.SES?.efekt('tik');if(d==='kapat')kapat();else if(d==='raf'){rafCiz();kok.querySelector('.mn-raf button,.mn-kapat').focus({preventScroll:true})}else{const k=raf()[d];if(k){goster(k,1);kok.querySelector('.mn-ic').focus({preventScroll:true})}}});
 addEventListener('keydown',ev=>{if(!acik)return;if(ev.key==='Tab'){const L=[...kok.querySelectorAll('button,[tabindex]')],i=L.indexOf(document.activeElement);ev.preventDefault();L[(i+(ev.shiftKey?-1:1)+L.length)%L.length].focus()}else if(ev.key==='Escape'){ev.preventDefault();ev.stopImmediatePropagation();kapat()}},true);
-window.MENAKIB={kart,yaz,kur,raf,kaldir,cumleler:M,acikMi:()=>!!acik,oku(){const s=S();kaldir(s);goster(kur(s));ac()},rafAc(f){rafCiz();ac(f)}};
+window.MENAKIB={kart,yaz,kur,raf,kaldir,birles,cumleler:M,acikMi:()=>!!acik,oku(){const s=S();kaldir(s);goster(kur(s));ac()},rafAc(f){rafCiz();ac(f)}};
 }

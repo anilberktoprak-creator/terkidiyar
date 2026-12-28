@@ -16,21 +16,35 @@ const esGiris=ruzgar($('ruzgar'),34,7,()=>!$('giris').hidden&&!$('giris').inert)
 const uygula=()=>{window.AZ=A.canli===false;document.documentElement.classList.toggle('az',AZ);SES.ayarla({muzik:A.muzik,efekt:A.efekt});document.documentElement.classList.toggle('buyuk',A.buyuk);yaz('terkidiyar_ayar',A)};
 const GOZ=[1,2,3],K=n=>'terkidiyar_kayit'+n,suren=()=>{const s=OYUN.durum();return s.f!=='yeni'&&s.f!=='son'};
 const ozet=k=>`${esc(k.ad)}, ${k.d|0}. devir, ${esc(OYUN.yer(k))}<small>${k.zaman?new Date(k.zaman).toLocaleString('tr',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):''}</small>`;
+// KAYIT DOSYASI: süren oyun ve yanan çerağlar tek dosyada, başka tarayıcıda ya da telefonda açılır
+const IM='terki-diyar-kayit',temizle=v=>typeof v==='string'?v.replace(/[<>&"]/g,''):Array.isArray(v)?v.map(temizle):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([k])=>!/[<>&"]|^__proto__$/.test(k)).map(([k,q])=>[k,temizle(q)])):v;
+let dosyaNot='',gelen=null;
+async function indir(b){const{onc,...S}=OYUN.durum(),gun=new Date(),ad=`terk-i-diyar-${gun.getFullYear()}-${String(gun.getMonth()+1).padStart(2,'0')}-${String(gun.getDate()).padStart(2,'0')}.json`,yazi=JSON.stringify({tur:IM,surum:1,zaman:Date.now(),oyun:S,makam:oku('terkidiyar_makam'),gorulen:oku('terkidiyar_gorulen'),raf:MENAKIB.raf()});
+ dosyaNot='';try{const D=window.claude?.use?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,4000,null))]):null;if(D)await D.save({filename:ad,data:yazi});else{const u=URL.createObjectURL(new Blob([yazi],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=ad;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)}
+  dosyaNot='Dosya hazırlandı. Öbür cihazda “Kaydı yükle” içinden “Dosyadan aç” de, bu dosyayı seç.'}catch(e){dosyaNot='Dosya indirilemedi. Bir daha dene.'}if(ek==='kaydet')ciz()}
+async function dosyaOku(f){gelen=null;dosyaNot='';try{if(f.size>4e6)throw 0;const q=temizle(JSON.parse(await f.text())),s=q?.oyun;if(q?.tur!==IM||!OYUN.uygunMu(s))throw 0;gelen=q}catch(e){dosyaNot='Bu dosya bir Terk-i Diyar kaydı değil ya da bozulmuş. Oyununa dokunulmadı.'}ciz();$('liste').querySelector('[data-m=dosyaac],[data-m=dosya]')?.focus()}
+function dosyaAc(){const q=gelen;gelen=null;const m=oku('terkidiyar_makam')||{},g=oku('terkidiyar_gorulen')||{};
+ // Çerağlar birleşir: iki cihazda yananların hepsi kalır
+ if(q.makam&&typeof q.makam==='object'){BASARIM.birles(q.makam)}if(q.gorulen&&typeof q.gorulen==='object'){for(const k in q.gorulen)g[k]=Math.max(+g[k]||0,+q.gorulen[k]||0);yaz('terkidiyar_gorulen',g)}
+ MENAKIB.birles(q.raf);OYUN.yukle(q.oyun);OYUN.kaydet();kapat()}
 let ek='ana',eminlik='';
 function ciz(){const L=$('liste');let h='';const v=suren();
  if(ek==='ana')h=`${v?`<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>`:''}<button class="${v?'':'bas'}" data-m="yeni">${eminlik==='yeni'?'Süren oyun silinsin mi? Bir daha bas':'Yeni oyun'}</button>${v?'<button data-m="kaydet">Kaydet</button>':''}<button data-m="egitim">Eğitim</button><button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="ayar">Ayarlar</button><button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length?`<button data-m="raf">Menakıbname rafı</button>`:''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
- if(ek==='kaydet'||ek==='yukle')h=`<h2>${ek==='kaydet'?'Nereye kaydedilsin?':'Kaydı yükle'}</h2>${GOZ.map(n=>{const k=oku(K(n));return`<button data-n="${n}" ${!k&&ek==='yukle'?'disabled':''}>${eminlik==='g'+n?'Üzerine yazılsın mı? Bir daha bas':k?ozet(k):n+'. kayıt boş'}</button>`}).join('')}<button data-m="ana">Geri</button>`;
+ if(ek==='kaydet'||ek==='yukle')h=`<h2>${ek==='kaydet'?'Nereye kaydedilsin?':'Kaydı yükle'}</h2>${GOZ.map(n=>{const k=oku(K(n));return`<button data-n="${n}" ${!k&&ek==='yukle'?'disabled':''}>${eminlik==='g'+n?'Üzerine yazılsın mı? Bir daha bas':k?ozet(k):n+'. kayıt boş'}</button>`}).join('')}${ek==='kaydet'?'<button data-m="indir">Dosya olarak indir<small>Başka bir cihazda sürdürmek ya da saklamak için</small></button>':gelen?`<button class="bas" data-m="dosyaac">${v?'Süren oyunun yerine bunu aç':'Bunu aç'}<small>${ozet({...gelen.oyun,zaman:gelen.zaman})}</small></button>`:'<button data-m="dosya">Dosyadan aç<small>Başka bir cihazda indirdiğin kayıt</small></button><input id="a-dosya" type="file" accept=".json,application/json" hidden>'}${dosyaNot?`<p class="alt" role="status">${dosyaNot}</p>`:''}<button data-m="ana">Geri</button>`;
  if(ek==='ayar')h=`<h2>Ayarlar</h2><label class="satir">Müzik<input id="a-muzik" type="range" min="0" max="1" step=".05" value="${A.muzik}"></label><label class="satir">Rüzgâr ve efektler<input id="a-efekt" type="range" min="0" max="1" step=".05" value="${A.efekt}"></label><label class="satir">Büyük yazı<input id="a-buyuk" type="checkbox" ${A.buyuk?'checked':''}></label><label class="satir">Hareketler<input id="a-canli" type="checkbox" ${AZ?'':'checked'}></label>${v?`<button data-m="kapi">Yolun kapısı: ${OYUN.zorAd()}</button>`:''}<button data-m="ana">Geri</button>`;
  if(ek==='kapi')h=`<h2>Yolun kapısı</h2><div class="kapiayar">${OYUN.zorSec('kapi')}</div><button data-m="ayar">Geri</button>`;
  if(ek==='cikis')h='<h2>Yolun açık olsun</h2><p class="alt">Oyunun olduğu yerde duruyor. Sekmeyi ya da paneli kapatabilirsin.</p><button data-m="don">Geri dön</button>';
  L.classList.toggle('iki',ek==='ana');L.innerHTML=h}
-const git=e=>{ek=e;eminlik='';ciz();$('liste').querySelector('button:not(:disabled),input')?.focus({preventScroll:true})};
+const git=e=>{ek=e;eminlik=dosyaNot='';gelen=null;ciz();$('liste').querySelector('button:not(:disabled),input')?.focus({preventScroll:true})};
 let perde=0;const kapat=()=>{setTimeout(()=>{KADRO.yeniden();HAREKET.sigdir()});SES.yer('');document.querySelector('header').insertBefore($('calar'),$('sozdugme'));const G=$('giris'),bit=()=>{G.hidden=true;G.classList.remove('kapan');esOyun()};clearTimeout(perde);if(AZ)bit();else{G.classList.add('kapan');perde=setTimeout(bit,750)}for(const e of document.querySelectorAll('header,main,#alt'))e.inert=false;document.body.style.overflow='';scrollTo(0,0)};
 const ac=()=>{EGITIM.bitir();clearTimeout(perde);$('giris').classList.remove('kapan');$('giris').hidden=false;$('giris').append($('calar'));for(const e of document.querySelectorAll('header,main,#alt'))e.inert=true;document.body.style.overflow='hidden';git('ana');esGiris();SES.yer('ana')};
 $('liste').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const m=b.dataset.m,n=b.dataset.n;
  if(m!=='cikis')SES.bas();
  if(n){const k=oku(K(n));if(ek==='yukle'){OYUN.yukle(k);kapat()}else if(k&&eminlik!=='g'+n){eminlik='g'+n;ciz();$('liste').querySelector(`[data-n="${n}"]`).focus()}else if(yaz(K(n),{...OYUN.durum(),zaman:Date.now()})){eminlik='';ciz();$('liste').querySelector(`[data-n="${n}"]`).focus()}else b.textContent='Tarayıcı kaydetmeye izin vermedi'}
  else if(m==='devam')kapat();
+ else if(m==='indir')indir();
+ else if(m==='dosya')$('a-dosya').click();
+ else if(m==='dosyaac')dosyaAc();
  else if(m==='hikaye')hikaye();
  else if(m==='himmet')HIMMET.ac();
  else if(m==='raf'){$('giris').inert=true;MENAKIB.rafAc(()=>{$('giris').inert=false;git('ana');$('liste').querySelector('[data-m=raf]')?.focus({preventScroll:true})})}
@@ -40,7 +54,8 @@ $('liste').addEventListener('click',ev=>{const b=ev.target.closest('button');if(
  else if(m==='yeni'){if(suren()&&eminlik!=='yeni'){eminlik='yeni';ciz();$('liste').querySelector('[data-m=yeni]').focus()}else{OYUN.yeni();kapat()}}
  else if(m==='cikis'){SES.sustur();git('cikis')}
  else if(m==='don')git('ana');else git(m)});
-$('liste').addEventListener('input',ev=>{if(ev.target.name==='kapi'){OYUN.kapiKoy(+ev.target.value);ev.target.closest('.kapisec').nextElementSibling.innerHTML=OYUN.zorNe();SES.bas();return}const k=ev.target.id.slice(2);A[k]=ev.target.type==='checkbox'?ev.target.checked:+ev.target.value;uygula();SES.bas();esGiris()});
+$('liste').addEventListener('change',ev=>{if(ev.target.id==='a-dosya'&&ev.target.files[0])dosyaOku(ev.target.files[0])});
+$('liste').addEventListener('input',ev=>{if(ev.target.id==='a-dosya')return;if(ev.target.name==='kapi'){OYUN.kapiKoy(+ev.target.value);ev.target.closest('.kapisec').nextElementSibling.innerHTML=OYUN.zorNe();SES.bas();return}const k=ev.target.id.slice(2);A[k]=ev.target.type==='checkbox'?ev.target.checked:+ev.target.value;uygula();SES.bas();esGiris()});
 $('giris').addEventListener('pointerdown',ev=>{if(ek!=='cikis'&&!ev.target.closest('[data-m=cikis]'))SES.bas()});
 $('sozdugme').addEventListener('click',()=>{SES.bas();SOZLUK_.ac()});
 // MÜZİK ÇALAR: parça seç, durdur, sırayla aksın ya da tek parça dönsün

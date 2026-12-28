@@ -150,7 +150,7 @@ let sonO=null,ro=0;new ResizeObserver(()=>{if(!sonO||!$('giris').hidden)return;c
 function ciz(o){sonO=o;if(!window.AVLU||!window.DOST_&&typeof DOST_==='undefined')return;const{S:s,k}=o,ne=o.ne,kartta=ne==='kart'||ne==='sonuc'||ne==='bedel';kap();pirle(o);hayvanla(o);
  if(o.yeni||o.pir||ne==='kap'||ne==='son'){bosalt();sonAn='';return}
  const an=o.kon+'|'+o.dus,yeniYer=!sonAn||sonAn.split('~')[0]!==an,evre=ne+(kartta?s.kart:''),yeniEvre=sonAn!==an+'~'+evre+'~'+s.adim;sonAn=an+'~'+evre+'~'+s.adim;
- const W=sag(),anl=kartta?kimler(k):[],dostlar=o.dus?[]:s.dost.map(d=>['d:'+d.id,DOSTTAN[d.id]||d.id]),ist=new Map();
+ const W=sag(),anl=kartta?kimler(k):[],dostlar=o.dus||kartta&&k?.zn?[]:s.dost.map(d=>['d:'+d.id,DOSTTAN[d.id]||d.id]),ist=new Map();
  if(kartta&&s.kart==='son'&&dostlar.length)anl.length=0;
  const ton=k?.kim&&ne==='kart'?s.iz[k.kim]?.ton:'',gn=kis((W-1000)/420),nd=dostlar.filter(q=>!anl.some(w=>w[0]===q[0])).length,ax=o.dus?620:496+gn*(130+34*nd);
  anl.forEach((q,i)=>ist.set(q[0],{q,x:i?ax+(HAYV[q[1]]?150:112)+gn*34:ax+(HAYV[q[1]]?20:0),ana:i?2:1}));
