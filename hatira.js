@@ -1,5 +1,5 @@
 // HATIRA: yolun hatırladıkları. Dört iş bir arada:
-//  1. Zindan bölümü: ilk yakalanış oyunu bitirmez, bedelli bir kaçış başlar (Hakikat kapısında yine son)
+//  1. Zindan bölümü: ilk yakalanış oyunu bitirmez, bedelli bir kaçış başlar (Marifet kapısında yalnız ilk iki yıl, Hakikat kapısında yine son)
 //  2. Geri dönen kararlar: bir devir ya da bir diyar sonra, seçtiğin şeyin sonucu karşına çıkar
 //  3. Niyet: her devrin başında tutulan bir söz
 //  4. Çatışan yoldaşlar: ikisi zıt şey ister, birini seçersin
@@ -254,7 +254,8 @@ const bozuldu=(L)=>{const q=NIYET[S.ny.id];S.ny=null;const c=u.uygula({h:-1});ek
 const tutuldu=(L)=>{const id=S.ny.id,q=NIYET[id];S.ny=null;S.nyb=(S.nyb||0)+1;const c=u.uygula(q.od).map(x=>x[0]);ekle(L,`Niyetini tuttun: “${q.ad}”${c.length?', '+c.join(', '):''}`);gun('Niyet tutuldu: '+q.ad);yaz('ny:'+id)};
 window.HATIRA={NIYET,bagla:o=>{u=o},
  // Yakalanınca: son yerine bölüm. 1 dönerse oyun sürüyor
- yakala(){if(S.znd||S.zrl===2)return 0;S.znd=1;S.zn={b:0,don:S.f==='kart'?S.kart:''};S.f='kart';S.kart=rasgele(ZN1);S.gk[S.kart]=1;S.ruya=null;S.izci=null;S.sem=null;S.r=Math.max(2,S.r);let g=0;for(const a of['A','K','T','D']){const y=Math.ceil(S.mz[a]/2);S.mz[a]-=y;g+=y}
+ kacisVar:()=>!S.znd&&S.zrl!==2&&(S.zrl===0||S.yil<1521),
+ yakala(){if(!HATIRA.kacisVar())return 0;S.znd=1;S.zn={b:0,don:S.f==='kart'?S.kart:''};S.f='kart';S.kart=rasgele(ZN1);S.gk[S.kart]=1;S.ruya=null;S.izci=null;S.sem=null;S.r=Math.max(2,S.r);let g=0;for(const a of['A','K','T','D']){const y=Math.ceil(S.mz[a]/2);S.mz[a]-=y;g+=y}
   S.not=`Yakalandın. Seni kaleye götürdüler${g?', heybendeki malzemenin yarısını aldılar':''}. Bu bir kere olur, ikincisinde kapı açılmaz.`;gun('Yakalandın, kaleye götürüldün');return 1},
  // Zindandaki kart bitince sıradaki. 1 dönerse kart kuruldu
  zindan(){const z=S.zn;if(!z)return 0;if(z.ac)return FASIL.aclik();z.b++;S.r=Math.max(1,S.r);if(z.b<3){S.kart=z.b===1?rasgele(ZN2):'zn_cikis';S.gk[S.kart]=1;S.f='kart';S.not='';return 1}

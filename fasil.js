@@ -13,7 +13,7 @@ const rast=L=>L[Math.floor(Math.random()*L.length)],kos=(f,c)=>(c.kos=f,c),ne=(t
 const kac=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ses=a=>window.SES?.efekt(a);
 
 // ——— 1. AÇLIK ———
-const NASIP={kesk:['Kapı bilgisi','Dilenince Rızık 1 fazla'],sofra:['Sofra bilgisi','Ortak yerler 1 fazla Rızık verir'],azik:['Azık bilgisi','Her devir dönüşünde Rızık 2 fazla']};
+const NASIP={kesk:['Kapı bilgisi','Köylerde dilenince Rızık 1 fazla'],sofra:['Sofra bilgisi','Ortak yerler 1 fazla Rızık verir'],azik:['Azık bilgisi','Her devir dönüşünde Rızık 2 fazla']};
 const ak=(id,yr,kd,b,x,c)=>({id,yr,kd,b,x,c,n:'İmaretler, zaviyeler ve köy sofraları yolcuyu parasız doyururdu; vakıf kayıtlarında “ayende ve revende”, gelen ve giden diye geçer. Bu sahne kurmacadır.',ozl:1,ack:1});
 KARTLAR.acbolum=[
 ak('ac_tandir','ocak','nine,cocuk','Tandırın başında','Gözünü açtığında tavan is karası, yanın sıcak. Bir nine ağzına ıslak ekmek değdiriyor. “Üç gündür konuşuyorsun,” diyor, “hepsi yemek adı.” Kapıda bir çocuk kaşığını saklamış, sana bakıyor.',[
@@ -29,7 +29,7 @@ ak('ac_kepcebasi','ocak','kocakari,abdal','İmaret kazanının dibi','Bir imaret
 ['Çuval gibi durmaya devam et',{r:2,k:1},'Bir kâtip seni saydı: “Un, bir çuval, biraz kemikli.” Deftere girdin, erzak hanesine.'],
 ['Kalk, tasları yıka',{r:1,K:1,A:1},'Kırk tas yıkadın. Kırk birincide kendi yüzün vardı, daha doymamıştı.']]),
 ak('ac_ogren','ocak','','Aç kalmamanın üç yolu','Akşam, kül eşelenirken: “Seni bir kere buldum,” diyor seni doyuran. “İkinciyi sana öğreteyim de beni yorma. Üç yolu var, birini iyi bellersen yeter.”',[
-ne('Bundan sonra dilenince Rızık 1 fazla gelir',['Kapı çalmasını öğren',{ns:'kesk'},'“Kapıya iki kere vur, bir adım geri çekil. Açan seni değil, aradaki yeri görsün.” Denedin. Aradaki yer çok iyi karşılandı.']),
+ne('Bundan sonra köylerde dilenince Rızık 1 fazla gelir',['Kapı çalmasını öğren',{ns:'kesk'},'“Kapıya iki kere vur, bir adım geri çekil. Açan seni değil, aradaki yeri görsün.” Denedin. Aradaki yer çok iyi karşılandı.']),
 ne('Bundan sonra ortak yerler 1 fazla Rızık verir',['Sofra kurmasını öğren',{ns:'sofra'},'“Bir ekmekle otur, iki ekmek der, üç ekmek çağır.” Hesabı anlamadın. Sofra anladı.']),
 ne('Bundan sonra her devir dönüşünde Rızık 2 fazla',['Azık saklamasını öğren',{ns:'azik'},'“Kuru ekmeği heybenin dibine koy, üstüne unutmayı koy.” Unuttun, mevsim dönünce buldun.'])]),
 ak('ac_yola','ocak','','Kapının eşiği','Sabah. Ayakların seni tutuyor, eşik de. Heyben boş değil, dün gece birileri doldurmuş. Kapıda sıra bekleyen başka bir aç var, gözünü heybenden kaçırıyor.',[
