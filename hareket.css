@@ -30,7 +30,7 @@
 /* derviş dururken de canlı */
 .goz{transform-box:fill-box;transform-origin:50% 60%;animation:kirpma 5.4s infinite}@keyframes kirpma{0%,95.500%,100%{transform:none}97.300%,98%{transform:scaleY(.08)}}
 #dervis:not(.yuruyen) .eteg{animation:etegsal 3.4s ease-in-out infinite alternate}@keyframes etegsal{from{transform:skewX(-1.200deg)}to{transform:skewX(1.800deg)}}#dervis:not(.yuruyen) .kesk{animation:kesksal 2.7s ease-in-out infinite alternate}@keyframes kesksal{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
-.don #dervis .eteg{animation:etegac .22s ease-in-out infinite alternate!important}@keyframes etegac{from{transform:scaleX(1.18) skewX(-7deg)}to{transform:scaleX(1.34) skewX(7deg)}}
+#orta[data-ic="1"] #oruzgar{display:none}.elde :is(.bacak,.ayak,.eteg,.kesk){transform-box:view-box!important;transform-origin:0 0!important;animation:none!important}
 .pnur{opacity:.3;animation:pnur 3.2s ease-in-out infinite alternate}.pnur.parla{animation:pparla 1.7s ease-out}@keyframes pnur{from{opacity:.22}to{opacity:.45}}@keyframes pparla{25%{opacity:1}}
 html.az :is(.goz,.eteg,.kesk,.pnur){animation:none!important}
 /* zar durunca */
