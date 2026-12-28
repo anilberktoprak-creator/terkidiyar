@@ -7,7 +7,7 @@ const padisah=()=>`<svg viewBox="40 -64 220 286" aria-hidden="true"><path d="M30
 const KIM={d:['Muharrem Dede',0,portreDede],a:['Anıl',1,()=>portreAnil()],A:['Anıl',1,()=>portreAnil(1)],p:['Padişah',1,padisah],s:['',0,()=>kilikBas(B.tip,B.tk)]};
 const ODAK={yuruyus:800,sehir:760,divan:560,cem:800,taht:930,tahtbos:1130,oturus:800,tepeler:1130,ev:800,yol:800};
 let oyna=null;let B=null,Q=[],bitince=null,acik=false,yaziyor=0,kilit=0,bek=null,resim='',cx=800,tur=0,R={},eski=null,bosluk=0;
-const dik=()=>innerWidth<620&&innerHeight>innerWidth;
+const dik=()=>EN()<620&&innerHeight>innerWidth;
 function kadraj(x,hemen,sure=900){if(!dik())oyna?.kadraj(x);const s=sahne.querySelector('.is:last-child svg.fr');if(!s)return;const n=++tur,b=cx,t0=performance.now();cx=x;const yaz=c=>{oyna?.kadraj(c);s.setAttribute('viewBox',dik()?`${Math.max(0,Math.min(968,c-316))} 0 632 900`:'0 0 1600 900')};if(hemen||AZ||!dik())return yaz(x);(function f(t){if(n!==tur||!s.isConnected)return;const o=Math.max(0,Math.min(1,(t-t0)/sure)),k=o*o*(3-2*o);yaz(b+(x-b)*k);if(o<1)requestAnimationFrame(f)})(t0)}
 function resmet(r,kisi=1){const e=sahne.querySelector('.is:last-child'),d=document.createElement('div');resim=r;d.className='is'+(e&&!AZ?' yeni':'');
  d.innerHTML=`<div class="itab ${{cem:1,taht:1,tahtbos:1}[r]?'dip':''}"><svg class="fr" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="arka_${r}.webp" width="1600" height="900" preserveAspectRatio="none"/></svg></div>`;

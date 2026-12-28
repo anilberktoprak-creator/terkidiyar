@@ -25,7 +25,7 @@ function ciz(){const L=$('liste');let h='';const v=suren();
  if(ek==='cikis')h='<h2>Yolun açık olsun</h2><p class="alt">Oyunun olduğu yerde duruyor. Sekmeyi ya da paneli kapatabilirsin.</p><button data-m="don">Geri dön</button>';
  L.classList.toggle('iki',ek==='ana');L.innerHTML=h}
 const git=e=>{ek=e;eminlik='';ciz();$('liste').querySelector('button:not(:disabled),input')?.focus({preventScroll:true})};
-let perde=0;const kapat=()=>{SES.yer('');document.querySelector('header').insertBefore($('calar'),$('sozdugme'));const G=$('giris'),bit=()=>{G.hidden=true;G.classList.remove('kapan');esOyun()};clearTimeout(perde);if(AZ)bit();else{G.classList.add('kapan');perde=setTimeout(bit,750)}for(const e of document.querySelectorAll('header,main,#alt'))e.inert=false;document.body.style.overflow='';scrollTo(0,0)};
+let perde=0;const kapat=()=>{setTimeout(()=>{KADRO.yeniden();HAREKET.sigdir()});SES.yer('');document.querySelector('header').insertBefore($('calar'),$('sozdugme'));const G=$('giris'),bit=()=>{G.hidden=true;G.classList.remove('kapan');esOyun()};clearTimeout(perde);if(AZ)bit();else{G.classList.add('kapan');perde=setTimeout(bit,750)}for(const e of document.querySelectorAll('header,main,#alt'))e.inert=false;document.body.style.overflow='';scrollTo(0,0)};
 const ac=()=>{EGITIM.bitir();clearTimeout(perde);$('giris').classList.remove('kapan');$('giris').hidden=false;$('giris').append($('calar'));for(const e of document.querySelectorAll('header,main,#alt'))e.inert=true;document.body.style.overflow='hidden';git('ana');esGiris();SES.yer('ana')};
 $('liste').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const m=b.dataset.m,n=b.dataset.n;
  if(m!=='cikis')SES.bas();
