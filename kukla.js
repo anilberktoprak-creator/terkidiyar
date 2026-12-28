@@ -55,12 +55,13 @@ class Kukla{
   this.dur={on:this.E?[188,290,-1,0]:o.asa||o.nefir?[206,304,-1,0]:[210,314,-1,0],ar:o.asa?[66,318,1,0]:[70,314,1,0]};
   const ic=this.B.innerHTML;this.ay=ic.includes('M150 104q-20')?134:ic.includes('M151 109')?124:ic.includes('M139 116')?119:121;
   const bas=(e,L)=>L.some(q=>(e.getAttribute('d')||'').startsWith(q));this.y=[...this.B.querySelectorAll('path,g')].filter(e=>!e.parentNode.closest?.('.goz')&&(bas(e,YUZ)||e.tagName==='g'&&(e.classList.contains('goz')||e.getAttribute('fill')==='#dff0f5'||bas(e.firstElementChild||e,['M132 48','M145 109q-15','M116 72q14-1'])))).filter((e,i,L)=>!L.some(q=>q!==e&&q.contains(e)));
+  this.by=[...this.B.querySelectorAll('path,circle')].filter(e=>/^M(120 30q30|142 22q8)/.test(e.getAttribute('d')||'')||e.getAttribute('cy')==='8');
   this.k=this.y.filter(e=>e.tagName==='path'&&bas(e,KAS));this.gb=[...(this.Z?.querySelectorAll('circle')||[])];this.gx=this.gb.map(c=>+c.getAttribute('cx'));
   this.a=document.createElementNS(NS,'ellipse');this.a.setAttribute('fill','#4a1a18');this.a.setAttribute('stroke','#2a1a18');this.a.setAttribute('stroke-width',2);this.B.append(this.a);
   this.K=document.createElementNS(NS,'g');G.append(this.K);const kolc=()=>{const g=document.createElementNS(NS,'g');g.innerHTML=cizgiUz('M0 0',kol,20)+`<g><path d="${YUMRUK}" fill="${ten}" ${cz(2.6)}/></g>`;return{g,a:g.children[0],b:g.children[1],e:g.children[2],ac:0}};
   this.AR=kolc();this.K.append(this.AR.g);if(o.asa)this.AR.g.style.display='none';this.KA=document.createElementNS(NS,'g');G.prepend(this.KA);
   if(o.nefir){this.N=document.createElementNS(NS,'g');this.N.innerHTML=NEFIR;this.K.append(this.N)}
-  this.ks=G.querySelector('.kesk');if(this.ks){this.KE=document.createElementNS(NS,'g');this.KE.innerHTML=`<g transform="translate(-213 -368)">${this.ks.innerHTML}</g><g transform="translate(0 0)" style="display:none">${EKMEK()}</g>`;this.KE.firstChild.firstChild.remove();this.KE.style.display='none';this.K.append(this.KE)}
+  this.ks=G.querySelector('.kesk');if(this.ks){this.ksy=document.createComment('');this.ks.before(this.ksy);this.KE=document.createElementNS(NS,'g');this.KE.innerHTML=`<g transform="translate(-213 -368)">${this.ks.innerHTML}</g><g transform="translate(0 0)" style="display:none">${EKMEK()}</g>`;this.KE.firstChild.firstChild.remove();this.KE.style.display='none';this.K.append(this.KE)}
   this.ON=kolc();if(this.E)this.K.append(this.E);this.K.append(this.ON.g);
   this.d={...DUR,on:[...this.dur.on],ar:[...this.dur.ar]};this.v={};this.temel={};this.poz={};this.sira=[];this.f=0;this.adg=0;this.bos=saat+4+Math.random()*6;KU.add(this);this.ciz(0)}
  // duruş: jest bitince dönülen hâl
@@ -72,11 +73,13 @@ class Kukla{
  sema(sn,n=3){if(window.AZ)return this;this.birak().oyna([[0,JEST.sema[0][1]],[sn-.15,{}]]);this.dn={t:saat,sn,n};this.elde();return this}
  // eklemleri kukla oynatırken biçem dosyasındaki salınımlar durur
  elde(){this.kok.classList.toggle('elde',!!(this.dn||this.ot))}
- dur_(){this.dn=null;this.fi=0;adimla(this.kok,0,0);this.ET?.removeAttribute('transform');this.arkada(null);this.elde()}
- // başın arkası: başlığın altından ense ya da örtü görünür
- ense(v){if(v&&!this.EN){const L=[...this.B.children],y=this.y.map(e=>L.indexOf(e)),e=this.EN=document.createElementNS(NS,'g'),r=this.o.ense||koyu(this.ten,.1);e.innerHTML=`<path d="M115 58Q108 146 150 153 192 146 185 58z" fill="${r}"/><path d="M136 142q14 7 28 0M141 128q9 4 18 0" fill="none" stroke="${koyu(r,.3)}" stroke-width="2.400" stroke-linecap="round"/>`;L[Math.max(...y)].after(e)}if(this.EN)this.EN.style.display=v?'':'none'}
+ dur_(){this.dn=null;this.fi=0;adimla(this.kok,0,0);this.ET?.removeAttribute('transform');this.ks?.removeAttribute('transform');this.arkada(null);this.elde()}
+ // arkadan görünüş: gövdenin ve başın önü gizlenir, yerine sırt çizimi gelir (insan.js dervisSirt)
+ cevir(v){if(!this.o.sirt||v===!!this.gs_)return;const G=this.G,B=this.B,yap=()=>{const g=document.createElementNS(NS,'g');g.style.display='none';return g};
+  if(!this.SG){const s=this.o.sirt();this.SG=yap();this.SG.innerHTML=s.govde;(this.ksy||B).before(this.SG);this.SB=yap();this.SB.innerHTML=s.bas;B.append(this.SB);this.onu=[...G.children].filter(e=>e!==B&&e!==this.SG&&e!==this.K&&e!==this.KA&&!e.matches('.bacak,.ayak,.arkol,.kesk'));this.yuzu=[...B.children].filter(e=>e!==this.SB)}
+  this.gs_=v;for(const e of[...this.onu,...this.yuzu])e.style.display=v?'none':'';this.SG.style.display=this.SB.style.display=v?'':'none'}
  // dönerken öteki yana geçen kol gövdenin arkasında kalır
- arkada(K){if(this.gk===K)return;if(this.gk)this.K.insertBefore(this.gk.g,this.gk===this.AR?this.K.firstChild:null);this.gk=K;if(K)this.KA.append(K.g)}
+ arkada(K){if(this.gk===K)return;const sag=K===this.ON;if(this.ks&&sag!==!!this.ksa){this.ksa=sag;sag?this.KA.append(this.ks):this.ksy.after(this.ks)}if(this.N)sag?this.KA.append(this.N):this.K.insertBefore(this.N,this.KE||null);if(this.gk)this.K.insertBefore(this.gk.g,this.gk===this.AR?this.K.firstChild:null);this.gk=K;if(K)this.KA.append(K.g)}
  konus(sn){this.soz=saat+sn;return this}
  adim(f,g){this.f=f;this.adg=g}
  ekmek(v){if(this.KE)this.KE.children[1].style.display=v?'':'none'}
@@ -95,21 +98,21 @@ class Kukla{
  ciz(t){const m=this.d,p=this.p,b=m.bak,ne=S(t*1.9+p),g=m.gul,gz=g>.05?Math.abs(S(t*11)):0,q=this.G,B=(e,v)=>e.setAttribute('transform',v),n=x=>x.toFixed(2);
   const eg=m.eg+.35*S(t*.9+p)+m.sers*4*S(t*3.4),yk=-(m.zip>.05?m.zip*22*Math.abs(S(t*6.5)):0)-gz*g*2.5,tt=m.tit*2.4*S(t*47),gv=`rotate(${n(eg)} 150 604) translate(${n(tt)} ${n(yk)})`,bs=kis(m.bos),ot=m.yere>.01?m.yere:0;
   // dönüşte gövde hiç incelip kaybolmaz: genişliği azalır, yüz kayıp arkaya geçer, sırt görünür
-  const D=this.dn,c=D?Math.cos(this.fi):1,sn=D?S(this.fi):0,yn=c<0?-1:1,ge=D?.8+.2*Math.abs(c):1,cx=(x,o=0)=>D?150+((x-150)*Math.abs(c)+o)/ge:x;
+  const D=this.dn,c=D?Math.cos(this.fi):1,sn=D?S(this.fi):0,ar=c<.2,yn=ar?-1:1,ge=D?.8+.2*Math.abs(c):1,cx=(x,o=0)=>D?150+((x-150)*Math.abs(c)+o)/ge:x;
   B(q,gv+(ot?` translate(0 ${n(OTUR*ot)})`:'')+(D?` translate(150 0) scale(${n(ge*yn)} 1) translate(-150 0)`:''));if(this.o.yan)B(this.o.yan,bs>.01?`rotate(${n(eg*(1-bs))} 150 604) translate(${n(tt*(1-bs))} ${n(yk*(1-bs))})`:gv);
-  if(ot||this.ot)this.cok(ot);if(D&&this.ET){B(this.ET,`translate(150 322) skewX(${n(9*S(this.fi*2)*this.sm)}) scale(${n(1+.3*this.sm)} ${n(1-.07*this.sm)}) translate(-150 -322)`)}
+  if(ot||this.ot)this.cok(ot);if(D&&this.ET){const et=`translate(150 322) skewX(${n(9*S(this.fi*2)*this.sm)}) scale(${n(1+.3*this.sm)} ${n(1-.07*this.sm)}) translate(-150 -322)`;B(this.ET,et);const e2=this.SG?.querySelector('.eteg');if(e2)B(e2,et)}
   B(this.B,`translate(${n(b*5)} ${n(m.bdy+ne*1.2-m.omz*.3-gz*g*2)}) rotate(${n(m.bas+b*2+.9*S(t*.8+p)+m.sers*7*S(t*3.4+1)+(m.agz>.05?m.agz*5*S(t*12):0))} 150 146)`);
   const k0=(t+p)%3.9,kp=t&&k0<.14?.1:1,yan=b+(m.hayir>.05?m.hayir*.75*S(t*9):0),s=Math.max(.08,kp*(1-.62*kis(m.kis)));
-  const yz=D?`translate(${n(150+sn*34)} 0) scale(${n(Math.max(.05,c))} 1) translate(-150 0) `:'',gz_=c<.12;if(gz_!==!!this.sirt){this.sirt=gz_;for(const e of[...this.y,this.a])e.style.display=gz_?'none':'';this.ense(gz_)}
+  const yz=D?`translate(${n(150+sn*34)} 0) scale(${n(Math.max(.05,c))} 1) translate(-150 0) `:'';this.cevir(ar);B(this.a,yz);for(const e of this.by)B(e,yz);
   for(const e of this.y){const z=e===this.Z;B(e,`${yz}translate(${n(yan*8)} ${n(m.bak2*4-(this.k.includes(e)?m.kas*7:0)+(z?84*(1-s):0))})${z?` scale(1 ${n(s)})`:''}`)}
   this.gb.forEach((c,i)=>{c.setAttribute('cx',n(this.gx[i]+yan*4.5));c.setAttribute('cy',n(83+m.bak2*3))});
   const kon=this.soz>saat&&t?Math.abs(S(t*13+p))*(.35+.65*Math.abs(S(t*4.3)))*6:0,hv=m.agz>.05?m.agz*(5+8*Math.abs(S(t*6))):0,a=Math.max(kon,g*4.5,hv);this.a.setAttribute('cx',n(150+yan*8));this.a.setAttribute('cy',n(this.ay+m.bak2*3));this.a.setAttribute('rx',a>.6?n(6+g*4+hv*.55):0);this.a.setAttribute('ry',a>.6?n(a):0);
   const om=190-m.omz+ne*1.1+m.bdy*.4,ss=m.salla>.05?m.salla*S(t*9):0;const ser=!this.AK||bs>.03;if(ser!==this.ser){this.ser=ser;this.AR.g.style.display=ser?'':'none';if(this.AK)this.AK.style.display=ser?'none':''}
   // sırığı ya da kucağı bırakmayan kişide sallanan el öteki eldir
   const s1=this.sabit?0:ss,s2=this.sabit?ss:0,uz=(x,y,h)=>D?Math.max(20,Math.hypot(h[0]-x,h[1]-y)/2+3):72,oh=[cx(m.on[0]+s1*3),m.on[1]+s1*4,m.on[2],m.on[3]],ah=[cx(m.ar[0]+s2*3),m.ar[1]+s2*4,m.ar[2],m.ar[3]],ox=cx(198),ax=cx(104);if(D)this.arkada(Math.abs(sn)<.25?null:sn>0?this.ON:this.AR);
-  if(ser)this.kolCiz(this.AR,ax,om,ah,uz(ax,om,ah));const H=this.kolCiz(this.ON,ox,om,oh,uz(ox,om,oh));
+  if(D&&this.ks)B(this.ks,`translate(${n(cx(213)-213)} 0)`);if(ser)this.kolCiz(this.AR,ax,om,ah,uz(ax,om,ah));const H=this.kolCiz(this.ON,ox,om,oh,uz(ox,om,oh));
   const sk=this.o.kese?kis(m.salla):0;if(this.E)B(this.E,`translate(${n(H[0]-186+10*sk)} ${n(H[1]-288+20*sk)}) rotate(${n(s1*9)} 186 288)`);
-  if(this.N){const u=kis(m.nef),w=kis(m.nef*5),x=206+(H[0]-206)*w,y=304+(H[1]-304)*w;B(this.N,`translate(${n(x)} ${n(y)}) rotate(${n(96*(1-u))}) translate(-222 -136)`)}
+  if(this.N){const u=kis(m.nef),w=kis(m.nef*5),x=cx(206)+(H[0]-cx(206))*w,y=304+(H[1]-304)*w;B(this.N,`translate(${n(x)} ${n(y)}) rotate(${n(96*(1-u))}) translate(-222 -136)`)}
   if(this.KE){const w=kis(m.kes),v=w>.02;this.KE.style.display=v?'':'none';this.ks.style.display=v?'none':'';if(v)B(this.KE,`translate(${n(213+(H[0]+14-213)*w)} ${n(368+(H[1]+30-368)*w)}) rotate(${n(3*S(t*2)+4*m.salla*S(t*17))})`)}}
  // yere oturma: bacaklar bize doğru uzanıp kısalır, uzun etek toplanır, gövde iner
  cok(o){this.ot=o;this.elde();const G=this.G,B=(e,v)=>v?e.setAttribute('transform',v):e.removeAttribute('transform');for(const[k,x,a]of[['a',130,1],['b',172,-1]]){const b=G.querySelector('.bacak.'+k),f=G.querySelector('.ayak.'+k);if(b)B(b,o?`translate(${x} 404) rotate(${(a*30*o).toFixed(1)}) scale(${(1+.12*o).toFixed(3)} ${(1-.66*o).toFixed(3)}) translate(${-x} -404)`:'');if(f)B(f,o?`translate(${(-a*26*o).toFixed(1)} ${(-OTUR*o).toFixed(1)})`:'')}
@@ -147,11 +150,11 @@ const SOZ={
 JEST.omuz2=[[0,{on:[270,206,.9,1],omz:12,bas:6,kas:1.4}],[2]];JEST.ac2=[[0,{on:[284,204,.6,1],kas:.9,bas:-3,gul:.3}],[2]];
 const jestSec=t=>SOZ[t]||[/\?$/.test(t)?'sor':/!$/.test(t)?'cosku':/^[….]+$/.test(t)?'dusun':'soyle'];
 
-const dervisKukla=(kok,tip,ek={})=>{const k=KILIK[tip]||KILIK.meczup;return new Kukla(kok,{ten:k.ten,kol:k.kolRenk||k.ten,asa:1,nefir:1,ense:{baci:'#fdf6e8',ayici:'#5a3420'}[tip],...ek})};
+const dervisKukla=(kok,tip,{tk,...ek}={})=>{const k=KILIK[tip]||KILIK.meczup;return new Kukla(kok,{ten:k.ten,kol:k.kolRenk||k.ten,asa:1,nefir:1,sirt:()=>dervisSirt(tip,tk),...ek})};
 
 // ——— OYUN İÇİNDEKİ SAHNE ———
 let D=null,gelen=null;const orta=()=>document.getElementById('orta'),acik=()=>document.getElementById('giris').hidden&&!window.INTRO?.acikMi()&&!window.FINAL?.acikMi()&&!window.ORTULU?.();
-function giydir(kok,tip,ek={}){D?.sil();D=dervisKukla(kok,tip,{acik,...(ek.kol?ek:{}),yan:document.getElementById('nisan')})}
+function giydir(kok,tip,ek={}){D?.sil();D=dervisKukla(kok,tip,{acik,...(ek.kol?ek:{tk:ek.tk}),yan:document.getElementById('nisan')})}
 const temiz=()=>{if(gelen){gelen.g.remove();gelen.k.sil();gelen=null}D?.birak().durus();D?.ekmek(0)};
 // biri yürüyüp dervişin yanına gelir, işini görür, döner gider. Zamanlar geldiği andan sayılır
 function gel(tip,is){const K=window.AVLU?.KIM[tip];if(!K||window.AZ||!D)return 0;const g=document.createElementNS(NS,'g'),d=document.getElementById('dervis'),o=.6*(K.o||1),x0=1090,x1=tip==='cocuk'?384:416;g.id='komsu';g.innerHTML=K.c();d.before(g);const k=new Kukla(g,{acik,...(KILIK[tip]?{ten:KILIK[tip].ten,kol:KILIK[tip].kolRenk||KILIK[tip].ten}:{})}),G=gelen={g,k};

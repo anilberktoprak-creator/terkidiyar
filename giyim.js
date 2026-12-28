@@ -98,6 +98,11 @@ window.GIYIM={sinif,elYeri,
   +hep(L,'koyun').map((q,i)=>es(q,`<g transform="translate(${i?165:129} ${317+BELY[b]}) rotate(${i?3:-3})">${KOYUN[q]}</g>`)).join('')
   +(bl?es(bl,`<g${BEL[bl].length?'':` transform="translate(0 ${BELY[b]})"`}>${BEL[bl](b)}</g>`):'')
   +ELDE(L,'on',{'Kudüm':()=>KUDUM(BELY[b])})+ELDE(L,'sag',saga)},
+ // semah dönüşünde arkadan görünenler: post ve hırka sırtı örter, önde duranlar görünmez
+ sirti(tip,L){const n=tek(L,'sirt'),bn=tek(L,'boyun'),bl=tek(L,'bel'),b=tek(L,'bas'),bd=bedeni(tip),kus={'Kanaat taşı':'#b5352a','Ahi şeddi':'#1f7a45'}[bl];return{post:!n,cansol:!bl&&!SIRT[n]?.kol,cansag:!bl&&!SIRT[n]?.kol,yan:ELDE(L,'sag',saga),
+  ust:(kus?`<path d="${KUSAK[bd]}" fill="${kus}" ${cz(2.6)}/>`:'')+(n?SIRT[n].ar:''),
+  boyun:bn==='Tavk-ı Haydarî'?cift(HALKA_,'#75828d',13,6):bn==='Kangal tasması'?BOYUN[bn]:TAVK().replace(/<circle[^>]*>/,''),
+  bas:oz=>TAC[b]&&tip!=='baci'?TAC[b].replace(/<circle cx="150" cy="54"[^>]*>/,''):oz+basi(tip,b)}},
  keskul:L=>L.includes('İşlemeli keşkül')?KESKUL:'',
  zil:(L,x,y)=>L.includes('Ayının zili')?ZIL(x,y):'',
  // sol eldeki sırık. rutbe: sancak zaten çizildiyse sırığı bir daha çizme
