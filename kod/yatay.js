@@ -5,7 +5,20 @@ if (window.TEL) {
     yan = () => innerWidth > innerHeight,
     tam = () => !!document.fullscreenElement,
     bekle = (p, n) => Promise.race([p, new Promise((_, y) => setTimeout(y, n))]);
-  const hal = () => (icte ? 'dik' : tam() ? 'cik' : !yan() ? 'yatay' : document.fullscreenEnabled ? 'tam' : '');
+  const hal = () =>
+    window.UYGULAMA
+      ? UYGULAMA.yanMi()
+        ? 'dik'
+        : 'yatay'
+      : icte
+        ? 'dik'
+        : tam()
+          ? 'cik'
+          : !yan()
+            ? 'yatay'
+            : document.fullscreenEnabled
+              ? 'tam'
+              : '';
   const AD = { dik: 'Dik oyna', cik: 'Tam ekrandan çık', yatay: 'Yatay oyna', tam: 'Tam ekran oyna' };
   let mesgul = false;
   async function bas() {
@@ -16,6 +29,7 @@ if (window.TEL) {
       localStorage.setItem('terkidiyar_yatay', '1');
     } catch {}
     try {
+      if (window.UYGULAMA) return void UYGULAMA.yon(h);
       if (h === 'cik') return void (await document.exitFullscreen());
       if (h !== 'tam' && OYUN.durum().f !== 'yeni') OYUN.kaydet();
       if (h === 'dik') return void parent.postMessage('dik', '*');

@@ -3,7 +3,7 @@
 {
   const L = ['tamdugme', 'g-tam'].map(i => document.getElementById(i)).filter(Boolean),
     kok = document.documentElement,
-    olur = !window.TEL && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled),
+    olur = !window.TEL && !window.UYGULAMA && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled),
     acik = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
   const yaz = () => {
     for (const b of L) {
