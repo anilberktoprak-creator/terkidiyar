@@ -1,4 +1,4 @@
-// BÖLGELER: Anadolu haritasındaki yedi diyar
+// BÖLGELER: Anadolu haritasındaki diyarlar
 // kareler: [ad, tür, özel kart]. tas: malzeme, sahne: arka plan, kom: yol açılan komşular, y: [Kazova, Tokat] yerine geçecek adlar
 const TOPLULUK = {
   sirac: [
@@ -33,6 +33,18 @@ const TOPLULUK = {
     'Toros ormanlarında ağaç kesen, tahta biçen Alevi Türkmenler.',
     '#4f8a4c',
   ],
+  avsar: [
+    'Avşarlar',
+    'Dil +1',
+    'Kışı ovada, yazı Binboğa’nın yaylalarında geçiren Türkmen obaları. Ağıdı ölüye de diriye de yakarlar.',
+    '#a83a5b',
+  ],
+  barak: [
+    'Baraklar',
+    'Her devirde Rızık +2',
+    'Uzun yoldan gelmiş, Fırat’ın berisinde yurt arayan Türkmen obaları. Adlarını tüylü bir köpekten aldıkları söylenir.',
+    '#2f7f96',
+  ],
   roman: ['Romanlar', 'Dilenince Rızık 1 fazla', 'Demirci, kalaycı, ayıcı, çalgıcı göçer obalar.', '#dc93a4'],
 };
 const BOLGE = {
@@ -61,7 +73,7 @@ const BOLGE = {
     bey: 4,
     yer: [37.75, 39.55],
     gecit: 23,
-    kom: ['tokat', 'kirsehir', 'dersim'],
+    kom: ['tokat', 'kirsehir', 'dersim', 'maras'],
     top: ['turkmen'],
     ana: 'sv_ana',
     mev: ['', 'Kış. Kızılırmak dondu', 'Bahar. Şah Veli söylentisi', 'Güz. Paşa divan kurdu'],
@@ -367,6 +379,69 @@ const BOLGE = {
       22: 'gecit',
     },
   },
+  maras: {
+    kar: [23, 4],
+    ad: 'Maraş',
+    har: 'gorseller/harita_maras.webp',
+    zor: 2,
+    bey: 4,
+    yer: [37.15, 37.5],
+    gecit: 23,
+    kom: ['sivas'],
+    top: ['avsar', 'barak'],
+    ana: 'mr_ana',
+    mev: ['', 'Kış. Obalar ovaya indi', 'Bahar. Göç yaylaya yürüyor', 'Güz. Ali Bey atlı topluyor'],
+    kural:
+      'Göç yurdu: Yol ve dağ duraklarında bir oba seni doyurur, Rızık 1 artar. Ama güz gelince Ali Bey atlı toplar, Şüphe 1 artar.',
+    tan: 'Kuzeyde Avşarların yaylası, güneyde yurt arayan Barakların düzü. Arada Ceyhan, Fırat ve iki kale.',
+    y: ['Barak ovası', 'Maraş', '’ın'],
+    kareler: [
+      ['Ümmet Baba tekkesi', 'tekke'],
+      ['Elbistan pazarı', 'pazar'],
+      ['Ceyhan gözesi', 'su'],
+      ['Yedi Uyurlar', 'ziyaret', 'mr_uyur'],
+      ['Binboğa', 'dag'],
+      ['Zamantı suyu', 'su'],
+      ['Avşar obası', 'koy'],
+      ['Uzunyayla', 'yol'],
+      ['Dede Garkın', 'ziyaret'],
+      ['Çam boğazı', 'dag'],
+      ['Demirciler', 'pazar'],
+      ['Maraş kalesi', 'kasaba'],
+      ['Taş Medrese', 'ziyaret'],
+      ['Maraş kadısı', 'kasaba', 'kadi'],
+      ['Ahır Dağı', 'dag'],
+      ['Aksu köprüsü', 'su'],
+      ['Pazarcık düzü', 'yol'],
+      ['Antep kalesi', 'kasaba'],
+      ['Dülük mağarası', 'ziyaret', 'mr_duluk'],
+      ['Nizip bağları', 'koy'],
+      ['Barak obası', 'koy'],
+      ['Karkamış taşları', 'dag', 'mr_tas'],
+      ['Fırat iskelesi', 'su'],
+      ['Nurhak geçidi', 'yol'],
+    ],
+    tas: {
+      9: ['Çam kes', { K: 3 }],
+      14: ['Ahır Dağı’ndan taş indir', { T: 2, K: 1 }],
+      10: ['Örs dibinden demir topla', { D: 2 }],
+    },
+    sahne: {
+      3: 'magara',
+      4: 'kar',
+      6: 'oba',
+      7: 'ova',
+      9: 'orman',
+      11: 'kale',
+      12: 'tasoyma',
+      16: 'ova',
+      17: 'kale',
+      18: 'magara',
+      20: 'oba',
+      21: 'harabe',
+      23: 'gecit',
+    },
+  },
 };
 // Durakların haritadaki yeri. Her bölgenin yolu başka bir biçim çizer
 const BNOK = {};
@@ -444,6 +519,22 @@ BOLGE.tokat.kareler = KARELER.map(q => [...q]);
       `<path d="M14 45L30 10" stroke="#2a1a18" stroke-width="8"/><path d="M14 45L30 10" stroke="#c98a4a" stroke-width="5"/><path d="M22 6q14-4 22 4l-6 14q-8-6-18-5z" fill="#c9d2d8" ${c}/>`,
       { cesaret: 1 },
       { K: 1 },
+    ],
+    'Yarım kilim': [
+      'sirt',
+      'Cezbe +1. Her devirde Hâl +1',
+      'Bir ucu kırmızı, bir ucu mavi, ortası kesik. Kesik yerinden ip sarkıyor, isteyen devam etsin.',
+      `<path d="M8 6h32v34l-5 4-5-4-6 4-6-4-5 4-5-4z" fill="#a83a5b" ${c}/><path d="M8 24h32v16l-5 4-5-4-6 4-6-4-5 4-5-4z" fill="#2f7f96" ${c}/><path d="M12 15l4-5 4 5 4-5 4 5 4-5 4 5M12 32l4-4 4 4 4-4 4 4 4-4 4 4" fill="none" stroke="#f3e6c8" stroke-width="2.600"/><path d="M8 24h32" stroke="#e0a92e" stroke-width="3"/>`,
+      { cezbe: 1 },
+      { h: 1 },
+    ],
+    'Toprak mendili': [
+      'koyun',
+      'Her devirde 1 Rızık ve 1 Nefes',
+      'Ucunda düğüm, düğümde bir tutam toprak. Nereye açsan orası biraz ev.',
+      `<path d="M8 20l16-12 16 12-4 20-12 4-12-4z" fill="#f3e6c8" ${c}/><path d="M24 8q-10-8-14-2t14 6q10 2 14-4T24 8z" fill="#2f7f96" ${c}/><path d="M16 28q8-8 16 0-2 9-8 9t-8-9z" fill="#8a5a34" ${c}/><path d="M12 22l4 3M36 22l-4 3" stroke="#a83a5b" stroke-width="3"/>`,
+      null,
+      { r: 1, n: 1 },
     ],
     'Kaz tüyü': [
       'bas',

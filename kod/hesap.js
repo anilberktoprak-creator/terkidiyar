@@ -115,6 +115,7 @@
     seyitgazi: 'Seyitgazi’de',
     dersim: 'Dersim’de',
     elmali: 'Elmalı’da',
+    maras: 'Maraş’ta',
   };
   // [soru düğmesi, konuşma]
   const SORU = {

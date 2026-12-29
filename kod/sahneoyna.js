@@ -95,6 +95,7 @@
       kaplica: [0.575, 0.55, 0.595, 0.6, 0.6],
       kasaba: [0.61, 0.61, 0.62, 0.62, 0.62],
       koy: [0.565, 0.56, 0.58, 0.6, 0.585],
+      oba: [0.56, 0.55, 0.55, 0.56, 0.57],
       orman: [0.565, 0.545, 0.565, 0.58, 0.545],
       ova: [0.485, 0.485, 0.485, 0.485, 0.485],
       peri: [0.6, 0.61, 0.61, 0.61, 0.61],
@@ -112,6 +113,12 @@
       tekke: [0.5, 0.96, 0.76],
       ziyaret: [0.555, 0.8, 0.785],
     };
+  // Obadaki üç çadır [orta, yarı en, tepe, taban]: mevsim boyası bezlerine değmez
+  const CADIR = [
+    [0.4815, 0.108, 0.31, 0.694],
+    [0.6805, 0.074, 0.358, 0.64],
+    [0.9135, 0.085, 0.355, 0.67],
+  ];
   // Boyama uzun iş: her birkaç satırda bir durabilir (yield), arada oyun akmaya devam eder
   function* boya(im, m, L, ad) {
     const Uf = YERI[ad] || [0.6, 0.6, 0.6, 0.6, 0.6],
@@ -121,7 +128,12 @@
           i = q | 0;
         return Uf[i] + (Uf[i + 1] - Uf[i]) * (q - i);
       },
-      yapida = (x, y) => Yp && x > Yp[0] && x < Yp[1] && y < Yp[2],
+      yapida = (x, y) =>
+        ad === 'oba'
+          ? CADIR.some(
+              ([m, w, t, b]) => y > t && y < b && Math.abs(x - m) < 0.006 + w * Math.pow((y - t) / (b - t), 0.72),
+            )
+          : Yp && x > Yp[0] && x < Yp[1] && y < Yp[2],
       kozalak = ad === 'sedir';
     const c = document.createElement('canvas'),
       w = (c.width = im.width),

@@ -11,7 +11,7 @@ Tarayıcıda açılır, kurulum istemez. Telefonda kendiliğinden telefon sürü
 ## Oyunda neler var
 
 - Yedi derviş, her birinin kendi gücü
-- Yedi diyar: Tokat, Sivas, Dersim, Kırşehir, Ankara, Seyitgazi, Elmalı
+- Sekiz diyar: Tokat, Sivas, Dersim, Kırşehir, Ankara, Seyitgazi, Elmalı, Maraş
 - Üç yüzden fazla olay, on beş ayrı son
 - Yedi dervişin her birine özel hikâyeler, düşler ve kendi yetenek ağacı
 - Üç zorluk: Tarikat, Marifet, Hakikat

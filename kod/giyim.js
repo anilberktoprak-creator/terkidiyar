@@ -128,6 +128,17 @@
     },
   };
 
+  {
+    const zik = (x, y, n, w) => `M${x} ${y}` + Array.from({ length: n }, (_, i) => `l${w} ${i % 2 ? 9 : -9}`).join('');
+    SIRT['Yarım kilim'] = {
+      renk: '#a83a5b',
+      ar: `<path d="M100 166Q80 186 80 280l-2 100 8 10 9-10 10 12 11-12 11 12 12-12 11 12 12-12 11 12 11-12 11 12 9-10 8 8-2-100q0-94-20-114z" fill="#2f7f96" ${cz()}/>`,
+      on: ayna(
+        `<path d="M94 176q14-14 40-14-4 36-13 76l-7 50H82q0-76 12-112z" fill="#a83a5b" ${cz()}/><path d="M82 288h32l-4 74-6 9-7-8-8 9-9-10z" fill="#2f7f96" ${cz()}/><path d="M83 282h32" stroke="#e0a92e" stroke-width="6"/><path d="${zik(92, 214, 4, 8)}M88 256l7-8 7 8 7-8 7 8" fill="none" stroke="#f3e6c8" stroke-width="4" stroke-linejoin="round"/><path d="M84 322l7-8 7 8 7-8 6 7" fill="none" stroke="#f3e6c8" stroke-width="4" stroke-linejoin="round"/>`,
+      ),
+    };
+  }
+
   // ——— KOYUN ——— kuşağın üstünden görünür; (0,0) kuşağın üst kenarı
   const KOYUN = {
     'Mecmua': `<path d="M-15 2l-2-42h32l1 42z" fill="#b5352a" ${cz(2.6)}/><path d="M-10 0l-1-38" stroke="${ALT}" stroke-width="4"/><path d="M-3-30h12M-3-22h10" stroke="#f3dfb0" stroke-width="3"/>`,
@@ -136,6 +147,7 @@
     'Sahte berat': `<path d="M-15 2v-44h30v44z" fill="${KEM}" ${cz(2.6)}/><path d="M-9-35h18M-9-28h14" stroke="${INK}" stroke-width="2.400"/><circle cx="3" cy="-13" r="8.500" fill="#b5352a" ${cz(2.2)}/><path d="M-1-13h8M3-17v8" stroke="${KEM}" stroke-width="2.200"/>`,
     'Yol icazeti': `<path d="M-9 2v-42h18v42z" fill="${KEM}" ${cz(2.6)}/><path d="M-9-40q9-8 18 0-9 7-18 0z" fill="#d9c496" ${cz(2.4)}/><path d="M-10-18h20" stroke="#1f5a52" stroke-width="7"/><path d="M7-16l7 10M7-17l9 3" stroke="#1f5a52" stroke-width="3.400" stroke-linecap="round"/>`,
     'Munzur suyu': `<path d="M-17 2q-3-24 10-28h14q13 4 10 28z" fill="${D}" ${cz(2.6)}/><path d="M-6-26v-10H6v10z" fill="#a9dadb" ${cz(2.2)}/><path d="M-5-36v-7H5v7z" fill="#6b3b2a" ${cz(2.2)}/><path d="M-11-10q5-6 11 0t11 0" stroke="#a9dadb" stroke-width="4" fill="none"/>`,
+    'Toprak mendili': `<path d="M-17 2q-3-22 10-27h14q13 5 10 27z" fill="#8a5a34" ${cz(2.6)}/><path d="M-15-14q15 8 30 0l3 16h-36z" fill="${KEM}" ${cz(2.4)}/><path d="M0-25q-16-14-15-3 4 8 15 3 11 5 15-3 1-11-15 3z" fill="#2f7f96" ${cz(2.4)}/><path d="M-9-5h18" stroke="#a83a5b" stroke-width="4"/>`,
     'Yol lokması': `<path d="M-16 2l-1-22q17-9 34 0l-1 22z" fill="#fdf6e8" ${cz(2.6)}/><path d="M-12-22Q-10-38 0-38t12 16q-12-6-24 0z" fill="#c98a4a" ${cz(2.4)}/><path d="M-5-32l4 5M3-33l4 5" stroke="#8a5226" stroke-width="2.400"/><path d="M-15-10q15-7 30 0" stroke="#c9463a" stroke-width="4" fill="none"/>`,
     'Harâbî’nin kâğıdı': `<path d="M-15 2v-36h19l8 8V2z" fill="#f6ecd2" ${cz(2.6)}/><path d="M4-34v8h8" fill="none" ${cz(2)}/><path d="M-10-20h14M-10-12h16" stroke="#1f3f73" stroke-width="2.800"/><path d="M8 0L15-44l6 1L13 0z" fill="#1f3f73" ${cz(2)}/>`,
   };

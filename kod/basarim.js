@@ -16,14 +16,14 @@
         [
           'hakyedi',
           'Hakikat’in yedi diyarı',
-          'Hakikat kapısından gir, yedi diyarın yedisini de gez.',
+          'Hakikat kapısından gir, yedi ayrı diyar gez.',
           S => S.gez?.length >= 7 && S.zrmin === 2,
         ],
-        ['yedi', 'Yedi diyar', 'Yedi diyarın yedisine de ayak bas.', S => S.gez?.length >= 7],
+        ['yedi', 'Yedi diyar', 'Yedi ayrı diyara ayak bas.', S => S.gez?.length >= 7],
         [
           'yolsoz',
           'Yedi yolun sözü',
-          'Yedi diyarın ana görevlerini tek oyunda bitir.',
+          'Yedi ayrı diyarın ana görevini tek oyunda bitir.',
           S => (S.gv?.bit || []).filter(i => typeof GOREV !== 'undefined' && GOREV[i]?.ana).length >= 7,
         ],
         ['ad5', 'Adın duyuldu', '5. makama var.', S => S.mk >= 5],

@@ -344,6 +344,7 @@
     let g = TIP[S.tip][2][h];
     if (h === 'cesaret') g += rut('g', 1) + rut('g', 4) + el('turkmen');
     if (h === 'cezbe') g += el('isik');
+    if (h === 'dil') g += el('avsar');
     for (const n of S.tk) g += ESYALAR[n]?.[4]?.[h] || 0;
     for (const y of S.yara || []) g += YARA[y][4][h] || 0;
     if (h === 'cezbe') {
@@ -1060,6 +1061,8 @@
     return kural('kirsehir') ? (n % 2 ? 0 : b) : kural('seyitgazi') ? b + 1 : b;
   };
   const sitma = h => (kural('elmali') && S.d === 2 && KARELER[h % 24][1] === 'su' ? 1 : 0);
+  // Maraş göç yurdudur: yol ve dağ durağında bir oba doyurur
+  const gocer = h => (kural('maras') && ['yol', 'dag'].includes(KARELER[h % 24][1]) ? 1 : 0);
   const say = t => SATILIR.filter(i => S.mulk[i] === t).length,
     adi = i => KARELER[i][0].replace('- ', ''),
     rast = a => a[Math.floor(Math.random() * a.length)];
@@ -1233,6 +1236,8 @@
         q.n = 1;
       }
       if (el('sirac')) q.h = (q.h || 0) + 1;
+      if (el('barak')) q.r = (q.r || 0) + 2;
+      if (kural('maras') && S.d === 3) q.s = (q.s || 0) + 1;
       if (yarali('kov')) q.h = (q.h || 0) + 2;
       if (kural('elmali')) q.K = 2;
       if (Y('sefer3')) {
@@ -1794,7 +1799,7 @@
             ac = diyarAcik(id),
             bu = id === S.bol,
             bit = S.gv.bit.includes(B.ana);
-          return `<button class="anyer ${ac ? '' : 'kilitli'} ${bu ? 'bura' : ''} ${id === anSec ? 'secili' : ''}" data-an="${id}" style="left:${x / 16}%;top:${y / 8}%" aria-label="${B.ad}${ac ? '' : ', kilitli'}${bu ? ', buradasın' : ''}"><i>${ac ? `<svg viewBox="-9 -9 50 50">${{ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy }[id]}</svg>` : '<svg viewBox="0 0 32 32"><path d="M9 15v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#f3e6c8" stroke-width="4"/><path d="M6 14h20v14H6z" fill="#f3e6c8"/><circle cx="16" cy="20" r="3" fill="#2a1a18"/></svg>'}</i><b>${B.ad}</b>${bu ? '<em>Buradasın</em>' : bit ? '<em>İşi bitti</em>' : ''}</button>`;
+          return `<button class="anyer ${ac ? '' : 'kilitli'} ${bu ? 'bura' : ''} ${id === anSec ? 'secili' : ''}" data-an="${id}" style="left:${x / 16}%;top:${y / 8}%" aria-label="${B.ad}${ac ? '' : ', kilitli'}${bu ? ', buradasın' : ''}"><i>${ac ? `<svg viewBox="-9 -9 50 50">${{ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy, maras: IK.yol }[id]}</svg>` : '<svg viewBox="0 0 32 32"><path d="M9 15v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#f3e6c8" stroke-width="4"/><path d="M6 14h20v14H6z" fill="#f3e6c8"/><circle cx="16" cy="20" r="3" fill="#2a1a18"/></svg>'}</i><b>${B.ad}</b>${bu ? '<em>Buradasın</em>' : bit ? '<em>İşi bitti</em>' : ''}</button>`;
         })
         .join('');
     const B = BOLGE[anSec],
@@ -2409,6 +2414,10 @@
         S.r--;
         S.not = ((S.not || '') + ' Su kıyısında sıtma var: Rızık −1.').trim();
       }
+      if (gocer(S.kon) && S.r < 10) {
+        S.r++;
+        S.not = ((S.not || '') + ' Göçen bir oba seni sofrasına aldı: Rızık +1.').trim();
+      }
       const yp = YAPI[S.yapi[S.kon]];
       if (yp) {
         const L = uygula(rut('t', 2) ? { ...yp.ugra, r: (yp.ugra.r || 0) + 1 } : yp.ugra);
@@ -2535,14 +2544,7 @@
             ],
           ]),
       ...(S.gez.length > 1
-        ? [
-            [
-              'İstanbul’a yürü',
-              'istanbul',
-              yd >= 7,
-              `Yedi diyarın da ana işini ister, sende ${yd}. Oyunun en büyük sonu`,
-            ],
-          ]
+        ? [['İstanbul’a yürü', 'istanbul', yd >= 7, `Yedi diyarın ana işini ister, sende ${yd}. Oyunun en büyük sonu`]]
         : []),
       ...(S.gez.length > 1
         ? [
@@ -2550,7 +2552,7 @@
               'Yedi diyarın dumanını birleştir',
               'yedi',
               yd >= 7,
-              `Yedi diyarın da ana işini ister, sende ${yd}. Sessiz son`,
+              `Yedi diyarın ana işini ister, sende ${yd}. Sessiz son`,
             ],
           ]
         : []),
@@ -5222,7 +5224,7 @@
         v = !gz && S.mulk[h] === 'ortak' && (rut('o', 2) || S.yedi[h] !== S.d) ? ortakV() : 0;
       return [
         dene(() => {
-          S.r = Math.min(10, S.r - yolRizik() - (gz ? 0 : sitma(h)) + v);
+          S.r = Math.min(10, S.r - yolRizik() - (gz ? 0 : sitma(h) - gocer(h)) + v);
           S.h -= solar();
           S.tef = Math.min(TEFM(), S.tef + tefAdim());
           if (S.nef) {
@@ -5482,6 +5484,7 @@
     // mevsim
     if (karda(i)) G('dik', 'Kar altında.', 'Yol buraya uğramaz, taş üstünden atlar.', SG.KAR);
     else if (yayla(i) && S.yayl?.[i] !== S.yil) G('iyi', 'Yayla açık.', 'İlk uğrayışta Rızık +1, Hâl +1.', SG.YAYLA);
+    if (gocer(i)) G('iyi', 'Göç yolu.', 'Durursan bir oba doyurur, Rızık +1.', mini(SG.OLCU.r));
     if (sitma(i)) G('dik', 'Sıtma var.', 'Uğrarsan Rızık −1.', mini(SG.OLCU.r));
     const ac = acikDiyar();
     if ((i === D.gecit || !i) && ac.length)
@@ -5567,7 +5570,7 @@
       );
     else if (!bu)
       G('gec', 'Yolu açık.', S.gez.includes(id) ? 'Dönüş 2 Rızık götürür.' : 'İlk varışta Rızık +2, Şüphe −1.', '»');
-    return `<header><i style="--r:#f3dfb0">${mini({ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy }[id])}</i><div><h3>${B.ad}</h3><small>${bu ? 'Şimdi buradasın.' : S.gez.includes(id) ? 'Daha önce geldin.' : 'Hiç gitmedin.'}</small></div></header><p>${B.tan}</p><ul>${L.join('')}</ul>`;
+    return `<header><i style="--r:#f3dfb0">${mini({ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy, maras: IK.yol }[id])}</i><div><h3>${B.ad}</h3><small>${bu ? 'Şimdi buradasın.' : S.gez.includes(id) ? 'Daha önce geldin.' : 'Hiç gitmedin.'}</small></div></header><p>${B.tan}</p><ul>${L.join('')}</ul>`;
   }
   document.body.insertAdjacentHTML('beforeend', '<aside id="bilgi" role="tooltip" hidden></aside>');
   let bilSaat = 0,

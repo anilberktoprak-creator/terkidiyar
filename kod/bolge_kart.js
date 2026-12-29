@@ -2145,6 +2145,414 @@
     );
   });
 
+  // MARAŞ: kuzeyde Avşar yaylası, güneyde Barak ovası
+  R('maras', (o, y, p, g) => {
+    o(
+      'maras_var',
+      'İki rüzgârın arası',
+      'Nurhak’tan indin. Sağdan yayla rüzgârı geliyor, kar kokuyor. Soldan ova rüzgârı, toz kokuyor. İki kadın aynı çeşmeden su dolduruyor, birbirine bakmıyor. Biri “bunlar yeni geldi,” diyor. Öbürü “bunlar hep buradaymış,” diyor. Testiler aynı ustanın.',
+      'Avşarlar 16. yüzyılda Dulkadirli Türkmenleri içinde anılır. Barakların Antep ovasına yerleşmesi daha geçtir; oyunda onları yolda, yurt ararken görürsün.',
+      [
+        [
+          'Testilerin yerini değiştir',
+          { k: 1, h: 2, o: 1 },
+          'İkisi de ötekinin testisini eve götürdü. Suyun tadı değişmedi. Akşam geri getirmeye geldiklerinde konuşmak zorunda kaldılar.',
+        ],
+        [
+          'İç, ikisine de selam ver',
+          { r: 2, h: 1 },
+          'Selamını ikisi de aldı. Çeşme ortada kaldı, o da almış gibi aktı.',
+        ],
+      ],
+    );
+    o(
+      'mr_uyur',
+      'Yedi kişi, bir köpek',
+      'Mağaranın içi serin. Bekçi parmağını dudağına koyuyor: “Uyuyorlar.” “Kaç kişi?” “Yedi,” diyor, “sekizincisi köpekleri.” Yer gösteriyor, yanlarında bir yatak boş. “Zalimin yılı bitmeden kalkmazlar. Ara sıra biri başını kaldırır, ‘bitti mi’ der, bakarız, bitmemiş olur, yatar.”',
+      'Afşin yakınındaki Ashab-ı Kehf’te 13. yüzyılda Selçuklu eliyle mescit ve han yapıldı, Dulkadir ve Osmanlı devrinde eklemeler oldu. Yedi Uyurlar’a adanmış başka yerler de vardır. Bekçi kurmacadır.',
+      [
+        [
+          'Boş yatağa uzan',
+          ['cezbe', 8],
+          { h: 4, n: 1 },
+          'Bir nefes uyudun. Kalktığında sakalın bir karış uzundu, kaşın yoktu yine. “Bitti mi?” dedin. Bekçi güldü.',
+          { h: 2, r: -1 },
+          'Köpek yerini vermedi. Dipte, onun yanında kıvrıldın, sıcaktı.',
+        ],
+        [
+          '“Kalkarlarsa zulüm biter mi, biterse mi kalkarlar?”',
+          ['dil', 8],
+          { h: 2, o: 2 },
+          'Bekçi oturdu. Otuz yıldır bunu ona kimse sormamış. Akşama doğru yedisini de dürttü, yavaşça.',
+          { h: 1, k: 1 },
+          '“Sen de yat,” dedi. “Yorulmuşsun.”',
+        ],
+        [
+          'Köpeğe ekmek ver, çık',
+          { r: -1, h: 1, G: 2 },
+          'Ekmeği gözü kapalı yedi. Yedi kişinin nöbetini tutan oydu, kimse adını yazmamıştı.',
+        ],
+      ],
+    );
+    o(
+      'mr_duluk',
+      'Boğayı öldüren',
+      'Yerin altında bir oda. Kayaya bir adam oymuşlar, boğanın sırtına binmiş, boynuna bıçak sokuyor. Yüzü kazınmış, bıçağı duruyor. Çoban çıkını açmış, altında yemek yiyor. “Önce buna tapmışlar,” diyor. “Sonra yüzünü bozup başkasına tapmışlar. Boğaya bir şey diyen yok.”',
+      'Antep’in kuzeyindeki Dülük, eski Doliche’dir. Yerin altındaki iki Mithras tapınağında tanrının boğayı öldürdüğü kabartmalar bulundu, sonradan bozulmuşlardı. Çoban ve sözü kurmacadır.',
+      [
+        [
+          'Boğanın yarasını avucunla kapat',
+          ['cezbe', 8],
+          { h: 4, k: 1 },
+          'Taş ılıktı. Elini çektiğinde avucun ıslaktı. Çoban lokmasını yarıda bıraktı, kalkıp o da elini koydu.',
+          { h: 2 },
+          'Taş soğuktu. Ama bin yıldır ilk defa biri yanlış yere değil, yaraya bakmıştı.',
+        ],
+        [
+          'Kazınmış yüze bir yüz çiz',
+          { n: 1, h: 1, k: 1 },
+          'Kömürle çizdin, kaşsız oldu. Çoban sana baktı, ona baktı. “Akrabasın,” dedi.',
+        ],
+        ['Çobanın yanına otur', { r: 2, o: 1 }, 'Soğan kırdı. Tanrının altında soğan, üstünde bıçak. Sofra ortadaydı.'],
+      ],
+    );
+    o(
+      'mr_tas',
+      'Sırtını dönen askerler',
+      'Fırat’ın kıyısında yere devrilmiş taşlar. Üstlerinde askerler yürüyor, hepsi yan dönmüş, sakalları kıvır kıvır. En sonda bir kadın var, elinde bir demet başak. Oba çocukları askerlerin üstünden atlayıp oynuyor. Kadına gelince duruyorlar, dolanıp geçiyorlar.',
+      'Karkamış, Fırat kıyısında Geç Hitit devrinin büyük kentidir; asker ve tören alayı kabartmalarıyla bilinir. Kazılar 19. yüzyılın sonunda başladı, 1519’da taşların ne olduğu bilinmiyordu. Çocuklar kurmacadır.',
+      [
+        [
+          'Alayın sonuna sen de dizil',
+          ['cesaret', 8],
+          { g: 2, h: 2 },
+          'Yan döndün, yürüdün. Çocuklar arkana takıldı. Üç bin yıldır yürüyen ordu ilk defa kalabalıklaştı.',
+          { h: 1, k: 1 },
+          'Taşa takıldın, düştün. En öndeki asker de aynı yerde takılmış, taşında belliydi.',
+        ],
+        [
+          'Kadının önüne bir avuç buğday bırak',
+          { r: -1, h: 2, tp: 'barak' },
+          'Bir Barak kadını uzaktan görmüş. “Biz de bırakırız,” dedi, “kim olduğunu bilmeden.” Akşam seni çadırına çağırdı.',
+        ],
+        [
+          'Çocuklara “bunlar nereye gidiyor?” diye sor',
+          { o: 2, G: 1 },
+          '“Eve,” dedi biri. “Savaşa,” dedi öbürü. Küçüğü baktı: “Hiçbir yere. Taş bunlar.” Akşama kadar üçü de haklıydı.',
+        ],
+      ],
+    );
+    y(
+      [6, 7, 5],
+      'mr_agit',
+      'Ağıtçı',
+      'Avşar obasında bir çadır, içi kadın dolu. Ortada yaşlı bir kadın ağıt yakıyor, ölü yok. “Kimin için?” diyorsun. “Oğlanlar için,” diyor. “Ali Bey atlı istedi, on iki tane verdik. Daha ölmediler. Ama sesim güzelken söyleyeyim dedim, duysunlar.”',
+      'Avşarlarda ağıt çoğunlukla kadınların yaktığı, doğaçlama söylenen köklü bir gelenektir; asker uğurlarken de yakılır. Kişiler kurmacadır.',
+      [
+        [
+          'Bir dize de sen kat',
+          ['dil', 8],
+          { tp: 'avsar', h: 2, o: 1 },
+          'Ağıt birden türküye döndü. On iki anne ayağa kalktı, çadırın direği de.',
+          { tp: 'avsar', h: 1 },
+          'Sesin çatladı. “Güzel,” dedi kadın. “Ağıdın düzgünü yalandır.”',
+        ],
+        [
+          '“Vermeseydiniz?”',
+          { g: 2, tp: 'avsar', s: 1 },
+          'Çadır sustu. Kadın uzun uzun baktı, sonra ilk dizeyi değiştirdi. Güzün atlı istemeye gelen boş döndü.',
+        ],
+        ['Çadırın kapısında otur, dinle', { h: 3 }, 'On iki adı da öğrendin. Yolda karşına çıkarlarsa tanıyacaksın.'],
+      ],
+    );
+    y(
+      [4, 9, 7],
+      'mr_sinir',
+      'Yaylanın taşı',
+      'Uzunyayla’nın ortasında bir sınır taşı. Bir yanında Avşar koyunu, bir yanında bey koyunu otluyor. Çoban taşı her gece bir adım öteye itiyormuş, dedesinden kalma iş. “Bey fark etmiyor mu?” “Ediyor,” diyor çoban. “Onun adamı da gündüz geri itiyor. Taş yoruldu.”',
+      '',
+      [
+        [
+          'Taşı kucakla, dereye bırak',
+          ['cesaret', 8],
+          { tp: 'avsar', g: 1, o: 2 },
+          'Koyunlar sabah karışmıştı. Çoban da beyin adamı da saymaya başladı, öğlen olunca bıraktılar.',
+          { tp: 'avsar', h: 1, r: -1 },
+          'Taş ağırdı, dört adım gitti. “Bir yıllık iş,” dedi çoban, sevindi.',
+        ],
+        [
+          'Taşın yanına bir taş daha koy',
+          { k: 1, h: 2, T: 1 },
+          'Şimdi iki sınır vardı, arası kimsenin değildi. Koyunlar en çok orada otladı.',
+        ],
+      ],
+    );
+    y(
+      [20, 16, 19],
+      'mr_kopek',
+      'Barak',
+      'Barak obasında önce köpek karşılıyor. Tüyü gözünü örtmüş, nereden baktığı belli değil. Oba başı: “Adımız ondan,” diyor. “Kuşların en yaşlısı son yumurtasının üstüne oturmuş, içinden bu çıkmış. Koşar yetişir, tutar bırakmaz. Bir kusuru var: yurdu yok, bekleyecek kapı arıyor.”',
+      'Kâşgarlı Mahmud “barak” sözünü çok tüylü köpek diye açıklar. Oba ve sözleri kurmacadır; Barakların adı için başka açıklamalar da vardır.',
+      [
+        [
+          'Köpeğin önüne otur, gözünü bul',
+          ['cezbe', 7],
+          { tp: 'barak', h: 3 },
+          'Tüyü araladın. İçeride yorgun, kehribar bir göz vardı, seni bekliyormuş. Oba başı çadırın kapısını kaldırdı.',
+          { tp: 'barak', h: 1 },
+          'Hapşırdı. Oba başı bunu hayra yordu, çorba koydu.',
+        ],
+        [
+          '“Kapıyı ben olurum”',
+          { tp: 'barak', k: 1, o: 1 },
+          'İki direğin arasında durdun. Köpek geldi, ayağının dibine yattı. O gece ilk defa havlamadı.',
+        ],
+        [
+          'Heybendekini böl, köpeğe de ver',
+          { r: -1, tp: 'barak', G: 2 },
+          'Kemiği aldı, gömdü. Oba başı baktı: “Gömdüyse kalacağız demektir.”',
+        ],
+      ],
+    );
+    y(
+      [16, 20, 22],
+      'mr_uzun',
+      'Uzun hava',
+      'Ovada bir ses, başı var, sonu gelmiyor. Bir Barak ozanı elini kulağına koymuş, gözü kapalı. Tahsildar karşısında bekliyor: “Bitirsin de vergiyi alayım.” Oba halkı kıpırdamıyor. “Bitmez,” diye fısıldıyor biri. “Horasan’dan beri söylüyor. Nefes aldığı yerde konaklıyoruz.”',
+      'Barak uzun havaları bugün Antep yöresinin tanınmış ezgileridir; içlerinde göç ve iskân anlatılır. 1519’da nasıl söylendikleri bilinmez, sahne kurmacadır.',
+      [
+        [
+          'Nefesi bitince sen devral',
+          ['dil', 8],
+          { tp: 'barak', h: 2, s: -1 },
+          'Hava kopmadı. Gece yarısı tahsildar uyudu, oba toplandı, yürüdü. Sen en arkada, hâlâ söylüyordun.',
+          { tp: 'barak', k: 1 },
+          'Sesin yetmedi, ama tahsildar da öksürdü. İkisi üst üste binince hava yine kopmadı.',
+        ],
+        [
+          'Tahsildara da söylet',
+          { o: 2, h: 1, k: 1 },
+          'Utandı, sonra bir köy adı söyledi, kendi köyüymüş. O gün vergi almadı, bir dize bıraktı.',
+        ],
+      ],
+    );
+    y(
+      [1, 2],
+      'mr_ali',
+      'Alaca bey',
+      'Elbistan pazarında bir tellal: “Şehsuvaroğlu Ali Bey’in fermanıdır! Celâl’in ardına düşen kendi ardına baksın!” Yanında bir helvacı, tellal her susunca bir dilim uzatıyor. “Dedesi İstanbul’a kafa tuttu,” diyor sana alçak sesle. “Bu, İstanbul’a baş kesiyor. Bakalım ona ne keserler.”',
+      'Şehsuvaroğlu Ali Bey 1515’te Dulkadir ülkesinin başına getirildi, 1519’da Celâlîlerin bastırılmasına katıldı. 1522’de Osmanlı veziri Ferhad Paşa’nın çağrısıyla gittiği Artukova’da çocuklarıyla birlikte öldürüldü. Helvacı kurmacadır.',
+      [
+        [
+          'Fermanı tersinden oku',
+          ['dil', 8],
+          { k: 1, h: 1, o: 2, is: 1 },
+          '“Ardına baksın Celâl’in, düşen kendi!” Pazar bir an durdu, sonra herkes arkasına baktı. Tellal da.',
+          { s: 2, k: 1 },
+          'Tellal düzünü daha yüksek okudu. Bu sefer gözü sendeydi.',
+        ],
+        [
+          'Tellala bir dilim helva da sen uzat',
+          { h: 1, r: 1, tf: -1 },
+          'Ağzı doluyken ferman okunmuyor. Helvacı göz kırptı. O gün üç kere dilim uzattınız.',
+        ],
+        [
+          '“Artukova’dan geçerse ata binmesin”',
+          { n: 1, h: 2, s: 1 },
+          'Nereden çıktı ağzından, bilmedin. Helvacının bıçağı havada kaldı. Tellal bunu da yazdı, altına tarih koymadı.',
+        ],
+      ],
+    );
+    y(
+      [10, 11],
+      'mr_ors',
+      'Örsün dinlendiği gün',
+      'Demirciler çarşısında çekiç sesi yok. Ustalar örslerin üstüne birer çul örtmüş. “Bugün demir dinlenir,” diyorlar. Kapıda bir sipahi, atı nalsız: “Kılıç lazım, sefer var!” Usta çulu düzeltiyor. “Demir de duydu,” diyor. “Ondan yoruldu.”',
+      '',
+      [
+        [
+          'Çulun altına kulağını daya',
+          ['cezbe', 7],
+          { h: 2, D: 2 },
+          'İçinden bir saban sesi geldi. Ustaya söyledin. Ertesi gün iki kılıçlık demirden dört saban çıktı.',
+          { h: 1, D: 1 },
+          'Horluyordu. Ustanınki çıktı, çulun altındaymış.',
+        ],
+        [
+          'Sipahinin atını sula',
+          { o: 1, G: 1, A: 1 },
+          'At içti, sipahi indi. Nalsız atla sefere gidilmeyeceğini at zaten biliyormuş.',
+        ],
+      ],
+    );
+    y(
+      [22, 21, 19],
+      'mr_firat',
+      'İki kıyı, bir kelek',
+      'Fırat iskelesinde şişirilmiş tulumların üstünde bir kelek. Kelekçi yalnız bir kıyıya yolcu alıyor. “Öbür yandan niye almıyorsun?” “Vergisi başka,” diyor. “Bu suyun yarısı eski sultanın defterinde, yarısı yenininkinde. Balıklar ikisine de ödüyor.”',
+      'Fırat’ın bu yöresi 1516’ya kadar Memlûk topraklarının kuzey ucuydu. Tulumlu kelek bölgenin eski taşıtıdır. Kelekçi kurmacadır.',
+      [
+        [
+          'Irmağın ortasında dur, çayını orada iç',
+          { k: 1, h: 2, s: -1 },
+          'Çay değildi, ılık suydu. Tam ortada, hiçbir deftere yazılmadan bir ikindi geçti.',
+        ],
+        [
+          'Keleği iki kıyıya da iple bağla',
+          ['cesaret', 8],
+          { o: 3, K: -1 },
+          'Artık kendi kendine gidip geliyordu. Kelekçi işsiz kaldı, ilk defa karşı kıyıdaki kız kardeşine misafir gitti.',
+          { o: 1, r: -1 },
+          'İp koptu, siz aşağıda karaya vurdunuz. Orası da bir iskeleymiş, haberi yokmuş.',
+        ],
+      ],
+    );
+    y(
+      [8, 14, 15],
+      'mr_garkin',
+      'On yedi köyün anahtarı',
+      'Dede Garkın’ın eşiğinde bir çocuk, elinde paslı bir halka, halkada on yedi anahtar. “Sultan vermiş dedeme,” diyor. “On yedi köy. Bir gün hepsi kapısını sökmüş, anahtar kalmış.” Halkayı sallıyor, güzel ses çıkıyor. “Şimdi bununla uyuyorum.”',
+      'Dede Garkın 13. yüzyılda yaşamış bir Türkmen babasıdır. I. Alâeddin Keykubad’ın ona on yedi köy vakfettiği yazılır; Göksun yakınındaki zaviyesi 1526 defterinde hizmetindeki hanelerle geçer. Çocuk kurmacadır.',
+      [
+        [
+          'Halkayla bir semah tut',
+          ['cezbe', 8],
+          { h: 3, y: 1 },
+          'On yedi köy döndü. Bir yerlerde on yedi kapı esnedi.',
+          { h: 1 },
+          'Anahtarlar birbirine karıştı. Çocuk sıraya koydu, ezbere biliyordu.',
+        ],
+        [
+          'Bir anahtar iste, Barak obasına götür',
+          { tp: 'barak', o: 2 },
+          'Kapıları yoktu. Anahtarı çadırın direğine astılar. “Kapıdan başlanmaz,” dediler, “önce anahtar olur.”',
+        ],
+      ],
+    );
+    p(
+      'p_garkin',
+      ['Dede Garkın', { deri: '#c98a5e', sakal: '#f1ece2', post: 1, tac: '#8a5a34' }],
+      'Dört yüz çırağın ustası',
+      'Işık bir ceylan postunun üstünde oturuyor. Yaşlı bir Türkmen, dizinde bir yün yumağı. “Dört yüz halife yolladım,” diyor, “her birine bir uç verdim. Yumak hâlâ bende. Sen hangi ucu tutuyorsun?”',
+      'Elvan Çelebi’nin anlattığına göre Dede Garkın, Baba İlyas’ın da bağlı olduğu şeyhtir, dört yüz halifesi vardır. Yumak ve sözler kurmacadır.',
+      [
+        [
+          'Çek',
+          ['cezbe', 8],
+          { h: 4, g: 1 },
+          'Anadolu’da dört yüz kapıda bir ip gerildi. Bazıları kapıyı açtı, bazıları kılıcını aldı.',
+          { h: 2 },
+          'İp gelmedi. “Demek ki öbür ucu da biri tutuyor,” dedi. Sevindi.',
+        ],
+        ['Ucu yanındakinin eline ver', { o: 2, h: 2 }, '“Halife böyle olunur,” dedi. Yumak bir tur küçüldü.'],
+        [
+          '“Yün kimin?”',
+          { h: 2, k: 1, o: 1 },
+          'Güldü, postun altından bir kuzu çıktı. Yarısı kırkılmış, öbür yarısı pazarlık istiyordu.',
+        ],
+      ],
+    );
+    g(
+      'mr_ana',
+      'Yarım kilim',
+      0,
+      yasli,
+      'Ümmet Baba tekkesinde pirin önünde bir kilim, tam ortasından kesik. “İki oba bir düğünde dokumaya başladı,” diyor. “Bir su başı yüzünden kavga çıktı, kestiler. Yarısı yaylada, yarısı ovada. Ortasını dokuyacak iplik lazım. Birinden kırmızısını, birinden mavisini iste. Rengi tutmazsa uyuyanlara sor.”',
+      ['Kesik ucu koynuna koy', '“İplik istersin,” dedi, “sana kavgayı anlatırlar. Dinle, ipliği sonunda verirler.”'],
+      [
+        ['Yedi Uyurlar’da kavgadan eskisini sor', { yer: 3 }],
+        ['Avşar obasından kırmızı iplik iste', { yer: 6 }],
+        ['Barak obasından mavi iplik iste', { yer: 20 }],
+        ['Ümmet Baba tekkesine dön', { yer: 0 }],
+      ],
+      'Tezgâh kuruldu. İki yanında iki kadın, çeşmedekiler. Hâlâ bakışmıyorlar. İki yumak ortada, pir mekiği sana uzatıyor.',
+      [
+        [
+          'Mekiği kadınların arasına bırak',
+          { e: 'Yarım kilim', o: 3, tp: 'avsar', y: 1 },
+          'Önce hiçbiri almadı. Sonra ikisi birden uzandı. Sabaha bir karış dokunmuştu, morumsu, ne kırmızı ne mavi. Kesik yeri sana verdiler, omzuna.',
+        ],
+        [
+          'İlk ilmeği yanlış at',
+          ['dil', 8],
+          { e: 'Yarım kilim', h: 4, k: 1, tp: 'barak' },
+          'İkisi birden “öyle olmaz!” diye bağırdı. Aynı anda, aynı sözle. Durdular. Biri güldü, su başı o gülüşte paylaşıldı.',
+          { e: 'Yarım kilim', h: 2, tp: 'barak' },
+          'Söktüler, yeniden attılar, sana bir daha mekik vermediler. Ama söken eller yan yanaydı.',
+        ],
+        [
+          'Dokumayın, su başına serin',
+          { e: 'Yarım kilim', g: 1, h: 3, is: 1 },
+          'İki yarım yan yana serildi, arada dört parmak toprak. Beyin adamı suya vergi yazmaya geldi, iki obayı da o dört parmağın üstünde ayakta buldu.',
+        ],
+      ],
+      {
+        ana: 1,
+        odul: 'Yarım kilim, iki obanın sözü',
+        n: 'Ümmet Baba (Himmet Baba), Elbistan’da Hacı Bektaş’ın halifelerinden sayılır; zaviyesini Dulkadir beyi Alâüddevle yaptırmıştır. Avşarlarla Baraklar arasındaki bu kavga ve kilim kurmacadır.',
+      },
+    );
+    g(
+      'mr_yurt',
+      'Bir karış yurt',
+      20,
+      kadin2,
+      'Barak kadını avucunda bir tutam toprak tutuyor. “Horasan’dan,” diyor. “Dedem bir yere serpecekti, her durduğumuz yerden kaldırdılar. Fırat’a götür, suyu tadına baksın. Kabul ederse Nizip’te bir asma dibine göm. Bizi kaldırırlar, toprağı kaldıramazlar.”',
+      ['Toprağı mendiline bağla', '“Dökülürse?” dedin. “Döküldüğü yer yurttur,” dedi.'],
+      [
+        ['Toprağı Fırat’a göster', { yer: 22 }],
+        ['Nizip’te bir asma dibine göm', { yer: 19 }],
+        ['Barak obasına haber ver', { yer: 20 }],
+      ],
+      'Kadın seni uzaktan gördü, mendiline baktı, boş. Obanın hepsi çadırların önünde. Bir bağcı da gelmiş, asmasının dibinde yabancı toprak bulmuş, kime kızacağını arıyor.',
+      [
+        [
+          'Bağcıya “komşun geldi” de',
+          ['dil', 8],
+          { tp: 'barak', o: 3, e: 'Toprak mendili' },
+          'Bağcı uzun düşündü. “Üzümü ortak o zaman,” dedi. Kadın mendili sana geri verdi, ucunda bir tutam kalmış: “Bu da senin yurdun.”',
+          { tp: 'barak', o: 1, e: 'Toprak mendili' },
+          '“Komşu haber verir,” dedi bağcı, küstü. Ama toprağı çıkarmadı. Mendilin ucunda kalan tutam da sende kaldı.',
+        ],
+        [
+          'Sus, bir salkım uzat',
+          { tp: 'barak', h: 2, r: 2, e: 'Toprak mendili' },
+          'Kadın bir tane aldı, uzun uzun çiğnedi. “Toprak tuttu,” dedi. Boş mendili koynuna soktu, tam boş değildi.',
+        ],
+      ],
+      { odul: 'Toprak mendili' },
+    );
+    g(
+      'mr_oniki',
+      'On iki atlı',
+      6,
+      kadin,
+      '“Oğlum Maraş kalesinde,” diyor Avşar kadını. “On iki kişiydiler, hepsinin atı bizim. Celâl’in peşine süreceklermiş. Şu ağıdı götür, surun dibinde söyle. Atlar sesimi tanır.”',
+      ['Ağıdı ezberle', 'Üç kere söyledi, üçü de başkaydı. “Hangisi?” dedin. “Üçü de,” dedi.'],
+      [
+        ['Ağıdı Maraş kalesinin dibinde söyle', { yer: 11 }],
+        ['Avşar obasına dön', { yer: 6 }],
+      ],
+      'O gece on iki at kişnemiş, kapıyı tekmelemiş, sırtlarında uyuyan biniciyle yaylaya yürümüş. Şimdi oba atları suluyor, oğlanlar utanıyor. Kaleden bir toz bulutu kalkıyor.',
+      [
+        [
+          'Atları yaylanın sisine sürün',
+          { tp: 'avsar', g: 2, s: 1, y: 1 },
+          'Toz geldi, sis buldu. Sisin içinde on iki at, on iki ayrı yerden kişnedi. Gelenler saymaya kalktı, yirmide bıraktı.',
+        ],
+        [
+          'Atlıları geri yolla, atları alıkoy',
+          ['dil', 9],
+          { tp: 'avsar', o: 2, s: -2, h: 1 },
+          '“Oğlanlar beyin olsun,” dedin, “atlar bizim.” Yayan asker sefere gitmez. Bir haftada on ikisi de kapıdaydı, ayakları su toplamış.',
+          { tp: 'avsar', s: 2 },
+          'Onbaşı atları da saydı. Yine de iki oğlan “dizim tutmuyor” deyip kaldı, tutuyordu.',
+        ],
+      ],
+      { odul: 'Avşarların dostluğu' },
+    );
+  });
+
   // SONLAR
   SONLAR.yedi = [
     'Yedi diyar',

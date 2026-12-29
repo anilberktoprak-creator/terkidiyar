@@ -1286,6 +1286,42 @@
         ];
       },
     ],
+    maras: [
+      'İki obanın ortası',
+      'Kilim su başına serildi, iki yarısı da yerini buldu.| Yayla göçü kuzeye yürüdü, ova göçü güneye, develer bir süre birbirine baktı.| Sana ortadaki dört parmak toprak kaldı. Üstüne bastın, tam ayağın kadardı.',
+      () => {
+        zemin('canli_oba');
+        const L = [
+            P('kadin', 560, 710, 0.72, { yon: 1 }),
+            P('coban', 430, 706, 0.72, { yon: 1 }),
+            P('nine', 1010, 710, 0.7),
+            P('ihtiyar', 1140, 706, 0.72),
+          ],
+          d = P('dervis', 780, 724, 0.78, { yon: 1 });
+        L.forEach((k, i) => k.j(i % 2 ? 'kalp' : 'selam', 0.6 + i * 0.4));
+        d.j('topla', 1.4);
+        return [
+          0,
+          () => {
+            L[0].yuru(-160, 100);
+            L[1].yuru(-300, 100);
+            L[2].yuru(1760, 100);
+            L[3].yuru(1900, 100);
+            sonra(1.6, () => d.j('selam'));
+          },
+          () => {
+            for (const k of kisi) k.sol(0, 1);
+            sonra(1, () => {
+              temizle();
+              zemin('canli_yol', 1.8);
+              const e = P('dervis', 760, 722, 0.78, { yon: 1 });
+              e.j('gokbak', 0.8);
+              sonra(3, () => e.yuru(1100, 90));
+            });
+          },
+        ];
+      },
+    ],
   };
   // ——— AKIŞ ——— yazıyı sahnenin adım sayısına böler
   function bol(m, n) {
