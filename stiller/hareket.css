@@ -597,6 +597,17 @@ html.az :is(.goz, .eteg, .kesk, .pnur) {
   pointer-events: none;
   mix-blend-mode: screen;
 }
+#kenar canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20%;
+  height: 100%;
+}
+#kenar canvas + canvas {
+  left: auto;
+  right: 0;
+}
 #korhale {
   position: fixed;
   inset: 0;

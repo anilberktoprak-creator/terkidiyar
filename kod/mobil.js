@@ -346,12 +346,13 @@ if (window.TEL) {
   // ekranın hâli ve sığdırma
   let onceki = '';
   // içeriğin boyu yerleşimden okunur; scrollHeight giriş animasyonundaki eğik düğmeleri de sayar, hep taşmış gösterir
-  function boy(o) {
-    B.classList.add('m-olc');
+  // m-olc sınıfını olc() bir kez takıp bir kez çıkarır: her ölçümde takıp çıkarmak bütün sayfanın stilini baştan hesaplatır
+  function boy(L) {
     let y = 0;
-    for (const e of o.children)
-      if (e.offsetHeight && getComputedStyle(e).position !== 'absolute') y = Math.max(y, e.offsetTop + e.offsetHeight);
-    B.classList.remove('m-olc');
+    for (const e of L) {
+      const h = e.offsetHeight;
+      if (h) y = Math.max(y, e.offsetTop + h);
+    }
     return y;
   }
   // sahnenin kamerası: karede kim varsa en sağdakine kadar gösterir. Az kişi varsa resim uzar, kişiler yaklaşır
@@ -389,14 +390,26 @@ if (window.TEL) {
     B.classList.remove('m-ince', 'm-ince2', 'm-sozsuz', 'm-serbest', 'm-siki');
     // sığmazsa sırayla: yazı bir tık küçülür, resim incelir, satır araları ve boşluklar daralır, yazı bir tık daha küçülür. Ondan sonrası kayar; resim hiç kaybolmaz
     if (hal !== 'yeni') {
-      const tas = () => boy(o) > o.clientHeight + 3;
+      B.classList.add('m-olc');
+      const L = [...o.children].filter(e => getComputedStyle(e).position !== 'absolute'),
+        tas = () => boy(L) > o.clientHeight + 3;
       if (yatay.matches && hal === 'kart') {
+        // Yatayda kart çoğu zaman üç daraltmayı da ister. Önce ikisi birden denenir, yetmiyorsa üçüncüye geçilir;
+        // yetiyorsa hangisinin yettiğine baştan bakılır. Sonuç tek tek denemekle aynıdır
+        B.classList.add('m-ince', 'm-ince2');
         seritle();
-        for (const c of ['m-ince', 'm-ince2', 'm-sozsuz'])
-          if (tas()) {
-            B.classList.add(c);
-            seritle();
-          }
+        if (tas()) {
+          B.classList.add('m-sozsuz');
+          seritle();
+        } else {
+          B.classList.remove('m-ince', 'm-ince2');
+          seritle();
+          for (const c of ['m-ince', 'm-ince2'])
+            if (tas()) {
+              B.classList.add(c);
+              seritle();
+            }
+        }
       }
       for (const z of yatay.matches ? [0.97, 0.94, 0.91] : [0.97, 0.94]) if (tas()) o.style.zoom = z;
       if (tas() && !yatay.matches) B.classList.add('m-ince');
@@ -408,6 +421,7 @@ if (window.TEL) {
         }
       const sc = o.querySelector(':scope>.sec');
       if (tas() && sc && sc.offsetHeight > o.clientHeight * 0.62) B.classList.add('m-serbest');
+      B.classList.remove('m-olc');
     }
     if (yatay.matches && hal === 'kart') seritle();
     dahaBak();
@@ -418,8 +432,12 @@ if (window.TEL) {
     const o = $('olay'),
       z = +o.style.zoom || 1,
       c = o.querySelector(':scope>.sec,:scope>.ana');
-    R.style.setProperty('--resp', parseFloat(getComputedStyle(o).paddingLeft) - 14 + 'px');
-    R.style.setProperty('--secy', (c ? c.offsetHeight * z : 0) + 'px');
+    // Köke yazılan her değer bütün sayfayı yeniden hesaplatır: değişmediyse yazılmaz
+    for (const [ad, v] of [
+      ['--resp', parseFloat(getComputedStyle(o).paddingLeft) - 14 + 'px'],
+      ['--secy', (c ? c.offsetHeight * z : 0) + 'px'],
+    ])
+      if (R.style.getPropertyValue(ad) !== v) R.style.setProperty(ad, v);
   }
   HAREKET.sigdir = () => {
     olc();

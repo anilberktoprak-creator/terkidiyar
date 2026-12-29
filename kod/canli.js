@@ -305,12 +305,14 @@
   // kazanılan ve kaybedilenler, karttan ölçüye uçar
   function ucur(liste) {
     if (AZ) return;
+    const k = document.querySelector('#olay .cip') || document.querySelector('#olay');
+    if (!k) return;
+    // Yerlerin hepsi baştan ölçülür: her sayıdan sonra ölçmek sayfayı her seferinde yeniden dizdirir
+    const [x1, y1] = orta(k),
+      yer = liste.map(([a]) => document.querySelector(`#olcu [data-o=${a}]`)).map(h => h && orta(h));
     liste.forEach(([a, f], i) => {
-      const h = document.querySelector(`#olcu [data-o=${a}]`),
-        k = document.querySelector('#olay .cip') || document.querySelector('#olay');
-      if (!h || !k) return;
-      const [x1, y1] = orta(k),
-        [x2, y2] = orta(h),
+      if (!yer[i]) return;
+      const [x2, y2] = yer[i],
         b = document.createElement('b');
       b.className = 'ucan' + (f < 0 ? ' eksi' : '');
       b.textContent = (f > 0 ? '+' : '−') + Math.abs(f);

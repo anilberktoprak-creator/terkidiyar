@@ -362,36 +362,59 @@
   }
 
   // KENARDAN SIZAN KOR ve havada gezen harfler
-  const kc = document.createElement('canvas');
+  // Kor yalnız iki yanda gezer: tam ekran bir tuval yerine iki dar şerit çizilir
+  const kc = document.createElement('div');
   kc.id = 'kenar';
+  const SERIT = [0, 1].map(() => kc.appendChild(document.createElement('canvas'))),
+    KQ = SERIT.map(c => c.getContext('2d'));
   kc.setAttribute('aria-hidden', 'true');
   document.body.append(kc);
   document.body.insertAdjacentHTML(
     'beforeend',
     '<div id="korhale" aria-hidden="true"></div><div id="supgol" aria-hidden="true"><i></i><i></i><i></i><i></i></div>',
   );
-  const q = kc.getContext('2d'),
-    HARF = 'ابجدهوزحطيكلمنسعفصقرشتثخذضظغپچژگ';
+  const HARF = 'ابجدهوزحطيكلمنسعفصقرشتثخذضظغپچژگ';
   let kw = 0,
     kh = 0,
     kor = 0,
     sev = 0,
-    parca = [],
-    kenarlik;
+    ks = 0, // şeridin eni
+    parca = [];
   const kboy = () => {
     kw = innerWidth;
     kh = innerHeight;
-    kc.width = kw;
-    kc.height = kh;
-    kenarlik = q.createLinearGradient(0, 0, kw, 0);
-    for (const [u, r] of [
-      [0, '#000'],
-      [0.17, '#0000'],
-      [0.83, '#0000'],
-      [1, '#000'],
-    ])
-      kenarlik.addColorStop(u, r);
+    ks = Math.ceil(kw * 0.2);
+    for (const c of SERIT) {
+      c.width = ks;
+      c.height = kh;
+    }
   };
+  const korSil = () => KQ.forEach(q => q.clearRect(0, 0, ks, kh));
+  // Işıklı harfin resmi bir kez hazırlanır: her karede gölge bulanıklaştırmak pahalıdır
+  const HARFR = {},
+    // cizgi verilirse ışık yerine koyu kenarlı harf
+    harfResmi = (h, renk = '#ffc46a', cizgi = 0) => {
+      const ad = h + (cizgi ? renk + Math.round(cizgi) : '');
+      if (HARFR[ad]) return HARFR[ad];
+      const c = document.createElement('canvas'),
+        x = c.getContext('2d');
+      c.width = c.height = 128;
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      x.font = '50px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif';
+      if (cizgi) {
+        x.lineWidth = cizgi;
+        x.lineJoin = 'round';
+        x.strokeStyle = '#2a1a18';
+        x.strokeText(h, 64, 64);
+      } else {
+        x.shadowColor = '#ff6a1a';
+        x.shadowBlur = 18;
+      }
+      x.fillStyle = renk;
+      x.fillText(h, 64, 64);
+      return (HARFR[ad] = c);
+    };
   addEventListener('resize', kboy);
   kboy();
   const kenarX = () => {
@@ -420,48 +443,43 @@
     sev += (SEV[kor] - sev) * Math.min(1, d * 1.2);
     if (sev < 0.5 && !parca.length) return korGor(false);
     korGor(true);
-    q.clearRect(0, 0, kw, kh);
+    korSil();
     const ist = Math.round(sev * (kw < 700 ? 0.5 : 1)),
       hf = kor >= 3 || kor === 'r';
     if (parca.length < ist && Math.random() < d * 14) parca.push(yeniP(hf && Math.random() < 0.34));
     parca = parca.filter(p => (p.o += d / p.s) < 1 && p.y > -60);
-    q.textAlign = 'center';
-    q.textBaseline = 'middle';
     for (const p of parca) {
       p.y -= p.v * d;
       p.x += Math.sin(t * 1.2 + p.f) * (p.h ? 7 : 16) * d;
-      const a = Math.min(1, p.o * 6, (1 - p.o) * 3);
+      const sag = p.x > kw / 2,
+        q = KQ[+sag],
+        x = sag ? p.x - (kw - ks) : p.x,
+        // ortaya doğru solar
+        sol = 1 - Math.min(p.x, kw - p.x) / (0.17 * kw),
+        a = Math.min(1, p.o * 6, (1 - p.o) * 3) * Math.max(0, Math.min(1, sol));
+      if (!a) continue;
       if (p.h) {
+        const o = p.b / 50;
         q.save();
-        q.translate(p.x, p.y);
+        q.translate(x, p.y);
         q.rotate(p.d + 0.18 * Math.sin(t * 0.6 + p.f));
+        q.scale(o, o);
         q.globalAlpha = a * 0.62;
-        q.font = `${p.b}px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif`;
-        q.shadowColor = '#ff6a1a';
-        q.shadowBlur = 14;
-        q.fillStyle = '#ffc46a';
-        q.fillText(p.h, 0, 0);
+        q.drawImage(harfResmi(p.h), -64, -64);
         q.restore();
       } else {
-        q.globalAlpha = a * (0.6 + 0.4 * Math.sin(t * 7 + p.f));
+        q.globalAlpha = a * (0.6 + 0.4 * Math.sin(t * 7 + p.f)) * 0.3;
         q.fillStyle = '#ff8a3a';
         q.beginPath();
-        q.arc(p.x, p.y, p.b * 2.3, 0, TAU);
-        q.globalAlpha *= 0.3;
+        q.arc(x, p.y, p.b * 2.3, 0, TAU);
         q.fill();
         q.globalAlpha = a;
         q.fillStyle = '#ffdf9a';
         q.beginPath();
-        q.arc(p.x, p.y, p.b, 0, TAU);
+        q.arc(x, p.y, p.b, 0, TAU);
         q.fill();
       }
     }
-    q.globalAlpha = 1;
-    // ortaya doğru solma tuvalin içinde yapılır; CSS maskesi büyük ekranda her karede pahalıya geliyor
-    q.globalCompositeOperation = 'destination-in';
-    q.fillStyle = kenarlik;
-    q.fillRect(0, 0, kw, kh);
-    q.globalCompositeOperation = 'source-over';
   }
 
   // NEFES: kor kenarları ve şüphe köşeleri. CSS ile sürekli oynatmak ekranı her karede baştan çizdiriyordu,
@@ -488,7 +506,7 @@
         son = 0;
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.clearRect(0, 0, cv.width, cv.height);
-        q.clearRect(0, 0, kw, kh);
+        korSil();
         korGor(false);
       }
       return;
@@ -688,8 +706,6 @@
       if (!c.isConnected) return;
       const t = (n - t0) / 1000;
       x.clearRect(0, 0, w, h);
-      x.textAlign = 'center';
-      x.textBaseline = 'middle';
       for (const q of L) {
         const u = t - q.t;
         if (u < 0) continue;
@@ -699,13 +715,9 @@
         x.translate(q.x + q.vx * u, q.y + q.vy * u + 88 * u * u);
         x.rotate(q.d + q.w * u);
         x.globalAlpha = a;
-        x.font = `${q.b}px "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif`;
-        x.lineWidth = 4;
-        x.lineJoin = 'round';
-        x.strokeStyle = '#2a1a18';
-        x.strokeText(q.h, 0, 0);
-        x.fillStyle = u < 0.25 ? '#fff6d0' : '#ffc46a';
-        x.fillText(q.h, 0, 0);
+        const o = q.b / 50;
+        x.scale(o, o);
+        x.drawImage(harfResmi(q.h, u < 0.25 ? '#fff6d0' : '#ffc46a', 200 / q.b), -64, -64);
         x.restore();
       }
       if (t < 2.9) requestAnimationFrame(f);
@@ -797,11 +809,25 @@
   $('olay').addEventListener('toggle', sigdir, true);
   document.fonts?.ready.then(sigdir);
   // mevsim dönünce yeni harita eskisinin üstüne yavaşça açılır
-  let haritaU = '';
+  let haritaU = '',
+    bekleyen = null;
+  const kayitli = k => {
+    try {
+      return localStorage.getItem(k);
+    } catch (e) {
+      return 1;
+    }
+  };
   function haritaKoy(b, m) {
     const u = haritaYolu(b, m),
       e = tahta.querySelector('.resim');
     if (u === haritaU || !e) return;
+    // Oyunu ilk açan önce hikâyeyi izler: harita, hikâyenin resimleriyle yarışmasın
+    if (document.readyState !== 'complete' && !kayitli('terkidiyar_intro')) {
+      if (!bekleyen) addEventListener('load', () => haritaKoy(...bekleyen), { once: true });
+      bekleyen = [b, m];
+      return;
+    }
     haritaU = u;
     const im = (RES[u] ??= Object.assign(new Image(), { src: u })),
       koy = () => {
