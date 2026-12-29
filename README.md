@@ -32,6 +32,14 @@ Olaylar ve konuşmalar kurmacadır. Tarihî kişiler, topluluklar ve kavramlar i
 
 Ezel Akay, Emin Alper, Emre Kayış, Ömer Lütfi Barkan, Ahmet Yaşar Ocak, Cemal Söyleyen, Ali Can Meydan, Bartu Bölükbaşı.
 
+## Klasörler
+
+- `kod/` oyunun kodu, `stiller/` görünüşü, `gorseller/` resimler, `sesler/` müzik ve sesler, `yazilar/` yazı tipleri
+- `paket/` oyuncunun indirdiği birleşik dosyalar. Elle değiştirilmez, `kod/` ve `stiller/` klasöründen üretilir
+- `araclar/paketle.js` paketi üretir, dosyaların sırası da orada yazar
+
+Bir şey değiştirince: `npm install` (ilk seferde), `npm run bicim`, `npm run paket`. Sonra `paket/` ve `index.html` de birlikte gönderilir. `npm run denetle` paketin güncel olup olmadığını söyler.
+
 ## Yapım
 
 Oyun, yapay zekâ yardımıyla yapıldı: kod ve çizimler Claude ile, müzikler ve sesler ElevenLabs ile.
