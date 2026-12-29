@@ -883,7 +883,9 @@ summary {
   margin-bottom: 4px;
 }
 
-/* ---- İmleçler, kitap sayfası, süsler, giriş ekranı ---- */
+/* ---- İmleçler, kitap sayfası, süsler, giriş ekranı ----
+   Oyunun imleçleri yalnız burada tanımlanır. Başka dosyada cursor: pointer yazma, buradakini ezer;
+   düğme olmayan tıklanır bir öğe ekleyince adını aşağıdaki listeye kat. */
 html,
 body,
 #giris {
@@ -901,7 +903,17 @@ a,
 .huylar label,
 input[type="range"],
 input[type="checkbox"],
-input[type="radio"] {
+input[type="radio"],
+#giris.a-el .on,
+#a-soz,
+#sonsahne,
+#ritim,
+#hayal,
+#mevsim,
+#mevbil,
+#panel :is([data-mal], .h, .tp, .toprak),
+body.gecilir,
+body.gecilir main {
   cursor:
     url(../gorseller/imlec_3.png) 13 3,
     pointer;

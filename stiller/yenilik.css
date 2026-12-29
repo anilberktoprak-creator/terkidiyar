@@ -114,7 +114,6 @@
   grid-template-rows: auto 1fr auto;
   justify-items: center;
   padding: 2.2% 3%;
-  cursor: pointer;
   touch-action: none;
   outline: 0;
   user-select: none;
@@ -465,7 +464,6 @@
   font:
     700 17px/1.2 Alegreya,
     serif;
-  cursor: pointer;
 }
 #hava[hidden] {
   display: none;
@@ -1298,7 +1296,6 @@ html.az :is(.dyates, .dyates *, .dysag .uy) {
   background: #2a1233e6;
   border: 2px solid #a8763a;
   border-radius: 6px 16px;
-  cursor: pointer;
 }
 #g-tam:hover,
 #g-tam:focus-visible {
