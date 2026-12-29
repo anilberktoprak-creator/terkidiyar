@@ -11,7 +11,7 @@ const KOK = path.join(__dirname, '..');
 const KOD = `telefon
   kartlar kartlar2 yoldas olaylar rutbe ruya gorev siir_mevsim agac ozel_agac ozel_kart hatira menakib fasil yara izler
   egitim bolge bnok bolge_kart diyar_kart
-  sahne kilik kukla kadro insan hayvan giyim ses canli sozluk ayar simge yer_canli buyuk ritim deyis hava hareket
+  sahne kilik kukla kadro insan hayvan giyim ses canli resimcan sozluk ayar simge yer_canli buyuk ritim deyis hava hareket
   sahne_canli sahneoyna heybe
   oyun_veri oyun
   hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay giris avlu sonsahne anlar muzik hiz`.split(

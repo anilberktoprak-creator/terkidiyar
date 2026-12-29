@@ -43,7 +43,7 @@
   function zemin(r, sn = 1.4, ek = '') {
     const e = el(
       'g',
-      `<image href="gorseller/${r}.webp" ${canliMi(r) ? 'x="-178" width="1957"' : 'width="1600"'} height="900" preserveAspectRatio="none"/>${ek}`,
+      `<image href="gorseller/${r}.webp" ${canliMi(r) ? 'x="-178" width="1957"' : 'width="1600"'} height="900" preserveAspectRatio="none"/>${window.RESIMCAN?.ciz(r) || ''}${ek}`,
     );
     ARKA.append(e);
     if (ARKA.children.length > 1 && !AZ) {
@@ -654,7 +654,7 @@
     aclik() {
       zemin('canli_sedir');
       koy(
-        '<ellipse cx="590" cy="714" rx="170" ry="20" fill="#2a1a18" opacity=".18"/><image href="gorseller/son_agac.webp" x="329" y="70" width="517" height="690"/>',
+        '<ellipse cx="590" cy="714" rx="170" ry="20" fill="#2a1a18" opacity=".18"/>' + RESIMCAN.agac(329, 70, 517, 690),
       );
       const o = oturan(860, 752, 0.92, -1);
       let k = null;

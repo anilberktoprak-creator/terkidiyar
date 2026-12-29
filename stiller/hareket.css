@@ -2788,3 +2788,161 @@ body.gecilir #gecnot.var {
   margin: 4px 0 8px;
   max-width: 44ch;
 }
+
+/* RESİM CANLI: resmin içindeki bulut, duman, alev, fener, dal (kod/resimcan.js) */
+.rc-tam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#giris .rc-tam {
+  inset: auto;
+  left: 0;
+  top: 0;
+  width: 1600px;
+  height: 900px;
+  transform-origin: 0 0;
+}
+#giris .kapak {
+  overflow: hidden;
+}
+.rc-d {
+  opacity: 0.4;
+}
+.rc-i {
+  opacity: 0.55;
+}
+.rc-a {
+  transform-origin: 0 0;
+}
+.rc-f {
+  transform-origin: 1014px 186px;
+}
+.rc-c {
+  transform-origin: 898px 536px;
+}
+html:not(.az) .rc-b {
+  animation: rcbulut 30s ease-in-out infinite alternate;
+}
+html:not(.az) .rc-i {
+  animation: rcisik 3s ease-in-out infinite;
+}
+html:not(.az) .rc-a {
+  animation: rcalev 0.8s ease-in-out infinite alternate;
+}
+html:not(.az) .rc-d {
+  animation: rcduman 7.2s linear infinite;
+}
+html:not(.az) .rc-f {
+  animation: rcbayrak 2.6s ease-in-out infinite;
+}
+html:not(.az) .rc-c {
+  animation: rccaput 3.8s ease-in-out infinite;
+}
+html:not(.az) .rc-dal {
+  animation: rcdal 4s ease-in-out infinite alternate;
+}
+html:not(.az) .b-parla {
+  animation: rcnur 4.6s ease-in-out infinite;
+}
+@keyframes rcbulut {
+  from {
+    transform: translateX(calc(var(--k) * -1));
+  }
+  to {
+    transform: translateX(var(--k));
+  }
+}
+@keyframes rcisik {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  22% {
+    opacity: 0.8;
+  }
+  34% {
+    opacity: 0.55;
+  }
+  58% {
+    opacity: 0.95;
+  }
+  76% {
+    opacity: 0.5;
+  }
+}
+@keyframes rcalev {
+  from {
+    transform: scale(0.92, 0.86) skewX(-5deg);
+  }
+  to {
+    transform: scale(1.05, 1.16) skewX(6deg);
+  }
+}
+@keyframes rcduman {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.55, 0.4);
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, -34px) scale(1.7, 1.15);
+  }
+}
+@keyframes rcbayrak {
+  0%,
+  100% {
+    transform: skewY(-4deg);
+  }
+  35% {
+    transform: skewY(6deg) scaleX(0.94);
+  }
+  65% {
+    transform: skewY(1deg) scaleX(1.03);
+  }
+}
+@keyframes rccaput {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+  45% {
+    transform: rotate(-9deg) scaleY(1.03);
+  }
+  70% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes rcdal {
+  from {
+    transform: rotate(-0.8deg);
+  }
+  to {
+    transform: rotate(0.9deg);
+  }
+}
+@keyframes rcnur {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+/* makam nuru: resimle aynı kutu, yüzün ışığı nefes alır */
+.b-parla {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  width: 100%;
+  height: calc(100% + 8px);
+  pointer-events: none;
+  opacity: 0.5;
+}

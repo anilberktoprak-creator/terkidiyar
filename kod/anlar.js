@@ -989,7 +989,7 @@
       const a = Math.PI * (1.04 - (1.08 * i) / (n - 1)) * -1;
       return `<g class="mum" transform="translate(${n1(500 + Math.cos(a) * 415)} ${n1(352 + S(a) * 58)}) scale(1.150)"><circle class="hl" cy="-38" r="44"/><path d="M-7 0v-26h14V0z" fill="#fff3d0" ${cz(2.4)}/><path d="M-15 0h30v5h-30z" fill="#b98a3a" ${cz(2.2)}/><path class="al" d="M0-52q11 15 0 24-11-9 0-24z" fill="#ff9a2e" ${cz(1.6)}/></g>`;
     }).join('');
-    e.innerHTML = `<svg viewBox="0 0 1000 460" preserveAspectRatio="xMidYMax slice">${M}</svg>`;
+    e.innerHTML = `${RESIMCAN.svg('yeni_meydan', 'xMidYMax slice')}<svg viewBox="0 0 1000 460" preserveAspectRatio="xMidYMax slice">${M}</svg>`;
     document.getElementById('zem').after(e);
     o.classList.add('meydanda');
     const L = e.querySelectorAll('.mum');
