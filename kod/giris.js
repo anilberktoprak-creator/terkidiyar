@@ -168,6 +168,14 @@
       });
     dosyaNot = '';
     try {
+      if (window.UYGULAMA) {
+        const s = await UYGULAMA.kaydet(ad, yazi);
+        if (s === 'hata') throw 0;
+        if (s === 'tamam')
+          dosyaNot = 'Dosya kaydedildi. Geri yüklemek için “Kaydı yükle” içinden “Dosyadan aç” de, bu dosyayı seç.';
+        if (ek === 'kaydet' || ek === 'yukle') ciz();
+        return;
+      }
       const D = window.claude?.use
         ? await Promise.race([claude.use('downloads'), new Promise(r => setTimeout(r, 4000, null))])
         : null;
@@ -274,8 +282,7 @@
     if (ek === 'kapi')
       h = `<h2>Yolun kapısı</h2><div class="kapiayar">${OYUN.zorSec('kapi')}</div><button data-m="ayar">Geri</button>`;
     if (ek === 'cikis')
-      h =
-        '<h2>Yolun açık olsun</h2><p class="alt">Oyunun olduğu yerde duruyor. Sekmeyi ya da paneli kapatabilirsin.</p><button data-m="don">Geri dön</button>';
+      h = `<h2>Yolun açık olsun</h2><p class="alt">Oyunun olduğu yerde duruyor.${window.UYGULAMA ? '</p><button class="bas" data-m="appkapat">Uygulamayı kapat</button>' : ' Sekmeyi ya da paneli kapatabilirsin.</p>'}<button data-m="don">Geri dön</button>`;
     L.classList.toggle('iki', ek === 'ana');
     L.classList.toggle('dogrudan', ek === 'dogrudan');
     L.classList.toggle('yukle', ek === 'yukle');
@@ -384,7 +391,8 @@
     } else if (m === 'cikis') {
       SES.sustur();
       git('cikis');
-    } else if (m === 'don') git('ana');
+    } else if (m === 'appkapat') UYGULAMA.kapat();
+    else if (m === 'don') git('ana');
     else git(m);
   });
   $('liste').addEventListener('change', ev => {
@@ -425,6 +433,20 @@
       else if (suren()) kapat();
     }
   });
+  // Uygulamada telefonun geri tuşu Esc gibi çalışır; ana menüde false döner ve uygulama arkaya geçer
+  if (window.UYGULAMA)
+    UYGULAMA.geri = () => {
+      if (C.classList.contains('acik')) {
+        C.classList.remove('acik');
+        return true;
+      }
+      const ustte = [INTRO, SOZLUK_, HIMMET, BASARIM, MENAKIB, FASIL].some(k => k.acikMi());
+      if (!ustte && ek === 'ana' && !$('giris').hidden && !$('giris').classList.contains('kapan')) return false;
+      (document.activeElement || document.body).dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+      );
+      return true;
+    };
   // İlk açılışta önce hikâye gelir, sonra başlık ekranı
   function hikaye() {
     $('giris').inert = true;

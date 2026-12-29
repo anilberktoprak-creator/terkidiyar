@@ -26,7 +26,7 @@ rm -f "$T/win/resources/default_app.asar"
 find "$T/win/locales" -name '*.pak' ! -name 'tr.pak' ! -name 'en-US.pak' -delete
 cp "$W"/kabuk/*.js "$T/app/"
 echo "{\"name\":\"celalname\",\"productName\":\"Celâlname\",\"version\":\"$AD\",\"main\":\"ana.js\"}" > "$T/app/package.json"
-cp -r "$KOK"/{index.html,makam.png,ikon180.png,ikon192.png,ikon512.png,site.webmanifest,paket,gorseller,sesler,yazilar} "$T/app/oyun/"
+cp -r "$KOK"/{index.html,ikon180.png,ikon192.png,ikon512.png,site.webmanifest,paket,gorseller,sesler,yazilar} "$T/app/oyun/"
 "$ONB/arac/node_modules/.bin/asar" pack "$T/app" "$T/win/resources/app.asar"
 convert "$KOK/ikon512.png" -define icon:auto-resize=256,128,64,48,32,24,16 "$T/ikon.ico"
 cp "$W/hazirla.js" "$ONB/arac/hazirla.js"
