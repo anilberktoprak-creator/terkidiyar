@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <!-- İNDİRME SAYFASI: oyundan ayrıdır, paket/ ile ilgisi yoktur, kayıtlara dokunmaz.
-     Yeni sürümde: dosyaları GitHub'da Releases bölümüne koy, sonra buradaki "v1.0.0" ve "1.0.0" yazılarını ve boyutları değiştir. -->
+     İndirme itch.io sayfasından yapılır: yeni sürümde dosyalar oraya yüklenir, burada bir şey değişmez. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -40,10 +40,8 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
 .indir { display: block; padding: 14px 22px 15px; color: #fff; text-decoration: none; background: #101a3ae6; box-shadow: 0 0 0 2px #e0a92e99; border-radius: 3px 20px; }
 .indir b { display: block; font-size: 25px; line-height: 1.2; }
 .indir span { font-size: 17px; }
-.indir:last-child { order: 1; }
 .indir.bas, .indir:hover { background: #b5352a; }
 .indir:hover { box-shadow: 0 0 0 3px #ffd76a; }
-.ek { margin-top: 18px; width: min(100%, 430px); padding: 10px 16px; font-size: 18px; background: #101a3acc; border-radius: 3px 16px; }
 
 /* Alt: kurarken ne yapılır */
 .kur { padding: 56px max(24px, 6vw) 64px; }
@@ -77,31 +75,29 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
     <div><h1>Celâlname</h1><p>Tokat, 1519. Kaşını, saçını, adını bıraktın. Geriye yol kaldı.</p></div>
   </div>
   <div class="dugmeler">
-    <a class="indir bas" data-ne="windows" href="https://github.com/zebercet60/celalname/releases/download/v1.0.0/Celalname-Kurulum-1.0.0.exe"><b>Bilgisayara indir</b><span>Windows, 182 MB</span></a>
-    <a class="indir" data-ne="android" href="https://github.com/zebercet60/celalname/releases/download/v1.0.0/Celalname-1.0.0.apk"><b>Telefona indir</b><span>Android 8 ve üstü, 77 MB</span></a>
-    <a class="indir" href="https://zebercet.itch.io/celalname"><b>itch.io’da aç</b><span>Aynı dosyalar, yorum da yazabilirsin</span></a>
+    <a class="indir bas" href="https://zebercet.itch.io/celalname"><b>Oyunu indir</b><span>itch.io’da, Windows ve Android için ücretsiz</span></a>
+    <a class="indir" href="../"><b>Tarayıcıda oyna</b><span>Kurulum istemez, iPhone ve Mac’te de açılır</span></a>
   </div>
-  <p class="ek">Kurduktan sonra internetsiz oynanır. iPhone ya da Mac kullanıyorsan <a href="../">tarayıcıda oyna</a>.</p>
 </section>
 
 <section class="kur">
   <h2>Kurarken</h2>
-  <p>Oyun mağazadan gelmediği için telefonun ya da bilgisayarın uyarı gösterebilir. Yalnız bu sayfadan indirdiğin dosyayı kur.</p>
+  <p>Oyun mağazadan gelmediği için telefonun ya da bilgisayarın uyarı gösterebilir. Yalnız <a href="https://zebercet.itch.io/celalname">itch.io sayfamızdan</a> indirdiğin dosyayı kur. İndirirken bağış sorulursa boş geçebilirsin. Kurduktan sonra oyun internetsiz oynanır.</p>
   <div class="iki">
     <div class="kart" data-ne="windows">
       <h2>Bilgisayarda</h2>
       <ol>
-        <li>İnen <b>Celalname-Kurulum-1.0.0.exe</b> dosyasını aç.</li>
+        <li>İnen <b>zip</b> dosyasını aç, içindeki <b>Celalname-Kurulum</b> dosyasını çalıştır.</li>
         <li>Tarayıcı dosyayı bekletirse indirilenler listesinde dosyanın yanındaki menüden <b>saklamayı</b> seç.</li>
         <li>“Windows kişisel bilgisayarınızı korudu” yazısı çıkarsa <b>Ek bilgi</b>’ye, sonra <b>Yine de çalıştır</b>’a bas.</li>
         <li>Kurulum bitince oyun masaüstünde durur.</li>
       </ol>
-      <p>Exe inmiyorsa <a href="https://github.com/zebercet60/celalname/releases/download/v1.0.0/Celalname-Kurulum-1.0.0.zip">zip olarak indir</a>, içindeki dosyayı aç. Windows hiç izin vermiyorsa oyunu <a href="../">tarayıcıda oynayabilirsin</a>.</p>
+      <p>Windows hiç izin vermiyorsa oyunu <a href="../">tarayıcıda oynayabilirsin</a>.</p>
     </div>
     <div class="kart" data-ne="android">
       <h2>Telefonda</h2>
       <ol>
-        <li>İnen <b>Celalname-1.0.0.apk</b> dosyasına dokun. Bulamazsan Dosyalar uygulamasında İndirilenler’e bak.</li>
+        <li>İnen <b>apk</b> dosyasına dokun. Bulamazsan Dosyalar uygulamasında İndirilenler’e bak.</li>
         <li>Telefon bu kaynaktan yüklemeye izin vermediğini söylerse <b>Ayarlar</b>’a dokun, izni aç, geri dön.</li>
         <li><b>Yükle</b>’ye dokun.</li>
         <li>Google Play Protect uygulamayı tanımadığını söylerse taramasına izin ver, sonra yüklemeyi sürdür.</li>
@@ -113,10 +109,9 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
 </section>
 </main>
 <script>
-// Telefonla gelene telefon sürümünü öne al
+// Telefonla gelene telefonda kurmayı önce anlat
 if (/Android/i.test(navigator.userAgent)) {
   document.querySelectorAll('[data-ne=android]').forEach(e => e.classList.add('once'));
-  document.querySelectorAll('.indir[data-ne]').forEach(e => e.classList.toggle('bas', e.dataset.ne === 'android'));
 }
 </script>
 </body>
