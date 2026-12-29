@@ -38,12 +38,132 @@ ${o.pos ? `<path d="M150 104q-20-9-34 7-9 11-22 5-7-5-2-13-13 1-13 13 2 18 22 17
 ${o.gozluk ? `<g fill="#dff0f5" fill-opacity=".28" stroke="${INK}" stroke-width="5"><circle cx="131" cy="83" r="17"/><circle cx="171" cy="83" r="17"/></g><path d="M148 81q2-4 6 0M114 80l-7-3M188 80l6-3" stroke="${INK}" stroke-width="4.500" fill="none"/><path d="M121 76q4-6 10-6M161 76q4-6 10-6" stroke="#fff" stroke-width="2.400" fill="none"/>` : ''}
 ${o.harf ? '<g fill="none" stroke="#0e4b52" stroke-width="3.200" stroke-linecap="round"><path d="M116 72q14-12 28-2M158 70q13-10 27 2M150 80q-4 16-9 24M122 112q-6 10 4 16M176 112q8 8-3 16M144 44q8-10 14 0 0 8-14 10"/></g>' : ''}
 ${o.yara ? '<path d="M172 92l12 22M170 100l10-4M175 109l9-5" fill="none" stroke="#a8453a" stroke-width="3" stroke-linecap="round"/>' : ''}
-${o.kupe === 0 ? '' : '<g fill="none" stroke="#2a1a18" stroke-width="6.500"><circle cx="104" cy="118" r="9"/><circle cx="196" cy="118" r="9"/></g><g fill="none" stroke="#e8edf0" stroke-width="3.200"><circle cx="104" cy="118" r="9"/><circle cx="196" cy="118" r="9"/></g>'}`;
+${o.kupe === 0 ? '' : KUPE(o.kupe)}`;
 }
-// Demir halka: ön yarısı göğsün üstünden geçer, arka yarısı boynun ardında kalır; yanlarda yalnız ucu görünür
-const TAVK = (c = '#aeb9c2', p = '#f4f7f8') => {
-  const o = 'M130.500 149.900Q114 153 114 160A36 12 0 0 0 186 160Q186 153 169.500 149.900';
-  return `<path d="${o}" fill="none" stroke="${INK}" stroke-width="13"/><path d="${o}" fill="none" stroke="${c}" stroke-width="8"/><path d="M117 163q32 14 62 2" fill="none" stroke="${p}" stroke-width="2.200" stroke-linecap="round"/><circle cx="150" cy="173" r="6.500" fill="${c}" ${cz(2.4)}/>`;
+// Boyundaki halkanın ön yarısı göğsün üstünden geçer, arka yarısı boynun ardında kalır; yanlarda yalnız ucu görünür
+const TAVK_YOL = 'M130.500 149.900Q114 153 114 160A36 12 0 0 0 186 160Q186 153 169.500 149.900';
+const cifte = (d, c, w, w2) =>
+  `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// Her dervişin küpesi ve halkası kendine göre. Küpe kulak memesinden (104,118) ve (196,118) sarkar
+const KUPE_L = {
+  // ham demir halka, ucunda bir köpek dişi
+  meczup: `${cifte('M0-9a9 9 0 1 0 .1 0', '#aeb9c2', 7, 3.4)}<path d="M-5 9Q-6 24 1 31 8 22 6 9z" fill="#fdf6e8" ${cz(2.2)}/>`,
+  // ağzı aşağı bakan pirinç hilal
+  gazi: `<path d="M0-9v5" ${cz(3)}/><path d="M-11-5Q-17 18 0 20 17 18 11-5 9 10 0 10-9 10-11-5z" fill="#f0b83a" ${cz(2.6)}/><circle cy="-8" r="3.500" fill="#f0b83a" ${cz(2)}/>`,
+  // gümüş çubuktan elif, altında firuze nokta
+  hurufi: `<circle cy="-6" r="4.500" fill="#e8edf0" ${cz(2.2)}/><path d="M-3.500-2Q-5 12-2 22L4 20Q5 8 3.500-2z" fill="#e8edf0" ${cz(2.2)}/><path d="M0 24l7 7-7 7-7-7z" fill="#2fb3bd" ${cz(2.2)}/>`,
+  // mercan taneli, püsküllü
+  sair: `<path d="M-5 14L-8 34H8L5 14z" fill="#d0442b" ${cz(2.4)}/><path d="M-3 18l-1 14M3 18l1 14" stroke="#7e1f18" stroke-width="1.800"/><circle cy="-4" r="5" fill="#e0a92e" ${cz(2.2)}/><circle cy="7" r="7.500" fill="#e8674c" ${cz(2.4)}/>`,
+  // çıngırak
+  nefirci: `<path d="M0-8v8" ${cz(3)}/><path d="M-10 16Q-11 0 0-1 11 0 10 16z" fill="#e0a92e" ${cz(2.6)}/><path d="M-12 16h24" ${cz(5)}/><circle cy="21" r="4" fill="#8f5530" ${cz(2)}/>`,
+  // üç akçe
+  baci: `<circle cy="-3" r="7" fill="#f3cf6a" ${cz(2.2)}/><circle cx="-7" cy="11" r="6.500" fill="#e0a92e" ${cz(2.2)}/><circle cx="7" cy="11" r="6.500" fill="#e0a92e" ${cz(2.2)}/>`,
+  // çözülen zincirden iki bakla
+  ayici: `${cifte('M0-9q8 0 8 10T0 11-8 1 0-9z', '#c9793f', 7, 3.6)}${cifte('M0 9q7 0 7 9T0 27-7 18 0 9z', '#c9793f', 7, 3.6)}`,
+  '': `<circle r="9" fill="none" stroke="${INK}" stroke-width="6.500"/><circle r="9" fill="none" stroke="#e8edf0" stroke-width="3.200"/>`,
+};
+function KUPE(t) {
+  const s = KUPE_L[t] || KUPE_L[''];
+  return `<g transform="translate(104 118)">${s}</g><g transform="translate(196 118) scale(-1 1)">${s}</g>`;
+}
+// c, p: halkanın rengi ve ışığı (hâl aynasında kızarır); arka: sırttan bakışta önde sarkanlar görünmez
+const TAVK = (t = '', c, p, arka) => {
+  const o = TAVK_YOL,
+    h = (r, isik, w = 8) =>
+      cifte(o, c || r, w + 5, w).replace(/ stroke-linecap="round"/g, '') +
+      `<path d="M117 163q32 14 62 2" fill="none" stroke="${p || isik}" stroke-width="2.200" stroke-linecap="round"/>`,
+    // halkanın üstünde a derecedeki yer
+    y = (a, r = 36, d = 12) => {
+      const q = (a * Math.PI) / 180;
+      return [+(150 + r * Math.sin(q)).toFixed(1), +(160 + d * Math.cos(q)).toFixed(1)];
+    },
+    on = s => (arka ? '' : s);
+  switch (t) {
+    // kalın demir halka, önünde top
+    case 'meczup':
+      return (
+        h('#aeb9c2', '#f4f7f8', 9) +
+        on(
+          `<circle cx="150" cy="174" r="8" fill="${c || '#aeb9c2'}" ${cz(2.4)}/><circle cx="147" cy="171" r="2.200" fill="#fff"/>`,
+        )
+      );
+    // perçinli koyu çelik, önünde küçük kalkan
+    case 'gazi':
+      return (
+        h('#6f7f8c', '#c9d2d8', 10) +
+        [-68, -42, 42, 68]
+          .map(a => `<circle cx="${y(a)[0]}" cy="${y(a)[1]}" r="3.200" fill="#f0b83a" ${cz(1.6)}/>`)
+          .join('') +
+        on(
+          `<path d="M137 164h26q2 18-13 27-15-9-13-27z" fill="#f0b83a" ${cz(2.6)}/><circle cx="150" cy="174" r="5" fill="#b5352a" ${cz(1.8)}/>`,
+        )
+      );
+    // ince gümüş halka, üç harf levhası
+    case 'hurufi':
+      return (
+        h('#dfe7ec', '#fff', 5) +
+        on(
+          [
+            [-38, 0],
+            [0, 1],
+            [38, 0],
+          ]
+            .map(([a, b]) => {
+              const [x, z] = y(a);
+              return `<path d="M${x} ${z + 2}l${b ? 10 : 7} ${b ? 13 : 9}-${b ? 10 : 7} ${b ? 13 : 9}-${b ? 10 : 7}-${b ? 13 : 9}z" fill="${b ? '#2fb3bd' : '#dfe7ec'}" ${cz(2.2)}/>`;
+            })
+            .join('') + '<path d="M150 180v13" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/>',
+        )
+      );
+    // al ve sarı burma ip, ucunda mercan
+    case 'sair':
+      return (
+        cifte(o, c || '#e0a92e', 14, 9).replace(/ stroke-linecap="round"/g, '') +
+        `<path d="${o}" fill="none" stroke="${c ? p : '#b5352a'}" stroke-width="9" stroke-dasharray="5 6"/>` +
+        on(
+          `<path d="M146 184l-4 20h16l-4-20z" fill="#b5352a" ${cz(2.2)}/><circle cx="150" cy="178" r="8" fill="#e8674c" ${cz(2.4)}/>`,
+        )
+      );
+    // tunç halka, üç çıngırak
+    case 'nefirci':
+      return (
+        h('#b9793a', '#f3cf8a', 7) +
+        on(
+          [-40, 0, 40]
+            .map(a => {
+              const [x, z] = y(a);
+              return `<g transform="translate(${x} ${z + 9})"><circle r="7" fill="#f0b83a" ${cz(2.2)}/><path d="M-4 1h8M0 1v5" ${cz(1.8)}/></g>`;
+            })
+            .join(''),
+        )
+      );
+    // altın halka, sıra sıra akçe
+    case 'baci':
+      return (
+        h('#e0a92e', '#fff0b8', 5) +
+        on(
+          [-58, -30, 0, 30, 58]
+            .map(a => {
+              const [x, z] = y(a);
+              return `<circle cx="${x}" cy="${z + 7}" r="6.500" fill="#f3cf6a" ${cz(2)}/><path d="M${x - 2} ${z + 7}h4" stroke="#a8761c" stroke-width="1.800"/>`;
+            })
+            .join(''),
+        )
+      );
+    // ayının çözülen zinciri: bakır baklalar, önde açık kalan son bakla
+    case 'ayici':
+      return (
+        `<path d="${o}" fill="none" stroke="${INK}" stroke-width="7"/>` +
+        [-88, -64, -42, -21, 0, 21, 42, 64, 88]
+          .map((a, i) => {
+            const [x, z] = y(a);
+            return `<ellipse transform="translate(${x} ${z}) rotate(${(-a * 0.55).toFixed(0)})" rx="${i % 2 ? 5 : 8.5}" ry="${i % 2 ? 4 : 6}" fill="${i % 2 ? c || '#8a4a24' : 'none'}" stroke="${INK}" stroke-width="${i % 2 ? 2 : 6.5}"/>${i % 2 ? '' : `<ellipse transform="translate(${x} ${z}) rotate(${(-a * 0.55).toFixed(0)})" rx="8.500" ry="6" fill="none" stroke="${c || '#c9793f'}" stroke-width="3.200"/>`}`;
+          })
+          .join('') +
+        on(cifte('M150 178q-7 3-7 11t7 10M154 199q4-1 5-5', c || '#c9793f', 7, 3.6))
+      );
+  }
+  return h('#aeb9c2', '#f4f7f8') + on(`<circle cx="150" cy="173" r="6.500" fill="${c || '#aeb9c2'}" ${cz(2.4)}/>`);
 };
 const benek = L =>
   `<g fill="#3d2115" opacity=".75">${L.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
@@ -137,7 +257,8 @@ const KILIK = {
     bas: `<path d="M102 96Q86-24 150-28q64 4 48 124l-14-10q6-44-4-60-30-18-60 0-10 16-4 60z" fill="#5a3420" ${cz()}/><circle cx="110" cy="-8" r="18" fill="#5a3420" ${cz()}/><circle cx="190" cy="-8" r="18" fill="#5a3420" ${cz()}/><circle cx="110" cy="-8" r="8" fill="#c98a5e"/><circle cx="190" cy="-8" r="8" fill="#c98a5e"/><path d="M120 30q30-22 60 0-6 18-30 18t-30-18z" fill="#8a5a34" ${cz(2.4)}/><path d="M142 22q8-6 16 0l-8 9z" fill="${INK}"/><circle cx="128" cy="8" r="4" fill="#e0a92e"/><circle cx="172" cy="8" r="4" fill="#e0a92e"/>`,
   },
 };
-const KIL_BAS = k => ({ ten: k.ten, harf: k.harf, yara: k.yara });
+for (const t in KILIK) KILIK[t].tur = t;
+const KIL_BAS = k => ({ ten: k.ten, harf: k.harf, yara: k.yara, kupe: k.tur });
 const DAG = L =>
   `<g fill="none" stroke="#a8453a" stroke-width="3.400" stroke-linecap="round">${L.map(([x, y, h = 16]) => `<path d="M${x} ${y}q-3 ${h / 2} 0 ${h}"/>`).join('')}</g>`;
 // ——— BÜTÜN VÜCUT ———
@@ -238,10 +359,7 @@ function dervisSirt(tip, L = []) {
     t = k.ten,
     g = koyu(t, 0.32),
     kd = koyu(t, 0.34),
-    KP =
-      k.kupe === 0
-        ? ''
-        : '<g fill="none" stroke="#2a1a18" stroke-width="6.500"><circle cx="104" cy="118" r="9"/><circle cx="196" cy="118" r="9"/></g><g fill="none" stroke="#e8edf0" stroke-width="3.200"><circle cx="104" cy="118" r="9"/><circle cx="196" cy="118" r="9"/></g>';
+    KP = KUPE(k.tur);
   return {
     govde: `${E.yan}<path d="M98 178q52-20 104 0 14 66-4 150H102q-18-84-4-150z" fill="${t}" ${cz()}/><path d="M132 122v44q18 14 36 0v-44z" fill="${t}" ${cz()}/><path d="M134 130q16 12 32 0v12q-16 9-32 0z" fill="${g}" opacity=".4"/><path d="M150 188V306M116 200q22 8 20 46M184 200q-22 8-20 46M132 292q8 6 12 16M168 292q-8 6-12 16" fill="none" stroke="${g}" stroke-width="2.600" stroke-linecap="round"/>${S.g(E)}${E.ust}${E.boyun}`,
     bas: `<path d="M111 88q-13-6-11 7 2 14 14 13M189 88q13-6 11 7-2 14-14 13" fill="${t}" ${cz(2.6)}/><path d="M132 156V126Q112 112 112 76 110 20 150 18 190 20 188 76 188 112 168 126V156z" fill="${t}"/><path d="M112 78Q110 20 150 18 190 20 188 78 187 92 182 102 176 98 170 108 160 104 150 110 140 104 130 108 124 98 118 102 113 92 112 78z" fill="${koyu(t, 0.2)}"/><path d="M132 156V126Q112 112 112 76 110 20 150 18 190 20 188 76 188 112 168 126V156" fill="none" ${cz()}/><ellipse cx="138" cy="36" rx="13" ry="7" fill="#fff" opacity=".2" transform="rotate(-24 138 36)"/><path d="M143 118q-2 12 0 24M157 118q2 12 0 24" fill="none" stroke="${kd}" stroke-width="2.200" stroke-linecap="round"/>${k.harf ? '<path d="M142 76q8-10 14 0 0 8-14 10" fill="none" stroke="#0e4b52" stroke-width="3.200" stroke-linecap="round"/>' : ''}${S.kupe ? '' : KP}${E.bas(S.b ? S.b(k) : k.bas)}${S.kupe ? KP : ''}`,
@@ -368,12 +486,12 @@ ${
           .join('')}</g>`
       : omz + yuz
 }
-${bn && !k.boyun.includes(TAVK()) ? '' : TAVK(isi ? '#d98a5e' : n === 2 ? '#ff8a3a' : n === 3 ? '#ffb35a' : n === 4 ? '#ffe3a0' : '#aeb9c2', n > 1 ? '#fff3c4' : '#fff')}${bn ? `<g transform="translate(0 -6)">${k.boyun.replace(TAVK(), '')}</g>` : ''}</svg>`;
+${bn && !k.boyun.includes(TAVK(k.tur)) ? '' : TAVK(k.tur, isi ? '#d98a5e' : n === 2 ? '#ff8a3a' : n === 3 ? '#ffb35a' : n === 4 ? '#ffe3a0' : '', n > 1 ? '#fff3c4' : isi ? '#fff' : '')}${bn ? `<g transform="translate(0 -6)">${k.boyun.replace(TAVK(k.tur), '')}</g>` : ''}</svg>`;
 };
 // Yoldaş ve muhatap yüzleri
 const YUZ_ZEMIN = ['#d9b45a', '#a98bcb', '#7fb5b5', '#dc93a4', '#9fbf83', '#d9a07a'];
 const yuzH = y =>
-    [...(y.deri + (y.tac || '') + (y.sakal || '') + (y.yazma || ''))].reduce((a, c) => a + c.charCodeAt(0), 0),
+    [...((y.deri || '') + (y.tac || '') + (y.sakal || '') + (y.yazma || ''))].reduce((a, c) => a + c.charCodeAt(0), 0),
   yuzRenk = y => (y.post ? '#8a5a34' : ['#7a5bb0', '#1f4e8c', '#1f7a45', '#b5352a', '#2f8f9a'][yuzH(y) % 5]);
 const yuzBas = y => {
   const h = yuzH(y);
@@ -386,6 +504,7 @@ function yuzYeni(y, ek = '') {
 }
 // Pirler: alev hâlesiyle
 const HALE = `<g transform="translate(150 70)">${Array.from({ length: 22 }, (_, i) => `<path class="hdil" style="animation-delay:-${((i * 0.37) % 1.6).toFixed(2)}s" transform="rotate(${(i * 360) / 22})" d="M-13-84Q-18-112 0-${i % 2 ? 150 : 132} 16-112 13-84z" fill="${i % 2 ? '#f59a2e' : '#d8481f'}" ${cz(1.6)}/>`).join('')}<circle r="88" fill="#ffe3a0" ${cz(2.4)}/><circle r="78" fill="none" stroke="#e0a92e" stroke-width="3"/></g>`;
+const pirTaki = a => ['', 'meczup', 'gazi', 'hurufi', 'sair', 'nefirci'][yuzH(a) % 6];
 function pirSvg(a, o = {}) {
   const t = a.deri || '#e3b48c',
     sak = a.sakal,
@@ -404,7 +523,7 @@ function pirSvg(a, o = {}) {
           biyik: a.biyik ? INK : 0,
           kas: sak || a.biyik ? sak || INK : 0,
           cizgi: 2,
-          kupe: a.cubbe ? 0 : 1,
+          kupe: a.cubbe ? 0 : pirTaki(a),
         })) +
     (a.tac
       ? `<path d="M106 56Q104-36 150-46q46 10 44 102-44-18-88 0z" fill="${a.tac}" ${cz()}/><path d="M150-46v96M126-30q-10 40-8 82M174-30q10 40 8 82" stroke="${koyu(a.tac, 0.35)}" stroke-width="3" fill="none"/>`
@@ -418,7 +537,7 @@ function pirSvg(a, o = {}) {
     `<g class="bas2">${bs}</g>` +
     cizgiUz('M198 188Q236 240 214 282L186 292', a.cubbe || t, 20) +
     `<path d="M176 282q-14 6-8 18 14 8 24-4 0-16-16-14z" fill="${t}" ${cz(2.6)}/>` +
-    (a.cubbe ? '' : TAVK()) +
+    (a.cubbe ? '' : TAVK(pirTaki(a))) +
     '</g>'
   );
 }

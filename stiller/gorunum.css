@@ -3046,6 +3046,7 @@ html:not(.az) .dugum.hazir .tacy {
   filter: drop-shadow(0 0 1.5px #fff6dc) drop-shadow(0 0 1.5px #fff6dc) drop-shadow(0 3px 3px #0008);
 }
 .ytas.emin {
+  width: 9.4%;
   transform: translate(-88%, -84%);
 }
 .ytas.izci {
@@ -3084,6 +3085,9 @@ html:not(.az) .kare.emhedef::after {
 @media (max-width: 619px) {
   .ytas {
     width: 10%;
+  }
+  .ytas.emin {
+    width: 13%;
   }
   .ytas.izci {
     width: 7.5%;

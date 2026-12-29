@@ -528,6 +528,26 @@
       return S[a] - o;
     },
     isaret = f => (f > 0 ? '+' : '−') + Math.abs(f);
+  // Gelecek Şüphe'yi savan güçler. Hem uygula hem yazılar buradan okur; hiçbir şeyi değiştirmez
+  function supOn(v) {
+    const not = [];
+    let kalkan = 0;
+    if (kok('meczup') && ['dag', 'su', 'yol'].includes(KARELER[S.kon][1]) && !--v) not.push('Dağlar seni sakladı');
+    if (v && kok('gazi') && kez('kalkan', 1)) {
+      kalkan = 1;
+      v = Math.max(0, v - 2);
+      not.push('Kalkanın Şüpheyi savdı');
+    }
+    if (v && OZ('meczup', 'b') && S.k >= 6 && !--v) not.push('Deliye kimse bakmadı');
+    return { v, not, kalkan };
+  }
+  function supSon(v) {
+    if (v < 2) return v;
+    const az =
+      (rut('t', 3) ? 1 : 0) + (yarali('lal') ? 1 : 0) + (S.tip === 'gazi' ? 1 : 0) + (tak('Çoban kepeneği') ? 1 : 0);
+    v = Math.max(1, v - az);
+    return v + (v > 1 && agirS() ? 1 : 0);
+  }
   function uygula(e) {
     const c = [];
     for (const a of Object.keys(e)) {
@@ -580,29 +600,12 @@
         continue;
       }
       if (a === 's' && v > 0) {
-        if (kok('meczup') && ['dag', 'su', 'yol'].includes(KARELER[S.kon][1])) {
-          v--;
-          e = { ...e, s: v };
-          if (!v) {
-            c.push(['Dağlar seni sakladı', 0]);
-            continue;
-          }
-        }
-        if (kok('gazi') && kez('kalkan', 1)) {
-          kezSay('kalkan');
-          v = Math.max(0, v - 2);
-          e = { ...e, s: v };
-          c.push(['Kalkanın Şüpheyi savdı', 0]);
-          if (!v) continue;
-        }
-        if (OZ('meczup', 'b') && S.k >= 6) {
-          v--;
-          e = { ...e, s: v };
-          if (!v) {
-            c.push(['Deliye kimse bakmadı', 0]);
-            continue;
-          }
-        }
+        const q = supOn(v);
+        if (q.kalkan) kezSay('kalkan');
+        for (const n of q.not) c.push([n, 0]);
+        v = q.v;
+        e = { ...e, s: v };
+        if (!v) continue;
       }
       if (!S.hep) {
         const q = ACKEY[a];
@@ -620,7 +623,7 @@
           S.e.push(v);
           const t = takVarsa(v);
           c.push([v + ' aldın' + (t ? '' : ESYALAR[v]?.[0] ? ', heybende' : ''), 0]);
-        }
+        } else c.push([v + ' zaten sende', 0], ...uygula({ A: 1 }));
       } else if (a === 'gv') {
         const [ne, id] = v;
         if (ne === 'al') {
@@ -747,17 +750,9 @@
       } else {
         if (a === 'g' && v > 0 && rut('t', 4)) continue;
         const o = S[a];
-        if (a === 's' && v > 1) {
-          const az =
-            (rut('t', 3) ? 1 : 0) +
-            (yarali('lal') ? 1 : 0) +
-            (S.tip === 'gazi' ? 1 : 0) +
-            (tak('Çoban kepeneği') ? 1 : 0);
-          if (az) e = { ...e, s: Math.max(1, v - az) };
-        }
         S[a] =
           a === 's'
-            ? Math.max(Math.min(o, supTaban()), Math.min(10, o + e.s + (e.s > 1 && agirS() ? 1 : 0)))
+            ? Math.max(Math.min(o, supTaban()), Math.min(10, o + supSon(v)))
             : Math.max(0, Math.min(a === 'g' || a === 't' || a === 'o' ? 199 : 10, o + v));
         const f = S[a] - o;
         if (a === 'k' && f > 0 && Y('sathB') && S.h < 10 && kez('melamet', 3)) {
@@ -3249,6 +3244,7 @@
     $('agsay').textContent = (S.f !== 'yeni' && S.hm) || '';
     $('agdugme').hidden = S.f === 'yeni' || !acildi('agac');
     $('gvdugme').hidden = S.f === 'yeni' || !acildi('gorev');
+    $('topdugme').hidden = S.f === 'yeni';
     if (S.f === 'yeni') $('agac').hidden = true;
     const L = S.f === 'yeni' ? [] : buGorev(),
       o = $('gorevs');
@@ -3311,7 +3307,7 @@
                 .map(id => {
                   const g = GOREV[id],
                     z = S.gv.al[id];
-                  return `<article>${yuzYeni(g.yuz)}<div><b>${g.ad}</b>${g.bol !== S.bol ? ` <small>(${BOLGE[g.bol].ad})</small>` : ''}<ol>${g.adim.map((q, i) => `<li class="${g.ana && i < 3 ? (z.g?.[i] ? 'ok' : 'su') : i < z.a ? 'ok' : i === z.a ? 'su' : ''}">${q[0]}</li>`).join('')}</ol>${g.odul ? `<small>Karşılığı: ${g.odul}</small>` : ''}</div>${g.ana ? '' : `<button data-birak="${id}">Bırak</button>`}</article>`;
+                  return `<article>${yuzYeni(g.yuz)}<div><b>${g.ad}</b>${g.bol !== S.bol ? ` <small>(${BOLGE[g.bol].ad})</small>` : ''}<ol>${g.adim.map((q, i) => `<li class="${g.ana && i < 3 ? (z.g?.[i] ? 'ok' : 'su') : i < z.a ? 'ok' : i === z.a ? 'su' : ''}">${q[0]}</li>`).join('')}</ol>${g.odul ? `<small>${odulYaz(id)}</small>` : ''}</div>${g.ana ? '' : `<button data-birak="${id}">Bırak</button>`}</article>`;
                 })
                 .join('') || '<p>Henüz bir işin yok. Haritada ünlem gördüğün durakta biri seni bekliyor.</p>'
             }</div><div class="dgor"><h3>Bekleyenler</h3>${
@@ -3323,7 +3319,10 @@
       const f = $('d-ic').querySelector('.dfig svg>g');
       if (f) KUKLA.dervis(f, S.tip, { kol: GIYIM.kol(S.tip, S.tk) || KILIK[S.tip].kolRenk || KILIK[S.tip].ten });
     }
-    document.querySelectorAll('#defterim [data-sek]').forEach(b => b.classList.toggle('simdi', b.dataset.sek === ne));
+    document.querySelectorAll('#defterim [data-sek]').forEach(b => {
+      b.classList.toggle('simdi', b.dataset.sek === ne);
+      if (b.dataset.sek === 'gorev') b.hidden = !acildi('gorev');
+    });
   }
   const giyilir = () => S.f !== 'yeni' && S.f !== 'son' && S.f !== 'bedel' && !yuruyor;
   function defterTik(ev) {
@@ -4139,6 +4138,12 @@
   }
   const mal = (a, v) => (v ? MAL[a][0] + ' ' + isaret(v) : '');
   const ETKI = {
+    e: v => (S.e.includes(v) ? v + ' (sende var, yerine Adak +1)' : v),
+    // Şüphe'yi savan güçler ne kadarını siliyorsa yazı da onu söyler
+    s: v => {
+      const n = v > 0 ? supSon(supOn(v).v) : v;
+      return n ? AD.s + ' ' + isaret(n) : 'Şüphe gelmez';
+    },
     zk: () => 'duvarın öbür yanıyla tanışırsın',
     eg: () => 'Eğe +1',
     nyt: v => HATIRA.niyetYaz(v),
@@ -4152,7 +4157,7 @@
     izs: () => (S.izci ? 'hafiye izini yitirir' : ''),
     yra: v => 'Yara: ' + YARA[v][0],
     tp: v => ((S.top?.[v] || 0) < 3 ? TOPLULUK[v][0] + ' ile yakınlaşırsın' : ''),
-    gv: ([ne, id]) => (ne === 'al' ? `Görevi alırsın${GOREV[id].odul ? '. Karşılığı: ' + GOREV[id].odul : ''}` : ''),
+    gv: ([ne, id]) => (ne === 'al' ? `Görevi alırsın${GOREV[id].odul ? '. ' + odulYaz(id) : ''}` : ''),
     torba: () => 'Fitne torbasını kaparsın',
     iz: v => HATIR[v].ad + ' yumuşar',
     bac: () => (bacNe() ? 'Rızık −' + bacNe() : 'senden bac istemezler'),
@@ -4186,14 +4191,20 @@
         feda: DOST_[id].kisa + ' ayrılır',
       })[ne],
   };
+  // Görevin vaat ettiği eşya her son seçimde gelmiyorsa bunu baştan söyler
+  function odulYaz(id) {
+    const o = GOREV[id].odul;
+    if (!o) return '';
+    const L = (HEPSI[id + '_s']?.c || []).flatMap(c => (Array.isArray(c[1]) ? [c[2], c[4]] : [c[1]])),
+      bazen = o in ESYALAR && L.some(e => e?.e !== o);
+    return (bazen ? 'Son seçimine göre: ' : 'Karşılığı: ') + o + (S.e.includes(o) ? ' (sende var)' : '');
+  }
   function etkiYaz(e) {
     return Object.entries(e)
       .filter(
         ([a]) => S.hep || !ACKEY[a] || acildi(ACKEY[a]) || (!SESSIZ.includes(a) && !['n', 'g', 't', 'o'].includes(a)),
       )
-      .map(([a, v]) =>
-        ETKI[a] ? ETKI[a](v) : a === 'e' ? v : a === 'p' ? v : AD[a] + ' ' + (v > 0 ? '+' : '−') + Math.abs(v),
-      )
+      .map(([a, v]) => (ETKI[a] ? ETKI[a](v) : a === 'p' ? v : AD[a] + ' ' + (v > 0 ? '+' : '−') + Math.abs(v)))
       .filter(Boolean)
       .join(', ');
   }
@@ -4659,7 +4670,8 @@
       $('orta').classList.toggle('kusdonu', !!r && FASIL.kusMu(kk));
       if (r) $('sahne').innerHTML = r;
       else {
-        $('sahne').innerHTML = yp && !gor ? `<g transform="translate(820 300) scale(3.4)">${YAPI_SVG[yp]}</g>` : '';
+        $('sahne').innerHTML =
+          yp && !gor ? `<g transform="translate(880 440) scale(.34)">${YAPIBUYUK.YAPI[yp]}</g>` : '';
         if (kartta && kk?.glg)
           $('sahne').insertAdjacentHTML(
             'beforeend',
@@ -4938,7 +4950,7 @@
           const by = sans(c[1][0], hedef(c) - PAY()) - sans(c[1][0], hedef(c)),
             y = sans(c[1][0], hedef(c)),
             kotu = kotuE(c, c[6] && S.deli ? c[6][0] : c[4]);
-          return `<button data-i="${i}" style="animation-delay:${0.35 + i * 0.1}s">${CERAG}<span>${c[0]}${oz(c)}${yz(i)}</span><small>${ct(i)}${HUY[c[1][0]]} zarı.${zorluk(c) ? ` ${zorluk(c) > 0 ? 'Zorlaştı +' : 'Kolaylaştı −'}${Math.abs(zorluk(c))}.` : ''}${tr(c)}${ny(c)}${c[6] && S.deli ? ' Numaranı biliyorlar.' : ''}${kotu.s > 0 ? ' Tutmazsa Şüphe artar.' : kotu.r < 0 ? ' Tutmazsa Rızık azalır.' : ''}</small><span class="o ${y < 40 ? 'az' : y < 67 ? 'orta' : ''}">%${y}<span>${by ? `+%${by} bedelli` : 'şans'}</span></span></button>`;
+          return `<button data-i="${i}" style="animation-delay:${0.35 + i * 0.1}s">${CERAG}<span>${c[0]}${oz(c)}${yz(i)}</span><small>${ct(i)}${HUY[c[1][0]]} zarı.${zorluk(c) ? ` ${zorluk(c) > 0 ? 'Zorlaştı +' : 'Kolaylaştı −'}${Math.abs(zorluk(c))}.` : ''}${tr(c)}${ny(c)}${c[6] && S.deli ? ' Numaranı biliyorlar.' : ''}${c[2]?.e && !S.e.includes(c[2].e) ? ` Tutarsa ${c[2].e}.` : ''}${kotu.s > 0 && supOn(kotu.s).v ? ' Tutmazsa Şüphe artar.' : kotu.r < 0 ? ' Tutmazsa Rızık azalır.' : ''}</small><span class="o ${y < 40 ? 'az' : y < 67 ? 'orta' : ''}">%${y}<span>${by ? `+%${by} bedelli` : 'şans'}</span></span></button>`;
         })
         .join('')}</div>${k.n ? `<details><summary>Tarih notu</summary>${k.n}</details>` : ''}${sozBag(k)}`;
     }
@@ -5351,7 +5363,7 @@
         G(
           'al',
           'Yeni görev: ' + g.ad + '.',
-          `${g.odul ? 'Karşılığı: ' + g.odul + '.' : 'Seni bekleyen biri var.'}${yanGorev() >= 3 ? ' Önce elindeki işlerden birini bitirmelisin.' : ''}`,
+          `${g.odul ? odulYaz(g.id) + '.' : 'Seni bekleyen biri var.'}${yanGorev() >= 3 ? ' Önce elindeki işlerden birini bitirmelisin.' : ''}`,
           '!',
         );
     if (!i && acildi('gorev') && !S.gv.al[D.ana] && !S.gv.bit.includes(D.ana))
@@ -5825,6 +5837,9 @@
     if (S.f !== 'yeni') defterAc(dAcik ? '' : 'gorev');
   });
   $('gorevs').addEventListener('click', () => defterAc('gorev'));
+  $('topdugme').addEventListener('click', () => {
+    if (S.f !== 'yeni') defterAc(dAcik === 'top' ? '' : 'top');
+  });
   addEventListener(
     'keydown',
     ev => {

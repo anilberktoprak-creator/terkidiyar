@@ -83,8 +83,8 @@
     'Diş kolyesi': `<path d="M112 168q38 66 76 0" fill="none" stroke="${INK}" stroke-width="7"/><path d="M112 168q38 66 76 0" fill="none" stroke="#6b3b2a" stroke-width="4"/><g fill="#fdf6e8" ${cz(2)}><path d="M113 173l0 25 13-14zM125 186l2 28 13-19zM138 197l12 34 12-34q-12 5-24 0zM160 195l13 19 2-28zM174 184l13 14 0-25z"/></g>`,
     'Teslim taşı': `<path d="M118 166l32 38 32-38" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M118 166l32 38 32-38" fill="none" stroke="#b5352a" stroke-width="4" stroke-linejoin="round"/><g transform="translate(150 220)"><path d="${yildiz(20, 15.5)}" fill="#f0d79a" ${cz(2.6)}/><circle r="7" fill="#fff3cf" stroke="#b5853a" stroke-width="2.600"/></g>`,
   };
-  const boynu = n =>
-    (n === 'Tavk-ı Haydarî' || n === 'Kangal tasması' ? '' : n ? es(n, BOYUN[n]) + TAVK() : TAVK()) +
+  const boynu = (n, t) =>
+    (n === 'Tavk-ı Haydarî' || n === 'Kangal tasması' ? '' : n ? es(n, BOYUN[n]) + TAVK(t) : TAVK(t)) +
     (n === 'Tavk-ı Haydarî' || n === 'Kangal tasması' ? es(n, BOYUN[n]) : '');
 
   // ——— SIRT ——— ar: bedenin arkası, on: göğsün iki yanı, kol: yenin rengi
@@ -275,7 +275,7 @@
             cansol: !tek(L, 'bel') && !s?.kol,
             cansag: !tek(L, 'bel') && !s?.kol && !L.includes('Kudüm'),
           }),
-        boyun: boynu(bn),
+        boyun: boynu(bn, tip),
         sirt: s,
       };
     },
@@ -319,7 +319,7 @@
             ? cift(HALKA_, '#75828d', 13, 6)
             : bn === 'Kangal tasması'
               ? BOYUN[bn]
-              : TAVK().replace(/<circle[^>]*>/, ''),
+              : TAVK(tip, '', '', 1),
         bas: oz =>
           TAC[b] && tip !== 'baci' ? TAC[b].replace(/<circle cx="150" cy="54"[^>]*>/, '') : oz + basi(tip, b),
       };

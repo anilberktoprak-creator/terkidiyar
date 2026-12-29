@@ -136,7 +136,6 @@
   }
 
   // ——— SAHTE İZ ——— o: {tip, tk, kim: izci|emin, yon: 1|-1, adak, tuttu, zar, ad, soz}
-  const AT = `<g ${cz(4)}><g class="at-a"><path d="M-70-92l-8 88h16l10-84zM54-92l6 88h16l-2-88z" fill="#d8ccb4"/></g><path d="M108-120q36 8 26 62" fill="none" stroke-width="16"/><path d="M108-120q36 8 26 62" fill="none" stroke="#6b4a3a" stroke-width="9"/><path d="M-100-150Q-60-168 60-164 118-160 112-112 104-76 40-74-60-66-96-88-116-112-100-150z" fill="#f3ead8"/><path d="M-60-96Q-120-140-134-214L-196-184q-18-2-16-20l66-66q14-10 22-20l12 22Q-76-240-52-164z" fill="#f3ead8"/><path d="M-112-268q46 34 62 110M-126-262q30 40 44 96" fill="none" stroke="#6b4a3a" stroke-width="11"/><circle cx="-152" cy="-226" r="5" fill="#2a1a18"/><path d="M-196-194l34 26 70 34" fill="none" stroke="#8e1d16" stroke-width="6"/><g class="at-b"><path d="M-92-92l-6 88h16l12-84zM76-92l10 88h16l-6-94z" fill="#f3ead8"/><path d="M-98-14h17v12h-17zM86-14h17v12H86z" fill="#4a3428"/></g><path d="M-44-168h84l12 62h-104z" fill="#b5352a"/><path d="M-50-112h100" stroke="#ffd76a" stroke-width="6"/></g><path d="M-30-170q-34 6-30 62l-6 44h26l12-50 34-20 20-40z" fill="#1f4e8c"/><path d="M-70-70h30l-2 24h-40q-2-12 12-24z" fill="#4a3428"/>`;
   function iz(o, f) {
     const yon = o.yon;
     ac(
@@ -180,12 +179,16 @@
           const bas = -yon,
             k = A.P(at ? 'emin' : 'hafiye', 800 + bas * 640, at ? 716 : 760, at ? 0.62 : 0.8, { hiz: 330 });
           let e = null,
+            bin = null,
             r = '255,196,90',
             kizgin = 0,
             tit = 0;
           if (at) {
-            e = A.koy(AT);
+            // at arkada, eminin öne bakan bacağı ve dizgini önde
+            e = A.koy(YAPIBUYUK.AT);
             k.g.querySelectorAll('.bacak,.ayak').forEach(q => (q.style.display = 'none'));
+            bin = A.koy(YAPIBUYUK.BINICI, 1);
+            k.k.durus({ on: [226, 300, 1, 0], ar: [96, 300, 1, 0], bas: 2 });
           }
           k.yuru(800 + bas * 170);
           A.her(() => {
@@ -194,14 +197,13 @@
               s = k.yon;
             if (e) {
               const hz = k.hz,
-                sek = Math.abs(S(k.f * 1.3)) * 15 * hz;
-              e.setAttribute(
-                'transform',
-                `translate(${n1(x)} ${n1(800 - sek)}) rotate(${n1((k.sah || 0) * -s)}) scale(${-s * 1.25} 1.25)`,
-              );
+                f = k.f * 1.3,
+                sek = Math.abs(S(f)) * 13 * hz,
+                m = `translate(${n1(x)} ${n1(800 - sek)}) rotate(${n1((k.sah || 0) * -s)}) scale(${s * 1.25} 1.25)`;
+              e.setAttribute('transform', m);
+              bin.setAttribute('transform', m);
               k.zp = sek;
-              e.querySelector('.at-a').setAttribute('transform', `rotate(${n1(S(k.f * 1.3) * 13 * hz)} 0 -96)`);
-              e.querySelector('.at-b').setAttribute('transform', `rotate(${n1(-S(k.f * 1.3) * 13 * hz)} 0 -96)`);
+              YAPIBUYUK.atYuru(e, f, hz, t);
             }
             // fenerin ışığı; eminin feneri yok, yalnız kızınca kızarır
             if (at && !kizgin) return;
@@ -556,11 +558,29 @@
 
   // ——— YOLDAŞ ——— gelen ateşin başına oturur, küsen heybesini alıp karanlığa yürür
   const OTUR = { yere: 1, on: [214, 316, -1, 0], ar: [78, 316, 1, 0] };
+  // Sofradakiler: yeni gelene de gidene de herkes kendi huyunca davranır
+  const HUY = {
+    durmus: { hos: k => k.k.durus({ ...OTUR, bak: -0.9, kas: -1.2, eg: 4 }), gel: 'yigit', git: 'omuz' },
+    gulbahar: { hos: k => k.k.durus({ ...OTUR, bak: -0.9, gul: 0.6, kas: 0.5 }), gel: 'ac2', git: 'kalp' },
+    mirza: { hos: k => k.k.durus({ ...OTUR, bak: -0.9, eg: 6, kas: 0.7 }), gel: 'dusun', git: 'yukari' },
+    saban: { hos: k => k.k.durus({ ...OTUR, bak: -0.9, kas: 1.4, omz: 5 }), gel: 'kork', git: 'utan' },
+    ayici_: { hos: k => k.k.durus({ ...OTUR, bak: -0.9, gul: 1, bas: 4 }), gel: 'cosku', git: 'gokbak' },
+  };
+  const oturt = (k, a, ge = 0) => k.k.oyna(a, ge, { yere: 1 });
+  // o: {tip, tk, kim, ad, geldi, dost: [sofrada zaten oturanlar], soz: {dost: 'yeni gelene söylediği'}}
   function yoldas(o, f) {
     ac(
       { baslik: o.geldi ? o.ad + ' bölükte' : o.ad + ' gidiyor', tip: o.tip, tk: o.tk },
       A => {
         A.zemin('yeni_meclis');
+        const eski = (o.dost || []).filter(q => HUY[q]);
+        // arkada kalanlar önce çizilir: ateşin arkası, sonra dervişin sağı
+        const E = eski.map((q, i) => {
+          const k = i ? A.P(q, 1262, 762, 0.66, { yon: -1 }) : A.P(q, 806, 690, 0.58, { yon: -1 });
+          k.k.durus({ ...OTUR, bak: i ? 0.8 : 0.2, gul: q === 'ayici_' ? 0.6 : 0.2 });
+          k.ne = q;
+          return k;
+        });
         const d = A.P('dervis', 1040, 770, 0.68, { yon: -1 });
         A.atesYak(800, 778, o.geldi ? 1.05 : 0.75);
         d.k.durus({ ...OTUR, bos: 1, bak: 0.8 });
@@ -568,6 +588,7 @@
           const k = A.P(o.kim, 180, 770, 0.68, { yon: 1, hiz: 230 });
           k.yuru(560);
           d.j('selam', 1.1);
+          E.forEach((q, i) => A.sonra(0.9 + i * 0.3, () => HUY[q.ne].hos(q)));
           A.sonra(2, () => k.j('kalp'));
           A.sonra(3.1, () => {
             k.k.durus({ ...OTUR, bak: 0.8, gul: 0.6 });
@@ -576,7 +597,18 @@
             A.sac(34, () => ({ ...A.KIV(800, 740), vx: A.ar(-200, 200), vy: A.ar(-380, -120), o: A.ar(0.8, 1.9) }));
             A.yaz(o.ad + ' ateşin başına oturdu. Sofra bir kişi büyüdü.');
           });
-          A.bitir(5.8);
+          // sofradakiler sırayla söz alır
+          E.forEach((q, i) =>
+            A.sonra(5 + i * 3, () => {
+              const s = o.soz?.[q.ne];
+              oturt(q, HUY[q.ne].gel);
+              if (!s) return;
+              q.soz(0.1, 2);
+              A.yaz(s);
+              oturt(k, HUY[q.ne].gel === 'kork' ? 'gul' : 'bak', 1.1);
+            }),
+          );
+          A.bitir(E.length ? 5.2 + E.length * 3 : 5.8);
         } else {
           const k = A.P(o.kim, 560, 770, 0.68, { yon: 1, hiz: 150 });
           k.k.durus({ ...OTUR, bak: 0.8, kas: -0.8 });
@@ -591,7 +623,11 @@
             k.yuru(140);
             k.sol(0.12, 2.6);
             for (const q of A.ates()) q.s *= 0.7;
-            d.j('tasa', 0.5);
+            oturt(d, 'tasa', 0.5);
+            E.forEach((q, i) => {
+              q.k.durus({ ...OTUR, bak: -0.9, bas: 8, kas: 0.8 });
+              oturt(q, HUY[q.ne].git, 0.3 + i * 0.5);
+            });
             A.yaz(o.ad + ' heybesini aldı, karanlığa yürüdü. Ateş bir parmak alçaldı.');
           });
           A.sonra(3.6, () => d.k.durus({ ...OTUR, bos: 1, bas: 14, kas: 1 }));
@@ -743,21 +779,20 @@
       { baslik: o.ad, tip: o.tip, tk: o.tk },
       A => {
         A.zemin('canli_' + o.yer);
-        const B = 7.4,
-          X = 800 - 22 * B,
-          Y = 742 - 41 * B,
+        const X = 480,
+          G = 640,
+          Y = 742,
+          h0 = 550,
           e = A.koy(
-            `<defs><clipPath id="ankirp"><rect x="${X - 40}" width="${44 * B + 80}" height="500"/></clipPath></defs><g clip-path="url(#ankirp)"><g transform="translate(${n1(X)} ${n1(Y)}) scale(${B})">${YAPI_SVG[o.yapi]}</g></g>`,
+            `<defs><clipPath id="ankirp"><rect x="${X - 60}" width="${G + 120}" height="700"/></clipPath></defs><g clip-path="url(#ankirp)"><g transform="translate(800 ${Y})">${YAPIBUYUK.YAPI[o.yapi]}</g></g>`,
           ),
           r = e.querySelector('rect'),
-          h0 = 41 * B + 40;
-        // küçük harita simgesi büyüyünce çizgisi kalınlaşmasın
-        for (const q of e.querySelectorAll('[stroke-width]'))
-          q.setAttribute('stroke-width', (+q.getAttribute('stroke-width') * 0.36).toFixed(2));
+          // bacanın ağzı ve ocağın içi, yapının ortasına göre
+          baca = { ocak: [150, -500], asevi: [-124, -486] }[o.yapi];
         const L = [
-          ['koylu', 330, 565],
-          ['kadin', 1290, 1020],
-          ['usta', 190, 450],
+          ['koylu', 250, 424],
+          ['kadin', 1420, 1166],
+          ['usta', 90, 290],
         ].map(([t, x, h], i) => {
           const k = A.P(t, x, 756 + i * 12, 0.66, { yon: x < 800 ? 1 : -1, hiz: 190 });
           const s = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -768,7 +803,7 @@
           k.tas = s;
           return k;
         });
-        const d = A.P('dervis', 1200, 772, 0.7, { yon: -1 });
+        const d = A.P('dervis', 1310, 782, 0.7, { yon: -1 });
         d.k.durus({ bak: 0.8 });
         d.j('goster', 0.4);
         L.forEach((k, i) =>
@@ -783,23 +818,29 @@
           const t = A.zaman(),
             // üç kattan üç kerede yükselir
             u = [1.4, 2, 2.6].reduce((a, z) => a + yum(kis((t - z) / 0.4)) / 3, 0);
-          r.setAttribute('y', n1(742 - h0 * u));
+          r.setAttribute('y', n1(Y + 14 - h0 * u));
           if (t > 1.4 && t < 3 && Math.random() < dt * 26)
             A.sac(3, () => ({
-              ...A.DUMAN(A.ar(X, X + 44 * B), 742, 1.1),
+              ...A.DUMAN(A.ar(X, X + G), Y, 1.1),
               r: '#e8d2a8',
               vy: A.ar(-50, -14),
               vx: A.ar(-50, 50),
               o: A.ar(0.7, 1.5),
             }));
-          if (t > 3.2 && ['asevi', 'ocak', 'zaviye'].includes(o.yapi) && (v += dt) > 0.1) {
+          if (t > 3.2 && baca && (v += dt) > 0.1) {
             v = 0;
-            A.sac(1, () => A.DUMAN(o.yapi === 'ocak' ? X + 32 * B : 800, Y + 20, 1.2));
+            A.sac(1, () => A.DUMAN(800 + baca[0], Y + baca[1], 1.2));
           }
         });
         for (const z of [1.45, 2.05, 2.65]) A.sonra(z, () => A.ses('adim'));
         A.sonra(3.1, () => {
           A.ses('tuttu');
+          // örs başında ilk kıvılcım
+          if (o.yapi === 'ocak')
+            for (const z of [0, 0.7, 1.4])
+              A.sonra(z, () =>
+                A.sac(18, () => ({ ...A.KIV(866, Y - 92), vx: A.ar(-190, 190), vy: A.ar(-300, -60), o: A.ar(0.4, 1) })),
+              );
           for (const k of L) k.j('cosku', A.ar(0, 0.3));
           d.j('kalp', 0.2);
           A.yaz(o.soz);
@@ -842,7 +883,15 @@
       if (y.rut[v] > e.rut[v]) return makam({ ...k, yol: v, ...B.rut(v), dost: y.dost.map(kim) });
     const g = y.dost.find(d => !e.dost.includes(d)),
       c = e.dost.find(d => !y.dost.includes(d));
-    if (g || c) return yoldas({ ...k, geldi: !!g, kim: kim(g || c), ad: B.ad(g || c) });
+    if (g || c)
+      return yoldas({
+        ...k,
+        geldi: !!g,
+        kim: kim(g || c),
+        ad: B.ad(g || c),
+        dost: y.dost.filter(d => d !== g).map(kim),
+        soz: Object.fromEntries(y.dost.map(d => [kim(d), KARSILA[d]?.[g]])),
+      });
     const w = y.yara.find(q => !e.yara.includes(q));
     if (w) return yaraAl({ ...k, yara: w, yer: yerli(), soz: YARA[w][3] });
     // aynı yapının ilki: bütün ömürde bir kez
