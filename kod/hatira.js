@@ -797,6 +797,33 @@
       'cocuk',
     ),
     h(
+      'kuyu',
+      ['kn_sems', [0, 1, 2]],
+      'Kuyudan gelen cevap',
+      'Uzak bir yolda bir kadın önünü kesiyor. Tanıyorsun: Konya’da kuyunun başında ekmek ufalayan. “Sen gittikten sonra,” diyor, “kuyu bir sabah cevap verdi.” Duruyor, soluklanıyor. “Bana değil. Sana. Ben de getirdim.” Avucu kapalı. İçinden kuş sesi geliyor.',
+      [
+        [
+          'Avucunu aç, dinle',
+          ['cezbe', 8],
+          { h: 3, n: 1 },
+          'Bir serçe çıktı, omzuna kondu, kulağına tek bir ses söyledi. Ne dediğini anladın, anlatmaya kalkınca ötüyordun.',
+          { h: 2 },
+          'Serçe uçtu, cevap onunla gitti. “Olsun,” dedi kadın, “ben yolda dinledim. Güzeldi.”',
+        ],
+        [
+          '“Sende kalsın. Yolu sen yürüdün”',
+          { o: 2, h: 1, G: 1 },
+          'Kadın uzun uzun baktı. Sonra avucunu kendi kulağına koydu, gülümsedi. Dönüşte kuyuya uğramamış.',
+        ],
+        [
+          'Heybendeki ekmeği bölüş, ufalayın',
+          { r: -1, h: 2, y: 1 },
+          'Bütün kuşlar indi. Kadın bir daha arkasına bakmadı, seninle yürüdü.',
+        ],
+      ],
+      'kadin',
+    ),
+    h(
       'oniki',
       ['mr_agit', [0, 1, 2]],
       'On üçüncü dize',
@@ -1378,6 +1405,7 @@
       const m = S.sonuc.m || [];
       // Tokat yolundaki ihtiyar, Antakya’da ona ne dediğini hatırlar
       if (k.id === 'nusayri') S.nus = i;
+      if (k.id === 'niksari') S.nik = i;
       if (k.id === 'zn_cikis' && S.zn?.kom) HATIRA.koy('ht_komsu', i);
       for (const h of KARTLAR.hatira)
         if (h.kay[0] === k.id && k.id !== 'zn_cikis' && h.kay[1].includes(i) && ok !== false) HATIRA.koy(h.id, i);

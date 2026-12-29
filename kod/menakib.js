@@ -241,6 +241,8 @@
     dersim: 'Dersim’de yol bitmiş, dağ başlamış. Su köpürürmüş, taş yürürmüş, kimse şaşmazmış.',
     antakya:
       'Antakya’da ırmak ters akarmış, o da ters yürümüş. Kıyıda ak bir kubbenin çevresinde üç kere dönmüş, dördüncüsünü kimse saymamış.',
+    konya:
+      'Konya’da herkes bir kubbeye doğru yürürmüş, o sırtını dönüp yürümüş, yine kubbeye varmış. Düşeni de dönmüş saymışlar orada.',
     maras:
       'Maraş’ta iki obanın arasında yürümüş. Biri yayladan bakarmış, biri ovadan, ikisi de onu öbürünün akrabası sanmış.',
     elmali: 'Elmalı’ya Toros’un üstünden inmiş. Sedirlerin arkasında deniz varmış, ilk görüşte onu da ova sanmış.',

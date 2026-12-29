@@ -140,6 +140,15 @@
     };
   }
 
+  SIRT['Kara keçe'] = {
+    renk: '#2c2a33',
+    kol: '#2c2a33',
+    ar: `<path d="M102 168Q80 190 82 300q-8 90-10 170 78 24 156 0-2-80-10-170 2-110-20-132z" fill="#1f1d26" ${cz()}/>`,
+    on: ayna(
+      `<path d="M96 175q12-12 40-13-6 40-16 84-6 40-6 90l-4 136q-20 6-38 0 2-96 14-168 0-80 10-129z" fill="#2c2a33" ${cz()}/><path d="M131 164q-6 40-16 82-6 40-6 90l-4 134" fill="none" stroke="#7d7a8a" stroke-width="4"/><path d="M80 446l7-8 7 8 7-8 7 8" fill="none" stroke="#7d7a8a" stroke-width="3.400"/>`,
+    ),
+  };
+
   // ——— KOYUN ——— kuşağın üstünden görünür; (0,0) kuşağın üst kenarı
   const KOYUN = {
     'Mecmua': `<path d="M-15 2l-2-42h32l1 42z" fill="#b5352a" ${cz(2.6)}/><path d="M-10 0l-1-38" stroke="${ALT}" stroke-width="4"/><path d="M-3-30h12M-3-22h10" stroke="#f3dfb0" stroke-width="3"/>`,
@@ -171,6 +180,8 @@
       `<path d="${KUSAK[b]}" fill="#b5352a" ${cz(2.6)}/><path d="${b === 'kaftan' ? 'M88 328q62 19 124 0' : b === 'baci' ? 'M95 317q55 17 110 0' : 'M99 320q51 16 102 0'}" fill="none" stroke="#7e1f18" stroke-width="2.400"/><g transform="translate(150 ${b === 'kaftan' ? 338 : b === 'baci' ? 326 : 330})"><ellipse rx="21" ry="16" fill="#b9b3ad" ${cz()}/><path d="M-11-4q7-7 15-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
     'Ahi şeddi': b =>
       `<g transform="translate(110 ${b === 'kaftan' ? 334 : 326})"><path d="M-6 4l-12 62 14 4L4 6zM0 4l6 70 14-3L10 2z" fill="#1f7a45" ${cz(2.6)}/><path d="M-17 57l14 4M5 64l14-3" stroke="${ALT}" stroke-width="5"/></g><path d="${KUSAK[b]}" fill="#1f7a45" ${cz(2.6)}/><path d="${b === 'kaftan' ? 'M88 328q62 19 124 0' : b === 'baci' ? 'M95 317q55 17 110 0' : 'M99 320q51 16 102 0'}" fill="none" stroke="#7fc08f" stroke-width="2.600" stroke-dasharray="8 6"/><circle cx="110" cy="${b === 'kaftan' ? 335 : b === 'baci' ? 322 : 326}" r="10" fill="${ALT}" ${cz(2.4)}/>`,
+    'Ney': b =>
+      `<g transform="translate(106 ${b === 'kaftan' ? 330 : 322}) rotate(24)">${cift('M0-46V78', '#e0b562', 9)}<path d="M-5-22h10M-5 4h10M-5 30h10M-5 56h10" stroke="#a4683a" stroke-width="3"/><path d="M-6-56H6v12H-6z" fill="#3a2a30" ${cz(2.2)}/><g fill="${INK}"><circle cy="16" r="2"/><circle cy="24" r="2"/><circle cy="38" r="2"/><circle cy="46" r="2"/></g></g>`,
     'Yılan kamçı': () =>
       `<g transform="translate(-7 13)">${cift('M116 324q-22 14-8 32 18 14 22-4-2-18-20-10-18 14-6 38 10 12 4 26', '#6fa05a', 7)}<path d="M112 322q-4-14 8-17 13 0 12 11-6 10-20 6z" fill="#6fa05a" ${cz(2.6)}/><circle cx="123" cy="311" r="2.200" fill="${INK}"/><path d="M132 313l9-2M132 314l8 4" stroke="#c22f25" stroke-width="2.400"/></g>`,
   };

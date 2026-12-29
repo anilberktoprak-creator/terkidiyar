@@ -22,8 +22,9 @@
       'r_kulhan',
       'zindan',
       'ocak',
+      'matbah',
     ]),
-    KAPALI = new Set(['kadi', 'magara', 'r_kulhan', 'zindan', 'ocak']),
+    KAPALI = new Set(['matbah', 'kadi', 'magara', 'r_kulhan', 'zindan', 'ocak']),
     GOLGE = new Set(['zindan', 'magara', 'r_kulhan', 'r_ates']);
   let W = 0,
     H = 0,
@@ -90,6 +91,8 @@
       deniz: [0.8, 0.8, 0.8, 0.8, 0.8],
       dolap: [0.51, 0.53, 0.525, 0.505, 0.515],
       direk: [0.71, 0.69, 0.7, 0.71, 0.7],
+      kubbe: [0.575, 0.55, 0.595, 0.6, 0.6],
+      obruk: [0.485, 0.485, 0.485, 0.485, 0.485],
       tunel: [0.83, 0.82, 0.83, 0.85, 0.83],
       makam: [0.83, 0.82, 0.83, 0.85, 0.83],
       frig: [0.63, 0.635, 0.635, 0.63, 0.63],
@@ -628,6 +631,20 @@
       g.translate(p.x + p.w / 2, p.y + p.h / 2);
       g.rotate(-t * (0.32 + 0.12 * r));
       rs(parca, p.sx, p.sy, p.w, p.h, -p.w / 2, -p.h / 2, p.w, p.h);
+      g.restore();
+    },
+    // kıpırdamayan parça: ateşin önündeki kazan
+    q(p) {
+      rs(parca, p.sx, p.sy, p.w, p.h, p.x, p.y, p.w, p.h);
+    },
+    // semazen: olduğu yerde döner, kâğıt gibi daralıp öbür yüzüne geçer
+    z(p, t, r) {
+      const c = Math.cos(-t * (1.5 + 0.35 * r) + p.f),
+        en = Math.sign(c || 1) * (0.5 + 0.5 * Math.abs(c));
+      g.save();
+      g.translate(p.x + p.w / 2, p.y + p.h);
+      g.scale(en, 1 + 0.012 * Math.sin(t * 3 + p.f));
+      rs(parca, p.sx, p.sy, p.w, p.h, -p.w / 2, -p.h, p.w, p.h);
       g.restore();
     },
     w(p, t) {

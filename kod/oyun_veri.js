@@ -171,6 +171,7 @@
     nyk: '',
     nyb: 0,
     men: [],
+    nik: -1, // Niksarlı Ebubekir’in türbesinde ne yaptığı, Konya’da hatırlanır
     nus: -1, // Tokat’taki ihtiyara verilen cevap, Antakya’da hatırlanır
     hgun: null, // Hesap Günü: {n: yol ve seçim, b: diyar}
     bacs: [], // utandırılan bey yerleri, 'diyar:konak': burada bac istenmez

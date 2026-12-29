@@ -536,14 +536,31 @@ const BASLIK = {
     ORTU('#f3ead8') +
     `<path d="M106 50q44-22 88 0l-10-54q-34-14-68 0z" fill="#8e1d3a" ${cz()}/><path d="M118 2q32-14 64 0" fill="none" stroke="#e0a92e" stroke-width="4"/><path d="M106 36q44-22 88 0" fill="none" stroke="#e0a92e" stroke-width="4"/>` +
     PULLAR(38, 13, '#f0bd3a', 9, 4),
+  mevlevi: () =>
+    `<path d="M106 56Q100 0 114-50 150-70 186-50 200 0 194 56 150 34 106 56z" fill="#b98a55" ${cz()}/><path d="M122-46Q112 0 118 46M136-52q-6 40-4 90" fill="none" stroke="#8f6538" stroke-width="2.600"/><path d="M168-50q10 44 8 90" fill="none" stroke="#dcb27a" stroke-width="5" stroke-linecap="round"/>`,
+  mevlana: () =>
+    `<path d="M112 30Q106-14 118-56q32-16 64 0 12 42 6 86z" fill="#b98a55" ${cz()}/><path d="M168-52q8 30 8 56" fill="none" stroke="#dcb27a" stroke-width="5" stroke-linecap="round"/><path d="M196 26q26 16 20 62 4 40-8 74l-16-6q10-40 2-76-4-24-14-34z" fill="#fdf6e8" ${cz()}/><path d="M98 58Q84 26 102 4q48-22 96 0 18 22 4 54-52-24-104 0z" fill="#fdf6e8" ${cz()}/><path d="M100 46q46-34 98-26M100 24q44-24 98 12M118 2q40 0 78 46M206 80q4 36-4 74" fill="none" stroke="#b9a99a" stroke-width="2.600"/>`,
   ermenikiz: () =>
     ORGU('#3a2420') +
     `<path d="M106 60Q104 10 150 8q46 2 44 52-10-26-44-26T106 60z" fill="#3a2420" ${cz()}/><path d="M112 32q38-20 76 0l-8-36q-30-12-60 0z" fill="#c9463a" ${cz()}/>` +
     PULLAR(28, 9, '#f0bd3a', 6, 4),
 };
+// Dönen semazen: sağ avuç göğe, sol avuç yere. Ayağı (150,560)'ta
+const SEMAZEN = (sakal = '#6a4a34', ten = '#d9a47c') =>
+  `<path d="M140 470l-4 76q-2 14 14 14h20q-2-14-14-18l-2-72z" fill="${ten}" ${cz()}/><path d="M112 308Q100 390 8 452q-8 18 10 20 24 20 48 8 22 18 46 4 20 18 44 4 24 16 46 0 26 12 46-6 26 8 44-14 6-10-6-18-86-56-100-142z" fill="#fdf6e8" ${cz()}/><path d="M122 330Q112 420 66 478M136 332Q134 420 112 482M152 334v152M168 332q2 88 34 150M182 328q14 84 66 146" fill="none" stroke="#b9a99a" stroke-width="3"/><path d="M12 458q36 14 60 6 20 12 42 4 20 12 42 2 24 10 44-2 24 8 46-6 20 6 40-8" fill="none" stroke="#dccfb8" stroke-width="5"/>${[
+    ['M190 196Q244 180 262 84', 'M250 86q-4-26 12-30 18 4 12 30z'],
+    ['M110 196Q56 214 34 268', 'M22 262q-10 24 4 32 18 2 22-22z'],
+  ]
+    .map(
+      ([a, e]) =>
+        `<path d="${e}" fill="${ten}" ${cz(2.6)}/><path d="${a}" fill="none" stroke="${INK}" stroke-width="35" stroke-linecap="round"/><path d="${a}" fill="none" stroke="#fdf6e8" stroke-width="28" stroke-linecap="round"/>`,
+    )
+    .join(
+      '',
+    )}<path d="M134 136h34v40h-34z" fill="${ten}" ${cz(2.6)}/><path d="M98 176q52-22 104 0 6 70-14 136-38 10-76 0-20-66-14-136z" fill="#fdf6e8" ${cz()}/><path d="M134 168l16 40 16-40" fill="none" ${cz(2.6)}/><path d="M108 300q42 12 84 0l2 18q-44 12-88 0z" fill="#3a2a30" ${cz(2.4)}/><g transform="rotate(8 150 150)">${basCiz({ ten, sakal, kas: sakal, cizgi: 1, kupe: 0, goz: 'kapali' })}${BASLIK.mevlevi()}</g>`;
 const yuzBas = y => {
   const h = yuzH(y);
-  return `${basCiz({ ten: y.deri, sakal: y.sakal, biyik: y.biyik ? y.sac || INK : 0, sac: !y.tac && !y.kulah && !y.yazma && !y.baslik && y.sac, kas: y.sakal || y.sac || '#3a2420', kupe: y.kulah ? 1 : 0, cizgi: h % 3 })}${y.yazma ? `<path fill-rule="evenodd" d="M150-4q60 4 54 82 2 60 22 88-30 10-46-6l6-28q10-28 4-64-4-26-40-28-36 2-40 28-6 36 4 64l6 28q-16 16-46 6 20-28 22-88-6-78 54-82z" fill="${y.yazma}" ${cz()}/><path d="M106 44q44-22 88 0" stroke="#d0442b" stroke-width="7" stroke-dasharray="7 6" fill="none"/>` : ''}${y.tac ? `<path d="M98 54Q96 10 128-4q22-18 48 2 30 12 26 56-52-20-104 0z" fill="${y.tac}" ${cz()}/><path d="M104 40q30-30 78-32M100 52q44-34 98-14M126 0q30 4 60 40" stroke="${koyu(y.tac, 0.28)}" stroke-width="2.600" fill="none"/>` : ''}${y.kulah ? `<path d="M106 54Q118-30 158-34l32 88q-42-16-84 0z" fill="${y.kulah}" ${cz()}/>` : ''}${y.bas ? `<path d="M104 50q46-22 92 0l0 16q-46-20-92 0z" fill="${y.bas}" ${cz()}/>` : ''}${y.baslik ? BASLIK[y.baslik]() : ''}`;
+  return `${basCiz({ ten: y.deri, sakal: y.sakal, biyik: y.biyik ? y.sac || INK : 0, sac: !y.tac && !y.kulah && !y.yazma && !y.baslik && y.sac, kas: y.kassiz ? 0 : y.sakal || y.sac || '#3a2420', kupe: y.kulah ? 1 : 0, cizgi: h % 3 })}${y.yazma ? `<path fill-rule="evenodd" d="M150-4q60 4 54 82 2 60 22 88-30 10-46-6l6-28q10-28 4-64-4-26-40-28-36 2-40 28-6 36 4 64l6 28q-16 16-46 6 20-28 22-88-6-78 54-82z" fill="${y.yazma}" ${cz()}/><path d="M106 44q44-22 88 0" stroke="#d0442b" stroke-width="7" stroke-dasharray="7 6" fill="none"/>` : ''}${y.tac ? `<path d="M98 54Q96 10 128-4q22-18 48 2 30 12 26 56-52-20-104 0z" fill="${y.tac}" ${cz()}/><path d="M104 40q30-30 78-32M100 52q44-34 98-14M126 0q30 4 60 40" stroke="${koyu(y.tac, 0.28)}" stroke-width="2.600" fill="none"/>` : ''}${y.kulah ? `<path d="M106 54Q118-30 158-34l32 88q-42-16-84 0z" fill="${y.kulah}" ${cz()}/>` : ''}${y.bas ? `<path d="M104 50q46-22 92 0l0 16q-46-20-92 0z" fill="${y.bas}" ${cz()}/>` : ''}${y.baslik ? BASLIK[y.baslik]() : ''}`;
 };
 function yuzYeni(y, ek = '') {
   const h = yuzH(y),
@@ -576,7 +593,8 @@ function pirSvg(a, o = {}) {
     (a.tac
       ? `<path d="M106 56Q104-36 150-46q46 10 44 102-44-18-88 0z" fill="${a.tac}" ${cz()}/><path d="M150-46v96M126-30q-10 40-8 82M174-30q10 40 8 82" stroke="${koyu(a.tac, 0.35)}" stroke-width="3" fill="none"/>`
       : '') +
-    (a.boynuz ? KILIK.nefirci.bas : '');
+    (a.boynuz ? KILIK.nefirci.bas : '') +
+    (a.baslik ? BASLIK[a.baslik]() : '');
   if (o.bas) return HALE + OMUZ(a.cubbe || (a.post ? '#8a5a34' : t), t) + bs;
   return (
     '<g class="govde2">' +

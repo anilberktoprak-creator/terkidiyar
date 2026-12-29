@@ -1343,6 +1343,65 @@
         ];
       },
     ],
+    konya: [
+      'Bir ucu sende',
+      'Haberi verdin. Doğru muydu, yalan mıydı, kubbe ikisini de aynı yankıyla söyledi.| Konya’da biri dönmeye başladı, sonra biri daha. Sen durduğun yerde duruyordun, şehir çevrende döndü.| Giderken kimse kapıyı kapamadı. Keçe sırtında sıcaktı, sanki az önce birinin sırtından çıkmıştı.',
+      () => {
+        zemin('canli_kubbe');
+        // her semazen kendi yerinde döner: yanlara daralıp açılan bir etek
+        const don = L =>
+          (koy(
+            L.map(
+              ([x, y, k, sure, ...r], i) =>
+                `<g class="semz" transform="translate(${x} ${y}) scale(${k})"><ellipse cy="4" rx="90" ry="12" fill="#2a1a18" opacity=".18"/><g>${
+                  AZ
+                    ? ''
+                    : `<animateTransform attributeName="transform" type="scale" values="1 1;.5 1;-.5 1;-1 1;-.5 1;.5 1;1 1" keyTimes="0;.24;.26;.5;.74;.76;1" dur="${sure}s" begin="-${i * 0.7}s" repeatCount="indefinite"/>`
+                }<g transform="translate(-150 -560)">${SEMAZEN(...r)}</g></g></g>`,
+            ).join(''),
+          ).style.pointerEvents = 'none');
+        don([
+          [360, 640, 0.42, 3.6, '#6a4a34', '#d9a47c'],
+          [560, 590, 0.37, 4.2, '#e8e2da', '#c98a5e'],
+          [1390, 650, 0.43, 3.2, '#2b1526', '#b5764a'],
+        ]);
+        const d = P('dervis', 880, 724, 0.78, { yon: 1 }),
+          m = P('mevlevi', 1090, 712, 0.74),
+          n = P('neyzen', 700, 712, 0.74, { yon: 1 });
+        d.j('gokbak', 0.8);
+        m.j('kalp', 1.2);
+        n.j('selam', 1.8);
+        return [
+          0,
+          () => {
+            for (const k of kisi) k.sol(0, 1);
+            sonra(1, () => {
+              temizle();
+              zemin('canli_kubbe', 1.8);
+              don([
+                [250, 700, 0.62, 3.4, '#6a4a34', '#d9a47c'],
+                [470, 640, 0.5, 4, '#e8e2da', '#c98a5e'],
+                [1250, 640, 0.5, 3.7, '#4a3428', '#c98a5e'],
+                [1450, 705, 0.62, 3.1, '#2b1526', '#b5764a'],
+              ]);
+              const e = P('dervis', 860, 722, 0.78, { yon: 1 });
+              e.j('gokbak', 0.6);
+              sonra(3, () => e.j('sema2'));
+            });
+          },
+          () => {
+            for (const k of kisi) k.sol(0, 1);
+            sonra(1, () => {
+              temizle();
+              zemin('canli_obruk', 1.8);
+              const e = P('dervis', 300, 722, 0.78, { yon: 1 });
+              e.yuru(530, 60);
+              sonra(3, () => e.j('selam'));
+            });
+          },
+        ];
+      },
+    ],
     antakya: [
       'Sormadan',
       'Balık gitti, kayık battı, bez boynunda kaldı.| Asi yine ters aktı. Çark inledi, kimse ağrısı ne diye sormadı, herkes biliyordu.| Kıyıda üç tur döndün. Üçüncüsünde yanında biri daha yürüyordu, ayak izi yoktu.',
