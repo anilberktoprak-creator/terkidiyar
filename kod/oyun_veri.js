@@ -171,6 +171,8 @@
     nyk: '',
     nyb: 0,
     men: [],
+    hgun: null, // Hesap Günü: {n: yol ve seçim, b: diyar}
+    bacs: [], // utandırılan bey yerleri, 'diyar:konak': burada bac istenmez
   };
   // KAPILAR: her sistem ilk lazım olduğunda açılır, o an Muharrem Dede anlatır. S.hep: hepsi baştan açık
   const ACILIS = {

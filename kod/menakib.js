@@ -380,6 +380,7 @@
       y1: s.yil,
       bab,
       bitis: son,
+      kadi: window.HESAPGUNU?.kadi(s) || [],
     };
   }
   // ——— RAF ———
@@ -445,7 +446,11 @@ ${
     : '<section><p>Bu kitabın ilk yaprakları yolda ıslanmış. Râvi yalnız sonunu okuyabilmiş.</p></section>'
 }
 <section><h3>Son bâb<small>${esc(k.sonad)}</small></h3><p>${k.bitis.filter(Boolean).map(esc).join('</p><p>')}</p></section>
-<p class="mn-hatime">Tamam oldu. Eksiği yazandan, fazlası yoldan.</p></article>`;
+<p class="mn-hatime">Tamam oldu. Eksiği yazandan, fazlası yoldan.</p>${
+      yazi(k.kadi) && k.kadi.length
+        ? `<div class="mn-kadi"><button class="mn-muhur" data-mn="kadi" aria-expanded="false"><i aria-hidden="true"></i><span>Kadı’nın defterine bak</span></button><div class="mn-defter" hidden><h3>Sicil kaydı<small>${esc(k.ad)} nam şahıs</small></h3>${k.kadi.map(t => `<p>${esc(t)}</p>`).join('')}<p class="mn-imza">Gereği düşünülmüş, düşünen bulunamamıştır.</p></div></div>`
+        : ''
+    }</article>`;
   const RENK = ['#8e1d16', '#16345e', '#1f5a52', '#7f3b73', '#8a4b1c', '#3d5a2a'];
   function rafCiz() {
     const L = raf();
@@ -475,7 +480,17 @@ ${
     if (!d) return;
     window.SES?.efekt('tik');
     if (d === 'kapat') kapat();
-    else if (d === 'raf') {
+    else if (d === 'kadi') {
+      const b = ev.target.closest('button'),
+        q = b.nextElementSibling;
+      q.hidden = !q.hidden;
+      b.setAttribute('aria-expanded', !q.hidden);
+      b.lastElementChild.textContent = q.hidden ? 'Kadı’nın defterine bak' : 'Defteri kapat';
+      if (!q.hidden) {
+        window.SES?.efekt('kart');
+        q.scrollIntoView({ block: 'nearest', behavior: window.AZ ? 'auto' : 'smooth' });
+      }
+    } else if (d === 'raf') {
       rafCiz();
       kok.querySelector('.mn-raf button,.mn-kapat').focus({ preventScroll: true });
     } else {

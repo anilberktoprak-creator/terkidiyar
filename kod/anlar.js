@@ -865,6 +865,150 @@
       return y && !['zindan', 'ocak'].includes(y) ? y : 'yol';
     };
 
+  // ——— KIRMIZI BAYRAK ——— o: {tip, tk, yol: g|o|t, tuttu, zar, ad, yer, soz}. Direk, bez ve sonuç: yanar, sofraya serilir ya da gölgede kalır
+  function bayrak(o, f) {
+    ac(
+      { baslik: 'Kırmızı bayrak', tip: o.tip, tk: o.tk },
+      A => {
+        A.zemin('canli_' + o.yer);
+        const X = 850,
+          Y = 752,
+          BOY = 440,
+          k = A.P(o.yol === 'g' ? 'asker' : 'kahya', 1090, 728, 0.7, { yon: 1 }),
+          e = A.koy(
+            `<ellipse cx="${X}" cy="${Y}" rx="46" ry="11" fill="#5b4128" opacity=".5"/><g class="direk"><path d="M${X} ${Y}V${Y - BOY}" stroke="#2a1a18" stroke-width="19" stroke-linecap="round"/><path d="M${X} ${Y - 4}V${Y - BOY + 4}" stroke="#8f5530" stroke-width="10" stroke-linecap="round"/><g class="bez"><path fill="#c9302a" ${cz(4)}/><g fill="#ffd76a"><circle cx="70" cy="58" r="9"/><circle cx="96" cy="58" r="9"/><circle cx="83" cy="38" r="9"/></g></g><path d="M${X - 15} ${Y - BOY}q15-26 30 0-15 13-30 0z" fill="#e0a92e" ${cz(3)}/></g>`,
+          ),
+          d = A.P('dervis', o.yol === 't' ? 740 : 480, 740, 0.78, { yon: 1 }),
+          direk = e.querySelector('.direk'),
+          bez = e.querySelector('.bez'),
+          kumas = bez.querySelector('path');
+        let egim = 0, // direğin yatması, derece
+          in_ = 0, // bezin direkten aşağı kayması, 0-1
+          ruz = 1, // rüzgâr
+          tt = 9e9;
+        A.her(() => {
+          const t = A.zaman(),
+            w = t * 4.2,
+            s = (x, q = 1) => S(w - x / 34) * (6 + x / 11) * ruz * q,
+            sark = (1 - ruz) * 70;
+          kumas.setAttribute(
+            'd',
+            `M0 0Q50 ${n1(s(50) + sark * 0.2)} 100 ${n1(s(100) + sark * 0.6)}T190 ${n1(s(190) + sark)}L${n1(166 - sark * 0.3)} ${n1(52 + s(170) + sark)} ${n1(190 - sark * 0.4)} ${n1(104 + s(190) + sark)}Q140 ${n1(104 + s(140) + sark * 0.8)} 95 ${n1(104 + s(95) + sark * 0.6)}T0 104z`,
+          );
+          const u = kis(t - tt, 0, 9);
+          if (o.yol === 'g')
+            egim = o.tuttu ? u && Math.min(84, 84 * kis(u / 0.9) ** 2) : t > 0.7 && t < tt + 0.5 ? S(t * 9) * 2.4 : 0;
+          if (o.yol === 'o' && o.tuttu) in_ = yum(kis(u / 1.1));
+          if (o.yol === 't' && o.tuttu) ruz = 1 - 0.92 * yum(kis(u / 1.4));
+          direk.setAttribute('transform', `rotate(${n1(egim)} ${X} ${Y})`);
+          bez.setAttribute('transform', `translate(${X + 6} ${n1(Y - BOY + 16 + in_ * (BOY - 150))})`);
+          bez.setAttribute('opacity', n1(o.tuttu && o.yol !== 't' ? 1 - kis((u - 0.9) / 0.35) : 1));
+        });
+        const Z = 2.7;
+        if (o.yol === 'g') {
+          d.yuru(X - 92, 330);
+          d.j('yigit', 1.2);
+        } else if (o.yol === 'o') {
+          d.yuru(690, 200);
+          const a = A.P('kadin', 330, 742, 0.72, { yon: 1 }),
+            b = A.P('koylu', 210, 748, 0.72, { yon: 1 });
+          a.yuru(565, 200);
+          b.yuru(450, 200);
+          d.j('fisil', 1.2);
+        } else d.k.durus({ yere: 1, on: [176, 250, -1, 1], bas: 6 });
+        zarlar(A, 0.6, o.zar, o.ad);
+        A.sonra(Z, () => {
+          tt = Z;
+          A.ses(o.tuttu ? 'tuttu' : 'olmadi');
+          if (o.yol === 'g' && o.tuttu) {
+            d.j('cosku', 0.2);
+            k.j('kork', 0.2);
+            A.sonra(0.9, () => {
+              // bez yerde buruşuk bir yığın olur, ateş onun üstünde yanar
+              A.belir(
+                A.koy(
+                  `<g transform="translate(${X + 290} ${Y})"><path d="M-92 6q16-44 52-34 14-26 44-8 34-20 50 12 30 0 34 32-90 18-180-2z" fill="#c9302a" ${cz(4)}/><path d="M-46-24q8 16 0 26M8-34q-8 18 4 34" fill="none" ${cz(3)}/><circle cx="-18" cy="-10" r="7" fill="#ffd76a"/></g>`,
+                ),
+                0.3,
+              );
+              A.titre();
+              A.sac(16, () => ({ ...A.DUMAN(X + 260, Y - 20, 1.2), vx: A.ar(-120, 120) }));
+            });
+            A.sonra(1.1, () => {
+              A.atesYak(X + 290, Y - 6, 1.15);
+              A.ses('cerag');
+              A.sac(50, () => ({ ...A.KIV(X + 290, Y - 40), vx: A.ar(-190, 190), vy: A.ar(-420, -120) }));
+            });
+            A.sonra(1.3, () => k.yuru(1760, 330));
+          } else if (o.yol === 'g') {
+            k.yuru(1000, 330);
+            A.P('asker', 1700, 736, 0.72, { yon: -1 }).yuru(1140, 420);
+            d.j('dustu', 0.5);
+          } else if (o.yol === 'o' && o.tuttu) {
+            // bez sofra olur: ortada tek çanak
+            A.sonra(1.05, () => {
+              A.belir(
+                A.koy(
+                  `<ellipse cx="700" cy="744" rx="235" ry="36" fill="#c9302a" ${cz(4)}/><ellipse cx="700" cy="741" rx="208" ry="28" fill="none" stroke="#ffd76a" stroke-width="4" stroke-dasharray="14 10"/><g transform="translate(700 704)"><path d="M-58 0h116q-6 46-58 46T-58 0z" fill="#b8763a" ${cz(4)}/><ellipse rx="58" ry="13" fill="#f3dfae" ${cz(3)}/></g>`,
+                  1,
+                ),
+                0.5,
+              );
+              A.ses('dolu');
+              d.j('ac2');
+            });
+            for (let i = 0; i < 14; i++)
+              A.sonra(1.2 + i * 0.14, () => A.sac(1, () => ({ ...A.DUMAN(700, 690, 0.9), vy: A.ar(-90, -50) })));
+            k.yuru(1010, 120);
+            k.j('utan', 1.4);
+          } else if (o.yol === 'o') {
+            const q = A.koy(
+              `<path d="M-30-20h60v40h-60z" fill="#8e1d16" ${cz(3.4)}/><path d="M-24-14h48M-24-6h48" stroke="#ffd76a" stroke-width="3"/>`,
+              1,
+            );
+            k.yuru(930, 260);
+            A.sonra(1.2, () => k.yuru(1700, 230));
+            const t0 = A.zaman(),
+              tik = () => {
+                const t = A.zaman() - t0;
+                q.setAttribute('transform', `translate(${n1(t < 1.2 ? 850 : k.x + 40 * k.yon)} 560) rotate(-8)`);
+                if (t < 4) A.sonra(0.03, tik);
+              };
+            tik();
+            d.j('utan', 1);
+          } else if (o.tuttu) {
+            // dervişin gölgesi büyür, bayrağın üstüne düşer
+            const g = A.koy(
+              `<path d="M-150 0q-14-46 58-62-14-86 44-112 22-8 28-22-44-20-42-74 4-54 62-54t62 54q2 54-42 74 6 14 28 22 58 26 44 112 72 16 58 62z" fill="#140c24"/><g fill="none" stroke="#140c24"><circle cx="-66" cy="-246" r="11" stroke-width="5"/><circle cx="66" cy="-246" r="11" stroke-width="5"/><path d="M-118 0V-330" stroke-width="9"/></g>`,
+              1,
+            );
+            A.belir(g, 1.2);
+            g.style.opacity = 0.55;
+            const t0 = A.zaman(),
+              tik = () => {
+                const u = yum(kis((A.zaman() - t0) / 1.6));
+                g.setAttribute(
+                  'transform',
+                  `translate(${n1(790 + 130 * u)} ${n1(752 - 20 * u)}) scale(${(0.5 + 1.15 * u).toFixed(3)})`,
+                );
+                if (u < 1) A.sonra(0.03, tik);
+              };
+            tik();
+            k.j('utan', 0.5);
+            A.sonra(1.4, () => k.yuru(1780, 210));
+          } else {
+            k.bak(-1);
+            k.j('gul', 0.3);
+            d.k.durus({ yere: 1, on: [176, 250, -1, 1], bas: 18, eg: 8, kas: 1.2 });
+          }
+          A.yaz(o.soz);
+        });
+        A.bitir(Z + 4);
+      },
+      f,
+    );
+  }
+
   // ——— SİSE KARIŞMAK ——— bey toprağında bac isteyen, burnunun dibinden geçeni görmez
   const sisPerde = (A, n) => {
     for (let i = 0; i < n; i++)
@@ -1019,6 +1163,7 @@
     makam,
     yaraAl,
     yapi,
+    bayrak,
     sisGec,
     dam,
   };

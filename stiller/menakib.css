@@ -280,3 +280,80 @@
   align-self: flex-start;
   width: fit-content;
 }
+
+/* KADI'NIN DEFTERİ: kitabın dibinde kırmızı balmumu mühür, basınca soğuk bir sicil sayfası açılır */
+.mn-kadi {
+  margin-top: 26px;
+  text-align: center;
+}
+.mn-muhur {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 4px 18px 4px 6px;
+  border: 0;
+  border-radius: 30px;
+  background: none;
+  color: #8e1d16;
+  font: inherit;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+}
+.mn-muhur i {
+  width: 46px;
+  height: 46px;
+  border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%;
+  background:
+    radial-gradient(circle at 50% 50%, #0000 0 11px, #6d120d 11.5px 13px, #0000 13.5px),
+    conic-gradient(
+        from 20deg at 50% 50%,
+        #7d1610 0 12%,
+        #b8291d 0 25%,
+        #7d1610 0 37%,
+        #b8291d 0 50%,
+        #7d1610 0 62%,
+        #b8291d 0 75%,
+        #7d1610 0 87%,
+        #b8291d 0
+      )
+      center / 18px 18px no-repeat,
+    radial-gradient(circle at 34% 28%, #e8604d, #b8291d 46%, #7d1610);
+  box-shadow:
+    0 0 0 2px #5a0f0b,
+    0 3px 5px #0006;
+  transition: transform 0.15s;
+}
+.mn-muhur:hover i {
+  transform: rotate(-8deg) scale(1.06);
+}
+.mn-defter {
+  margin-top: 14px;
+  padding: 22px clamp(16px, 5vw, 40px) 18px;
+  text-align: left;
+  color: #23262c;
+  background: repeating-linear-gradient(#e6e4da 0 31px, #b9c2c4 31px 32px);
+  border-left: 5px double #9c3a34;
+  box-shadow:
+    0 0 0 2px #2a2d33,
+    0 8px 18px #0005;
+  font-size: 18px;
+  line-height: 32px;
+}
+.mn-kitap .mn-defter h3 {
+  color: #23262c;
+  border: 0;
+  margin: 0 0 8px;
+}
+.mn-kitap .mn-defter p {
+  margin: 0 0 32px;
+}
+.mn-kitap .mn-defter p::first-letter {
+  all: unset;
+}
+.mn-kitap .mn-defter .mn-imza {
+  margin: 0;
+  text-align: right;
+  font-style: italic;
+}

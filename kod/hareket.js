@@ -352,7 +352,10 @@
   kc.id = 'kenar';
   kc.setAttribute('aria-hidden', 'true');
   document.body.append(kc);
-  document.body.insertAdjacentHTML('beforeend', '<div id="korhale" aria-hidden="true"></div>');
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    '<div id="korhale" aria-hidden="true"></div><div id="supgol" aria-hidden="true"><i></i><i></i><i></i><i></i></div>',
+  );
   const q = kc.getContext('2d'),
     HARF = 'ابجدهوزحطيكلمنسعفصقرشتثخذضظغپچژگ';
   let kw = 0,
@@ -381,7 +384,7 @@
     const u = Math.pow(Math.random(), 1.7) * 0.17;
     return (Math.random() < 0.5 ? u : 1 - u) * kw;
   };
-  const SEV = { 0: 0, 1: 0, 2: 9, 3: 26, 4: 42, r: 26 };
+  const SEV = { 0: 0, 1: 0, 2: 9, 3: 26, 4: 42, r: 26, m: 40 };
   const yeniP = hf => ({
     h: hf ? HARF[(Math.random() * HARF.length) | 0] : '',
     x: kenarX(),
@@ -447,6 +450,19 @@
     q.globalCompositeOperation = 'source-over';
   }
 
+  // NEFES: kor kenarları ve şüphe köşeleri. CSS ile sürekli oynatmak ekranı her karede baştan çizdiriyordu,
+  // saniyede on küçük adım göze aynı görünür
+  let nefT = 0;
+  const korE = $('korhale'),
+    supE = $('supgol'),
+    nefes = t => {
+      if (t - nefT < 0.1) return;
+      nefT = t;
+      if (kor === 'm' || kor === 'r' || kor >= 3)
+        korE.style.setProperty('--nef', (0.55 + 0.45 * Math.sin(t * (kor === 'm' ? 4.4 : 1.5))).toFixed(2));
+      if (document.documentElement.classList.contains('supheli'))
+        supE.style.setProperty('--nef', (0.7 + 0.3 * Math.sin(t * 0.95)).toFixed(2));
+    };
   let son = 0,
     kay = -999;
   addEventListener('scroll', () => (kay = performance.now()), { passive: true });
@@ -467,6 +483,7 @@
     son = t;
     if (gor && D && W) kare(t / 1000, d);
     korKare(t / 1000, d);
+    nefes(t / 1000);
   })(0);
 
   // KUM: rüyaya girerken harita dağılır, uyanırken geri toplanır
@@ -798,7 +815,54 @@
       );
     }
   }
+  // MEVSİM GEÇİŞİ: birkaç iri yaprak, çiçek ya da kar tanesi ekranın önünden geçer. Bir kez, basışa engel olmaz
+  let eskiMv = 0;
+  const IRI = {
+    1: [
+      '#f4f8ff',
+      '#dbe8fa',
+      '<g stroke="C" stroke-width="5" stroke-linecap="round" fill="none"><path d="M0-42V42M-36-21L36 21M-36 21L36-21"/><path stroke-width="3.500" d="M-9-34l9 9 9-9M-9 34l9-9 9 9M-34-9l3-12-12 3M34 9l-3 12 12-3M-34 9l3 12-12-3M34-9l-3-12 12 3"/></g>',
+    ],
+    2: [
+      '#ffc4dc',
+      '#fff0f5',
+      '<path d="M0-40C26-32 30 8 0 40-30 8-26-32 0-40z" fill="C" stroke="#7a3552" stroke-width="2.500"/><path d="M0-24Q5 4 0 30" fill="none" stroke="#d77fa3" stroke-width="2.500"/>',
+    ],
+    3: [
+      '#c9501f',
+      '#e09a2a',
+      '<path d="M0-44Q13-26 32-28 24-10 38 4 18 8 12 26 4 20 0 30-4 20-12 26-18 8-38 4-24-10-32-28-13-26 0-44z" fill="C" stroke="#4a1c12" stroke-width="2.500"/><path d="M0-30V46M0-4L20-16M0-4L-20-16" fill="none" stroke="#4a1c12" stroke-width="2.500" stroke-linecap="round"/>',
+    ],
+  };
+  function mevsimGec(m) {
+    if (AZ || kapali() || !IRI[m]) return;
+    document.getElementById('mevgec')?.remove();
+    const e = document.createElement('div'),
+      n = innerWidth < 700 ? 9 : 15,
+      [r1, r2, s] = IRI[m],
+      kar = m === 1;
+    e.id = 'mevgec';
+    e.setAttribute('aria-hidden', 'true');
+    e.innerHTML = Array.from(
+      { length: n },
+      (_, i) => `<svg viewBox="-50 -50 100 100">${s.replace(/C(?=")/g, i % 3 ? r1 : r2)}</svg>`,
+    ).join('');
+    document.body.append(e);
+    [...e.children].forEach((v, i) => {
+      const x = ((i + 0.5) / n) * innerWidth * 1.25 - innerWidth * 0.25,
+        b = rn(0.6, 1.5) * (kar ? 0.8 : 1),
+        git = innerWidth * rn(0.12, 0.34),
+        don = rn(-300, 300),
+        sal = rn(30, 70),
+        K = [0, 0.25, 0.5, 0.75, 1].map(u => ({
+          transform: `translate(${Math.round(x + git * u + sal * Math.sin(u * 9 + i))}px,${Math.round(-130 + (innerHeight + 260) * u)}px) rotate(${Math.round(don * u)}deg) scale(${b.toFixed(2)})`,
+        }));
+      v.animate(K, { duration: rn(2300, 3400), delay: rn(0, 900), fill: 'both', easing: 'linear' });
+    });
+    setTimeout(() => e.remove(), 4400);
+  }
   const HAREKET = (window.HAREKET = {
+    mevsimGec,
     yuz,
     sigdir,
     haritaKoy,
@@ -827,6 +891,7 @@
         ad = 0,
         i = 1,
         bitti = false,
+        donT = 0,
         yon = 1;
       const gz = e.firstChild,
         bitir = () => {
@@ -852,7 +917,8 @@
         }
         t0 ||= t;
         const z = Math.min(1, (t - t0) / T),
-          c = 0.14,
+          // uzun yürüyüşte baş ve son yumuşar, orta hızlanır
+          c = N > 3 ? 0.3 : 0.14,
           h =
             z < c
               ? (z * z) / (2 * c * (1 - c))
@@ -862,8 +928,11 @@
           [x, y, dx] = yer(h * L);
         if (Math.abs(dx) > 1.2) {
           const v = dx < 0 ? -1 : 1;
-          if (v !== yon) {
+          // kısa bir kıvrımda dönüp durmasın: yeni yön biraz sürerse döner
+          if (v === yon) donT = 0;
+          else if (!(donT ||= t) || t - donT > 90 || t === t0) {
             yon = v;
+            donT = 0;
             gz.style.transform = v < 0 ? 'scaleX(-1)' : '';
           }
         }
@@ -937,6 +1006,8 @@
       if (o.mv) sonMv = o.mv;
       if (mv !== o.mv || b.dus !== o.dus) {
         mv = o.mv;
+        if (eskiMv && mv && eskiMv !== mv && b.bol === o.bol && !o.yeni && !b.yeni) mevsimGec(mv);
+        if (mv) eskiMv = mv;
         ek(mv);
         if (mv) resim(o.bol);
       }
@@ -959,7 +1030,7 @@
         vakit = o.vakit;
         gokCiz();
       }
-      kor = o.kor === 'r' ? 'r' : +o.kor || 0;
+      kor = 'rm'.includes(o.kor) ? o.kor : +o.kor || 0;
       const kutu = $('olay');
       kutu.classList.remove('sahneli');
       if (AZ || !b.an || kapali()) return;

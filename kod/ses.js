@@ -1227,6 +1227,9 @@
       zar: ['sesler/ses_zar.mp3', 0.9],
       adim: ['sesler/ses_adim.mp3', 0.55],
       tik: ['sesler/ses_tik.mp3', 0.4],
+      // zarın ikinci ve üçüncü sekişi: aynı tahta tık, daha kısık ve biraz tiz
+      tikir: ['sesler/ses_tik.mp3', 0.2, 1.25],
+      tikir2: ['sesler/ses_tik.mp3', 0.11, 1.45],
       kart: ['sesler/ses_kart.mp3', 0.6],
       cerag: ['sesler/ses_cerag.mp3', 0.45],
       tuttu: ['sesler/ses_tuttu.mp3', 0.5],
@@ -1650,7 +1653,7 @@
         const q = c.createBufferSource(),
           v = c.createGain();
         q.buffer = efb[a];
-        q.playbackRate.value = 0.97 + Math.random() * 0.06;
+        q.playbackRate.value = (0.97 + Math.random() * 0.06) * (EFK[a][2] || 1);
         v.gain.value = EFK[a][1];
         q.connect(v).connect(efk);
         q.start(t);
@@ -1694,6 +1697,7 @@
       }
       if (a === 'zar') for (let i = 0; i < 6; i++) bendir(c, efk, t + i * 0.07 * (1 + i * 0.12), 0, 0.5 - i * 0.06);
       if (a === 'adim') bendir(c, efk, t, 0, 0.28);
+      if (a === 'tikir' || a === 'tikir2') bendir(c, efk, t, 0, a === 'tikir' ? 0.16 : 0.09);
       if (a === 'tik') {
         bendir(c, efk, t, 0, 0.3);
         cal(c, efk, frek([4, 3, 5][(Math.random() * 3) | 0]), t, 0.12);
