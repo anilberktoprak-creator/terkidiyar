@@ -154,7 +154,7 @@
     const { onc, ...S } = OYUN.durum(),
       gozler = Object.fromEntries(GOZ.map(n => [n, oku(K(n))]).filter(([, k]) => k)),
       gun = new Date(),
-      ad = `terk-i-diyar-${gun.getFullYear()}-${String(gun.getMonth() + 1).padStart(2, '0')}-${String(gun.getDate()).padStart(2, '0')}.json`,
+      ad = `celalname-${gun.getFullYear()}-${String(gun.getMonth() + 1).padStart(2, '0')}-${String(gun.getDate()).padStart(2, '0')}.json`,
       yazi = JSON.stringify({
         tur: IM,
         surum: SURUM,
@@ -206,7 +206,7 @@
       dosyaNot =
         e === 'yeni'
           ? 'Bu dosya oyunun daha yeni bir sürümünden. Sayfayı yenile, sonra bir daha dene. Oyununa dokunulmadı.'
-          : 'Bu dosya bir Terk-i Diyar kaydı değil ya da bozulmuş. Oyununa dokunulmadı.';
+          : 'Bu dosya bir Celâlname kaydı değil ya da bozulmuş. Oyununa dokunulmadı.';
     }
     ciz();
     $('liste').querySelector('[data-m=dosyaac],[data-m=dosya]')?.focus();

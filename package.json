@@ -1,5 +1,5 @@
 {
-  "name": "terk-i-diyar",
+  "name": "celalname",
   "private": true,
   "scripts": {
     "paket": "node araclar/paketle.js",
