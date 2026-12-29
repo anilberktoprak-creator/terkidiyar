@@ -1,5 +1,5 @@
 // EKRAN DENEMESİ: oyunu gerçek tarayıcıda açar.
-// 1) her kartı açar, her seçeneğe basar  2) eski kayıtlardan rastgele oynar  3) bilerek hata çıkarır, hata penceresi geliyor mu bakar
+// 1) her kartı açar, her seçeneğe basar  2) eski kayıtlardan rastgele oynar  3) bilerek hata çıkarır, hata penceresi geliyor mu bakar; geri tuşunu dener
 // npm run dene:ekran -- [hepsi | kart 1/3 | rastgele 40 | hata]. Parçalar ayrı ayrı çalışabilir. Tarayıcı: playwright ya da playwright-core kurulu olmalı
 const path = require('path'),
   KOK = path.join(__dirname, '../..'),
@@ -252,12 +252,50 @@ async function bozuk(b, u) {
   await c.close();
 }
 
+// Android geri tuşu: açık pencereyi kapatmalı, ana menüde false dönmeli (uygulama arkaya geçer)
+async function geri(b, u) {
+  const c = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true }),
+    p = await c.newPage();
+  await p.route(/\.mp3/, r => r.abort());
+  await p.addInitScript(() => {
+    localStorage.terkidiyar_intro = '2';
+    window.CELAL_APP = { yon() {}, kapat() {}, kaydet() {} };
+  });
+  await p.goto(u);
+  await p.waitForFunction(() => window.GIRIS);
+  await p.waitForTimeout(800);
+  const L = await p.evaluate(async () => {
+    const out = [],
+      bas = () => {
+        try {
+          return UYGULAMA.geri();
+        } catch (e) {
+          return e.message;
+        }
+      };
+    if (bas() !== false) out.push('ana menüde false dönmedi');
+    for (const [ad, ac, acik] of [
+      ['müzik', () => CALAR.ac(), () => CALAR.acikMi()],
+      ['sözlük', () => SOZLUK_.ac(), () => SOZLUK_.acikMi()],
+      ['ayarlar', () => document.querySelector('[data-m=ayar]').click(), () => !!document.getElementById('a-muzik')],
+    ]) {
+      ac();
+      const r = bas();
+      await new Promise(r => setTimeout(r, 600));
+      if (r !== true || acik()) out.push(ad + ' kapanmadı: ' + r);
+    }
+    return out;
+  });
+  for (const m of L) hata('geri tuşu: ' + m, 'geri');
+  await c.close();
+}
+
 (async () => {
   const s = await require('./sunucu').ac(KOK),
     b = await pw.chromium.launch(process.env.KANAL ? { channel: process.env.KANAL } : {}),
     yeni = () => b.newContext({ viewport: { width: 1366, height: 768 } });
   const is = ad => NE === 'hepsi' || NE === ad;
-  if (is('hata')) await bozuk(b, s.u);
+  if (is('hata')) await Promise.all([bozuk(b, s.u), geri(b, s.u)]);
   if (is('kart')) await Promise.all([...Array(P)].map(async (_, w) => kartlar(await yeni(), s.u, w)));
   if (is('rastgele')) await Promise.all([...Array(P)].map(async (_, w) => rastgele(await yeni(), s.u, w)));
   for (const y of s.eksik) hata('dosya bulunamadı: ' + y, '');
