@@ -15,7 +15,7 @@ jobs:
         with: { node-version: 22 }
       - run: sudo apt-get update && sudo apt-get install -y nsis imagemagick unzip
       - run: npm ci
-      - run: windows/derle.sh cikti/Celalname-Kurulum.exe
+      - run: HIZLI=1 windows/derle.sh cikti/Celalname-Kurulum.exe
       - uses: actions/upload-artifact@v4
         with: { name: kurulum, path: cikti, compression-level: 0, retention-days: 3 }
   dene:

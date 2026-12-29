@@ -5,8 +5,12 @@ Name "Celâlname"
 OutFile "${CIKTI}"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\Celalname"
-SetCompressor /SOLID lzma
-SetCompressorDictSize 64
+!ifdef HIZLI
+  SetCompressor zlib
+!else
+  SetCompressor /SOLID lzma
+  SetCompressorDictSize 64
+!endif
 VIProductVersion "${SURUM}.0"
 VIAddVersionKey /LANG=1055 ProductName "Celâlname"
 VIAddVersionKey /LANG=1055 FileDescription "Celâlname kurulumu"

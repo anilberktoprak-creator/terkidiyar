@@ -2,9 +2,10 @@
 # Celâlname'nin Windows kurulum dosyasını (exe) üretir. Kullanımı: windows/derle.sh <çıktı.exe>
 # Yeni sürümde önce windows/surum.json içindeki ad büyütülür.
 # Gerekenler (Ubuntu): apt-get install nsis imagemagick unzip ; ayrıca node
+# HIZLI=1: az sıkıştırır, dosya büyür ama bir dakikada biter (GitHub denemesi için)
 # CALISMA verilirse hazırlanan klasör orada kalır (deneme için)
 set -euo pipefail
-CIKTI=$(realpath -m "$1")
+CIKTI=$(realpath -m "$1"); mkdir -p "$(dirname "$CIKTI")"
 KOK=$(cd "$(dirname "$0")/.." && pwd); W=$KOK/windows
 T=${CALISMA:-}; if [ -z "$T" ]; then T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; else mkdir -p "$T"; fi
 oku() { node -p "require('$W/surum.json').$1"; }
@@ -30,5 +31,5 @@ cp -r "$KOK"/{index.html,makam.png,ikon180.png,ikon192.png,ikon512.png,site.webm
 convert "$KOK/ikon512.png" -define icon:auto-resize=256,128,64,48,32,24,16 "$T/ikon.ico"
 cp "$W/hazirla.js" "$ONB/arac/hazirla.js"
 node "$ONB/arac/hazirla.js" "$T/win/Celalname.exe" "$T/ikon.ico" "$AD"
-makensis -V2 -INPUTCHARSET UTF8 "-DSURUM=$AD" "-DKAYNAK=$T/win" "-DIKON=$T/ikon.ico" "-DCIKTI=$CIKTI" "$W/kur.nsi"
+makensis -V2 ${HIZLI:+-DHIZLI} -INPUTCHARSET UTF8 "-DSURUM=$AD" "-DKAYNAK=$T/win" "-DIKON=$T/ikon.ico" "-DCIKTI=$CIKTI" "$W/kur.nsi"
 ls -la "$CIKTI"
