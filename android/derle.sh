@@ -4,7 +4,7 @@
 # Her yeni dosyada android/surum.json içindeki "kod" büyütülür (yoksa eskisinin üstüne kurulmaz). "ad" oyuncunun gördüğü addır, exe ile aynı tutulur.
 # Gerekenler (Ubuntu): apt-get install aapt apksigner zipalign dalvik-exchange openjdk-21-jdk-headless
 set -euo pipefail
-IMZA=$(realpath "$1"); CIKTI=$(realpath -m "$2")
+IMZA=$(realpath "$1"); CIKTI=$(realpath -m "$2"); mkdir -p "$(dirname "$CIKTI")"
 KOK=$(cd "$(dirname "$0")/.." && pwd); A=$KOK/android; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 CERCEVE=${CERCEVE:-$HOME/.cache/celalname/android34.jar}
 V=14-robolectric-10818077
