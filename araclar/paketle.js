@@ -44,7 +44,13 @@ function kur() {
       for (const [, y] of oku(`${kl}/${f}${ek}`).matchAll(/((?:gorseller|sesler|yazilar)\/\w+\.\w+)/g))
         if (!fs.existsSync(path.join(KOK, y))) hata.push(`${kl}/${f}${ek}: ${y} bulunamadı`);
   // Aynı adı iki dosya birden kullanırsa birleştirme burada hata verir, oyuncuya gitmez
-  const js = ['window.AZ=false;\n', ...KOD.map(f => `/* ${f}.js */\n` + sikistir(oku(`kod/${f}.js`), 'js'))].join(';');
+  // Oyunda yazan sürüm: windows/ ve android/ ile aynı yerden gelir
+  const [surum, apk] = ['windows', 'android'].map(k => JSON.parse(oku(k + '/surum.json')).ad);
+  if (surum !== apk) hata.push(`Sürümler ayrı: windows ${surum}, android ${apk}`);
+  const js = [
+    `window.AZ=false;window.SURUM='${surum}';\n`,
+    ...KOD.map(f => `/* ${f}.js */\n` + sikistir(oku(`kod/${f}.js`), 'js')),
+  ].join(';');
   new vm.Script(js, { filename: 'paket/oyun.js' });
   const css = sikistir(STIL.map(f => oku(`stiller/${f}.css`)).join('\n'), 'css');
   const mobil = sikistir(oku('stiller/mobil.css'), 'css');

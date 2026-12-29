@@ -1,6 +1,5 @@
 // HATA PENCERESİ: oyunun içinde bir şey kırılırsa düğmeler kilitli kalmasın, oyuncu ne yapacağını bilsin.
 // Listenin ilk dosyasıdır ve başka hiçbir dosyaya güvenmez: ötekilerden biri açılırken bile kırılsa pencere gelir
-window.SURUM = '1.1.0';
 {
   const K = 'terkidiyar1', // süren oyunun kaydı, oyun.js'teki K ile aynı
     SAG = 'terkidiyar_saglam', // sorunsuz çizilmiş son iki adım: [önceki, son]

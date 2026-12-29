@@ -1297,6 +1297,22 @@ html.az :is(.dyates, .dyates *, .dysag .uy) {
   border: 2px solid #a8763a;
   border-radius: 6px 16px;
 }
+/* sürüm: sağ altta, sayısı windows/surum.json'dan gelir */
+#g-surum {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 4;
+  margin: 0;
+  padding: 2px 12px;
+  font:
+    700 16px Alegreya,
+    serif;
+  color: #fff6dc;
+  background: #101a3ad9;
+  border-radius: 3px 12px;
+  pointer-events: none;
+}
 #g-tam:hover,
 #g-tam:focus-visible {
   border-color: #ffd76a;

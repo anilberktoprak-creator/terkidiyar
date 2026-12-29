@@ -252,6 +252,7 @@
     kapat();
     OYUN.hatirlat();
   }
+  $('g-surum').textContent = 'Sürüm ' + window.SURUM;
   let ek = 'ana',
     eminlik = '',
     surdu = 0; // sayfa açıldıktan sonra ilk “Devam et”te Muharrem Dede hatırlatır
