@@ -1,0 +1,35 @@
+# Windows kurulum dosyasını üretir, gerçek bir Windows'ta kurar, oynar, kaldırır. Yalnız windows/ değişince ya da elle çalışır
+name: Windows denetimi
+on:
+  push:
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y nsis imagemagick unzip
+      - run: npm ci
+      - run: windows/derle.sh cikti/Celalname-Kurulum.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: kurulum, path: cikti, compression-level: 0, retention-days: 3 }
+  dene:
+    needs: derle
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: kurulum, path: cikti }
+      - run: npm install --no-save --ignore-scripts playwright-core@1.63.0
+      - run: node windows/dene.js cikti/Celalname-Kurulum.exe resim
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: resim, path: resim, retention-days: 3 }
