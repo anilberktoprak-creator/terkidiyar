@@ -977,6 +977,27 @@
   };
 
   // ——— DİYAR KAPANIŞLARI ——— ana iş bitince o diyarın kısa sahnesi: [ad, yazı, sahne]
+  // Asi’nin iki su çarkı: canli_dolap resmindeki ayakların üstünde döner
+  const cark = (x, y, r) => {
+    const n = 16,
+      kol = Array.from({ length: n }, (_, i) => {
+        const a = (i * 360) / n;
+        return `<g transform="rotate(${a})"><path d="M-11 ${n1(-r * 1.08)}h24l-3 ${n1(r * 0.15)}h-17z" fill="${i % 4 ? '#d9a14e' : '#c22f25'}" ${cz(3)}/>${i % 2 ? '' : `<path d="M0 ${n1(-r * 0.95)}V0" stroke="${INK}" stroke-width="9"/><path d="M0 ${n1(-r * 0.95)}V0" stroke="#b57a45" stroke-width="5"/>`}</g>`;
+      }).join('');
+    return `<g transform="translate(${x} ${y})"><g>${AZ ? '' : '<animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="18s" repeatCount="indefinite"/>'}${kol}${[
+      [0.95, 13],
+      [0.74, 9],
+      [0.42, 8],
+    ]
+      .map(
+        ([o, w]) =>
+          `<circle r="${n1(r * o)}" fill="none" stroke="${INK}" stroke-width="${w + 5}"/><circle r="${n1(r * o)}" fill="none" stroke="#a4683a" stroke-width="${w}"/>`,
+      )
+      .join(
+        '',
+      )}</g><circle r="${n1(r * 0.13)}" fill="#8a5230" ${cz(4)}/><circle r="${n1(r * 0.06)}" fill="#e0a92e" ${cz(3)}/></g>`;
+  };
+  const CARKLAR = cark(1140, 485, 201) + cark(1557, 522, 155);
   const VEDA = {
     tokat: [
       'Tokat geride kalıyor',
@@ -1317,6 +1338,64 @@
               const e = P('dervis', 760, 722, 0.78, { yon: 1 });
               e.j('gokbak', 0.8);
               sonra(3, () => e.yuru(1100, 90));
+            });
+          },
+        ];
+      },
+    ],
+    antakya: [
+      'Sormadan',
+      'Balık gitti, kayık battı, bez boynunda kaldı.| Asi yine ters aktı. Çark inledi, kimse ağrısı ne diye sormadı, herkes biliyordu.| Kıyıda üç tur döndün. Üçüncüsünde yanında biri daha yürüyordu, ayak izi yoktu.',
+      () => {
+        zemin('canli_makam');
+        const L = [
+            P('kayikci', 980, 712, 0.72),
+            P('ermeni', 560, 708, 0.72, { yon: 1 }),
+            P('nine', 430, 706, 0.7, { yon: 1 }),
+          ],
+          d = P('dervis', 760, 724, 0.78, { yon: 1 }),
+          su = (n, x, y) =>
+            sac(n, () => ({
+              x: ar(x - 60, x + 60),
+              y: ar(y - 10, y + 20),
+              vx: ar(-40, 40),
+              vy: ar(-110, -30),
+              r: '#dff6ff',
+              b: ar(1.4, 4),
+              o: ar(1, 2.6),
+              w: 0,
+            }));
+        d.j('gokbak', 0.8);
+        L.forEach((k, i) => k.j(i % 2 ? 'kalp' : 'selam', 0.8 + i * 0.4));
+        sonra(1.4, () => su(26, 880, 640));
+        return [
+          0,
+          () => {
+            for (const k of kisi) k.sol(0, 1);
+            sonra(1, () => {
+              temizle();
+              zemin('canli_dolap', 1.8);
+              const cz = koy(CARKLAR),
+                e = P('dervis', 560, 722, 0.78, { yon: 1 });
+              cz.style.pointerEvents = 'none';
+              e.j('gokbak', 0.6);
+              sonra(3, () => e.j('kalp'));
+            });
+          },
+          () => {
+            for (const k of kisi) k.sol(0, 1);
+            sonra(1, () => {
+              temizle();
+              zemin('canli_makam', 1.8);
+              const e = P('dervis', 420, 722, 0.78, { yon: 1 }),
+                h = P('abdal', 300, 714, 0.78, { yon: 1, solgun: 0 });
+              e.yuru(900, 90);
+              h.yuru(780, 90);
+              sonra(1.6, () => h.sol(0.6, 2.4));
+              sonra(6, () => {
+                e.j('selam');
+                h.sol(0, 1.6);
+              });
             });
           },
         ];

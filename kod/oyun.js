@@ -1062,6 +1062,8 @@
   };
   const sitma = h => (kural('elmali') && S.d === 2 && KARELER[h % 24][1] === 'su' ? 1 : 0);
   // Maraş göç yurdudur: yol ve dağ durağında bir oba doyurur
+  // Asi ters akar: su durağında yazılanı geri götürür
+  const asi = h => (kural('antakya') && KARELER[h % 24][1] === 'su' ? 1 : 0);
   const gocer = h => (kural('maras') && ['yol', 'dag'].includes(KARELER[h % 24][1]) ? 1 : 0);
   const say = t => SATILIR.filter(i => S.mulk[i] === t).length,
     adi = i => KARELER[i][0].replace('- ', ''),
@@ -1155,8 +1157,12 @@
     return S.dost
       .map(d => {
         const v = k.c.map(c => (acikMi(c) ? deger(d.id, c) : null)),
-          en = v.reduce((m, q, i) => (q && q[0] > v[m][0] ? i : m), 0),
-          kotu = v.reduce((m, q, i) => (q && q[0] < v[m][0] ? i : m), 0),
+          ilk = Math.max(
+            0,
+            v.findIndex(q => q),
+          ), // ilk seçim kapalı olabilir
+          en = v.reduce((m, q, i) => (q && q[0] > v[m][0] ? i : m), ilk),
+          kotu = v.reduce((m, q, i) => (q && q[0] < v[m][0] ? i : m), ilk),
           fark = v[en][0] - v[kotu][0];
         return {
           id: d.id,
@@ -1238,6 +1244,12 @@
       if (el('sirac')) q.h = (q.h || 0) + 1;
       if (el('barak')) q.r = (q.r || 0) + 2;
       if (kural('maras') && S.d === 3) q.s = (q.s || 0) + 1;
+      if (el('nus')) q.s = (q.s || 0) - 1;
+      if (el('erm')) {
+        q.D = (q.D || 0) + 1;
+        q.A = (q.A || 0) + 1;
+      }
+      if (kural('antakya')) q.r = (q.r || 0) - 1;
       if (yarali('kov')) q.h = (q.h || 0) + 2;
       if (kural('elmali')) q.K = 2;
       if (Y('sefer3')) {
@@ -1799,7 +1811,7 @@
             ac = diyarAcik(id),
             bu = id === S.bol,
             bit = S.gv.bit.includes(B.ana);
-          return `<button class="anyer ${ac ? '' : 'kilitli'} ${bu ? 'bura' : ''} ${id === anSec ? 'secili' : ''}" data-an="${id}" style="left:${x / 16}%;top:${y / 8}%" aria-label="${B.ad}${ac ? '' : ', kilitli'}${bu ? ', buradasın' : ''}"><i>${ac ? `<svg viewBox="-9 -9 50 50">${{ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy, maras: IK.yol }[id]}</svg>` : '<svg viewBox="0 0 32 32"><path d="M9 15v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#f3e6c8" stroke-width="4"/><path d="M6 14h20v14H6z" fill="#f3e6c8"/><circle cx="16" cy="20" r="3" fill="#2a1a18"/></svg>'}</i><b>${B.ad}</b>${bu ? '<em>Buradasın</em>' : bit ? '<em>İşi bitti</em>' : ''}</button>`;
+          return `<button class="anyer ${ac ? '' : 'kilitli'} ${bu ? 'bura' : ''} ${id === anSec ? 'secili' : ''}" data-an="${id}" style="left:${x / 16}%;top:${y / 8}%" aria-label="${B.ad}${ac ? '' : ', kilitli'}${bu ? ', buradasın' : ''}"><i>${ac ? `<svg viewBox="-9 -9 50 50">${{ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy, maras: IK.yol, antakya: IK.su }[id]}</svg>` : '<svg viewBox="0 0 32 32"><path d="M9 15v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#f3e6c8" stroke-width="4"/><path d="M6 14h20v14H6z" fill="#f3e6c8"/><circle cx="16" cy="20" r="3" fill="#2a1a18"/></svg>'}</i><b>${B.ad}</b>${bu ? '<em>Buradasın</em>' : bit ? '<em>İşi bitti</em>' : ''}</button>`;
         })
         .join('');
     const B = BOLGE[anSec],
@@ -2413,6 +2425,10 @@
       if (sitma(S.kon)) {
         S.r--;
         S.not = ((S.not || '') + ' Su kıyısında sıtma var: Rızık −1.').trim();
+      }
+      if (asi(S.kon) && S.s > supTaban()) {
+        S.s--;
+        S.not = ((S.not || '') + ' Asi yazılanı geri götürdü: Şüphe −1.').trim();
       }
       if (gocer(S.kon) && S.r < 10) {
         S.r++;
@@ -5001,7 +5017,8 @@
       // Ocak başında odun çıtırdar; kışın ve gece dışında, açık yolda kır sesi gelir
       const ic = ['kadi', 'pazar', 'magara', 'ruya', 'zindan', 'ocak'].includes(yr),
         ocak = !yeni && !dus && ['tekke', 'ocak'].includes(yr),
-        kir = !yeni && !dus && !ic && S.f !== 'son' && S.d !== 1 && vakit() !== 'gece' && yr !== 'deniz';
+        kir =
+          !yeni && !dus && !ic && S.f !== 'son' && S.d !== 1 && vakit() !== 'gece' && yr !== 'deniz' && yr !== 'makam';
       HAVA.kur(yeni || dus ? '' : havaT(), S.d === 1, ic, ocak ? 'ocak' : kir ? 'acik' : '');
     }
     HAREKET.sahne({
@@ -5237,6 +5254,7 @@
             S.r = Math.min(10, S.r + 1);
           }
           if (havaT() === 'firtina' && S.s > supTaban()) S.s--;
+          if (!gz && asi(h) && S.s > supTaban()) S.s--;
           if (!gz && h < 24) {
             const q = S.kon;
             S.kon = h;
@@ -5484,6 +5502,7 @@
     // mevsim
     if (karda(i)) G('dik', 'Kar altında.', 'Yol buraya uğramaz, taş üstünden atlar.', SG.KAR);
     else if (yayla(i) && S.yayl?.[i] !== S.yil) G('iyi', 'Yayla açık.', 'İlk uğrayışta Rızık +1, Hâl +1.', SG.YAYLA);
+    if (asi(i)) G('iyi', 'Ters akan su.', 'Durursan Asi yazılanı geri götürür, Şüphe −1.', mini(SG.OLCU.s));
     if (gocer(i)) G('iyi', 'Göç yolu.', 'Durursan bir oba doyurur, Rızık +1.', mini(SG.OLCU.r));
     if (sitma(i)) G('dik', 'Sıtma var.', 'Uğrarsan Rızık −1.', mini(SG.OLCU.r));
     const ac = acikDiyar();
@@ -5570,7 +5589,7 @@
       );
     else if (!bu)
       G('gec', 'Yolu açık.', S.gez.includes(id) ? 'Dönüş 2 Rızık götürür.' : 'İlk varışta Rızık +2, Şüphe −1.', '»');
-    return `<header><i style="--r:#f3dfb0">${mini({ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy, maras: IK.yol }[id])}</i><div><h3>${B.ad}</h3><small>${bu ? 'Şimdi buradasın.' : S.gez.includes(id) ? 'Daha önce geldin.' : 'Hiç gitmedin.'}</small></div></header><p>${B.tan}</p><ul>${L.join('')}</ul>`;
+    return `<header><i style="--r:#f3dfb0">${mini({ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy, maras: IK.yol, antakya: IK.su }[id])}</i><div><h3>${B.ad}</h3><small>${bu ? 'Şimdi buradasın.' : S.gez.includes(id) ? 'Daha önce geldin.' : 'Hiç gitmedin.'}</small></div></header><p>${B.tan}</p><ul>${L.join('')}</ul>`;
   }
   document.body.insertAdjacentHTML('beforeend', '<aside id="bilgi" role="tooltip" hidden></aside>');
   let bilSaat = 0,

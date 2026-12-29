@@ -2553,6 +2553,508 @@
     );
   });
 
+  // ANTAKYA: Asi’nin iki yanı, Musa Dağı ve Hızır’ın kıyısı. Yalnız Nusayriler ve Ermeniler
+  R('antakya', (o, y, p, g) => {
+    const nus = (i, c) => ((c.kos = S => S.nus === i), c);
+    o(
+      'antakya_var',
+      'Ters akan su',
+      'Belen’den indin, bir ırmağa vardın. Elini soktun, su ters yana gidiyor. Kıyıda bir kayıkçı oturmuş, küreği yok. “Bütün sular güneye iner,” diyor, “bu kuzeye çıkar. Sormuşlar, cevap vermemiş. Adını Asi koymuşlar.” Sana bakıyor, kaşına, sakalına. “Sen de buralısın,” diyor.',
+      'Asi ırmağı Lübnan’dan doğar, kuzeye akar, Amik’te batıya dönüp Antakya’dan geçerek denize dökülür. Antakya 1516’da Osmanlı’ya geçti. Kayıkçı kurmacadır.',
+      [
+        [
+          'Kayığa bin, küreksiz git',
+          { h: 3, k: 1 },
+          'Kayık yokuş yukarı aktı. Kıyıda bir minare, bir çan, bir de buhur dumanı geçti. Hangisi hangisinden sonraydı, şaşırdın.',
+        ],
+        [
+          '“Asi değil o, dalgın”',
+          { h: 1, o: 1, r: 1 },
+          'Kayıkçı ırmağa baktı, gözü yumuşadı. Oltasında bir yılan balığı vardı, yarısını sana kesti.',
+        ],
+      ],
+    );
+    o(
+      'at_hizir',
+      'Üç tur',
+      'Denizin kıyısında ak bir kubbe. İnsanlar çevresinde dönüyor, üç kere, sonra işine gidiyor. Balıkçı dönüyor, gelin dönüyor, bir eşek de dönüyor, sırtında çocukla. Bekçi kadın buhur yakıyor: “Musa burada durdu,” diyor, “Hızır burada yürüdü. Biz ikisinin arasında dönüyoruz.”',
+      'Samandağ kıyısındaki Hızır makamı, Musa ile Hızır’ın buluştuğu yer sayılır. İşe başlamadan önce çevresinde üç kez dönmek ve buhur yakmak bugün yaşayan bir âdettir; 1519’daki hâli bilinmez.',
+      [
+        [
+          'Üç tur dön, dördüncüde semaha geç',
+          ['cezbe', 8],
+          { h: 4, n: 1 },
+          'Üçü âdetti, dördüncüsü senindi. Kubbe de döndü, ya da deniz. Bekçi kadın tütsüyü ikiye böldü.',
+          { h: 2 },
+          'Eşeğe çarptın. Çocuk güldü, eşek yol verdi. “Hızır odur belki,” dedi bekçi. Eşeğe bir tur daha attırdılar.',
+        ],
+        [
+          'Eşeği sen çek, çocuk uyusun',
+          { G: 2, h: 1, tp: 'nus' },
+          'Üç tur üç nefes sürdü. Anası bileğine yeşil bir bez bağladı. Sıkı bağladı, düşmesin diye.',
+        ],
+        [
+          'Ters yöne dön, ırmak gibi',
+          { k: 2, h: 2 },
+          'Herkesle yüz yüze geldin. Selam vere vere üç tur attın. Bekçi kadın saydı: “Kırk selam. Kabul.”',
+        ],
+      ],
+    );
+    o(
+      'at_sutun',
+      'Direkte yaşayan',
+      'Dağın tepesinde sekiz köşe bir avlu, ortasında bir direk dibi. Bir çoban keçilerini direğin çevresinde otlatıyor. “Bunun üstünde bir adam yaşamış,” diyor. “Altmış sekiz yıl inmemiş. Aşağıdakiler soru sormuş, o cevap vermiş. İnseydi kimse sormazdı.”',
+      'Genç Simeon 521’de Antakya’da doğdu, 596 dolayında öldü; ömrünün altmış sekiz yılını direklerin üstünde geçirdiği anlatılır. Son direğinin çevresinde büyük bir manastır yapıldı, yıkıntısı Samandağ yolundadır. Çoban kurmacadır.',
+      [
+        [
+          'Dibine çık, bir gece inme',
+          ['cesaret', 8],
+          { h: 4, n: 1 },
+          'Dizin titredi, yıldızlar yaklaştı. Sabah üç köylü gelmişti, soru soruyorlardı. Hepsine “bilmem” dedin, üçü de sevindi.',
+          { h: 2, r: -1 },
+          'Gece yarısı bir keçi seni itti. Direk onundu. Aşağıdan bakınca sen de bir şey sormak istedin.',
+        ],
+        [
+          'Dibine otur, yukarıya sofra uzat',
+          { r: -1, o: 2, h: 1 },
+          'Kimse almadı. Ama çoban ekmeğini senin yanına getirdi. “Yukarıda oturana hep aşağıdan yemek çıkmış,” dedi. “Onu taşıyanın adı yok.”',
+        ],
+        [
+          'Keçilere vaaz ver',
+          { k: 2, h: 2 },
+          'Uzun konuştun. Biri dinledi, sakalı seninkinden uzundu. Sonra vaazın yazılı olduğu otu yedi.',
+        ],
+      ],
+    );
+    o(
+      'at_tunel',
+      'Bin elin oyduğu',
+      'Deniz kıyısında bir dağ delinmiş, bir ordu geçer. Duvarında kazma izi, izin yanında bir izin daha. Girişte iki ad yazılı, iki imparator. Bir balıkçı ağını tünelin serininde yamıyor: “İçeride kırk bin kazma izi var, saydım. Ad iki tane.”',
+      'Çevlik’teki tünel, Seleukeia Pieria limanını selden korumak için Vespasianus ve oğlu Titus devrinde askerlere ve tutsaklara kazdırıldı; girişte iki imparatorun adı okunur. Balıkçı ve sayısı kurmacadır.',
+      [
+        [
+          'İki adın yanına bir kazma çiz',
+          ['cesaret', 8],
+          { g: 2, o: 2 },
+          'Taş serçe parmağınca oyuldu. Balıkçı baktı: “Kırk bin bir,” dedi. O günden sonra gelene önce kazmayı gösterdi.',
+          { h: 1, k: 1 },
+          'Bıçağın köreldi. Ama taşı kazmanın ne olduğunu öğrendin, ötekilerin izine elini koydun.',
+        ],
+        [
+          'Karanlığa nefir üfle',
+          { h: 3, s: 1 },
+          'Ses dağın öbür yanından çıktı, denizde bir sandal yön değiştirdi. İçeriden kırk bin kazma cevap verdi gibi oldu, damlaydı.',
+        ],
+        [
+          'Ağın ucunu tut, beraber yamayın',
+          { r: 2, o: 1 },
+          'Düğüm atmayı öğretti. “İmparator bilmezmiş bunu,” dedi. “Yazık, işine yarardı.”',
+        ],
+      ],
+    );
+    o(
+      'at_defne',
+      'Ağaç olan kız',
+      'Şelalenin altında bir defne ağacı. Bir oduncu baltasını yere koymuş, vurmuyor. “Bu bir kızmış,” diyor. “Bir tanrı kovalamış. Yer yarılsın demiş, ağaç olmuş. Tanrı da dalını koparıp başına takmış, yenildim diye değil, yendim diye.” Baltayı kundağına sarıyor. “Ben onun kadar utanmaz değilim.”',
+      'Antakya’nın güneyindeki Defne, eski Daphne’dir. Apollon’dan kaçarken defneye dönüşen Daphne’nin hikâyesi buraya bağlanır, şelaleler onun gözyaşı sayılırdı. Oduncu kurmacadır.',
+      [
+        [
+          'Ağaca “gitti” de, “dönebilirsin”',
+          ['cezbe', 8],
+          { h: 4, y: 1 },
+          'Yapraklar bir nefes aldı. Akşam şelalenin ardından ıslak bir kız çıktı, köylüydü belki. Ateşinize oturdu, adını söylemedi.',
+          { h: 2 },
+          'Bir yaprak düştü, avucuna. Daha gitmemiş demek ki. Oduncu başını salladı: “Tanrılar uzun kalır.”',
+        ],
+        [
+          'Ondan destur iste, kuru dalı topla',
+          { K: 2, h: 1 },
+          'Kuru dalını kendi bıraktı. Oduncu da öyle topladı o gün. Sırtındaki yük defne kokuyordu.',
+        ],
+        [
+          'Oduncunun baltasını suya at',
+          { k: 1, h: 2, o: 1, r: -1 },
+          'Adam önce bağırdı, sonra durdu. Şelale baltayı biledi, üç gün sonra aşağıda buldu. Artık kesmiyordu, parlıyordu.',
+        ],
+      ],
+    );
+    y(
+      [0, 21, 22],
+      'at_cakil',
+      'Tutan taş',
+      'Habib-i Neccar dağının mağarasında kadınlar duvara çakıl yapıştırıyor. Tutarsa dilek oluyor, düşerse bir daha. Yerde diz boyu çakıl var. Bir kız yedi keredir deniyor, yedisi de düşmüş. “Duvar beni sevmiyor,” diyor. Yanındaki nine: “Duvar kimseyi sevmez,” diyor, “taşın düz yanını bul.”',
+      'Habib-i Neccar ziyaretinde küçük taşları mağaranın duvarına tutturup dilek dilemek yaşayan bir âdettir; tutarsa kurban ya da adak sözü verilir. 1519’da yapılıp yapılmadığı bilinmez. Kişiler kurmacadır.',
+      [
+        [
+          'Kızın sekizinci taşını sen seç',
+          ['cezbe', 7],
+          { h: 2, G: 2, A: 1 },
+          'Eğri bir taştı. Tuttu. Kız dileğini yüksek sesle söyledi: “Kimse kimseye kiracı olmasın.” Mağaradaki bütün taşlar bir nefes daha tutundu.',
+          { h: 1, G: 1 },
+          'Düştü. Dokuzuncuyu kız kendi buldu, tuttu. Sekizinciyi sana verdi, hatıra.',
+        ],
+        [
+          'Yerdeki çakılları topla, kapıya eşik döşe',
+          { T: 2, o: 1 },
+          'Tutmayan dileklerden bir eşik oldu. Nine üstüne bastı, “sağlam” dedi. “Tutmayan da işe yararmış.”',
+        ],
+        [
+          'Kendini duvara yapıştır',
+          { k: 2, h: 2 },
+          'Bir nefeslik tuttun. Kadınlar çığlık attı, sonra güldü. “Bunun dileği ne?” dediler. Kayarken düşündün, bulamadın.',
+        ],
+      ],
+    );
+    y(
+      [6, 5, 7],
+      'at_ihtiyar',
+      'Ayı bekleyen',
+      'Süveydiye bahçelerinde bir ihtiyar, turunç değil, ay topluyor gibi: başı hep yukarıda. “Ben eskiden kervanla giderdim,” diyor. “Tokat yoluna kadar. Orada kaşsız dervişlere rastladım. Birine bir şey fısıldadım.” Yüzünü sana çeviriyor. Ay daha çıkmamış, o seni ayla tartıyor.',
+      'Nusayriler Antakya, Süveydiye ve Lazkiye yöresinde yaşayan, inancının ince yanını dışarıya anlatmayan bir topluluktur. İhtiyar ve sözleri kurmacadır; oyun bu öğretiyi açıklamaya kalkmaz.',
+      [
+        nus(0, [
+          '“Kimin suretiyim diye sormuştum. Hâlâ taşıyorum”',
+          { h: 4, tp: 'nus', n: 1 },
+          '“Ağırlaştı mı?” dedi. “Hafifledi,” dedin. “O zaman cevabı bulmuşsun,” dedi, “bana söyleme.” Ay çıktı, ikinize de aynı yerden baktı.',
+        ]),
+        nus(1, [
+          'Ekmeğini çıkar, yine üçe böl',
+          { r: -1, h: 3, tp: 'nus', s: -2 },
+          'Lokmayı tanıdı. “Saklamışsın,” dedi. Bir şey daha söylemedi. Köyde o gece senin için üç kapı aralık kaldı.',
+        ]),
+        nus(2, [
+          '“Meydanda haykırmıştım. Affet”',
+          { h: 2, k: 1, tp: 'nus' },
+          'Uzun sustu. “O yıl göçtük,” dedi. “Denizi ilk defa çocuklar o yıl gördü.” Omzunu tuttu. “Bir daha fısıldayana kulak ol, ağız olma.”',
+        ]),
+        [
+          'Sus, onunla beraber ayı bekle',
+          { h: 2, tp: 'nus' },
+          'Beklediniz. Çıktı. Söylenecek ne varsa ay söyledi, ikiniz de başkasına anlatmadınız.',
+        ],
+        [
+          '“Ne fısıldadın?”',
+          ['dil', 9],
+          { o: 2, h: 2 },
+          '“Ekmeği böl dedim,” dedi. Yalandı, belli etti, sen de belli ettin anladığını. Bir ekmek böldünüz, yalan doğru çıktı.',
+          { k: 1, h: 1 },
+          '“Unuttum,” dedi. Unutmamıştı. Kapıyı kibarca örttü, içeriden incir uzattı.',
+        ],
+      ],
+    );
+    y(
+      [2, 19, 3],
+      'at_dolap',
+      'İnleyen çark',
+      'Asi’nin üstünde koca bir ağaç çark dönüyor, dönerken inliyor. Kovaları suyu alıyor, yukarı çıkarıyor, bahçelere döküyor. Sahibi kulağını tıkamış: “Yağla dedim, yağladılar, yine inliyor.” Çarkı bekleyen yaşlı adam sana eğiliyor: “Ağaçken böyle ses çıkarmazdı. Dağdan ayırdılar, ondan.”',
+      'Asi üzerindeki ağaç su dolapları yüzyıllarca bahçeleri suladı, gıcırtıları ırmağın sesi sayıldı. Ayrılıktan inleyen dolap, eski şiirin ve ilahilerin bilinen benzetmesidir. Kişiler kurmacadır.',
+      [
+        [
+          'Çarkla beraber dön, beraber inle',
+          ['cezbe', 8],
+          { h: 4, k: 1 },
+          'Bir vakit sonra inilti ikiye bölündü, sonra bire indi. Sahibi kulağından yünü çıkardı. “Bu makam ne?” dedi.',
+          { h: 2, r: -1 },
+          'Üçüncü turda bir kova seni aldı, yukarı çıkardı, bahçeye döktü. Bakla tarlası sevindi.',
+        ],
+        [
+          'Suyun yarısını komşu bahçeye çevir',
+          { o: 3, s: 1 },
+          'Bir tahta koydun oluğa. Komşu sabah kalktı, baklası içmiş. Sahibi suyu saymayı bilmiyordu, inlemeden sayıyormuş.',
+        ],
+        [
+          'Yağ yerine bir avuç dağ toprağı sür',
+          { h: 2, G: 1 },
+          'Mile sürdün. İnilti kesilmedi, ama yumuşadı, ninni gibi oldu. Yaşlı adam ilk defa öğle uykusuna yattı.',
+        ],
+      ],
+    );
+    y(
+      [2, 1, 19],
+      'at_tamga',
+      'Köprünün damgası',
+      'Köprünün başında bir emin, elinde damga. Geçen her şeye basıyor: çuvala, keçiye, tekerleğe. Bir Ermeni usta sırtında demir taşıyor, demire basıyor. Demir damgayı tutmuyor. Arkada kuyruk uzuyor. Sıra sende, senin üstünde basılacak yer yok, yarı çıplaksın.',
+      '16. yüzyıl defterlerinde “tamga-yı cisr-i Antakiye”, yani köprünün damga geliri ayrı bir kalemdir ve yıldan yıla artar. Emin ve usta kurmacadır.',
+      [
+        [
+          '“Alnıma bas, adımı da öğren”',
+          { k: 2, h: 2, s: 1 },
+          'Bastı. Sonra ne yazdığına baktı: “geçti”. Bütün gün alnında “geçti” yazısıyla dolaştın, görenin içi ferahladı.',
+        ],
+        [
+          'Ustanın demirini ırmağa indir, alttan geçir',
+          ['cesaret', 8],
+          { D: 2, tp: 'erm', s: 1 },
+          'Su köprünün altından damgasız geçiyordu, siz de geçtiniz. Usta öte yakada demirin yarısını çözdü, sana verdi.',
+          { D: 1, tp: 'erm', r: -1 },
+          'Demirin biri dipte kaldı. Usta omuz silkti: “Irmağın payı. Eminden az aldı.”',
+        ],
+        [
+          'Kuyruğa bir türkü tuttur',
+          ['dil', 8],
+          { o: 2, h: 1, tf: -1 },
+          'Nakarat uzundu, emin eli havada bekledi. Türkü bittiğinde kuyruk da bitmişti, köprünün öbür yanında.',
+          { k: 1, o: 1 },
+          'Emin de katıldı, sesi güzelmiş. Yine de bastı, bu sefer usulüne uygun.',
+        ],
+      ],
+    );
+    y(
+      [11, 12, 10],
+      'at_corba',
+      'Sabaha kadar dövülen',
+      'Musa Dağı’nın köyünde bir kazan, altında ateş, içinde buğday ile et. Kırk kişi sırayla dövüyor, akşamdan sabaha. “Kimin düğünü?” diyorsun. “Kimsenin,” diyor kadın, kolunu sıvayıp tokmağı uzatıyor. “Yoksulun sofrası. Herkes bir avuç getirdi, kimin avucu hangisi, sabah belli olmasın diye dövüyoruz.”',
+      'Buğdayla etin sabaha kadar dövülerek pişirildiği harisa, Musa Dağı Ermenilerinin toplu sofrasıdır. Köylerin varlığı ancak 17. yüzyılın sonundan beri belgelidir; 1519’da burada olmaları oyunun kurmacasıdır.',
+      [
+        [
+          'Tokmağı al, sabaha kadar bırakma',
+          ['cesaret', 7],
+          { tp: 'erm', r: 3, h: 1 },
+          'Kolun gitti, geri geldi, yine gitti. Sabah kazanda ne buğday vardı ne et, bir tek şey vardı. İlk tası sana verdiler.',
+          { tp: 'erm', r: 2 },
+          'Gece yarısı tokmağa sarılıp uyudun. Üstünü örttüler, tokmağı elinden almadılar.',
+        ],
+        [
+          'Heybendekini de kazana at',
+          { r: -1, tp: 'erm', o: 2 },
+          'Kadın ne attığına bakmadı. “Şimdi sen de bizden tattın,” dedi, “biz de senden.”',
+        ],
+        [
+          'Dövenlere usul tut',
+          ['dil', 8],
+          { tp: 'erm', h: 3 },
+          'Üç vuruş, bir es. Keşiş başını salladı, bu usulü biliyordu, başka bir duadan. Sabah nasıl oldu, kimse anlamadı.',
+          { tp: 'erm', h: 1, k: 1 },
+          'Usul kaçtı, tokmak kazana değil keşişin ayağına indi. Gülmek de pişirirmiş.',
+        ],
+      ],
+    );
+    y(
+      [13, 11, 12, 10],
+      'at_dut',
+      'Yaprağın sesi',
+      'Bir evin üst katında kerevet kerevet ipekböceği. İçerisi yağmur yağıyor gibi: böcekler dut yiyor. Ermeni kızı parmağını dudağına koyuyor. “Yüksek konuşma, küserler. Kötü söz duyan koza örmez.” Aşağıda ipek dolabının tahsildarı kapıyı yumrukluyor, bağırıyor.',
+      'Antakya’da ipek dolabı 16. yüzyıl defterlerinde vergilendirilen bir gelir kalemidir. İpekböceğinin gürültüden ve kem sözden ürktüğü, böcek besleyen pek çok yörede söylenir. Kız kurmacadır.',
+      [
+        [
+          'İn, tahsildara fısıldamayı öğret',
+          ['dil', 8],
+          { tp: 'erm', s: -2, h: 1 },
+          'Önce bağırarak “ne?” dedi, sonra fısıldayarak. Fısıldayan adam vergi isteyemiyormuş. Kendi de şaşırdı.',
+          { tp: 'erm', s: 1 },
+          'Bağırdı. Bir kerevet böcek yemeyi kesti. Kız sabaha kadar onlara özür diledi, sen de.',
+        ],
+        [
+          'Yaprak taşı, sepet sepet',
+          { tp: 'erm', A: 1, r: -1 },
+          'Yedi sepet, yediler. Akşam yağmur dindi, herkes doymuştu. Kız sana bir koza verdi, sallayınca içi tıkırdıyor.',
+        ],
+        [
+          'Böceklere iyi söz söyle',
+          { h: 3, k: 1 },
+          '“Siz yemeden duramazsınız, ben yiyemeden,” dedin. O kerevetin kozaları iri oldu, biri de eğri, bıyıklı.',
+        ],
+      ],
+    );
+    y(
+      [16, 17, 18],
+      'at_yilan',
+      'Tapusu olmayan göl',
+      'Amik gölünde sazdan bir ev yüzüyor, içinde bir balıkçı. Beyin adamı kıyıdan bağırıyor: “Hangi köydensin?” Balıkçı omuz silkiyor. Rüzgâr esiyor, ev öbür kıyıya gidiyor. Orada başka bir beyin adamı bekliyor. “Dün de oradaydı,” diyor balıkçı sana. “Akşam yine geçerim.”',
+      'Amik gölü ve sazlıkları 20. yüzyılda kurutuldu. Balığı, özellikle yılan balığı ünlüydü. Yüzen ev ve balıkçı kurmacadır.',
+      [
+        [
+          'Eve bin, gölün ortasında kal',
+          { h: 2, s: -2, r: 1 },
+          'İki yandan iki adam bağırdı, sesleri ortada birbirini tuttu. Siz yılan balığı tuttunuz, o da tutulmak istemedi.',
+        ],
+        [
+          'Evin iki ucuna iki yelken gerin',
+          ['cesaret', 8],
+          { o: 3, h: 1 },
+          'Artık istediği yere gidiyordu. Üç saz ev daha katıldı. Gölde bir köy oldu, her gün başka yerde.',
+          { o: 1, r: -1 },
+          'Ev kendi çevresinde döndü. Beyin adamlarının başı da döndü. Hangi kıyıda olduklarını sordular.',
+        ],
+        [
+          '“Suyun köyü olmaz” diye kıyıya yaz',
+          ['dil', 8],
+          { g: 1, o: 2, k: 1 },
+          'Kamışla çamura yazdın. Adam okudu, defterinde “su” diye bir köy aradı, bulamadı, eve döndü.',
+          { s: 2 },
+          'Adam altına yazdı: “olur”. Okuması iyiydi.',
+        ],
+      ],
+    );
+    y(
+      [14, 15, 18],
+      'at_belen',
+      'Geçidi bekleyen köy',
+      'Belen’de bir köy geçidi bekliyor. Davul çalıyorlar: iki vuruş “yol açık”, üç vuruş “haydut var”. Karşılığında vergiden muaflar. Bugün davulcu dört vuruyor. Köy birbirine bakıyor. “Dört ne demek?” “Bilmem,” diyor davulcu, “şu gelen derviş ne haydut, ne yolcu.”',
+      'Osmanlı’da dağ geçitlerini beklemek üzere derbentçi yazılan köylüler bazı vergilerden bağışlanır, yol kesildiğinde davul çalarlardı. Davulun dördüncü vuruşu kurmacadır.',
+      [
+        [
+          'Beşinciyi sen vur',
+          ['cezbe', 7],
+          { h: 3, y: 1 },
+          'Beş, “otur” demekmiş. Öyle karar verdiler. O akşam geçitten geçen üç kervan da oturdu.',
+          { h: 1, k: 1 },
+          'Tokmak elinden kaçtı, dağdan aşağı indi. Haydutlar bir işaret sandı, çekildi.',
+        ],
+        [
+          '“Dört: silahsız geliyor” de',
+          { o: 2, s: -1 },
+          'Ertesi hafta geçitte dört vuruş duyuldu, bir göçtü, kimse kapı kapamadı.',
+        ],
+        [
+          'Davulcuyla yer değiştir',
+          { g: 1, h: 1, r: 1 },
+          'O yolcu oldu, sen bekçi. Akşam geri geldi: “Aşağısı gürültülü,” dedi. Çorban hazırdı.',
+        ],
+      ],
+    );
+    p(
+      'p_habib',
+      ['Habib-i Neccar', { deri: '#c98a5e', sakal: '#5a3420', nur: 1, cubbe: '#8a5a34', tac: '#f3e6c8' }],
+      'Şehrin öbür ucundan koşan',
+      'Işık bir marangozun kapısından sızıyor, içeride talaş uçuyor. Adamın elinde rende, boynunda ince bir çizgi. “Üç kişi geldi, doğruyu söyledi, taşa tuttular,” diyor. “Ben şehrin öbür ucundaydım. Koştum. Yetişmedim, ama koştum. Şimdi soruyorlar: niye koştun?”',
+      'Yâsîn sûresinde, elçileri yalanlayan şehre “uzak ucundan koşarak gelen” ve öldürülen kişi, gelenekte Antakyalı marangoz Habib sayılır. Kur’an onun “Keşke kavmim bilseydi” dediğini anlatır. Buradaki konuşma kurmacadır.',
+      [
+        [
+          'Sen de koş, bir yere değil',
+          ['cezbe', 8],
+          { h: 4, g: 1 },
+          'Şehri bir uçtan bir uca koştun. Arkandan kapılar açıldı. Vardığında kimse taş atmıyordu, taşlar ellerinde şaşkındı.',
+          { h: 2 },
+          'Nefesin yetmedi, yarıda oturdun. “Yarı da yoldur,” dedi. Yanına oturdu.',
+        ],
+        [
+          'Boynundaki çizgiye elini koy',
+          { h: 3, t: 1 },
+          'Sızlamıyordu. “Kızgın değilim,” dedi. “Keşke bilselerdi, o kadar.” Rendesi bir kapı bitirdi, kilitsiz.',
+        ],
+        [
+          '“Taşları ne yaptın?”',
+          { T: 2, o: 1 },
+          'Köşeyi gösterdi. Yığmış, merdiven yapmış. “Yukarı komşuya çıkıyorum,” dedi.',
+        ],
+      ],
+    );
+    g(
+      'at_ana',
+      'İki denizin kavuştuğu yer',
+      0,
+      yasli,
+      'Habib-i Neccar tekkesinde pir sana tuzlanmış bir balık uzatıyor, kurumuş, gözü ak. “Musa birini arıyordu,” diyor, “kendinden çok bilen birini. Dediler ki balığı yanına al, nerede dirilip suya atlarsa o oradadır. Ben otuz yıldır bakıyorum, dirilmedi. Belki ben oturduğum içindir. Sen yürürsün.”',
+      ['Balığı koynuna koy', '“Kokar,” dedi pir. “Koksun,” dedin. Kediler arkana takıldı, üç sokak.'],
+      [
+        ['Balığı Asi’nin köprüsünde suya göster', { yer: 2 }],
+        ['Simeon’un direği dibinde bir gece bekle', { yer: 8 }],
+        ['Mağara kilisesinin damlayan suyuna tut', { yer: 21 }],
+        ['Hızır makamına, denizin kıyısına in', { yer: 7 }],
+      ],
+      'Irmağın tatlısı denizin tuzuna karışıyor. Koynunda bir şey kıpırdıyor. Balık atlıyor, gidiyor. Kıyıda yeşil yamalı bir adam, yoksul bir balıkçının kayığını deliyor. Balıkçı ağlıyor. Adam sana bakmadan konuşuyor: “Sorarsan giderim.”',
+      [
+        [
+          'Sorma, tahtayı tut',
+          ['cezbe', 9],
+          { e: 'Hızır bezi', h: 5, n: 2 },
+          'Dilini ısırdın. Kayık battı. Akşam limana beyin gemisi girdi, sağlam ne kadar kayık varsa aldı. Batığı kimse almadı. Adam yoktu, boynunda yeşil bir bez vardı.',
+          { e: 'Hızır bezi', h: 3 },
+          'Ağzından bir “ama” kaçtı. Adam gitti, yarım deliği sana bıraktı. Akşam beyin gemisi gelince anladın, gerisini sen deldin.',
+        ],
+        [
+          '“Niye?” diye bağır',
+          { e: 'Hızır bezi', o: 3, k: 1, h: 1 },
+          '“Beyin adamı sağlam kayık topluyor,” dedi, “delik istemiyor.” Cevap verdi ve gitti. Sen kaldın, bütün limana anlattın. O gece kırk kayık battı, kırkı da sahibinindi.',
+        ],
+        [
+          'Balıkçının yanına otur, beraber ağla',
+          { e: 'Hızır bezi', G: 3, h: 2, tp: 'nus' },
+          'Adam deliği bitirdi, durdu. “Musa bunu yapmamıştı,” dedi. Yeşil yamasından bir parça söktü, balıkçının gözünü sildi, sonra sana verdi.',
+        ],
+      ],
+      {
+        ana: 1,
+        odul: 'Hızır bezi, Hızır’ın yamasından',
+        n: 'Kehf sûresinde Musa, balığın dirilip suya atladığı “iki denizin birleştiği yer”de bilge kulu bulur; o da zorba bir hükümdar gasp etmesin diye yoksulların gemisini deler. Yer olarak çok yer gösterilir, Samandağ kıyısı bunlardan biridir. Buradaki sahne kurmacadır.',
+      },
+    );
+    g(
+      'at_sac',
+      'Yedi yıllık saç',
+      6,
+      kadin,
+      '“Oğlum hastaydı,” diyor Süveydiyeli kadın. “Hızır’a adadım: yedi yıl makas değmeyecek, sonra kapısında kesilecek. Yedi yıl bugün doldu. Berber korkuyor, adak saçı kesmek ağırmış.” Senin kafana bakıyor, kaşına, yüzüne. “Sen bu işi biliyorsun belli.”',
+      ['Usturanı bile', 'Çocuk arkasına saklandı. Saçı topuğundaydı. “Benimki de uzundu,” dedin, inanmadı.'],
+      [
+        ['Defne pınarında saçı yıkayın', { yer: 3 }],
+        ['Hızır makamında çocuğu bul', { yer: 7 }],
+        ['Süveydiye’ye, anasına dön', { yer: 6 }],
+      ],
+      'Ustura üç kere değdi, yedi yıl yere indi. Şimdi anası saçı bir bohçaya koymuş, çocuk başını yokluyor, hafiflemiş, sallanıyor. Kapıda beyin adamı: “Yedi yıldır yazılmayan bir oğlan varmış,” diyor. “Saçından kız sanmışlar.”',
+      [
+        [
+          'Bohçayı adama uzat: “Yazacağın bu”',
+          ['dil', 8],
+          { tp: 'nus', s: -2, h: 2 },
+          'Adam açtı, bir kulaç saç. “Bunun yaşı kaç?” “Yedi.” Yazdı: bir baş, yedi yaş, saç. Vergisi neyse saçtan alsın.',
+          { tp: 'nus', s: 1 },
+          'Adam güldü, çocuğu da yazdı. Ama yaşını sen söyledin, üç yıl küçük.',
+        ],
+        [
+          'Çocuğun kaşını da al, derviş say',
+          { tp: 'nus', y: 1, k: 2 },
+          'İki kaşsız yan yana durdunuz. Adam ikinize de baktı, birinizi yazamadı, hangisi büyük anlayamadı.',
+        ],
+        [
+          'Saçı köyün çocuklarına takma sakal yap',
+          { tp: 'nus', o: 2, h: 1 },
+          'On iki küçük ihtiyar kapıya çıktı. Beyin adamı yaşlılardan vergi almazdı. Hepsine selam verdi, geçti.',
+        ],
+      ],
+      { odul: 'Nusayrilerin dostluğu' },
+    );
+    g(
+      'at_ipek',
+      'Koyundaki tohum',
+      11,
+      kadin2,
+      'Ermeni nine avucunu açıyor: bir bez, içinde haşhaş gibi kara taneler. “İpekböceği tohumu,” diyor. “Sıcak ister. Biz koynumuzda taşırız, kırk gün. Ben yaşlandım, soğudum. Dut açana kadar sende kalsın. Sakın terleme, sakın üşüme. Sakın öfkelenme, onu da duyarlar.”',
+      ['Bezi göğsüne bağla', 'Kalbinin üstüne geldi. Bir süre sonra hangisi atıyor, ayıramadın.'],
+      [
+        ['Dutluk yolunda yaprak açtı mı bak', { yer: 13 }],
+        ['Uzun Çarşı’da ipek dolabının sahibini gör', { yer: 1 }],
+        ['Yoğunoluk’a, nineye dön', { yer: 11 }],
+      ],
+      'Bez kıpırdıyor. Yola çıkarken kara taneydi, şimdi binlerce minik ağız, hepsi göğsünde, hepsi aç. Nine gülüyor: “Ana oldun.” Dolap sahibi de arkandan gelmiş: “Tohum benim malımla beslenecek,” diyor, “koza da benim.”',
+      [
+        [
+          '“Sütünü sen mi verdin?”',
+          ['dil', 8],
+          { e: 'Şimşir tarak', tp: 'erm', o: 2 },
+          'Bütün köy güldü, dolap sahibi göğsüne baktı. Koza yarı yarıya kaldı. Köyün tarakçısı sana bir tarak yonttu, neyini tarayacağını kimse sormadı.',
+          { e: 'Şimşir tarak', tp: 'erm', k: 1 },
+          'Adam gülmedi, ama utandı, üçte bire indi. Nine tarağı sana verdi: “Saçın çıkarsa,” dedi.',
+        ],
+        [
+          'Böcekleri köyün bütün evlerine dağıt',
+          { e: 'Şimşir tarak', tp: 'erm', o: 3, s: 1 },
+          'Her eve bir avuç. Dolap sahibi hangi kapıya gideceğini şaşırdı. Kırk evden kırk koza geldi, bir tarak da üstüne.',
+        ],
+        [
+          'Bırak, biraz daha göğsünde yürüsünler',
+          { e: 'Şimşir tarak', tp: 'erm', h: 3 },
+          'Gıdıklandın, güldün, güldükçe sevindiler. O yılın ipeği başka parladı. Nine sana sırtını kaşı diye bir tarak verdi.',
+        ],
+      ],
+      {
+        odul: 'Şimşir tarak',
+        n: 'İpekböceği tohumunun açılana kadar kadınların koynunda sıcak tutulması birçok ipek yöresinde anlatılır. Tarakçılık Musa Dağı köylerinin sonraki yüzyıllarda bilinen işidir. Köylerin 1519’da burada olması oyunun kurmacasıdır.',
+      },
+    );
+  });
+
   // SONLAR
   SONLAR.yedi = [
     'Yedi diyar',

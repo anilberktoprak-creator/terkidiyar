@@ -88,6 +88,8 @@
   const YERI = {
       dag: [0.71, 0.69, 0.7, 0.71, 0.7],
       deniz: [0.8, 0.8, 0.8, 0.8, 0.8],
+      dolap: [0.51, 0.53, 0.525, 0.505, 0.515],
+      makam: [0.83, 0.82, 0.83, 0.85, 0.83],
       frig: [0.63, 0.635, 0.635, 0.63, 0.63],
       gecit: [0.795, 0.79, 0.8, 0.78, 0.79],
       harabe: [0.6, 0.585, 0.605, 0.605, 0.605],
@@ -107,6 +109,7 @@
       ziyaret: [0.625, 0.605, 0.62, 0.61, 0.6],
     },
     YAPILI = {
+      makam: [0.75, 0.945, 0.95],
       frig: [0.4, 0.9, 0.84],
       peri: [0.26, 1.01, 0.8],
       tasoyma: [0.46, 0.815, 0.84],
@@ -614,6 +617,14 @@
         rs(parca, p.sx, p.sy + y, p.w, h, p.x + 7 * Math.sin(t * 0.8 + y * 0.13), p.y + y, p.w, h);
       }
       g.globalAlpha = 1;
+    },
+    // su çarkı: Asi gibi ters döner
+    D(p, t, r) {
+      g.save();
+      g.translate(p.x + p.w / 2, p.y + p.h / 2);
+      g.rotate(-t * (0.32 + 0.12 * r));
+      rs(parca, p.sx, p.sy, p.w, p.h, -p.w / 2, -p.h / 2, p.w, p.h);
+      g.restore();
     },
     w(p, t) {
       g.save();

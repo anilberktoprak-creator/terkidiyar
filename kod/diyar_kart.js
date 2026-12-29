@@ -30,6 +30,7 @@
               dersim: 'magara',
               elmali: 'frig',
               maras: 'harabe',
+              antakya: 'makam',
             }[bol],
           }),
         ),
@@ -2161,12 +2162,341 @@
     );
   });
 
+  // ANTAKYA
+  D('antakya', ({ dv, isyan, teftis, kadi, mevsim, esrar, dus, uyan, yer }) => {
+    dv(
+      1,
+      'Taşan ırmağın misafirleri',
+      'Kış. Asi taşmış, aşağı bahçeler su altında. Habib-i Neccar tekkesinin merdiveninde kırk kişi oturuyor, her basamakta bir aile, en altta su. Su bir basamak daha çıkıyor, herkes bir basamak yukarı kayıyor. En üst basamakta pir, kapının önünde: “İçeride yer var,” diyor, “ama kapı içeriye açılıyor.”',
+      [
+        [
+          'Heybeni boşalt, herkesi içeri çağır',
+          { r: -2, h: 3, y: 3 },
+          'Kapı içeriye açıldı, içerisi de içeriye. Irmak son basamakta durdu, davet bekledi. Ona da bir tas çorba döktünüz.',
+        ],
+        [
+          'En üst basamağa kurul',
+          { r: 1, h: -1, y: 1 },
+          'Kuruydu, manzarası vardı. Aşağıdakiler sana baktı, su sana baktı. Uykun gelmedi.',
+        ],
+        [
+          'Kapıyı sök, sal yap',
+          ['cesaret', 8],
+          { o: 2, y: 2, K: 1 },
+          'Üç sefer yaptın. Damda kalan iki nine ile bir horoz geldi. Pir “kapısız daha sıcak oldu,” dedi, doğruydu.',
+          { h: 1, r: -1 },
+          'Sal döndü, döndü, yine merdivene çarptı. Ama gelirken bir keçi binmişti, o da canmış.',
+        ],
+      ],
+      'seyh,nine',
+    );
+    dv(
+      2,
+      'Dut açtı',
+      'Bahar. Musa Dağı’nda dut açmış, kıyıda Nusayri köylüleri tohumluk bakla ayırıyor. İki köy aynı gün aynı gemiyi bekliyor: birinin ipeği gidecek, öbürünün inciri. Gemi küçük. İki köyün ihtiyarı iskelede yan yana oturmuş, birbirine “buyur” diyor. Sabahtan beri.',
+      [
+        [
+          'Geminin reisini de iskeleye oturt',
+          ['dil', 8],
+          { h: 2, o: 2, y: 1 },
+          'O da “buyurun” dedi. Akşam oldu, ipek ile incir aynı sofrada kaldı, gemi boş gitti, hafifti, sevindi.',
+          { h: 1, k: 1 },
+          'Reis “ben beklemem” dedi. İkisi birden “buyur git” dedi. Gitti.',
+        ],
+        [
+          'İnciri ipeğe sar, tek yük yap',
+          { o: 3, h: 1 },
+          'Hangisinin kimin olduğu karıştı. Karşı limanda ballı ipek diye sattılar, iki köy yarı yarıya böldü.',
+        ],
+        [
+          'Gemiyi tut, dağdakilere azık yükle',
+          { g: 3, s: 1, y: 1 },
+          'İki ihtiyar bir daha “buyur” dedi, bu sefer sana. Gemi kuzeye gitti, içinde ne olduğunu yalnız martılar sordu.',
+        ],
+      ],
+      'ihtiyar,ermeni',
+    );
+    isyan(
+      'Geri yürüyen kuyruk',
+      'Köprünün başındaki kuyruk bugün geri yürüyor. En arkadaki öne geçmiş, öndeki arkaya, damgacı kimseye yetişemiyor. Biri fısıldamış: “Irmak ters akıyorsa biz niye düz duralım?” Emin kılıçlıları çağırmış. Yüz kişi sırtını dönüp sana doğru geliyor, seninle beraber köprüye doğru.',
+      [
+        [
+          '“Damgayı ırmağa!”',
+          { g: 2, h: 1, s: 2, yak: 1 },
+          'Damga düştü, su onu aldı, ters yana götürdü. Defterler de arkasından. O gün geçen hiçbir şey geçmemiş sayıldı.',
+        ],
+        [
+          '“Han’ın ambarına, geri geri”',
+          { o: 2, r: 3, s: 1, ac: 1 },
+          'Ambara sırtınızla girdiniz, bekçi çıkıyorsunuz sandı. Çuvallar da sizinle “çıktı”.',
+        ],
+        [
+          '“Yürüyün. Yaralıyı ortaya alın”',
+          { h: 3, y: 1, t: 1, s: -1 },
+          'Kimse vurmadı, çünkü kimin kaçtığı belli değildi. Akşama kadar yürüdünüz, düşeni sırtladınız.',
+        ],
+      ],
+      'koylu,ermeni',
+      'Köprü damgası 16. yüzyıl defterlerinde ayrı bir gelirdir. Bu kalkışma kurmacadır.',
+    );
+    teftis(
+      'Kayığa binen emin',
+      'Emin seni arıyor, bu sefer kayıkla. Asi’ye girmiş, kürek çekiyor. Aşağı gittiğini sanıyor, ırmak onu yukarı götürüyor. Kâtip defterini su üstünde tutuyor: “Efendim, bu köyden üçüncü geçişimiz.” Kıyıda çamaşır yıkayan kadınlar her geçişte selam veriyor.',
+      [
+        [
+          'Sazlığa gir, çamurdan geç',
+          { r: -2, s: -1 },
+          'Boğazına kadar battın. Bir yılan balığı baktı, seni akraba saydı.',
+        ],
+        [
+          'Kıyıdan yol tarif et',
+          ['dil', 9],
+          { o: 1, h: 1, s: -3 },
+          '“Şu dönemeçten sonra,” dedin. Dönemeçten sonra yine sen vardın. Dördüncüde emin kendisi “buradan değil” dedi.',
+          { s: 3 },
+          '“Sen kendin gel, göster,” dedi. Kayıkta yer vardı.',
+        ],
+        [
+          'Çamaşırlarla kayığı bağlayın',
+          ['cesaret', 9],
+          { g: 2, is: 2, k: 1, s: 1 },
+          'Kırk gömlek, kırk düğüm. Kayık ırmağın ortasında kaldı. Emin akşama kadar gömleklerin sahibini saydı.',
+          { s: 3, feda: 1 },
+          'Bir gömlek yırtıldı. Kıyıda kalan, sahibiydi.',
+        ],
+      ],
+      '+kadin',
+    );
+    kadi(
+      'Irmağın davası',
+      'Antakya kadısının önünde bir bahçeci, karşısında kimse yok. “Kimden davacısın?” “Irmaktan,” diyor bahçeci. “Geçen yıl tarlamı aldı, bu yıl komşuya verdi.” Kadı ciddi ciddi not alıyor, sonra seni görüyor: “Sen de Asi misin?”',
+      [
+        [
+          '“Asi’yim. Tarlayı ortak verdim”',
+          ['dil', 8],
+          { h: 2, o: 1, s: -2 },
+          'Bahçeciyle komşusu birbirine baktı. Kadı kararı yazdı: taraflar barışık, ırmak serbest.',
+          { s: 2, k: 1 },
+          '“O zaman harcı sen öde,” dedi kadı. Irmaktan alınacak harç epeyceymiş.',
+        ],
+        [
+          'Kürsünün altına bir tas su koy',
+          ['cezbe', 8],
+          { k: 3, s: -2, h: 1 },
+          '“Davalı geldi,” dedin. Kadı tasın içine eğildi, kendi yüzünü gördü. Dava bir başka güne kaldı.',
+          { s: 2, k: 1 },
+          'Kâtip suyu içti. Delil gitti.',
+        ],
+        [
+          'Başını eğ, harcı öde',
+          { s: -3, h: -1, k: -1 },
+          'Irmak adına ödedin. Çıkışta sana daha yavaş aktı gibi geldi.',
+        ],
+      ],
+      '+koylu',
+    );
+    mevsim(
+      1,
+      'Turunca kar',
+      'Süveydiye’ye kar yağmış, yağmazmış buraya. Turunçlar dalında donuyor. Köylüler ağaçların altına ateş yakmış, sırayla üflüyor. Bir çocuk ağaca kendi hırkasını giydirmiş, titriyor. Anası bağırıyor: “Ağaç üşümez!” Çocuk: “Üşümese titremez,” diyor.',
+      [
+        [
+          'Postunu da bir ağaca giydir',
+          { h: 3, r: -1, G: 1 },
+          'Sabaha kadar ikiniz de titrediniz, o yapraklı, sen yapraksız. Sabah turunçlar ılıktı.',
+        ],
+        [
+          'Ateşleri birleştir, bütün köy bir bahçede',
+          ['dil', 8],
+          { o: 3, h: 1 },
+          'Kimin bahçesi kurtulacak diye kavga etmediler, bir sırayla hepsini dolaştılar. Ateş yürüdü, köy arkasından.',
+          { o: 1, k: 1 },
+          'Kavga ettiler. Kavganın sıcağı da bir şeydi, üç ağaç ondan kurtuldu.',
+        ],
+      ],
+      'kadin,cocuk',
+    );
+    mevsim(
+      2,
+      'Köprüdeki düğün',
+      'Bahar. Asi’nin bir yakasından gelin, öbür yakasından damat gelmiş, köprünün ortasında buluşmuşlar. Alayın yarısı bu yanda, yarısı o yanda. Damgacı ortada duruyor: “Bir yandan öbür yana geçen öder.” Kimse geçmiyor. Davul çalıyor, düğün köprünün ortasına sığmış, bir ayak eninde.',
+      [
+        [
+          'Damgacıyı halayın başına geçir',
+          ['dil', 8],
+          { o: 2, h: 1, k: 1 },
+          'Mendili eline verdiler. Halay bir yandan öbür yana geçti, o da başındaydı, kendine damga basacak eli yoktu.',
+          { s: 1, o: 1 },
+          'Mendile damga bastı. Yine de ayağı oynuyordu, herkes gördü.',
+        ],
+        [
+          'Sofrayı köprünün iki yanına uzat',
+          { G: 2, h: 2 },
+          'Ekmek elden ele geçti, kimse geçmedi. Damgacıya da bir lokma geldi, onu da damgalamadan yedi.',
+        ],
+      ],
+      'kiz,tahsildar',
+    );
+    esrar(
+      'Direğin üstünde duman',
+      'Simeon’un kırık direğinin dibinde altı abdal oturuyor. Dumanı yukarı üflüyorlar, direk gibi yükseliyor. “Üstünde biri var,” diyor biri. Bakıyorsun, var. Bacaklarını sallıyor. “İnsene,” diyorlar. “Siz çıksanıza,” diyor.',
+      [
+        [
+          'Dumandan bir basamak daha üfle',
+          { h: 3, y: 1 },
+          'Hepiniz birer basamak yaptınız. O da bir basamak indi. Ortada bir yerde el sıkıştınız.',
+        ],
+        [
+          'Tırman',
+          ['cezbe', 9],
+          { h: 4, n: 1 },
+          'Üstü genişti, bir sofra sığardı. Oradaki sendin. Aşağıda altı abdal sana bakıp “insene” dedi.',
+          { h: 1, r: -1 },
+          'Üçüncü basamakta rüzgâr çıktı. Yumuşak düştün, yere kadar güldün.',
+        ],
+      ],
+      'abdal,kesis',
+    );
+    dus(
+      'Denizin tersine esmesi',
+      'r_kopru',
+      'Balığın düşü',
+      'Kuru bir balık seni koynunda taşıyor. Gözü ak. “Ağırsın,” diyor, “ama Musa’yı bulmam lazım. Dirildiğin yerde o olacakmış.” Bir köprüden geçiyorsunuz, altında ırmak yok, bir kalabalık akıyor, hepsi ters yana.',
+      [
+        [
+          'Diril, kalabalığa atla',
+          ['cezbe', 8],
+          { h: 3, n: 1, k: 1 },
+          'Sıcaktı. Herkes yüzünü sana döndü, akıntı bir nefes durdu. Balık köprüden baktı: “Demek burasıymış.”',
+          { h: 1 },
+          'Kıpırdadın, bir pul düştü üstünden. “Daha var,” dedi balık, yürüdü.',
+        ],
+        [
+          'Balığa “beni bırak, sen yüz” de',
+          { h: 2, o: 1, y: 1 },
+          'Bırakmadı. “Yolda bırakılmaz,” dedi. Sabaha kadar sırayla birbirinizi taşıdınız.',
+        ],
+        [
+          'Kalabalığın içinde Musa’yı ara',
+          { h: 2, k: 2 },
+          'Birini çevirdin, sendin. Birini daha, balıktı. Üçüncüsü soru soruyordu, onu bıraktın, buldu seni.',
+        ],
+      ],
+    );
+    uyan(
+      'Kıyıda ağ',
+      'Denizin kıyısında bir ağın içinde uyanıyorsun. Balıkçı seni çözüyor, bir yandan söyleniyor: “Üçüncü derviş bu ay.” Koynun tuz içinde. Uzakta ak bir kubbe, çevresinde sabahın ilk üç turu.',
+      [
+        [
+          'Ağın çözülmesini bekle',
+          { h: 2, G: 1 },
+          'Düğümleri tek tek açtı, acele etmedi. “Sen balık olsan bırakırdım,” dedi. Bıraktı.',
+        ],
+        [
+          'Düşü ağın bir düğümüne bağla',
+          { t: 1, n: 1 },
+          'O ağa o gün çok balık geldi. Hepsi bir şey anlatacak gibiydi.',
+        ],
+        [
+          'Kalk, ıslak ıslak yürü',
+          { s: -1, r: 1 },
+          'Ayak izini deniz sildi. Balıkçı arkandan iki istavrit attı, tuttun.',
+        ],
+      ],
+    );
+    yer(
+      1,
+      [1, 4],
+      'Köpüğün hesabı',
+      'Sabunhanede kazan kaynıyor, zeytinyağı ile kül. Sahibi kalıpları sayıyor, işçiler sessiz. Bir çocuk köpükten bir balon üflüyor, balon yükseliyor, içinde bütün sabunhane küçücük, ters dönmüş. Sahibi yukarı bakıyor: “O benim köpüğüm,” diyor. “İndirin onu.”',
+      [
+        [
+          'Sen de üfle, hepiniz üfleyin',
+          ['dil', 8],
+          { o: 2, h: 1, tf: -1 },
+          'Kırk balon çıktı, her birinde kırk işçi, hiçbirinde sahibi yok. O kapının yanında duruyordu, sığmamış.',
+          { k: 1, o: 1 },
+          'Balon burnunda patladı. Sahibi güldü, ilk defa. Sonra kalıpları baştan saydı.',
+        ],
+        [
+          'Bir kalıp iste, kendini yıka',
+          { h: 2, k: 1 },
+          'Kazanın başında yıkandın, dirseğinden köpük aktı. “Ben bunu satıyorum,” dedi sahibi, “ne işe yaradığını görmemiştim.”',
+        ],
+        [
+          'Külünü taşı, payını al',
+          { r: 1, A: 1, o: 1 },
+          'Kül sırtına, sabun koynuna. Akşam hangi yanın temiz, belli değildi.',
+        ],
+      ],
+      'tuccar,cocuk',
+    );
+    yer(
+      2,
+      [21, 20],
+      'Dağın içindeki kapı',
+      'Mağara kilisesinin duvarında küçük bir delik, bir insan ancak sürünür. Keşiş gösteriyor: “Baskın olunca buradan dağa çıkarlarmış.” “Nereye çıkıyor?” “Bilmem,” diyor. “Ben hiç kaçmadım. Ama her sabah süpürürüm, gelen olursa üstü kirlenmesin.”',
+      [
+        [
+          'Delikten gir',
+          ['cesaret', 8],
+          { h: 3, g: 1, T: 1 },
+          'Karanlıkta yüzlerce diz izi vardı. Öbür uçtan çıktın, dağın öte yanıydı, bir zeytinlik. Bir çocuk “bugün kim kovaladı?” dedi.',
+          { h: 1, r: -1 },
+          'Yarıda sıkıştın. Keşiş ayağından çekti. “Benim de gençliğimde oldu,” dedi.',
+        ],
+        [
+          'Süpürgeyi al, sen süpür',
+          { h: 2, G: 1, s: -1 },
+          'Keşiş oturdu, ilk defa seyretti. O hafta delikten iki kişi geçmiş. Üstleri temizmiş.',
+        ],
+        [
+          'Yerini derviş kardeşlerine de söyle',
+          { o: 1, y: 1, s: 1 },
+          'Keşiş duydu, başını salladı. Ertesi sabah iki süpürge vardı.',
+        ],
+      ],
+      'kesis',
+    );
+    yer(
+      3,
+      [9, 10, 5, 14],
+      'Kapıyı bekleyen bulut',
+      'Keldağ’ın üstünde bir bulut duruyor, gitmiyor. Bir kız ile bir ihtiyar aşağıdan bakıyor. “Eskiden orada tanrılar otururmuş,” diyor ihtiyar, “herkesin tanrısı aynı dağda. Kavga ederlermiş, şimşek ondan.” “Şimdi?” “Şimdi gitmişler,” diyor kız. “Bulut kapıyı bekliyor.”',
+      [
+        [
+          'Çık, bulutun içinde otur',
+          ['cesaret', 8],
+          { h: 4 },
+          'Kimse yoktu. Kırk oturma yeri vardı, hepsi ıslak, hepsi aynı boyda. En rahatı kapıya yakın olandı.',
+          { h: 1, r: -1 },
+          'Yarı yolda bulut sana indi. “Ben gelirim, sen yorulma,” der gibi. Islandın.',
+        ],
+        [
+          'Buluta aşağıdan ekmek kaldır',
+          { r: -1, h: 2, G: 1 },
+          'İhtiyar da kaldırdı, kız da. Akşam yağmur yağdı, ekmek kadar, fazla değil.',
+        ],
+        [
+          '“Kavga etmeseler nereye sığarlardı?”',
+          ['dil', 8],
+          { o: 2, h: 1 },
+          'Kız düşündü. “Hepsi sığarmış ki orada oturmuşlar,” dedi. İhtiyar bunu altmış yıldır düşünmemişti.',
+          { k: 1, h: 1 },
+          'Şimşek çaktı. İhtiyar “bak yine başladılar” dedi.',
+        ],
+      ],
+      'ihtiyar,kiz',
+      'Keldağ, eskiçağda Kasios adıyla ayrı ayrı halkların fırtına tanrılarının yurdu sayılırdı. Kişiler kurmacadır.',
+    );
+  });
+
   // Rütbenin ve dervişin açtığı ek seçimler diyarın kendi teftişinde, isyanında ve kadısında da durur
   {
     const bul = id => KARTLAR.saat.find(k => k.id === id) || OZEL[id];
     for (const tur of ['teftis', 'isyan', 'kadi']) {
       const ek = bul(tur).c.filter(c => c.yol || c.tip);
-      for (const b of ['sivas', 'kirsehir', 'ankara', 'seyitgazi', 'dersim', 'elmali', 'maras']) {
+      for (const b of ['sivas', 'kirsehir', 'ankara', 'seyitgazi', 'dersim', 'elmali', 'maras', 'antakya']) {
         const k = bul(tur + '_' + b);
         for (const c of ek) k.c.push(Object.assign([...c], { yol: c.yol, tip: c.tip }));
       }

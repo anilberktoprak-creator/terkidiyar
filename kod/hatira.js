@@ -1349,6 +1349,8 @@
     // Seçim yapıldı: hatırlanacaksa yaz, niyeti bozduysa bozulur. m: yoldaşların tepkisi
     secildi(k, i, e, ok, L) {
       const m = S.sonuc.m || [];
+      // Tokat yolundaki ihtiyar, Antakya’da ona ne dediğini hatırlar
+      if (k.id === 'nusayri') S.nus = i;
       if (k.id === 'zn_cikis' && S.zn?.kom) HATIRA.koy('ht_komsu', i);
       for (const h of KARTLAR.hatira)
         if (h.kay[0] === k.id && k.id !== 'zn_cikis' && h.kay[1].includes(i) && ok !== false) HATIRA.koy(h.id, i);

@@ -116,6 +116,7 @@
     dersim: 'Dersim’de',
     elmali: 'Elmalı’da',
     maras: 'Maraş’ta',
+    antakya: 'Antakya’da',
   };
   // [soru düğmesi, konuşma]
   const SORU = {

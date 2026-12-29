@@ -171,6 +171,7 @@
     nyk: '',
     nyb: 0,
     men: [],
+    nus: -1, // Tokat’taki ihtiyara verilen cevap, Antakya’da hatırlanır
     hgun: null, // Hesap Günü: {n: yol ve seçim, b: diyar}
     bacs: [], // utandırılan bey yerleri, 'diyar:konak': burada bac istenmez
   };
