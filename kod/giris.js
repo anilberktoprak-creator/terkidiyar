@@ -400,63 +400,7 @@
     SES.bas();
     SOZLUK_.ac();
   });
-  // MÜZİK ÇALAR: parça seç, durdur, sırayla aksın ya da tek parça dönsün
-  const C = $('calar'),
-    simge = {
-      cal: '<path d="M6 4l14 8-14 8z"/>',
-      dur: '<path d="M5 4h5v16H5zM14 4h5v16h-5z"/>',
-      ileri: '<path d="M4 4l11 8-11 8zM16 4h4v16h-4z"/>',
-      geri: '<path d="M20 4L9 12l11 8zM4 4h4v16H4z"/>',
-    },
-    im = k => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${simge[k]}</svg>`;
-  SES.kurulu(A.parca, A.sirayla, A.duruk);
-  const P = SES.parcalar;
-  C.innerHTML = `<button class="c-ac" data-c="ac" aria-expanded="false" aria-label="Müzik çalar"><i class="c-cubuk"><u></u><u></u><u></u></i><span></span></button><div class="c-panel"><div class="c-ust"><b></b><small></small><div class="c-iz"><i></i></div></div><div class="c-tus"><button data-c="geri" aria-label="Önceki parça">${im('geri')}</button><button data-c="dur" class="buyuk"></button><button data-c="ileri" aria-label="Sonraki parça">${im('ileri')}</button></div><div class="c-liste">${P.map((p, i) => `<button data-c="p${i}"><b>${p.ad}</b><small>${p.ne}</small></button>`).join('')}</div><label>Karışık çalsın<input type="checkbox" id="c-sira"></label><label>Ses<input type="range" id="c-ses" min="0" max="1" step=".05"></label></div>`;
-  // Yerinde günceller; düğmeler yeniden yaratılmaz, yoksa ilk tıklama boşa gider
-  function calarCiz() {
-    const h = SES.hal(),
-      q = k => C.querySelector(k);
-    if (!P[h.parca].yer) A.parca = h.parca;
-    A.sirayla = h.sirayla;
-    A.duruk = h.dur;
-    yaz('terkidiyar_ayar', A);
-    q('.c-ac span').textContent = q('.c-ust b').textContent = P[h.parca].ad;
-    q('.c-ust small').textContent = P[h.parca].ne;
-    q('.c-cubuk').classList.toggle('dur', !!h.dur);
-    const d = q('[data-c=dur]');
-    d.innerHTML = im(h.dur ? 'cal' : 'dur');
-    d.setAttribute('aria-label', h.dur ? 'Çal' : 'Durdur');
-    P.forEach((_, i) => q(`[data-c=p${i}]`).classList.toggle('simdi', i === h.parca));
-    q('#c-sira').checked = !!h.sirayla;
-    q('#c-ses').value = A.muzik;
-  }
-  SES.dinle(calarCiz);
-  calarCiz();
-  setInterval(() => {
-    if (C.classList.contains('acik')) C.querySelector('.c-iz i').style.width = SES.hal().oran * 100 + '%';
-  }, 500);
-  C.addEventListener('click', ev => {
-    const c = ev.target.closest('button')?.dataset.c;
-    if (!c) return;
-    if (c !== 'ac' && c !== 'dur') SES.otam();
-    if (c === 'ac') {
-      calarCiz();
-      C.classList.toggle('acik');
-      C.querySelector('.c-ac').setAttribute('aria-expanded', C.classList.contains('acik'));
-    } else if (c === 'dur') SES.durdur();
-    else if (c === 'ileri') SES.atla(1);
-    else if (c === 'geri') SES.atla(-1);
-    else SES.sec(+c.slice(1));
-  });
-  C.addEventListener('input', ev => {
-    if (ev.target.id === 'c-ses') {
-      A.muzik = +ev.target.value;
-      uygula();
-    } else SES.sirala(ev.target.checked);
-  });
-  addEventListener('pointerdown', ev => {
-    if (!ev.target.closest('#calar')) C.classList.remove('acik');
-  });
+  CALAR_KUR({ A, uygula, yaz });
   $('menu').addEventListener('click', () => {
     SES.bas();
     ac();

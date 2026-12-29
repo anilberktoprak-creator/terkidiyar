@@ -489,28 +489,20 @@ header #calar {
   position: static !important;
   margin: 0 0 7px !important;
   width: 100%;
-}
-header #calar .c-ac {
-  width: 100%;
   min-height: 54px;
-  padding: 0 16px !important;
-  background: #ffffff12 !important;
-  border-radius: 6px 16px;
+  background: #ffffff12;
+}
+body header #calar button {
+  min-width: 46px;
+}
+body header #calar .c-ad {
+  flex: 1;
+  justify-content: flex-start;
   font-size: 17px;
 }
-header #calar .c-ac span {
-  display: block !important;
-  max-width: none !important;
-}
-header #calar .c-ac span::before {
-  content: "Müzik: ";
-}
-header #calar .c-panel {
-  position: static !important;
-  width: auto !important;
-  max-width: none !important;
-  margin-top: 7px;
-  box-shadow: none !important;
+body header #calar .c-ad span {
+  display: block;
+  max-width: none;
 }
 #msay {
   position: fixed;
@@ -1887,9 +1879,6 @@ main > .ortaperde {
   body header .mdug,
   body header #calar {
     margin: 0 !important;
-  }
-  body header #calar.acik {
-    grid-column: 1/-1;
   }
   /* giriş ekranı */
   #giris .on {

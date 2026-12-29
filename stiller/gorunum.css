@@ -56,8 +56,7 @@ header h1 {
 header p {
   color: #f6e9c9;
 }
-header button,
-.c-ac {
+header > button {
   border-radius: 4px 16px !important;
   box-shadow: 0 0 0 2px #e0a92e88;
 }

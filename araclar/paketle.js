@@ -14,11 +14,11 @@ const KOD = `hata telefon
   sahne kilik kukla kadro insan hayvan yapibuyuk giyim ses canli resimcan sozluk ayar simge yer_canli buyuk ritim deyis hava hareket
   sahne_canli sahneoyna heybe
   oyun_veri oyun
-  hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay tamekran giris avlu sonsahne anlar muzik hiz`.split(
+  hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay tamekran calar giris avlu sonsahne anlar muzik hiz`.split(
   /\s+/,
 );
 // Sonra gelen öncekinin üstüne yazar. mobil.css yalnız telefonda iner, bu yüzden ayrı durur
-const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil hata'.split(' ');
+const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil calar hata'.split(' ');
 
 const oku = y => fs.readFileSync(path.join(KOK, y), 'utf8');
 const imza = t => crypto.createHash('sha256').update(t).digest('hex').slice(0, 10);
