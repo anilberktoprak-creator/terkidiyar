@@ -261,6 +261,9 @@ for (const t in KILIK) KILIK[t].tur = t;
 const KIL_BAS = k => ({ ten: k.ten, harf: k.harf, yara: k.yara, kupe: k.tur });
 const DAG = L =>
   `<g fill="none" stroke="#a8453a" stroke-width="3.400" stroke-linecap="round">${L.map(([x, y, h = 16]) => `<path d="M${x} ${y}q-3 ${h / 2} 0 ${h}"/>`).join('')}</g>`;
+// ayak bileğindeki halka yalnız kalenderî dervişlerde olur; öbür insanlar halka: 0 ile çizilir
+const HALKA = d =>
+  `<path d="${d}" stroke="${INK}" stroke-width="12" fill="none"/><path d="${d}" stroke="#e0a92e" stroke-width="7" fill="none"/>`;
 // ——— BÜTÜN VÜCUT ———
 function govdeCiz(k, o = {}) {
   const t = o.ten || k.ten,
@@ -268,7 +271,7 @@ function govdeCiz(k, o = {}) {
     kr = k.kolRenk || t;
   return `
 <ellipse cx="152" cy="606" rx="92" ry="11" fill="#3a2a20" opacity=".28"/>
-${k.kiz || o.uzunEtek ? `<g class="ayak a"><path d="M118 556q-14 34 0 44h36l-2-44z" fill="${t}" ${cz()}/>${o.zil?.[0] || ''}</g><g class="ayak b"><path d="M152 556v44h36q12-10-2-44z" fill="${t}" ${cz()}/>${o.zil?.[1] || ''}</g>` : `<g class="bacak b"><path d="M152 404q0 66 12 136l-2 44q-8 14 0 18h44q14-4-4-20l-8-42q8-70-2-140z" fill="${t}" ${cz()}/><path d="M170 470q8 6 16-2M180 500q2 30 0 50M172 592q10 4 22 0" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/><path d="M160 564q20 8 40-2" stroke="${INK}" stroke-width="12" fill="none"/><path d="M160 564q20 8 40-2" stroke="#e0a92e" stroke-width="7" fill="none"/>${o.zil?.[3] || ''}</g><g class="bacak a"><path d="M112 400Q104 470 116 540L108 582q-16 18-2 20h44q6-8-6-18l-2-44q10-70 8-136z" fill="${t}" ${cz()}/><path d="M122 470q6 8 16 2M126 500q0 30 2 50M118 592q8 4 20 2" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/><path d="M108 562q18 10 38 2" stroke="${INK}" stroke-width="12" fill="none"/><path d="M108 562q18 10 38 2" stroke="#e0a92e" stroke-width="7" fill="none"/>${o.zil?.[2] || ''}</g>`}
+${k.kiz || o.uzunEtek ? `<g class="ayak a"><path d="M118 556q-14 34 0 44h36l-2-44z" fill="${t}" ${cz()}/>${o.zil?.[0] || ''}</g><g class="ayak b"><path d="M152 556v44h36q12-10-2-44z" fill="${t}" ${cz()}/>${o.zil?.[1] || ''}</g>` : `<g class="bacak b"><path d="M152 404q0 66 12 136l-2 44q-8 14 0 18h44q14-4-4-20l-8-42q8-70-2-140z" fill="${t}" ${cz()}/><path d="M170 470q8 6 16-2M180 500q2 30 0 50M172 592q10 4 22 0" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/>${o.halka === 0 ? '' : HALKA('M160 564q20 8 40-2')}${o.zil?.[3] || ''}</g><g class="bacak a"><path d="M112 400Q104 470 116 540L108 582q-16 18-2 20h44q6-8-6-18l-2-44q10-70 8-136z" fill="${t}" ${cz()}/><path d="M122 470q6 8 16 2M126 500q0 30 2 50M118 592q8 4 20 2" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/>${o.halka === 0 ? '' : HALKA('M108 562q18 10 38 2')}${o.zil?.[2] || ''}</g>`}
 <path d="M98 178q52-20 104 0 14 66-4 150H102q-18-84-4-150z" fill="${t}" ${cz()}/><path d="M132 122v44q18 14 36 0v-44z" fill="${t}" ${cz()}/><path d="M134 134q16 14 32 0v14q-16 10-32 0z" fill="${g}" opacity=".4"/>
 <g fill="none" stroke="${g}" stroke-width="2.600" stroke-linecap="round"><path d="M112 190q18 6 32 0M156 190q16 6 32 0M112 226q18 20 36 4M152 230q20 16 36-4M150 236v70M122 262q14 6 24 2M178 262q-14 6-24 2M126 284q12 5 20 1M174 284q-12 5-20 1"/></g><circle cx="126" cy="222" r="2.600" fill="${g}"/><circle cx="174" cy="222" r="2.600" fill="${g}"/>
 ${DAG([
@@ -599,7 +602,10 @@ function pirSvg(a, o = {}) {
   return (
     '<g class="govde2">' +
     HALE +
-    govdeCiz({ ten: t, kolRenk: a.cubbe, govde: () => (a.post ? POST('#8a5a34') : '') + g }, { kup: 0 }) +
+    govdeCiz(
+      { ten: t, kolRenk: a.cubbe, govde: () => (a.post ? POST('#8a5a34') : '') + g },
+      { kup: 0, halka: a.cubbe ? 0 : 1 },
+    ) +
     `<g class="bas2">${bs}</g>` +
     cizgiUz('M198 188Q236 240 214 282L186 292', a.cubbe || t, 20) +
     `<path d="M176 282q-14 6-8 18 14 8 24-4 0-16-16-14z" fill="${t}" ${cz(2.6)}/>` +
