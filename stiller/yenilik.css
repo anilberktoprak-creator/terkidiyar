@@ -749,3 +749,248 @@ html:not(.az) .glgs {
     filter: brightness(1.18) drop-shadow(0 0 14px #ffd76a);
   }
 }
+
+/* KISA SAHNELER (anlar.js): oyunun ortasında birkaç saniye, bir dokunuşla geçilir */
+#sonsahne.kisa.ac {
+  animation-duration: 0.45s;
+}
+#sonsahne.kisa.cik {
+  animation-duration: 0.32s;
+}
+#sonsahne.kisa h2 {
+  font-size: clamp(30px, 4.2vw, 62px);
+  top: 3vh;
+}
+#sonsahne.kisa.ac h2 {
+  animation: ssbas 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+#sonsahne.kisa .ss-yazi {
+  min-height: 0;
+  width: auto;
+  min-width: min(560px, calc(100% - 28px));
+  max-width: min(860px, calc(100% - 28px));
+  padding: 13px 34px;
+  text-align: center;
+}
+#sonsahne.kisa .ss-yazi:has(p:empty) {
+  visibility: hidden;
+}
+#sonsahne.kisa .ss-yazi > span {
+  display: none;
+}
+body:has(#sonsahne.kisa:not([hidden])) .zarlar.zsah {
+  z-index: 31;
+}
+.an-dize {
+  font:
+    400 52px Rakkas,
+    serif;
+  paint-order: stroke;
+  stroke: #1a1030;
+  stroke-width: 9px;
+  stroke-linejoin: round;
+  animation: andize 1.1s ease-out both;
+}
+.an-dize.git {
+  animation: andizegit 1.4s ease-in both;
+}
+@keyframes andize {
+  from {
+    opacity: 0;
+    transform: translateY(150px) scale(0.86);
+    filter: blur(16px);
+  }
+}
+@keyframes andizegit {
+  to {
+    opacity: 0;
+    transform: translateY(-90px);
+    filter: blur(14px);
+  }
+}
+.an-muhur {
+  animation: anmuhur 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.an-muhur.vur {
+  animation: anvur 0.42s cubic-bezier(0.6, 0, 0.9, 0.5) both;
+}
+@keyframes anmuhur {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-60deg);
+  }
+}
+@keyframes anvur {
+  from {
+    opacity: 0;
+    transform: translateY(-160px) scale(3.2);
+  }
+}
+.an-don {
+  animation: andon 14s linear infinite;
+}
+@keyframes andon {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.an-sar {
+  animation: andon 1.5s linear infinite;
+}
+.an-nabiz {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: annabiz 0.8s ease-in-out infinite alternate;
+}
+@keyframes annabiz {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1.35);
+  }
+}
+.an-dalga {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: andalga 1.9s ease-out both;
+}
+@keyframes andalga {
+  to {
+    transform: scale(11);
+    opacity: 0;
+    stroke-width: 1;
+  }
+}
+.an-harf {
+  font:
+    400 58px Rakkas,
+    serif;
+  fill: #2a1a18;
+  animation: anharf 1s ease-in both;
+}
+@keyframes anharf {
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(150px) rotate(24deg);
+  }
+}
+.an-kapi {
+  transform-origin: -54px 0;
+  animation: ankapi 0.34s ease-in both;
+}
+@keyframes ankapi {
+  from {
+    transform: scaleX(0.08);
+  }
+}
+.an-kafes.in {
+  animation: ankafes 0.42s cubic-bezier(0.6, 0, 0.9, 0.5) both;
+}
+.an-kafes.kalk {
+  animation: ankafes 0.9s cubic-bezier(0.5, 0, 0.4, 1) reverse both;
+}
+@keyframes ankafes {
+  from {
+    transform: translateY(-860px);
+  }
+}
+.an-zincir {
+  animation: anzincir 0.55s ease-in both;
+}
+@keyframes anzincir {
+  to {
+    transform: translateY(150px);
+  }
+}
+.an-isik {
+  opacity: 0;
+}
+.an-isik.ac {
+  opacity: 0.34;
+  transition: opacity 1.4s;
+}
+.an-nisan {
+  animation: anmuhur 0.8s 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+/* SEMAH MEYDANI: ritimle dönülürken arkaya mumlu meydan gelir */
+.meydan {
+  position: absolute;
+  inset: 0;
+  background: url(../gorseller/yeni_meydan.webp) 50% 100% / cover;
+  animation: meydangel 0.7s ease-out both;
+}
+.meydan.git {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+@keyframes meydangel {
+  from {
+    opacity: 0;
+  }
+}
+.meydan svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.meydanda #sahne,
+.meydanda #ates,
+.meydanda #kar,
+.meydanda #cicek {
+  visibility: hidden;
+}
+.mum .hl {
+  fill: #ffca6a;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.mum .al {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.mum.yan .hl {
+  opacity: 0.42;
+}
+.mum.yan .al {
+  opacity: 1;
+  animation: mumal 0.5s ease-in-out infinite alternate;
+}
+.mum.tut {
+  opacity: 0.45;
+}
+@keyframes mumal {
+  from {
+    transform: scale(0.9, 0.86);
+  }
+  to {
+    transform: scale(1.06, 1.14);
+  }
+}
+#sonsahne.basliksiz h2 {
+  opacity: 0;
+  animation: none !important;
+}
+/* dik telefonda resim ortada, sözü hemen altında */
+@media (orientation: portrait) and (max-width: 800px) {
+  #sonsahne.kisa .ss-res {
+    inset: 17vh 0 33vh;
+  }
+  #sonsahne.kisa h2 {
+    top: 9.5vh;
+    padding: 0 18px;
+    text-align: center;
+    font-size: 34px;
+  }
+  #sonsahne.kisa .ss-yazi {
+    top: 70vh;
+    bottom: auto;
+  }
+}

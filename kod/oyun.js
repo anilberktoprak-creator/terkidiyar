@@ -1445,9 +1445,29 @@
     S.gun.unshift(`${adi(S.kon)}: ${T.ad.toLocaleLowerCase('tr')} ${tuttu ? 'tuttu' : 'tutmadı'}`);
     kayit();
     const an = S.adim;
-    zarGoster(ne === 'adak' ? null : 'Dil zarı', () => {
+    yuruyor = 1;
+    ++tur;
+    const sahne = f =>
+      AZ
+        ? f()
+        : ANLAR.iz(
+            {
+              tip: S.tip,
+              tk: S.tk,
+              kim: w,
+              yon: ne === 'adak' ? -1 : y,
+              adak: ne === 'adak',
+              tuttu,
+              zar: ne === 'adak' ? null : S.zar,
+              ad: 'Dil zarı',
+              soz: tuttu ? T[ne] : T.kac,
+            },
+            f,
+          );
+    sahne(() => {
+      yuruyor = 0;
       if (S.adim !== an || S.f !== 'zar') return;
-      ses(tuttu ? 'tuttu' : 'olmadi');
+      if (AZ) ses(tuttu ? 'tuttu' : 'olmadi');
       isSonu();
       const t = $('tahta').querySelector('.ytas.' + w);
       if (!t || AZ) return;
@@ -2747,26 +2767,53 @@
         if (S.f !== 'kart' || S.adim + S.kart !== an || !acikMi(k.c[i]) || !L.every(j => S.diz.includes(j))) return;
         yuruyor = 1;
         ++tur;
-        DEYIS.soyle(d, L, () => {
-          yuruyor = 0;
-          if (S.f === 'kart' && S.adim + S.kart === an) araSon(k, i, L, d);
-        });
+        // zar sahneden önce atılır: sahne sonunu bilsin diye. Oyuncu zarı sahnenin içinde görür
+        const z = [zar(), zar()],
+          son = gor => {
+            yuruyor = 0;
+            if (S.f === 'kart' && S.adim + S.kart === an) araSon(k, i, L, d, z, gor);
+          };
+        if (AZ) return DEYIS.soyle(d, L, () => son(0));
+        const R = araHesap(L, z);
+        SES.kis?.(0.2);
+        SES.deyis?.();
+        ANLAR.ara(
+          {
+            tip: S.tip,
+            tk: S.tk,
+            iki: k.cat.map(d => (d === 'ayici' ? 'ayici_' : d)),
+            dize: d,
+            zar: z,
+            ad: HUY[araHuy()] + ' zarı',
+            oldu: R.ok || R.yarim,
+            soz: R.ok
+              ? 'İkisi de başını salladı.'
+              : R.yarim
+                ? 'İkisi de sustu. Sözleri senin göğsüne oturdu.'
+                : 'Meclis dağıldı. Biri haklı çıkacak.',
+          },
+          () => {
+            SES.kis?.(1);
+            son(1);
+          },
+        );
       },
     });
   }
-  function araSon(k, i, L, d) {
+  function araHesap(L, [a, b]) {
+    const h = araHuy(),
+      dd = IZLER.araZor(L),
+      g = guc(h),
+      top = zd(a) + zd(b) + g,
+      ok = top >= dd || cift(a, b);
+    return { h, dd, g, top, ok, yarim: !ok && top >= dd - PAY() };
+  }
+  function araSon(k, i, L, d, [a, b], gor) {
     if (Y('zaman') && S.zmn !== devirK()) {
       const { onc, ...e } = S;
       S.onc = JSON.stringify(e);
     }
-    const h = araHuy(),
-      dd = IZLER.araZor(L),
-      g = guc(h),
-      a = zar(),
-      b = zar(),
-      top = zd(a) + zd(b) + g,
-      ok = top >= dd || cift(a, b),
-      yarim = !ok && top >= dd - PAY(),
+    const { h, dd, g, top, ok, yarim } = araHesap(L, [a, b]),
       ad = t => t.replace('{a}', DOST_[k.cat[0]].kisa).replace('{b}', DOST_[k.cat[1]].kisa),
       z = `Zarlar ${a} ve ${b}, ${HUY[h]} ${g}. Toplam ${top}, gereken ${dd}.${top < dd && ok ? ' Ama zarlar çift, ebced tuttu.' : ''}`;
     kezSay('ara');
@@ -2776,6 +2823,7 @@
     S.zar = [a, b];
     if (ok || yarim) {
       S.sonuc = { ok: true, y: yarim, h, z };
+      zarGordu = gor;
       return sonuclan(
         k,
         k.c[i],
@@ -2787,7 +2835,7 @@
     }
     S.not = ad(IZLER.ARA.olmadi) + ' ' + z;
     kayit();
-    zarGoster(HUY[h] + ' zarı', () => {
+    zarGoster(gor ? null : HUY[h] + ' zarı', () => {
       ses('olmadi');
       ciz(1);
     });
@@ -2819,6 +2867,7 @@
       },
     });
   }
+  let zarGordu = 0; // zar kısa sahnede görüldüyse masada bir daha atılmaz
   function goster(yazi, zarli) {
     kayit();
     const z = zarli && S.sonuc.z,
@@ -2843,7 +2892,9 @@
         }
       }
     };
-    if (!z || CANLI.az) return bit();
+    const gordu = zarGordu;
+    zarGordu = 0;
+    if (!z || CANLI.az || gordu) return bit();
     ses('zar');
     const zk = CANLI.zarAt($('olay'), S.zar, HUY[S.sonuc.h] + ' zarı');
     yuruyor = 1;
@@ -2875,7 +2926,26 @@
       const c = S.f === 'kart' && S.kart !== 'son' && HEPSI[S.kart].c[i];
       if (c?.oyn) return oynat(c);
       if (c?.ara) return araBul(i);
-      if (c?.yara) KUKLA.is('sar_' + c.yara);
+      if (c?.yara && !CANLI.az) {
+        yuruyor = 1;
+        ++tur;
+        const an = S.adim + S.kart,
+          k = HEPSI[S.kart];
+        return ANLAR.yara(
+          {
+            tip: S.tip,
+            tk: S.tk,
+            yara: c.yara,
+            yer: ANLAR.yerli(),
+            kim: KADRO.kimler(k).map(q => q.slice(1)),
+            soz: c[0],
+          },
+          () => {
+            yuruyor = 0;
+            if (S.f === 'kart' && S.adim + S.kart === an) sec(i);
+          },
+        );
+      }
     }
     if (CANLI.az) return sec(i);
     yuruyor = 1;
@@ -4290,6 +4360,10 @@
       return e.yil + '-' + e.d;
     };
   function ciz(odak) {
+    cizim(odak);
+    if (!asil) window.ANLAR?.bak(S, AN);
+  }
+  function cizim(odak) {
     if (kurulu !== (BOLGE[S.bol] ? S.bol : 'tokat')) {
       if (!BOLGE[S.bol]) S.bol = 'tokat';
       bolgeKur(S.bol);
@@ -5691,6 +5765,15 @@
       eski = null;
       ciz();
     },
+  };
+  const AN = {
+    ad: id => DOST_[id].kisa,
+    don: () => `Gâh ${DON_SOZ[S.tip]}. ${S.don + 1}. don.`,
+    rut: v => ({
+      ad: RUTBE[v].b[S.rut[v] - 1][0],
+      soz: `${RUTBE[v].ad} yolunda ${ROMA[S.rut[v]]}. makam. Pir nişanı taktı, bölük el bağladı.`,
+    }),
+    eski: () => ({ eski: TIP[S.glg?.tip] ? S.glg.tip : 'meczup', ad: S.glg?.ad || '' }),
   };
   const ses = a => window.SES?.efekt(a);
   const HEYBE = HEYBE_KUR({
