@@ -38,7 +38,7 @@
   const kisi = o => {
     const t = o.ten || '#d9a47c',
       kr = o.kol;
-    return `<g class="govde2">${govdeCiz({ ten: t, kolRenk: kr, govde: () => o.govde }, { kup: 0 })}<g class="bas2">${o.yuz || basCiz({ ten: t, kupe: 0, cizgi: 1, ...o.b })}${o.bas || ''}</g>${cizgiUz('M198 188Q236 240 214 282L186 292', kr, 20)}<path d="M176 282q-14 6-8 18 14 8 24-4 0-16-16-14z" fill="${t}" ${cz(2.6)}/>${o.el || ''}</g>`;
+    return `<g class="govde2">${govdeCiz({ ten: t, kolRenk: kr, govde: () => o.govde }, { kup: 0, halka: o.halka || 0 })}<g class="bas2">${o.yuz || basCiz({ ten: t, kupe: 0, cizgi: 1, ...o.b })}${o.bas || ''}</g>${cizgiUz('M198 188Q236 240 214 282L186 292', kr, 20)}<path d="M176 282q-14 6-8 18 14 8 24-4 0-16-16-14z" fill="${t}" ${cz(2.6)}/>${o.el || ''}</g>`;
   };
   const kilik = t => dervisSvg(t, { kolsuz: 1 });
   const HAYAD = { ayi: 'ayı', kopek: 'köpek', geyik: 'geyik' },
