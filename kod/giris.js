@@ -268,6 +268,7 @@
       h =
         '<h2>Yolun açık olsun</h2><p class="alt">Oyunun olduğu yerde duruyor. Sekmeyi ya da paneli kapatabilirsin.</p><button data-m="don">Geri dön</button>';
     L.classList.toggle('iki', ek === 'ana');
+    L.classList.toggle('yukle', ek === 'yukle');
     L.innerHTML = h;
   }
   const git = e => {

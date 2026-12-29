@@ -2057,3 +2057,28 @@ main > .ortaperde {
   gap: 5px !important;
   margin-block: 4px !important;
 }
+/* Yatay telefonda kayıt yükleme sayfası iki sütun: solda gözler, sağda dosya düğmeleri, kaydırmadan sığar */
+@media (orientation: landscape) {
+  #giris .liste.yukle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-content: start;
+    gap: 4px 10px;
+  }
+  #giris .liste.yukle > h2,
+  #giris .liste.yukle > p {
+    grid-column: 1/-1;
+  }
+  #giris .liste.yukle > [data-n] {
+    grid-column: 1;
+  }
+  #giris .liste.yukle > [data-m] {
+    grid-column: 2;
+  }
+  #giris .liste.yukle > button {
+    padding-block: 3px;
+    line-height: 1.15;
+    min-height: 44px;
+  }
+}
