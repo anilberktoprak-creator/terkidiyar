@@ -15,10 +15,10 @@
     ['Boş kayışı koluna tak', 'Kayışta yirmi yılın teri vardı. Koyunların bir kısmı koluna baktı, umutlandı.'],
     [
       ['Demirciler çarşısına 2 Demir ver, çan döktür', { yer: 10, iste: { D: 2 } }],
-      ['Yeni çana Ceyhan gözesinde ses ver', { yer: 2 }],
-      ['Zamantı suyuna, çobana dön', { yer: 5 }],
+      ['Yeni çana ses ver: Ahır Dağı ya da Ceyhan gözesi', { yer: [14, 2] }],
+      ['Çobanı bul: Pazarcık düzü ya da Zamantı suyu', { yer: [16, 5] }],
     ],
-    'Çanı gözenin suyuna tuttun, sesi inceldi, duruldu. Çoban kayışa geçiriyor. Tam o sırada beyin sayıcısı tepeden iniyor, elinde defter, belinde eski çan: her adımda çınlıyor. Yirmi yıllık alışkanlık bu, sürü dönüp onun ardına diziliyor.',
+    'Çanı salladın, ilk seste kalındı, sonra inceldi, duruldu. Çoban kayışa geçiriyor. Tam o sırada beyin sayıcısı tepeden iniyor, elinde defter, belinde eski çan: her adımda çınlıyor. Yirmi yıllık alışkanlık bu, sürü dönüp onun ardına diziliyor.',
     [
       [
         'Bırak dizilsinler, sayıcı önde yürüsün',
@@ -53,11 +53,11 @@
     'Pazarcık düzünde bir Barak ozanı, sazı dizinde, ağzı açık kalmış. “Babam bu türküyü söylerken öldü,” diyor. “Son dizeye gelmişti, nefes aldı, vermedi. Ben oradan başlıyorum, her seferinde aynı yerde duruyorum.” Çevredekiler de aynı yerde duruyor, saygıdan. “Sonunu bilen biri vardır.”',
     ['Türküyü ezberle, sonunda sus', 'Susması söylemesinden zordu. Bütün gün o boşluğu taşıdın, omzun ağrıdı.'],
     [
-      ['Antep kalesinde türküyü duyan var mı sor', { yer: 17 }],
-      ['Dülük mağarasında yankıya söyle', { yer: 18 }],
-      ['Pazarcık düzüne, ozana dön', { yer: 16 }],
+      ['Türküyü duyan var mı sor: Antep ya da Maraş kalesi', { yer: [17, 11] }],
+      ['Yankıya söyle: Dülük mağarası ya da Karkamış taşları', { yer: [18, 21] }],
+      ['Ozanı bul: Barak obası ya da Pazarcık düzü', { yer: [20, 16] }],
     ],
-    'Kalede yaşlı bir nöbetçi babasını tanımıştı: “Her gece başka türlü bitirirdi,” dedi. Mağara da yalnız senin söylediğini geri verdi, sonuna bir nefes ekleyerek. Şimdi ozan sana bakıyor. Oba toplanmış. Uzakta bir at sesi: iskân memuru geliyor, “türkünüz bitince kalkın,” demişti.',
+    'Kalede yaşlı bir nöbetçi babasını tanımıştı: “Her gece başka türlü bitirirdi,” dedi. Yankı da yalnız senin söylediğini geri verdi, sonuna bir nefes ekleyerek. Şimdi ozan sana bakıyor. Oba toplanmış. Uzakta bir at sesi: iskân memuru geliyor, “türkünüz bitince kalkın,” demişti.',
     [
       [
         'Nefes alınan yerde sen nefes ver',

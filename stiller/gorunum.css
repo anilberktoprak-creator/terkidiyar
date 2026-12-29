@@ -1774,6 +1774,7 @@ html.az .gvi {
 .dkutu {
   width: min(1080px, 100%);
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow: auto;
   background: #f1e2c2 url(../gorseller/kagit.webp) 0 0/400px;
   color: #2a1a18;
@@ -2659,6 +2660,7 @@ html[data-kor="4"] #tahta .mevk {
   border-radius: 4px;
   margin: auto;
   width: min(100%, calc((100vh - 125px) * 1.5625));
+  width: min(100%, calc((100dvh - 125px) * 1.5625));
 }
 .agys {
   position: absolute;

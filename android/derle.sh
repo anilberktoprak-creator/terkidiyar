@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Celâlname'nin Android uygulamasını (apk) üretir. Kullanımı: android/derle.sh <imza klasörü> <çıktı.apk>
 # İmza klasöründe celalname.jks ve parola.txt durur. ASLA depoya konmaz; kaybolursa yeni sürüm eskisinin üstüne kurulamaz.
-# Her yeni dosyada android/surum.json içindeki "kod" büyütülür (yoksa eskisinin üstüne kurulmaz). "ad" oyuncunun gördüğü addır, exe ile aynı tutulur.
+# Her yeni dosyada android/surum.json içindeki "kod" büyütülür (yoksa eskisinin üstüne kurulmaz). "ad" oyuncunun gördüğü addır; exe ile aynıdır, yalnız Android'e yama çıkınca ileride olabilir.
 # Gerekenler (Ubuntu): apt-get install aapt apksigner zipalign dalvik-exchange openjdk-21-jdk-headless
 set -euo pipefail
 IMZA=$(realpath "$1"); CIKTI=$(realpath -m "$2"); mkdir -p "$(dirname "$CIKTI")"

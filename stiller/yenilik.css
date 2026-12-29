@@ -273,6 +273,7 @@
 .dykutu {
   width: min(980px, 100%);
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow: auto;
   background: #f1e2c2 url(../gorseller/kagit.webp) 0 0/400px;
   color: #2a1a18;

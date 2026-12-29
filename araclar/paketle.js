@@ -44,11 +44,13 @@ function kur() {
       for (const [, y] of oku(`${kl}/${f}${ek}`).matchAll(/((?:gorseller|sesler|yazilar)\/\w+\.\w+)/g))
         if (!fs.existsSync(path.join(KOK, y))) hata.push(`${kl}/${f}${ek}: ${y} bulunamadı`);
   // Aynı adı iki dosya birden kullanırsa birleştirme burada hata verir, oyuncuya gitmez
-  // Oyunda yazan sürüm: windows/ ve android/ ile aynı yerden gelir
+  // Oyunda yazan sürüm: site ve exe windows/surum.json'dan, apk android/surum.json'dan. Yalnız Android'e yama çıkınca apk
+  // ileride olabilir; geride olması unutulmuş demektir
   const [surum, apk] = ['windows', 'android'].map(k => JSON.parse(oku(k + '/surum.json')).ad);
-  if (surum !== apk) hata.push(`Sürümler ayrı: windows ${surum}, android ${apk}`);
+  if (surum.localeCompare(apk, 'en', { numeric: true }) > 0)
+    hata.push(`Android sürümü geride: windows ${surum}, android ${apk}`);
   const js = [
-    `window.AZ=false;window.SURUM='${surum}';\n`,
+    `window.AZ=false;window.SURUM='${surum}';window.SURUMAPK='${apk}';\n`,
     ...KOD.map(f => `/* ${f}.js */\n` + sikistir(oku(`kod/${f}.js`), 'js')),
   ].join(';');
   new vm.Script(js, { filename: 'paket/oyun.js' });

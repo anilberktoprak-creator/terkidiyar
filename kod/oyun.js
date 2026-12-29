@@ -1881,10 +1881,11 @@
       ses('kart');
     });
   }
-  // Yeni diyara ilk varış: hesap da haritadaki yazı da buradan. Yeni diyarın Şüphe tabanı yüksekse Şüphe oraya çıkar
+  // Yeni diyara ilk varış: hesap da haritadaki yazı da buradan. Yeni diyarın Şüphe tabanı yüksekse Şüphe oraya doğru en çok VARIS_SUP çıkar
+  const VARIS_SUP = 2;
   const ilkVaris = B => ({
     r: Math.min(10, S.r + 2 + 3 * Y('seferB')),
-    s: Math.max(supTaban(B), S.s - 1 - 2 * Y('seferB')),
+    s: Math.max(Math.min(supTaban(B), S.s + VARIS_SUP), S.s - 1 - 2 * Y('seferB')),
   });
   const varisYaz = B => {
     const v = ilkVaris(B),

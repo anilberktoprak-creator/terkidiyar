@@ -275,7 +275,9 @@
   function yeniSurum() {
     if (!(window.CELAL_APP || location.protocol === 'celalname:') || Date.now() - bakilan < 36e5) return;
     bakilan = Date.now();
-    fetch('https://zebercet60.github.io/celalname/windows/surum.json', { cache: 'no-store' })
+    fetch(`https://zebercet60.github.io/celalname/${window.CELAL_APP ? 'android' : 'windows'}/surum.json`, {
+      cache: 'no-store',
+    })
       .then(r => r.json())
       .then(({ ad }) => {
         if (!/^\d+\.\d+\.\d+$/.test(ad) || !yeniMi(ad, window.SURUM)) return;
