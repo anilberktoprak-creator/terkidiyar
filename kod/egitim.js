@@ -362,6 +362,11 @@
   kok.addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b) return;
+    // Sonuna gelen ya da yarısını geçen için menü artık eğitimi öne çıkarmaz
+    if (ADIM[n].son || (b.classList.contains('eg-birak') && n > ADIM.length / 2))
+      try {
+        localStorage.setItem('terkidiyar_egitim', '1');
+      } catch (e) {}
     if (b.classList.contains('eg-birak')) bitir(1);
     else if (ADIM[n].son) bitir(1);
     else if (hazir && !ADIM[n].y) adim(n + 1);

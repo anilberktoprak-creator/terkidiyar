@@ -247,12 +247,21 @@
   let ek = 'ana',
     eminlik = '',
     surdu = 0; // sayfa açıldıktan sonra ilk “Devam et”te Muharrem Dede hatırlatır
+  // OYUNU İLK AÇAN: ne eğitime girmiş ne oynamış. Eğitim öne çıkar, ötekiler kararır; doğrudan başlamak yine serbest
+  const yeniGelen = () =>
+    !oku('terkidiyar_egitim') && !suren() && !oku('terkidiyar_gorulen') && !GOZ.some(n => oku(K(n)));
+  const dedeSoz = t =>
+    `<div class="g-dede"><i aria-hidden="true">${portreDede()}</i><p><b>Muharrem Dede</b>${t}</p></div>`;
   function ciz() {
     const L = $('liste');
     let h = '';
-    const v = suren();
+    const v = suren(),
+      ilk = (ek === 'ana' || ek === 'dogrudan') && yeniGelen();
+    $('giris').classList.toggle('ilk', ilk);
+    if (ek === 'dogrudan')
+      h = `${dedeSoz('Dur hele can. Bu oyunda zar atmaktan çok iş var: semah, deyiş, düş, yoldaşlar, yapılar, hayat ağacı… Doğrudan girersen bazılarını hiç fark etmeden geçersin. Önce benimle bir ısın.')}<button class="bas" data-m="egitim">Önce eğitime gir</button><button data-m="yenikesin">Yine de doğrudan başla</button><button data-m="ana">Geri</button>`;
     if (ek === 'ana')
-      h = `${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v ? '' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}<button data-m="egitim">Eğitim</button><button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length ? `<button data-m="raf">Menakıbname rafı</button>` : ''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
+      h = `${ilk ? dedeSoz('Hoş geldin can. İlk kez geliyorsan önce eğitime buyur. Oyunun nesi var nesi yok, orada elinden geçer.') + '<button class="bas g-egitim" data-m="egitim">Eğitim<small>Buradan başla</small></button>' : ''}${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v || ilk ? '' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}${ilk ? '' : '<button data-m="egitim">Eğitim</button>'}<button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length ? `<button data-m="raf">Menakıbname rafı</button>` : ''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
     if (ek === 'kaydet' || ek === 'yukle')
       h = `<h2>${ek === 'kaydet' ? 'Nereye kaydedilsin?' : 'Kaydı yükle'}</h2>${GOZ.map(n => {
         const k = oku(K(n));
@@ -268,6 +277,7 @@
       h =
         '<h2>Yolun açık olsun</h2><p class="alt">Oyunun olduğu yerde duruyor. Sekmeyi ya da paneli kapatabilirsin.</p><button data-m="don">Geri dön</button>';
     L.classList.toggle('iki', ek === 'ana');
+    L.classList.toggle('dogrudan', ek === 'dogrudan');
     L.classList.toggle('yukle', ek === 'yukle');
     L.innerHTML = h;
   }
@@ -360,7 +370,8 @@
       kapat();
       EGITIM.basla(ac);
     } else if (m === 'sozluk') SOZLUK_.ac();
-    else if (m === 'yeni') {
+    else if (m === 'yeni' && yeniGelen()) git('dogrudan');
+    else if (m === 'yeni' || m === 'yenikesin') {
       if (suren() && eminlik !== 'yeni') {
         eminlik = 'yeni';
         ciz();
