@@ -1170,27 +1170,19 @@
       ad: 'Yol havası',
       ne: 'Bağlama, 9/8',
       dosya: 'sesler/muzik_yol.mp3',
+      dg: 1,
       n: 36,
       f: (c, o, i, t) => {
         olcu(c, o, i, t);
         return OLCU;
       },
     },
-    {
-      ad: 'Dem deyişi',
-      ne: 'Bağlama, 7/8',
-      dosya: 'sesler/muzik_deyis.mp3',
-      atla: 16.7,
-      dg: 0.89,
-      n: 1 + HSIRA.length * 2,
-      f: deyis,
-    },
+    { ad: 'Dem deyişi', ne: 'Bağlama, 7/8', dosya: 'sesler/muzik_deyis.mp3', dg: 1, n: 1 + HSIRA.length * 2, f: deyis },
     {
       ad: 'Halka zikri',
       ne: 'Bendir ve nefes',
       dosya: 'sesler/muzik_zikir.mp3',
-      atla: 6.8,
-      dg: 0.88,
+      dg: 1,
       n: ZB + 1,
       f: (c, o, i, t) =>
         i < ZB ? zikir(c, o, i, t) : (def(c, o, t, 1, 0.7), zil(c, o, t, 0.12, 3), nefes(c, o, t, 3, 0.2), 4.5),
@@ -1199,46 +1191,36 @@
       ad: 'Teber düğünü',
       ne: 'Davul, zurna',
       dosya: 'sesler/muzik_dugun.mp3',
-      atla: 14.3,
-      dg: 0.69,
+      dg: 0.93,
       n: TS.length * 3 + 1,
       f: dugun,
       g: 0.6,
     },
-    { ad: 'Heyhat', ne: 'Ney ve dem', dosya: 'sesler/muzik_dus.mp3', dg: 0.87, n: HYS.length, f: heyhat, g: 1.15 },
     {
-      ad: 'Munzur',
-      ne: 'Bağlama, 10/8',
-      dosya: 'sesler/muzik_uzak.mp3',
-      dg: 2.24,
-      n: MZS.length * 2,
-      f: munzur,
-      g: 1.35,
+      ad: 'Heyhat',
+      ne: 'Ney ve dem',
+      dosya: 'sesler/muzik_dus.mp3',
+      atla: 5,
+      dg: 0.84,
+      n: HYS.length,
+      f: heyhat,
+      g: 1.15,
     },
-    { ad: 'Kar geçidi', ne: 'Kemane, çan', dosya: 'sesler/muzik_kis.mp3', dg: 3.02, n: KGS.length * 2, f: kar, g: 1.1 },
+    { ad: 'Munzur', ne: 'Bağlama, 10/8', dosya: 'sesler/muzik_uzak.mp3', dg: 1, n: MZS.length * 2, f: munzur, g: 1.35 },
+    { ad: 'Kar geçidi', ne: 'Kemane, çan', dosya: 'sesler/muzik_kis.mp3', dg: 1, n: KGS.length * 2, f: kar, g: 1.1 },
     // DOSYADAN ÇALANLAR: kayıtlı parçalar. yer: hangi ekranın müziği, don: başa dönerken sonla başın üst üste bindiği saniye
-    { ad: 'Taş odada semah', ne: 'Ana ekran', yer: 'ana', dosya: 'sesler/muzik_ana.mp3', don: 0.8, n: 1, g: 0.86 },
-    {
-      ad: 'Ocak başı',
-      ne: 'Giriş hikâyesi',
-      yer: 'hikaye',
-      dosya: 'sesler/muzik_hikaye.mp3',
-      don: 5,
-      atla: 2.3,
-      n: 1,
-      g: 0.81,
-    },
+    { ad: 'Taş odada semah', ne: 'Ana ekran', yer: 'ana', dosya: 'sesler/muzik_ana.mp3', don: 4, n: 1, g: 1.04 },
+    { ad: 'Ocak başı', ne: 'Giriş hikâyesi', yer: 'hikaye', dosya: 'sesler/muzik_hikaye.mp3', don: 4.5, n: 1, g: 1.04 },
     {
       ad: 'Kapıda biri var',
       ne: 'Kadı, emin, hafiye',
       yer: 'gerilim',
       dosya: 'sesler/muzik_gerilim.mp3',
-      don: 6,
-      atla: 3,
+      don: 2.5,
       n: 1,
-      g: 1.3,
+      g: 0.93,
     },
-    { ad: 'Divan önünde', ne: 'İstanbul finali', yer: 'final', dosya: 'sesler/muzik_final.mp3', don: 5, n: 1, g: 0.95 },
+    { ad: 'Divan önünde', ne: 'İstanbul finali', yer: 'final', dosya: 'sesler/muzik_final.mp3', don: 4, n: 1, g: 1.1 },
   ];
   // KISA SESLER: dosyası olan dosyadan çalar, olmayan ya da yüklenemeyen eskisi gibi tarayıcıda üretilir. [dosya, seviye]
   const EFK = {
@@ -1249,11 +1231,14 @@
       cerag: ['sesler/ses_cerag.mp3', 0.45],
       tuttu: ['sesler/ses_tuttu.mp3', 0.5],
       olmadi: ['sesler/ses_olmadi.mp3', 0.55],
-      dolu: ['sesler/ses_dolu.mp3', 0.4],
+      dolu: ['sesler/ses_dolu.mp3', 0.55],
       bos: ['sesler/ses_bos.mp3', 0.45],
       nefir: ['sesler/ses_nefir.mp3', 0.5],
       pir: ['sesler/ses_pir.mp3', 0.45],
+      dus: ['sesler/ses_dus_gecis.mp3', 0.6],
       sema: ['sesler/ses_sema.mp3', 0.6],
+      akce: ['sesler/ses_akce.mp3', 0.45],
+      kapi: ['sesler/ses_kapi.mp3', 0.55],
     },
     efb = {};
   function efkYukle() {
@@ -1268,10 +1253,12 @@
           .then(b => (efb[a] = b))
           .catch(() => {});
   }
-  const bellek = {};
+  // Açılmış bir parça bellekte 60 MB tutar: bilgisayar öncekini de saklar, telefon yalnız çalanı
+  const bellek = {},
+    SAKLA = matchMedia('(pointer: coarse)').matches || navigator.deviceMemory <= 4 ? 0 : 1;
   function yukle_(p) {
     const L = Object.keys(bellek);
-    if (!bellek[p.dosya] && L.length > 1) delete bellek[L[0]];
+    if (!bellek[p.dosya] && L.length > SAKLA) delete bellek[L[0]];
     return (bellek[p.dosya] ??= fetch(p.dosya)
       .then(r => {
         if (!r.ok) throw 0;
@@ -1423,7 +1410,8 @@
     f.frequency.value = 420;
     f.Q.value = 0.9;
     g.gain.value = 0.05;
-    h.connect(f).connect(g).connect(efk);
+    ruz = c.createGain();
+    h.connect(f).connect(g).connect(ruz).connect(efk);
     h.start();
     for (const [hz, m, p] of [
       [0.07, 210, f.frequency],
@@ -1465,7 +1453,8 @@
     elle_ = -1e9,
     KIS = 1,
     havaS = '',
-    havaD = null;
+    havaD = null,
+    ruz = null;
   const DOSYAG = 1.1;
   // yağmur, tipi ve fırtına sesi: aynı hışırtı, başka süzgeç
   const HAVAS = {
@@ -1484,6 +1473,42 @@
     sis: [['bandpass', 240, 0.05]],
     ic: [['lowpass', 420, 0.05]],
   };
+  // ORTAM KAYITLARI: gerçek yağmur, rüzgâr, ocak ve kır sesi. İlk gerektiğinde iner; inene kadar, inmezse de hep, yukarıdaki hışırtı çalar.
+  // [dosya, seviye, dalga]: dalga varsa ses o kadar saniyede bir kabarıp çekilir, kuşlar hep aynı yerde ötmez
+  const ORTAM = {
+      yagmur: ['sesler/ortam_yagmur.mp3', 0.3],
+      firtina: ['sesler/ortam_firtina.mp3', 0.5],
+      tipi: ['sesler/ortam_tipi.mp3', 0.5],
+      ocak: ['sesler/ortam_ocak.mp3', 0.5],
+      acik: ['sesler/ortam_acik.mp3', 0.16, 71],
+    },
+    ortb = {};
+  function ortamYukle(a) {
+    ortb[a] = 1;
+    fetch(ORTAM[a][0])
+      .then(r => {
+        if (!r.ok) throw 0;
+        return r.arrayBuffer();
+      })
+      .then(b => new Promise((f, h) => c.decodeAudioData(b, f, h)))
+      .then(b => {
+        // sonu başına eriyerek bağlanır; dosyanın iki ucundaki boşluk atılır
+        const sr = b.sampleRate,
+          p = Math.round(0.1 * sr),
+          n = 2 * sr,
+          N = b.length - p;
+        for (let k = 0; k < b.numberOfChannels; k++) {
+          const y = b.getChannelData(k);
+          for (let i = 0; i < n; i++) {
+            const u = ((i / n) * Math.PI) / 2;
+            y[N - n + i] = y[N - n + i] * Math.cos(u) + y[p + i] * Math.sin(u);
+          }
+        }
+        ortb[a] = { b, bas: (p + n) / sr, son: N / sr };
+        if (havaS === a) havaCal();
+      })
+      .catch(() => {});
+  }
   function havaCal() {
     if (!c) return;
     const e = havaD;
@@ -1495,12 +1520,39 @@
         e.disconnect();
       }, 2600);
     }
-    const T = HAVAS[havaS];
-    if (!T) return;
+    const K = ORTAM[havaS];
+    if (K && !ortb[havaS]) ortamYukle(havaS);
+    const kayit = K && ortb[havaS]?.b ? ortb[havaS] : null,
+      T = HAVAS[havaS];
+    // kayıtlı rüzgâr çalarken sürekli esen yapay rüzgâr susar
+    ruz?.gain.setTargetAtTime(kayit && havaS !== 'ocak' ? 0 : 1, c.currentTime, 0.9);
+    if (!kayit && !T) return;
     const v = (havaD = c.createGain());
     v.gain.value = 0;
     v.gain.setTargetAtTime(1, c.currentTime, 0.9);
     v.connect(efk);
+    if (kayit) {
+      const h = c.createBufferSource(),
+        w = c.createGain();
+      h.buffer = kayit.b;
+      h.loop = true;
+      h.loopStart = kayit.bas;
+      h.loopEnd = kayit.son;
+      w.gain.value = K[1];
+      h.connect(w).connect(v);
+      h.start(0, kayit.bas + Math.random() * (kayit.son - kayit.bas));
+      v.L = [h];
+      if (K[2]) {
+        const o = c.createOscillator(),
+          k = c.createGain();
+        o.frequency.value = 1 / K[2];
+        k.gain.value = K[1] * 0.8;
+        o.connect(k).connect(w.gain);
+        o.start();
+        v.L.push(o);
+      }
+      return;
+    }
     v.L = T.map(([t, f, s], i) => {
       const h = c.createBufferSource(),
         b = c.createBiquadFilter(),
@@ -1679,6 +1731,9 @@
         nefir(c, efk, t, frek(4), 4, 0.1);
         [0, 4, 7, 8].forEach((d, i) => cal(c, efk, frek(d, 1), t + i * 0.24, 0.2));
       }
+      if (a === 'akce') for (let i = 0; i < 3; i++) can(c, efk, t + i * 0.09, 2100 + i * 260, 0.05);
+      if (a === 'kapi') for (let i = 0; i < 3; i++) bendir(c, efk, t + i * 0.24, 1, 0.5);
+      if (a === 'dus') nefir(c, efk, t, frek(4), 1.6, 0.1);
       if (a === 'sema') for (let i = 0; i < 5; i++) bendir(c, efk, t + i * 0.5, i % 2 === 0, 0.6);
     },
     // müziği kısar, bitince 1 ile geri açılır

@@ -27,6 +27,30 @@
       return '';
     },
   };
+  // KAPI TOKMAĞI: devletin adamı karşına çıkınca ya da Şüphe 8'i geçince bir kez vurur
+  let kapK = null,
+    kapS = 0,
+    kapT = -1e9;
+  setInterval(() => {
+    const S = window.OYUN?.durum?.();
+    if (!S || !G.hidden || document.hidden) {
+      kapK = null;
+      return;
+    }
+    const a = S.f === 'kart' ? S.kart : '',
+      k = a ? OYUN.bilgi(a) : null,
+      t = performance.now(),
+      vur =
+        kapK !== null &&
+        !S.ruya &&
+        ((a !== kapK && k && (/^(teftis|hf_)/.test(a) || KIM_.includes(k.kim))) || (S.s >= 8 && kapS < 8));
+    kapK = a;
+    kapS = S.s;
+    if (vur && t - kapT > 15000) {
+      kapT = t;
+      SES.efekt('kapi');
+    }
+  }, 250);
   setInterval(() => {
     if (
       !G.hidden ||

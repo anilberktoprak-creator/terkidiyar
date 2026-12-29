@@ -653,7 +653,9 @@
     },
     aclik() {
       zemin('canli_sedir');
-      koy('<image href="gorseller/son_agac.webp" x="330" y="148" width="504" height="602"/>');
+      koy(
+        '<ellipse cx="590" cy="714" rx="170" ry="20" fill="#2a1a18" opacity=".18"/><image href="gorseller/son_agac.webp" x="329" y="70" width="517" height="690"/>',
+      );
       const o = oturan(860, 752, 0.92, -1);
       let k = null;
       return [

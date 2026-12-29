@@ -2742,6 +2742,12 @@
     dizeKal(k, e);
     S.sonuc.m = (S.sonuc.m || []).filter(m => dostum(m[0]));
     saatler(L);
+    // Oyunda parayla iş görülmez: akçe yalnız sözü geçince ya da bir yer mezatta satılınca şıngırdar
+    if (
+      /(^|[^a-zçğıöşü])(akçe(?! yok)|haraç|kese(yi|si|sin|nin|ne))/i.test(c[0] + ' ' + t) ||
+      L.some(x => /^Mezatta satıldı/.test(x[0]))
+    )
+      S.sonuc.pa = 1;
     S.f = 'sonuc';
     goster(c[0], zarli);
   }
@@ -2907,6 +2913,7 @@
       if (s) CANLI.soz(s[1]);
       if (s && /Hav|Homm|Hırr/.test(s[1])) o.className = 'hayvanca';
       else if (z) KUKLA.sonuc(S.sonuc.ok, S.sonuc.h, S.sonuc.y);
+      if (S.sonuc.pa) setTimeout(() => ses('akce'), z ? 600 : 250);
       if (z) {
         ses(S.sonuc.ok ? (S.sonuc.y ? 'kart' : 'tuttu') : 'olmadi');
         if (!S.sonuc.ok) {
@@ -3315,7 +3322,7 @@
     kayit();
     gecis(() => {
       ciz(1);
-      ses('pir');
+      ses('dus');
     });
   }
   function kapiSec(id) {
@@ -4854,7 +4861,13 @@
       o.classList.add(S.f === 'sonuc' ? 'cevir' : 'gel');
     }
     if (S.f === 'son') HIKAYEOYNA.kart(o, S.tip, S.tk);
-    HAVA.kur(yeni || dus ? '' : havaT(), S.d === 1, ['kadi', 'pazar', 'magara', 'ruya', 'zindan', 'ocak'].includes(yr));
+    {
+      // Ocak başında odun çıtırdar; kışın ve gece dışında, açık yolda kır sesi gelir
+      const ic = ['kadi', 'pazar', 'magara', 'ruya', 'zindan', 'ocak'].includes(yr),
+        ocak = !yeni && !dus && ['tekke', 'ocak'].includes(yr),
+        kir = !yeni && !dus && !ic && S.f !== 'son' && S.d !== 1 && vakit() !== 'gece' && yr !== 'deniz';
+      HAVA.kur(yeni || dus ? '' : havaT(), S.d === 1, ic, ocak ? 'ocak' : kir ? 'acik' : '');
+    }
     HAREKET.sahne({
       odak,
       buyuk: S.f === 'kart' && /^(isyan|teftis)/.test(S.kart) ? { sure: 2600, ad: HEPSI[S.kart].b, ofke: true } : null,
@@ -5018,7 +5031,7 @@
       FASIL.dus();
       gecis(() => {
         ciz(1);
-        ses(/^isyan/.test(S.kart) && S.f === 'kart' ? 'nefir' : 'kart');
+        ses(S.f !== 'kart' ? 'kart' : S.ruya ? 'dus' : /^isyan/.test(S.kart) ? 'nefir' : 'kart');
       });
     } else if (d.a === 'yeni') gecis(sifir);
   });

@@ -14,6 +14,7 @@
     tip = '',
     kis = false,
     ic = false,
+    ort = '',
     guc = 0,
     son = 0,
     simsek = 0,
@@ -174,7 +175,7 @@
     requestAnimationFrame(don);
     if (t - son < 32) return;
     const kapali = dur(),
-      s = kapali || !tip ? '' : ic ? 'ic' : kis && tip === 'firtina' ? 'tipi' : tip;
+      s = kapali ? '' : ort === 'ocak' ? ort : !tip ? ort : ic ? 'ic' : kis && tip === 'firtina' ? 'tipi' : tip;
     if (s !== sesli) {
       sesli = s;
       window.SES?.hava(s);
@@ -207,7 +208,8 @@
   };
   window.HAVA = {
     harita,
-    kur(t, k, i) {
+    // o: havadan ayrı çalan yer sesi, ocak ya da açık hava
+    kur(t, k, i, o = '') {
       if (t !== tip || k !== kis) {
         tip = t;
         kis = k;
@@ -215,6 +217,7 @@
         doldur();
       }
       ic = i;
+      ort = o;
     },
     simge: (t, k) =>
       `<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1a18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none">${IK[t === 'firtina' && k ? 'tipi' : t] || ''}</g></svg>`,
