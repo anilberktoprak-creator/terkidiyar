@@ -1,4 +1,4 @@
-# Yeni sürüm main'e girince (surum.json değişince) exe ve apk dosyalarını yapar, itch.io sayfasına yükler. Elle de çalışır: Actions > itch.io > Run workflow
+# Yeni sürüm main'e girince (surum.json değişince) exe ve apk dosyalarını yapar, itch.io sayfasına ve GitHub'daki Releases bölümüne yükler. Elle de çalışır: Actions > itch.io > Run workflow
 # Gizli değerler (Settings > Secrets and variables > Actions): BUTLER_API_KEY itch.io anahtarı, ANDROID_IMZA imza dosyasının base64 hâli, ANDROID_PAROLA imzanın parolası
 # Değeri eklenmemiş olan bölüm hata vermez, atlanır
 name: itch.io
@@ -7,8 +7,13 @@ on:
     branches: [main]
     paths: ['windows/surum.json', 'android/surum.json']
   workflow_dispatch:
+    inputs:
+      itch:
+        description: itch.io sayfasına da yükle
+        type: boolean
+        default: true
 permissions:
-  contents: read
+  contents: write # Releases için
 concurrency:
   group: itch
 env:
@@ -35,6 +40,7 @@ jobs:
           echo "var=1" >> "$GITHUB_OUTPUT"
       - if: steps.bak.outputs.var
         uses: actions/checkout@v4
+        with: { persist-credentials: false }
       - if: steps.bak.outputs.var
         uses: actions/setup-node@v4
         with: { node-version: 22 }
@@ -53,7 +59,7 @@ jobs:
           D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
           printf %s "$IMZA" | base64 -di > "$D/celalname.jks"; printf %s "$PAROLA" > "$D/parola.txt"
           android/derle.sh "$D" "cikti/Celalname-$(node -p "require('./android/surum.json').ad").apk"
-      - if: steps.bak.outputs.var
+      - if: steps.bak.outputs.var && (github.event_name == 'push' || inputs.itch)
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
           IS: ${{ matrix.is }}
@@ -61,3 +67,14 @@ jobs:
           curl -fsSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q /tmp/butler.zip -d /tmp/butler; chmod +x /tmp/butler/butler
           /tmp/butler/butler push cikti/* "$SAYFA:$IS" --userversion "$(node -p "require('./$IS/surum.json').ad")"
+      # İki iş aynı anda gelebilir: sürümü ilk gelen açar, ikisi de kendi dosyasını ekler
+      - if: steps.bak.outputs.var
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          IS: ${{ matrix.is }}
+        run: |
+          AD=$(node -p "require('./$IS/surum.json').ad")
+          gh release view "v$AD" > /dev/null 2>&1 || gh release create "v$AD" --target "$GITHUB_SHA" --latest --title "Celâlname $AD" \
+            --notes "Android için apk, Windows için exe. Tarayıcıda oyna: https://zebercet60.github.io/celalname/ . İndirme sayfası: https://zebercet.itch.io/celalname" || true
+          gh release upload "v$AD" cikti/* --clobber
