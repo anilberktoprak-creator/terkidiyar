@@ -418,7 +418,7 @@ if (window.TEL) {
       z = +o.style.zoom || 1,
       c = o.querySelector(':scope>.sec,:scope>.ana');
     R.style.setProperty('--resp', parseFloat(getComputedStyle(o).paddingLeft) - 14 + 'px');
-    R.style.setProperty('--secy', (c ? c.getBoundingClientRect().height : 0) + 'px');
+    R.style.setProperty('--secy', (c ? c.offsetHeight * z : 0) + 'px');
   }
   HAREKET.sigdir = () => {
     olc();

@@ -749,3 +749,536 @@ html:not(.az) .glgs {
     filter: brightness(1.18) drop-shadow(0 0 14px #ffd76a);
   }
 }
+
+/* KISA SAHNELER (anlar.js): oyunun ortasında birkaç saniye, bir dokunuşla geçilir */
+#sonsahne.kisa.ac {
+  animation-duration: 0.45s;
+}
+#sonsahne.kisa.cik {
+  animation-duration: 0.32s;
+}
+#sonsahne.kisa h2 {
+  font-size: clamp(30px, 4.2vw, 62px);
+  top: 3vh;
+}
+#sonsahne.kisa.ac h2 {
+  animation: ssbas 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+#sonsahne.kisa .ss-yazi {
+  min-height: 0;
+  width: auto;
+  min-width: min(560px, calc(100% - 28px));
+  max-width: min(860px, calc(100% - 28px));
+  padding: 13px 34px;
+  text-align: center;
+}
+#sonsahne.kisa .ss-yazi:has(p:empty) {
+  visibility: hidden;
+}
+#sonsahne.kisa .ss-yazi > span {
+  display: none;
+}
+body:has(#sonsahne.kisa:not([hidden])) .zarlar.zsah {
+  z-index: 31;
+}
+.an-dize {
+  font:
+    400 52px Rakkas,
+    serif;
+  paint-order: stroke;
+  stroke: #1a1030;
+  stroke-width: 9px;
+  stroke-linejoin: round;
+  animation: andize 1.1s ease-out both;
+}
+.an-dize.git {
+  animation: andizegit 1.4s ease-in both;
+}
+@keyframes andize {
+  from {
+    opacity: 0;
+    transform: translateY(150px) scale(0.86);
+    filter: blur(16px);
+  }
+}
+@keyframes andizegit {
+  to {
+    opacity: 0;
+    transform: translateY(-90px);
+    filter: blur(14px);
+  }
+}
+.an-muhur {
+  animation: anmuhur 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.an-muhur.vur {
+  animation: anvur 0.42s cubic-bezier(0.6, 0, 0.9, 0.5) both;
+}
+@keyframes anmuhur {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-60deg);
+  }
+}
+@keyframes anvur {
+  from {
+    opacity: 0;
+    transform: translateY(-160px) scale(3.2);
+  }
+}
+.an-don {
+  animation: andon 14s linear infinite;
+}
+@keyframes andon {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.an-sar {
+  animation: andon 1.5s linear infinite;
+}
+.an-nabiz {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: annabiz 0.8s ease-in-out infinite alternate;
+}
+@keyframes annabiz {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1.35);
+  }
+}
+.an-dalga {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: andalga 1.9s ease-out both;
+}
+@keyframes andalga {
+  to {
+    transform: scale(11);
+    opacity: 0;
+    stroke-width: 1;
+  }
+}
+.an-harf {
+  font:
+    400 58px Rakkas,
+    serif;
+  fill: #2a1a18;
+  animation: anharf 1s ease-in both;
+}
+@keyframes anharf {
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(150px) rotate(24deg);
+  }
+}
+.an-kapi {
+  transform-origin: -54px 0;
+  animation: ankapi 0.34s ease-in both;
+}
+@keyframes ankapi {
+  from {
+    transform: scaleX(0.08);
+  }
+}
+.an-kafes.in {
+  animation: ankafes 0.42s cubic-bezier(0.6, 0, 0.9, 0.5) both;
+}
+.an-kafes.kalk {
+  animation: ankafes 0.9s cubic-bezier(0.5, 0, 0.4, 1) reverse both;
+}
+@keyframes ankafes {
+  from {
+    transform: translateY(-860px);
+  }
+}
+.an-zincir {
+  animation: anzincir 0.55s ease-in both;
+}
+@keyframes anzincir {
+  to {
+    transform: translateY(150px);
+  }
+}
+.an-isik {
+  opacity: 0;
+}
+.an-isik.ac {
+  opacity: 0.34;
+  transition: opacity 1.4s;
+}
+.an-nisan {
+  animation: anmuhur 0.8s 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+/* SEMAH MEYDANI: ritimle dönülürken arkaya mumlu meydan gelir */
+.meydan {
+  position: absolute;
+  inset: 0;
+  background: url(../gorseller/yeni_meydan.webp) 50% 100% / cover;
+  animation: meydangel 0.7s ease-out both;
+}
+.meydan.git {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+@keyframes meydangel {
+  from {
+    opacity: 0;
+  }
+}
+.meydan svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.meydanda #sahne,
+.meydanda #ates,
+.meydanda #kar,
+.meydanda #cicek {
+  visibility: hidden;
+}
+.mum .hl {
+  fill: #ffca6a;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.mum .al {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.mum.yan .hl {
+  opacity: 0.42;
+}
+.mum.yan .al {
+  opacity: 1;
+  animation: mumal 0.5s ease-in-out infinite alternate;
+}
+.mum.tut {
+  opacity: 0.45;
+}
+@keyframes mumal {
+  from {
+    transform: scale(0.9, 0.86);
+  }
+  to {
+    transform: scale(1.06, 1.14);
+  }
+}
+#sonsahne.basliksiz h2 {
+  opacity: 0;
+  animation: none !important;
+}
+/* dik telefonda resim ortada, sözü hemen altında */
+@media (orientation: portrait) and (max-width: 800px) {
+  #sonsahne.kisa .ss-res {
+    inset: 17vh 0 33vh;
+  }
+  #sonsahne.kisa h2 {
+    top: 9.5vh;
+    padding: 0 18px;
+    text-align: center;
+    font-size: 34px;
+  }
+  #sonsahne.kisa .ss-yazi {
+    top: 70vh;
+    bottom: auto;
+  }
+}
+
+/* CANLI DİZE: ara bulurken ateşin rengi */
+.dyic.atesli {
+  grid-template-areas: "l a" "l s";
+  grid-template-rows: auto 1fr;
+}
+.atesli .dyates {
+  grid-area: a;
+}
+.atesli .dyliste {
+  grid-area: l;
+}
+.atesli .dysag {
+  grid-area: s;
+}
+.atesli .dyne {
+  min-height: 70px;
+}
+.atesli .dysag ol {
+  padding: 10px 20px;
+  font-size: 25px;
+  line-height: 1.42;
+}
+.dyates {
+  --c1: #d8481f;
+  --c2: #f59a2e;
+  --c3: #ffe9a0;
+  --is: #ff9a3a;
+  display: grid;
+  grid-template-columns: 76px 1fr 76px;
+  align-items: end;
+  background: #1d1636;
+  border-radius: 3px 20px;
+  box-shadow:
+    0 0 0 3px #e0a92e,
+    0 0 0 5px #2a1a18;
+  padding: 6px 14px;
+  overflow: hidden;
+}
+.dyates.yumusak {
+  --c1: #f2a51e;
+  --c2: #ffd24a;
+  --c3: #fffbe0;
+  --is: #ffd24a;
+}
+.dyates.kizgin {
+  --c1: #a80f12;
+  --c2: #e8321c;
+  --c3: #ffb04a;
+  --is: #ff2a14;
+}
+.dyates > svg {
+  width: 100%;
+  height: 112px;
+  overflow: visible;
+}
+.dyates .is {
+  fill: var(--is);
+  opacity: 0.32;
+  filter: blur(14px);
+}
+.dyates .al {
+  scale: var(--b);
+  transform-origin: 0 0;
+  animation: dyalev 0.5s ease-in-out infinite alternate;
+}
+.dyates .a1 {
+  fill: var(--c1);
+  stroke: #2a1a18;
+  stroke-width: 3;
+}
+.dyates .a2 {
+  fill: var(--c2);
+}
+.dyates .a3 {
+  fill: var(--c3);
+}
+@keyframes dyalev {
+  to {
+    transform: scale(1.05, 0.93) skewX(-3deg);
+  }
+}
+.dyates .kv {
+  opacity: 0;
+  fill: var(--c2);
+}
+.dyates.kivilcim .kv {
+  animation: dykiv 0.9s ease-out;
+}
+.dyates.parilti .kv {
+  fill: #fff3b0;
+  animation: dykiv 1.6s ease-out;
+}
+@keyframes dykiv {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+.dyates .yz {
+  display: block;
+  height: 92px;
+  transition: none;
+}
+.dyates .yz svg {
+  width: 76px;
+  height: 92px;
+  float: none;
+  margin: 0;
+}
+.dyates .sag {
+  scale: -1 1;
+}
+.dyates.yumusak .yz {
+  translate: 0 5px;
+  rotate: 5deg;
+}
+.dyates.yumusak .sag {
+  rotate: -5deg;
+}
+.dyates.kizgin .yz {
+  animation: dygeril 0.18s 5 alternate;
+  translate: 12px 0;
+  rotate: 9deg;
+}
+.dyates.kizgin .sag {
+  translate: -12px 0;
+  rotate: -9deg;
+}
+@keyframes dygeril {
+  to {
+    margin-left: 4px;
+  }
+}
+.dysag .uy {
+  text-decoration: none;
+  background: linear-gradient(#ffd24a, #ffd24a) 0 96%/100% 3px no-repeat;
+  animation: dyuy 0.6s ease-out;
+}
+@keyframes dyuy {
+  from {
+    background-size: 0 3px;
+  }
+}
+html.az :is(.dyates, .dyates *, .dysag .uy) {
+  animation: none;
+}
+@media (max-width: 760px) {
+  .dyic.atesli {
+    grid-template-areas: "a" "l" "s";
+    grid-template-rows: none;
+  }
+  .atesli .dyates {
+    position: sticky;
+    top: -20px;
+    z-index: 2;
+  }
+  .dyates > svg {
+    height: 84px;
+  }
+}
+
+/* yara ipucu, perdedeki söz, sis ve dam */
+#olay .yaraip {
+  margin: 4px 0;
+  font-style: italic;
+  font-weight: 700;
+  color: #8e1d16;
+}
+.havas.perdes {
+  background: #f3d9a8;
+  margin-top: 6px;
+}
+.perdemuhur {
+  position: absolute;
+  z-index: 6;
+  width: 96px;
+  height: 96px;
+  margin: -48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(#ffe9b0, #eda24e);
+  box-shadow:
+    0 0 0 4px #7a1a18,
+    0 0 0 7px #e0a92e,
+    0 0 40px 14px #ffb84a99;
+  pointer-events: none;
+  animation: perdemuhur 4s both;
+}
+.perdemuhur svg {
+  width: 70px;
+  height: 70px;
+}
+@keyframes perdemuhur {
+  0% {
+    opacity: 0;
+    transform: scale(3.4) rotate(-20deg);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  18%,
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+#tahta.sisteyim .tas,
+#tahta.sisteyim .gezgin {
+  opacity: 0.45;
+}
+.an-damla {
+  animation: andamla 0.4s linear infinite;
+}
+@keyframes andamla {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+.an-tahta {
+  animation: antahta 0.3s ease-in both;
+}
+@keyframes antahta {
+  from {
+    opacity: 0;
+    transform: translateY(-160px) rotate(-30deg);
+  }
+}
+
+.an-yag {
+  animation: anyag 0.7s linear infinite;
+}
+@keyframes anyag {
+  to {
+    transform: translate(-186px, 900px);
+  }
+}
+
+/* yan tutulan telefonda ateş küçülür, dizeler yanında durur */
+@media (orientation: landscape) and (max-height: 520px) {
+  .dyic.atesli {
+    grid-template: "l a" auto "l s" 1fr / minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+  .atesli .dyates {
+    position: static;
+    grid-template-columns: 50px 1fr 50px;
+    padding: 2px 10px;
+  }
+  .dyates > svg {
+    height: 58px;
+  }
+  .dyates .yz,
+  .dyates .yz svg {
+    width: 50px;
+    height: 56px;
+  }
+  .atesli .dysag ol {
+    font-size: 19px;
+    padding: 4px 12px;
+  }
+  .hz-dug .hz-oy {
+    flex: 1 1 200px;
+    grid-template-columns: 34px 1fr;
+    padding: 6px 10px;
+  }
+  .hz-oy svg {
+    width: 34px;
+    height: 34px;
+  }
+  .hz-oy small {
+    font-size: 14px;
+  }
+  .hz-dug:has(.hz-oy) {
+    width: min(100%, 820px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

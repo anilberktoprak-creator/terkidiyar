@@ -118,6 +118,22 @@
     for (const i of L) if ((t -= w[D[i][0]]) <= 0) return i;
     return L[0];
   }
+  // dizenin ateşe yaptığı: -1 yumuşatır, 1 kızdırır
+  const ton = i => ({ sofra: -1, ask: -1, kavga: 1, tas: 1 })[D[i][0]] || 0;
+  // ara bulurken yanan ateş: seçilen dizeye göre altına ya da kızıla döner, iki yoldaş da ona göre durur
+  const atesCiz = (L, once, yuz) => {
+    const n = L.reduce((t, i) => t + ton(i), 0),
+      t = Math.sign(n),
+      y = L.length > once ? ton(L[L.length - 1]) : 0;
+    return `<div class="dyates ${['yumusak', 'orta', 'kizgin'][t + 1]} ${y ? (y > 0 ? 'kivilcim' : 'parilti') : ''}" style="--b:${(1 + Math.abs(n) * 0.09).toFixed(2)}" role="img" aria-label="${['Ateş altın rengi, ortam yumuşuyor', 'Ateş kendi halinde', 'Ateş kızıl, ortam geriliyor'][t + 1]}"><span class="yz sol">${yuz[0]}</span><svg viewBox="-150 -118 300 132" aria-hidden="true"><ellipse class="is" cy="-30" rx="140" ry="62"/><path d="M-40 6L40-8M40 6L-40-8" stroke="#2a1a18" stroke-width="16" stroke-linecap="round"/><path d="M-40 6L40-8M40 6L-40-8" stroke="#7a4a30" stroke-width="10" stroke-linecap="round"/><g class="al"><path class="a1" d="M-34-4Q-46-44-14-66-14-48-4-50-10-84 14-106 12-76 28-62 34-56 32-46 40-24 32-4z"/><path class="a2" d="M-22-4Q-30-34-8-48-6-34 2-36 0-58 12-72 14-48 22-36 28-18 20-4z"/><path class="a3" d="M-10-4Q-14-22 0-36 12-20 10-4z"/></g>${Array.from({ length: 10 }, (_, i) => `<circle class="kv" style="--x:${(i - 4.5) * 24}px;--y:${-60 - ((i * 37) % 50)}px;animation-delay:${(i % 4) * 0.05}s" cy="-50" r="${3 + (i % 3)}"/>`).join('')}</svg><span class="yz sag">${yuz[1]}</span></div>`;
+  };
+  // aynı ayaktaki dizelerin son sözü altın çizgiyle bağlanır
+  const uyakli = (L, j) => {
+    const s = D[L[j]][2];
+    if (!L.some((i, q) => q !== j && D[i][1] === D[L[j]][1])) return s;
+    const k = s.lastIndexOf(' ') + 1;
+    return `${s.slice(0, k)}<u class="uy">${s.slice(k)}</u>`;
+  };
   const etiket = i => `<em style="--kr:${KONU[D[i][0]][1]}">${KONU[D[i][0]][0]}</em><u>${AYAK[D[i][1]]}</u>`;
   const kutu = i =>
     D[i]
@@ -126,7 +142,8 @@
   // PENCERE. O: {ad, elde, yer, yaz(etki), eski, soyle(L, dört dize)}
   function ac(O) {
     if (document.getElementById('deyis')) return;
-    let L = [];
+    let L = [],
+      once = 0;
     const w = document.createElement('div');
     w.id = 'deyis';
     w.setAttribute('role', 'dialog');
@@ -139,7 +156,7 @@
       const tam = L.length === 3,
         ay = L.length ? D[L[L.length - 1]][1] : '',
         e = tam ? (O.ne ? O.ne(L) : O.yaz(etki(L, O.yer))) : '';
-      w.innerHTML = `<div class="dykutu"><h2>${O.b || 'Deyiş kur'}</h2><p>${O.x ? O.x + ' ' : ''}Kulağında kalan dizelerden üçünü sırayla seç. Son dizeye adını koyarsın. Söylenen dize halkın olur, sende kalmaz.</p><div class="dyic"><div class="dyliste">${O.elde.map(i => `<button data-dz="${i}" aria-pressed="${L.includes(i)}" ${!L.includes(i) && tam ? 'disabled' : ''} title="${KONU[D[i][0]][2]}">${L.includes(i) ? `<i>${L.indexOf(i) + 1}</i>` : ''}<b>${D[i][2]}</b><span>${etiket(i)}</span></button>`).join('')}</div><div class="dysag"><ol>${[0, 1, 2].map(j => `<li class="${L[j] === undefined ? 'bos' : ''}">${L[j] === undefined ? '…' : D[L[j]][2]}</li>`).join('')}<li class="${tam ? 'ben' : 'bos'}">${tam ? kac(mahlas(O.ad, ay)) : '…'}</li></ol><div class="dyne" role="status">${
+      w.innerHTML = `<div class="dykutu"><h2>${O.b || 'Deyiş kur'}</h2><p>${O.x ? O.x + ' ' : ''}Kulağında kalan dizelerden üçünü sırayla seç. Son dizeye adını koyarsın. Söylenen dize halkın olur, sende kalmaz.</p><div class="dyic ${O.yuz ? 'atesli' : ''}">${O.yuz ? atesCiz(L, once, O.yuz) : ''}<div class="dyliste">${O.elde.map(i => `<button data-dz="${i}" aria-pressed="${L.includes(i)}" ${!L.includes(i) && tam ? 'disabled' : ''} title="${KONU[D[i][0]][2]}">${L.includes(i) ? `<i>${L.indexOf(i) + 1}</i>` : ''}<b>${D[i][2]}</b><span>${etiket(i)}</span></button>`).join('')}</div><div class="dysag"><ol>${[0, 1, 2].map(j => `<li class="${L[j] === undefined ? 'bos' : ''}">${L[j] === undefined ? '…' : O.yuz ? uyakli(L, j) : D[L[j]][2]}</li>`).join('')}<li class="${tam ? 'ben' : 'bos'}">${tam ? kac(mahlas(O.ad, ay)) : '…'}</li></ol><div class="dyne" role="status">${
         tam
           ? `<b>${kac(e)}</b>${uyak(L) ? '<span class="dyuyak">Uyak tuttu: üç dize aynı ayakta.</span>' : O.ne ? '<span>Sofra ve aşk dizesi yumuşatır, kavga ve taşlama kızdırır. Üç dizenin ayağı aynıysa iş kolaylaşır.</span>' : '<span>Üç dizenin ayağı aynı olsaydı Nefes ve Feyz de gelirdi.</span>'}`
           : Object.values(KONU)
@@ -180,6 +197,7 @@
         return;
       }
       const i = +b.dataset.dz;
+      once = L.length;
       L = L.includes(i) ? L.filter(q => q !== i) : [...L, i];
       window.SES?.efekt('tik');
       ciz(i);
@@ -219,5 +237,5 @@
       window.SES?.kis(1);
     }, 120);
   }
-  window.DEYIS = { D, KONU, AYAK, EN, hece, mahlas, etki, uyak, sec, kutu, ac, soyle };
+  window.DEYIS = { D, KONU, AYAK, EN, hece, mahlas, etki, uyak, ton, sec, kutu, ac, soyle };
 }

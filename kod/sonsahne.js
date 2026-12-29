@@ -68,6 +68,7 @@
       this.x = x;
       this.y = y;
       this.b = b * ({ cocuk: 0.64, cocuk2: 0.58, kiz: 0.86 }[tip] || 1);
+      this.tip = tip;
       this.yon = o.yon || -1;
       this.h = x;
       this.f = Math.random() * 6;
@@ -81,11 +82,13 @@
         q.innerHTML = KADRO.hayvanCiz(tip, 1);
         this.k = new KADRO.Hayvan(q, { tur: tip });
       } else if (tip === 'dervis') {
-        q.innerHTML = dervisSvg(B.tip, { arka: nisanCiz({ g: 0, t: 0, o: 0 }, B.tk), kolsuz: 1, tk: B.tk });
-        const kl = window.GIYIM?.kol(B.tip, B.tk);
-        this.k = KUKLA.dervis(q, B.tip, kl ? { kol: kl } : {});
+        const T = o.tip || B.tip,
+          tk = o.tip ? [] : B.tk;
+        q.innerHTML = dervisSvg(T, { arka: nisanCiz({ g: 0, t: 0, o: 0 }, tk), kolsuz: 1, tk });
+        const kl = window.GIYIM?.kol(T, tk);
+        this.k = KUKLA.dervis(q, T, kl ? { kol: kl } : {});
       } else {
-        q.innerHTML = KADRO.ciziv(tip);
+        q.innerHTML = typeof tip === 'function' ? tip() : KADRO.ciziv(tip);
         const L = KILIK[tip];
         this.k = new KUKLA.Kukla(q, L ? { ten: L.ten, kol: L.kolRenk || L.ten, nefir: tip === 'nefirci' } : {});
       }
@@ -97,14 +100,14 @@
       kisi.push(this);
     }
     // gece: kişinin renkleri bir kez lacivertle karışır, her karede süzgeç çalışmaz
-    gece(n = 0.42) {
+    gece(n = 0.42, renk = [26, 30, 84]) {
       const kar = c => {
         const m = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(c);
         if (!m) return c;
         const h = m[1].length === 3 ? [...m[1]].map(q => q + q).join('') : m[1];
         return (
           '#' +
-          [26, 30, 84]
+          renk
             .map((v, i) =>
               Math.round(parseInt(h.substr(i * 2, 2), 16) * (1 - n) + v * n)
                 .toString(16)
@@ -145,7 +148,7 @@
       } else if (this.hz) this.hz = 0;
       if (this.oyun) this.oyun(d);
       else {
-        if (!this.hv) KUKLA.adimla(this.g, this.f, this.hz);
+        if (!this.hv && !(this.k.ot && !this.hz)) KUKLA.adimla(this.g, this.f, this.hz); // oturanın bacağını kukla çizer
         this.k.adim(this.f, this.hz);
       }
       this.koy();
@@ -271,8 +274,9 @@
       g.globalCompositeOperation = 'lighter';
       const R = 230 * a.s * (0.9 + 0.1 * S(t * 8.3 + a.f)),
         q = g.createRadialGradient(a.x, a.y - 40 * a.s, 0, a.x, a.y - 40 * a.s, R);
-      q.addColorStop(0, '#ff9a3a66');
-      q.addColorStop(1, '#ff5a0a00');
+      const [c0, c1] = a.r || ['#ff9a3a66', '#ff5a0a00'];
+      q.addColorStop(0, c0);
+      q.addColorStop(1, c1);
       g.fillStyle = q;
       g.fillRect(a.x - R, a.y - 40 * a.s - R, 2 * R, 2 * R);
       g.globalCompositeOperation = 'source-over';
@@ -1328,6 +1332,7 @@
     gecis = 0;
   function ileri() {
     if (!acik || gecis) return;
+    if (kisa) return void (t > 0.6 && kapat());
     if (yaz_) {
       clearTimeout(yaz_);
       yaz_ = 0;
@@ -1361,13 +1366,13 @@
         olay = [];
         const f = bitir;
         bitir = null;
+        kisa = false;
         f?.();
       },
-      AZ ? 0 : 700,
+      AZ ? 0 : kisa ? 320 : 700,
     );
   }
-  function ac(ad, o, f, sahne = SON[ad]) {
-    if (!sahne || acik) return false;
+  function sahneKur(o, f, sinif = '') {
     K.setAttribute('aria-label', o.baslik);
     B = o;
     bitir = f;
@@ -1380,10 +1385,55 @@
     temizle();
     ARKA.innerHTML = '';
     K.hidden = false;
-    K.className = '';
+    K.className = sinif;
     bas.textContent = o.baslik;
     void bas.offsetWidth;
     K.classList.add('ac');
+  }
+  // KISA SAHNE: oyunun ortasında birkaç saniye, kendi kendine akar, bir dokunuşla geçilir (anlar.js).
+  // o: {baslik, tip, tk}. kur: araçları alıp sahneyi dizer. f: sahne kapanınca bir kez çağrılır
+  let kisa = false;
+  function kisaAc(o, kur, f) {
+    if (acik || AZ) return false;
+    kisa = true;
+    sahneKur(o, f, 'kisa');
+    yazi.textContent = '';
+    kur({
+      P,
+      koy,
+      belir,
+      sac,
+      sonra,
+      zemin,
+      atesYak,
+      temizle,
+      ses,
+      ar,
+      DUMAN,
+      KIV,
+      KUMT,
+      ON,
+      ORTA,
+      g,
+      ates: () => ates,
+      zaman: () => t,
+      yaz: s => (yazi.textContent = s),
+      basliksiz: () => K.classList.add('basliksiz'),
+      her: q => (ciz_ = q),
+      bitir: sn => sonra(sn, kapat),
+      titre: () =>
+        K.querySelector('.ss-res').animate(
+          [0, 9, -8, 6, -4, 0].map(x => ({ transform: `translate(${x}px,${x / 2}px)` })),
+          { duration: 420 },
+        ),
+    });
+    K.focus({ preventScroll: true });
+    requestAnimationFrame(don);
+    return true;
+  }
+  function ac(ad, o, f, sahne = SON[ad]) {
+    if (!sahne || acik) return false;
+    sahneKur(o, f);
     islet = sahne();
     parca = o.yazi.includes('|') ? o.yazi.split('|').map(x => x.trim()) : bol(o.yazi, islet.length);
     yaz(parca[0]);
@@ -1409,6 +1459,7 @@
   );
   window.SONSAHNE = {
     ac,
+    kisa: kisaAc,
     kapat,
     ileri,
     acikMi: () => acik,

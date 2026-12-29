@@ -63,4 +63,4 @@ const YARA_HUY = { cezbe: ['cunun', 'ses'], cesaret: ['ofke', 'ayak'], dil: ['la
 const yaraCiz = id =>
   `<svg class="yrs" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#2a1a18" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round" fill="none">${YARA[id][5]}</g></svg>`;
 const yaraKutu = id =>
-  `<div class="esik yarak" style="--m:#ff8a6a"><b>Yara</b><span>${YARA[id][0]}</span><p class="ys">${YARA[id][3]}</p><p><em class="ar">Güç</em> ${YARA[id][1]}</p><p><em class="ek">Yük</em> ${YARA[id][2]}</p></div>`;
+  `<div class="esik yarak" style="--m:#ff8a6a"><b>Yara</b><span>${YARA[id][0]}</span><p class="ys">${YARA[id][3]}</p><p><em class="ar">Güç</em> ${YARA[id][1]}</p><p><em class="ek">Yük</em> ${YARA[id][2]}</p><p class="ys">Sarmazsan yolda bazı gözler bu izi tanır.</p></div>`;

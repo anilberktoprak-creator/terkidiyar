@@ -1094,11 +1094,54 @@
       'arka',
     ],
   ];
-  const hayalSonuc = (a, b) => {
-    const e = {};
-    for (const q of [HZ1[a][1], HZ2[b][1]]) for (const i in q) e[i] = (e[i] || 0) + q[i];
+  // Perdede ne oynanacağını oyuncu seçer, oyunun sözü o devrin sonuna kadar köylerde dolaşır (oyun.js perde)
+  const HZ0 = [
+    [
+      'Taşlama',
+      { k: -1, s: 1 },
+      'Usta kavuklu bir gölge çıkardı, kâhya boğazını temizledi. Çocuklar şimdiden gülüyordu.',
+      'tas',
+      'Kınanma −1, Şüphe +1. Bu devir nefir İsyan’ı 1 fazla artırır, Kınanma getirmez',
+      'Taşlama köye senden önce vardı. Bu devir nefir üfleyince Kınanma gelmez, İsyan 1 fazla artar.',
+    ],
+    [
+      'Paylaşma oyunu',
+      {},
+      'Usta deriden bir kazan çıkardı, dibi delik. Işık delikten sızdı, herkese yetti.',
+      'sofra',
+      'Bu devir dilenince Rızık 1 fazla',
+      'Kazanın hikâyesi kapı kapı gezdi. Bu devir dilenince Rızık 1 fazla gelir.',
+    ],
+    [
+      'Sabır kıssası',
+      { h: 1 },
+      'Usta küçük bir kandil çıkardı, uzun süre yakmadı. Beklediniz. Kıssa buymuş, ama devamı da varmış.',
+      'sabir',
+      'Hâl +1. Bu devir Teftiş iki yürüyüşte bir durur',
+      'Kıssayı emin de duydu, atının dizginini gevşetti. Bu devir Teftiş iki yürüyüşte bir durur.',
+    ],
+  ];
+  const PSIM = {
+    tas: '<path d="M8 34q-2-20 16-22 18 2 16 22z" fill="#fff3d0"/><path d="M11 24q13-8 26 0M10 30q14-7 28 0" fill="none"/><circle cx="24" cy="9" r="4" fill="#c22f25"/>',
+    sofra:
+      '<path d="M7 20h34q0 20-17 20T7 20z" fill="#b5532f"/><path d="M4 20h40" stroke-width="4"/><path d="M17 14q-4-5 0-9M25 14q-4-5 0-9M33 14q-4-5 0-9" fill="none"/>',
+    sabir:
+      '<path d="M10 28h28q-3 13-14 13T10 28z" fill="#2f8f9a"/><path d="M24 6q10 11 0 20-10-9 0-20z" fill="#ff9a2e"/>',
+  };
+  const perdeSimge = t =>
+    `<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1a18" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round">${PSIM[t]}</g></svg>`;
+  const hayalSonuc = (a, b, c) => {
+    const e = {},
+      z = HZ0[c];
+    if (z) S.hzy = { t: z[3], d: S.yil + '-' + S.d, y: 1 };
+    for (const q of [HZ1[a][1], HZ2[b][1], z?.[1]]) for (const i in q) e[i] = (e[i] || 0) + q[i];
     for (const i in e) if (!e[i]) delete e[i];
-    return [e, HZ2[b][2] + ' Mum söndü, çarşafı katladılar. Gölgeler katlanmadı, sizinle beraber dağıldı.'];
+    return [
+      e,
+      HZ2[b][2] +
+        ' Mum söndü, çarşafı katladılar. Gölgeler katlanmadı, sizinle beraber dağıldı.' +
+        (z ? ' ' + z[5] : ''),
+    ];
   };
   function hayal(O, bit) {
     const NS = 'http://www.w3.org/2000/svg';
@@ -1224,7 +1267,10 @@
     };
     const sor = (C, f) => {
       mesgul = 1;
-      dug.innerHTML = C.map((c, i) => `<button data-hz="${i}">${c[0]}</button>`).join('');
+      dug.innerHTML = C.map(
+        (c, i) =>
+          `<button data-hz="${i}" ${c[4] ? 'class="hz-oy"' : ''}>${c[4] ? perdeSimge(c[3]) : ''}<span>${c[0]}${c[4] ? `<small>${c[4]}</small>` : ''}</span></button>`,
+      ).join('');
       dug.onclick = ev => {
         const b = ev.target.closest('[data-hz]');
         if (!b) return;
@@ -1245,8 +1291,20 @@
       e.style.transition = window.AZ ? 'none' : `opacity ${ms}ms`;
       e.style.opacity = o;
     };
-    let sec2 = 0;
+    let sec2 = 0,
+      sec0 = 0;
     const AKIS = [
+      () => {
+        yaz(
+          'Usta mumu dikti, sandığını açtı. “Bu gece ne oynatayım?” diye sordu. “Perdede söylenen, sabaha köye varır.”',
+        );
+        ses('kart');
+        sor(HZ0, i => {
+          sec0 = i;
+          yaz(HZ0[i][2]);
+          ses('tuttu');
+        });
+      },
       () => {
         T.gemi = new Tasvir(GEMI, 800, { ham: 1, b: 0.9, y: 560 });
         yaz('Mum yandı. Perdede bir gemi, karada duruyor. Kimse şaşırmadı, bir çocuk hariç, o da denizi hiç görmemiş.');
@@ -1365,7 +1423,7 @@
         cancelAnimationFrame(no);
         sil();
         window.SES?.kis?.(1);
-        return bit(sec1, sec2);
+        return bit(sec1, sec2, sec0);
       }
       AKIS[sira++]();
       if (!mesgul) devamCiz();
@@ -1431,6 +1489,7 @@
     MNK,
     atisSonuc,
     hayalSonuc,
+    perdeSimge,
     HZ: [HZ1, HZ2],
     kaldik,
     DUZ: { ACILIS, TASLAMA, MUAMMA },
@@ -1573,8 +1632,8 @@
             cb(e, t.replace('{ad}', k.as));
           },
         );
-      hayal({ tip: S.tip, tk: S.tk }, (a, b) => {
-        const [e, t] = hayalSonuc(a, b);
+      hayal({ tip: S.tip, tk: S.tk }, (a, b, c) => {
+        const [e, t] = hayalSonuc(a, b, c);
         window.MENAKIB?.yaz('hayal:' + b);
         cb(e, t);
       });

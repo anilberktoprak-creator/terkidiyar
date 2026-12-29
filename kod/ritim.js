@@ -43,6 +43,7 @@
     e.setAttribute('aria-label', 'Bendire uy. Her vuruşta boşluk tuşuna bas ya da dokun.');
     e.tabIndex = -1;
     e.innerHTML = `<div class="rtust"><b>${tur}. dönüş</b><span role="status">Dinle</span></div><div class="rtdavul">${VURUS}</div><div class="rtsira">${'<i></i>'.repeat(T.v)}</div>`;
+    const my = buyudu ? window.ANLAR?.meydan(T.v) : null;
     (buyudu ? o : document.body).append(e);
     if (!buyudu) e.classList.add('tek');
     e.focus({ preventScroll: true });
@@ -64,6 +65,7 @@
       kacan = tutan = 0;
       sayi = -1;
       ic.forEach(q => (q.className = ''));
+      my?.bosalt();
       sus?.();
       const L = [
           ...Array.from({ length: GIRIS }, (_, i) => [i * ara, 0, 0.42]),
@@ -115,13 +117,17 @@
       removeEventListener('click', yut, true);
       document.removeEventListener('visibilitychange', gizli);
       e.remove();
+      my?.sil();
       setTimeout(() => window.SES?.kis(1), 300);
     }
     function kac(q) {
       if (q) q.h = -1;
       kacan++;
       const i = q ? V.indexOf(q) : -1;
-      if (i >= 0) ic[i].className = 'y';
+      if (i >= 0) {
+        ic[i].className = 'y';
+        my?.son(i);
+      }
       say();
       don(ara * 700, 1);
       if (kacan > af) kapat(false);
@@ -138,6 +144,7 @@
       const i = V.indexOf(q),
         tam = Math.abs(q.z - t) < P * 0.45;
       ic[i].className = tam ? 'v tam' : 'v';
+      my?.yak(i);
       don(ara * 1000);
       const r = dv.getBoundingClientRect(),
         d = document.getElementById('dervis').getBoundingClientRect();

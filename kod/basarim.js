@@ -194,9 +194,14 @@
         r: '#c98a1e',
       });
     else sira.push(...Y);
-    if (!gosteren) goster();
+    if (!gosteren) {
+      gosteren = 1;
+      setTimeout(goster, 60);
+    }
   }
   function goster() {
+    // kısa sahnenin üstüne binmesin, bitmesini beklesin
+    if (window.SONSAHNE?.acikMi() && document.querySelector('#sonsahne.kisa')) return void setTimeout(goster, 400);
     const m = sira.shift();
     if (!m) {
       gosteren = 0;

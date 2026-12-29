@@ -14,7 +14,9 @@ const KOD = `telefon
   sahne kilik kukla kadro insan hayvan giyim ses canli sozluk ayar simge yer_canli buyuk ritim deyis hava hareket
   sahne_canli sahneoyna heybe
   oyun_veri oyun
-  hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay giris avlu sonsahne muzik hiz`.split(/\s+/);
+  hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay giris avlu sonsahne anlar muzik hiz`.split(
+  /\s+/,
+);
 // Sonra gelen öncekinin üstüne yazar. mobil.css yalnız telefonda iner, bu yüzden ayrı durur
 const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil'.split(' ');
 

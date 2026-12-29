@@ -457,6 +457,85 @@
         ['Yeni bir testi yap', { G: 1, r: -1, h: 1 }, 'Eğri oldu. “Onun yaptığı da eğriydi,” dedi kadın, memnun.'],
       ],
     ),
+    // Yolu yarıda kalan ömürler: zindanda ya da açlıkta biten dervişin kırık izleri
+    g(
+      'zincir',
+      'kadin,bekci',
+      'Yarım çizik',
+      'Kale duvarının dibinde bir kadın, elinde bir tas su. “{Eski} şu taşın ardında öldü,” diyor. “Her gün bir çizik atardı, son çiziğin yarısı yok.” Nöbetçi başka yana bakıyor, ama o da saymış.',
+      [
+        [
+          'Çiziği tamamla',
+          { g: 1, h: 1, s: 2 },
+          'Taşa taş değdi, içeriden biri öksürdü. İçeride kimse yoktu. Kadın suyu duvarın dibine döktü, borcu varmış.',
+        ],
+        [
+          'Duvara sırtını ver, otur, sus',
+          { h: 2, k: 1 },
+          'Taş bir ömür soğukmuş. Kalktığında sırtın ısınmamıştı, duvar ısınmıştı.',
+        ],
+        [
+          'Tası nöbetçiye uzat',
+          ['dil', 7],
+          { s: -1, G: 1, h: 1 },
+          '“Ona bir kere su vermedim,” dedi nöbetçi, içemedi. O gece kapıyı kilitlemeyi unuttu.',
+          { s: 1 },
+          '“Bana mı soruyorsun?” diye bağırdı. Kimse sormamıştı.',
+        ],
+      ],
+      { son: 'zindan' },
+    ),
+    g(
+      'canak',
+      'nine,koylu',
+      'Soğumuş çorba',
+      'Bir eşikte ağzı örtülü bir çanak duruyor. “{Eski} bu kapıyı çaldı,” diyor nine. “Ben kalkana kadar gitmiş. Az ileride bulmuşlar, açlıktan.” O günden beri kapı kapanmıyor, kışın da.',
+      [
+        [
+          'Çanağı aç, hepsini ye',
+          { r: 2, o: 1, h: -1 },
+          'Soğuktu, tuzluydu, bir ömür geç kalmıştı. Nine sen bitirene kadar nefes almadı.',
+        ],
+        [
+          'Çanağı az ileriye götür, yere bırak',
+          { h: 2, r: -1 },
+          'Orada bir taş vardı, üstü aşınmış. Sabah çanak boştu. Karıncalar “biz değiliz” der gibi duruyordu.',
+        ],
+        [
+          'Kapıyı ört, “geldim” de',
+          ['cezbe', 7],
+          { h: 1, G: 2 },
+          'Nine ilk defa oturdu. Ev ısınmaya nereden başlayacağını bilemedi.',
+          { k: 1 },
+          'Kapı kapanmadı, menteşe unutmuş. Nine sana inanmadı, ama çorbayı yine ısıttı.',
+        ],
+      ],
+      { son: 'aclik' },
+    ),
+    g(
+      'carik',
+      'ihtiyar,cocuk',
+      'Bekleyen çarıklar',
+      'Yol kıyısına bir çift çarık koymuşlar, bağları çözük. “{Eskinin},” diyor ihtiyar, “yolu yarıda bitti, çarıkları bitmedi.” Torunu soruyor: “Gelir mi?” İhtiyar sana bakmamaya çalışıyor.',
+      [
+        [
+          'Çarıkları giy',
+          { y: 1, h: 1, s: 1 },
+          'Ayağına tam oldu. Olmasa daha iyiydi. Çocuk arkandan baktı, ihtiyar önüne.',
+        ],
+        [
+          '“Gelmez” de, yanlarına otur',
+          { h: 2, k: 1 },
+          'Çocuk başını salladı, biraz büyüdü. Üçünüz çarıklara baktınız, çarıklar yola.',
+        ],
+        [
+          'Çarıkları çevir, burnu eve baksın',
+          { G: 1, n: 1, s: -1 },
+          '“Böyle dönüyor gibi,” dedi çocuk. İhtiyar o akşam kapıyı aralık bıraktı.',
+        ],
+      ],
+      { son: 'zindan,aclik' },
+    ),
   ];
   Object.assign(M, {
     gl_asevi: 'Bir aşevinde ona geçen ömrünü anlatmışlar. Dinlemiş, çorbasını içmiş.',
@@ -470,6 +549,9 @@
     gl_sofra: 'Bir sofrada her akşam kaşığı konurmuş. Bir ömür geç gelmiş, çorba hâlâ sıcakmış.',
     gl_menkibe: 'Yolda bir ihtiyar ona kendi menkıbesini anlatmış. En çok bunu sevmiş.',
     gl_benzer: 'Bir kuyu başında onu eski haline benzetmişler. Testi o gün kırılmış.',
+    gl_zincir: 'Kale duvarında eski ömrünün son çiziğini bulmuş. Yarım kalan yarısı elindeymiş.',
+    gl_canak: 'Açlıktan öldüğü kapıya bir ömür sonra dönmüş. Çorba soğumuş, nine soğumamış.',
+    gl_carik: 'Yol kıyısında kendi çarıklarını beklerken bulmuş. Bağları çözükmüş, vakitleri varmış.',
     ara: 'İki yoldaşı kavga ederken araya girmemiş, araya bir deyiş koymuş. İkisi de son dizede susmuş.',
     'iz:izci': 'Bir yalan söylemiş, yalan hafiyeden hızlı yürümüş. Hafiye hâlâ o yalanın peşindeymiş.',
     'iz:emin': 'Tahrir eminini olmayan bir köye yollamış. Emin üç gün aramış, sonunda deftere yazmış.',
@@ -494,10 +576,7 @@
   window.IZLER = {
     kim: t => KIM[t] || ['kaşsız bir derviş', 'kaşsız bir dervişin'],
     // Sofra ve aşk dizesi yumuşatır, kavga ve taşlama kızdırır, uyak hepsini susturur
-    araZor: L =>
-      8 +
-      L.reduce((t, i) => t + ({ sofra: -1, ask: -1, kavga: 1, tas: 1 }[DEYIS.D[i][0]] || 0), 0) -
-      (DEYIS.uyak(L) ? 2 : 0),
+    araZor: L => 8 + L.reduce((t, i) => t + DEYIS.ton(i), 0) - (DEYIS.uyak(L) ? 2 : 0),
     ARA: {
       tuttu: [
         '{a} ilk dizede kaşını çattı, {b} ikincide başını eğdi. Son dizede ikisi aynı anda “hû” dedi, sonra kimin önce dediğini tartıştılar, gülerek.',
