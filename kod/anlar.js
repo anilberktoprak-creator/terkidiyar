@@ -60,9 +60,41 @@
         });
         d.soz(0.5, 4.2);
         A.sonra(0.7, A.basliksiz);
+        // her dize ateşi kendi rengine boyar: sofra ve aşk altına, kavga ve taşlama kızıla
+        const boya = n => {
+          const q = A.ates()[0],
+            c = n < 0 ? ['#f2a51e', '#ffd24a', '#fffbe0'] : ['#a80f12', '#e8321c', '#ffb04a'];
+          if (!q || !n) return;
+          q.r = n < 0 ? ['#ffd76a88', '#ffc02a00'] : ['#ff3a1c88', '#d0100000'];
+          q.s = n < 0 ? 1.25 : 1.1;
+          q.e.forEach((e, i) => {
+            e.style.transition = 'fill .6s';
+            e.style.fill = c[i];
+          });
+          A.sac(n < 0 ? 16 : 34, () => ({
+            ...A.KIV(800, 730),
+            r: n < 0 ? '#ffe08a' : '#ff5a2a',
+            vx: A.ar(-1, 1) * (n < 0 ? 70 : 260),
+            vy: A.ar(-300, -110),
+          }));
+          for (const k of [a, b])
+            k.k.durus(n < 0 ? { ...otur, kas: 0.6, gul: 0.3, bas: 6 } : { ...otur, kas: -1.3, eg: 7, bas: -3 });
+        };
+        // çok yayvan ekranda sahnenin üstü kırpılır, dizeler o kadar aşağı iner
+        const kirp = 900 - (1600 * innerHeight) / innerWidth,
+          tepe = kirp > 60 ? `transform="translate(240 ${kirp - 10}) scale(.7)"` : '';
         o.dize.forEach((s, i) =>
           A.sonra(0.7 + i * 1.02, () => {
-            A.koy(yazi(800, 92 + i * 74, s, `style="fill:${i > 2 ? '#ffd76a' : '#fff3d6'}"`), 1);
+            boya(o.ton?.[i]);
+            A.koy(`<g ${tepe}>${yazi(800, 92 + i * 74, s, `style="fill:${i > 2 ? '#ffd76a' : '#fff3d6'}"`)}</g>`, 1);
+            if (o.uyak && i === 2)
+              A.belir(
+                A.koy(
+                  `<g ${tepe}><g class="an-dize"><path d="M1086 80q34 74 0 148M1103 154h18" fill="none" stroke="#ffd76a" stroke-width="5" stroke-linecap="round"/></g></g>`,
+                  1,
+                ),
+                0.8,
+              );
             A.sac(9, () => ({ ...A.DUMAN(800, 700, 1.3), vy: A.ar(-190, -110), o: A.ar(2, 3.4) }));
           }),
         );
@@ -72,6 +104,7 @@
         A.sonra(6.9, () => {
           for (const e of A.ON.querySelectorAll('.an-dize')) e.classList.add('git');
           if (o.oldu) {
+            boya(-1);
             A.ses('tuttu');
             for (const k of [a, b]) k.k.durus({ yere: 1, bak: 0.9, gul: 0.7, kas: 0.5, on: [176, 262, -1, 1], bas: 8 });
             for (const [k, ge] of [
@@ -228,7 +261,7 @@
     );
   }
 
-  // ——— ESKİ DERVİŞİN GÖLGESİ ——— o: {tip, tk, eski: tip, ad}
+  // ——— ESKİ DERVİŞİN GÖLGESİ ——— o: {tip, tk, eski: tip, ad, kirik: zindan|aclik}
   function golge(o, f) {
     ac(
       { baslik: 'Eski dervişin gölgesi', tip: o.tip, tk: o.tk },
@@ -238,6 +271,21 @@
           e = A.P('dervis', 1000, 724, 0.8, { yon: -1, tip: o.eski, solgun: 0 });
         e.gece(0.55, [120, 196, 194]);
         d.k.durus({ bak: 1 });
+        // yolu yarıda biten ömür başı önde gelir: elinde zincir ya da boş çanak
+        if (o.kirik) {
+          e.k.durus({ bas: 14, omz: 6, kas: 1 });
+          const h = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          h.innerHTML =
+            o.kirik === 'zindan'
+              ? [0, 1, 2, 3, 4]
+                  .map(
+                    i =>
+                      `<ellipse cx="${108 + i * 22}" cy="${318 + Math.abs(2 - i) * -9}" rx="14" ry="8" fill="none" stroke="#dff2ee" stroke-width="6"/>`,
+                  )
+                  .join('')
+              : '<path d="M112 306h76q-6 36-38 36t-38-36z" fill="#bfe0da" stroke="#2a5a5a" stroke-width="4"/><ellipse cx="150" cy="306" rx="38" ry="9" fill="#17343a"/>';
+          e.g.append(h);
+        }
         const sis = (n, sn, hz) =>
           A.sac(n, () => {
             const p = A.DUMAN(1000 + A.ar(-70, 70), 736 - A.ar(0, 440), 1.5);
@@ -259,9 +307,11 @@
         }
         A.sonra(1.6, () =>
           A.yaz(
-            o.ad
-              ? `${o.ad} bir an karşında durdu. Duman ondandı, bakış senden.`
-              : 'Bir ömür önceki kendin, bir an karşında durdu.',
+            o.kirik
+              ? `${o.ad || 'Eski ömrün'} ${o.kirik === 'zindan' ? 'zincirini hâlâ taşıyordu' : 'çanağını uzattı, boştu'}. Bir şey istemedi.`
+              : o.ad
+                ? `${o.ad} bir an karşında durdu. Duman ondandı, bakış senden.`
+                : 'Bir ömür önceki kendin, bir an karşında durdu.',
           ),
         );
         A.sonra(5.2, () => {
@@ -774,6 +824,8 @@
     bol: s.bol,
     kart: s.f === 'kart' ? s.kart : '',
     adim: s.adim,
+    sg: s.sg || 0,
+    dam: (s.kez?.dam || []).join(),
   });
   function bak(s, B) {
     const e = once,
@@ -800,13 +852,132 @@
           s.yapg.push(q);
           return yapi({ ...k, yapi: q, yer: yerli(), ad: YAPI[q].ad, soz: YAPI[q].t });
         }
-    if (y.kart.startsWith('gl_') && (e.kart !== y.kart || e.adim !== y.adim)) return golge({ ...k, ...B.eski() });
+    if (y.kart.startsWith('gl_') && (e.kart !== y.kart || e.adim !== y.adim)) {
+      const g = B.eski();
+      return golge({ ...k, ...g, kirik: window.OYUN.bilgi(y.kart).son?.includes(g.son) ? g.son : '' });
+    }
+    if (y.sg && y.sg !== e.sg) return sisGec(k);
+    if (y.dam && y.dam !== e.dam && s.hv) return dam({ ...k, kis: s.d === 1, yagmur: s.hv.t === 'yagmur' });
   }
   const kim = d => (d === 'ayici' ? 'ayici_' : d),
     yerli = () => {
       const y = document.getElementById('zem').dataset.y;
       return y && !['zindan', 'ocak'].includes(y) ? y : 'yol';
     };
+
+  // ——— SİSE KARIŞMAK ——— bey toprağında bac isteyen, burnunun dibinden geçeni görmez
+  const sisPerde = (A, n) => {
+    for (let i = 0; i < n; i++)
+      A.sac(1, () => ({
+        ...A.DUMAN(A.ar(-300, 1500), A.ar(420, 860), 2.6),
+        r: '#e6edf0',
+        vx: A.ar(40, 110),
+        vy: A.ar(-8, 8),
+        o: A.ar(2.4, 4),
+      }));
+  };
+  function sisGec(o, f) {
+    ac(
+      { baslik: 'Sise karıştın', tip: o.tip, tk: o.tk },
+      A => {
+        A.zemin('canli_yol', 1, '<rect width="1600" height="900" fill="#dfe6ea" opacity=".45"/>');
+        A.koy(
+          `<g transform="translate(1120 742)"><path d="M0 0V-330" stroke="#2a1a18" stroke-width="16" stroke-linecap="round"/><path d="M0 0V-330" stroke="#8a5a34" stroke-width="9" stroke-linecap="round"/><path d="M4-326q60-26 110 0t90-6l-18 50 20 46q-50 22-100 0T4-228z" fill="#c22f25" ${cz(4)}/></g>`,
+        );
+        const b = A.P('kahya', 1010, 742, 0.76, { yon: 1, hiz: 70 }),
+          d = A.P('dervis', 260, 770, 0.8, { yon: 1, hiz: 235, solgun: 0.5 });
+        b.k.durus({ bak: 1, kas: 0.6 });
+        b.j('gokbak', 0.4).j('sor', 2);
+        d.k.durus({ eg: 6, bas: 6 });
+        d.yuru(1420);
+        for (let i = 0; i < 14; i++) A.sonra(i * 0.3, () => sisPerde(A, 9));
+        A.sonra(1.6, () => A.yaz('Beyin adamı sise baktı, sis ona baktı. Bac isteyecek kimse bulamadı.'));
+        A.sonra(2.5, () => b.bak(-1).j('dusun'));
+        A.bitir(5.2);
+      },
+      f,
+    );
+  }
+  // ——— DAM ONARMAK ——— fırtınada bir evin çatısı ya da ocağı
+  function dam(o, f) {
+    ac(
+      { baslik: o.kis ? 'Sönmüş ocak' : 'Akan dam', tip: o.tip, tk: o.tk },
+      A => {
+        A.zemin('canli_koy', 1, '<rect width="1600" height="900" fill="#1a2440" opacity=".42"/>');
+        const yag = () =>
+          A.sac(5, () => ({
+            x: A.ar(-300, 1600),
+            y: A.ar(-60, 300),
+            vx: 260,
+            vy: A.ar(180, 300),
+            r: '#ffffff',
+            b: A.ar(3, 6),
+            o: 3,
+            w: 0,
+          }));
+        if (!o.kis)
+          A.koy(
+            `<g class="an-yag" stroke="#dbeaf5" stroke-width="3" stroke-linecap="round" opacity=".6">${Array.from(
+              { length: 150 },
+              (_, i) => {
+                const x = (i * 397) % 1800,
+                  y = ((i * 211) % 900) - 900;
+                return `<path d="M${x} ${y}l-12 58M${x} ${y + 900}l-12 58"/>`;
+              },
+            ).join('')}</g>`,
+            1,
+          );
+        if (o.kis) A.her(yag);
+        // yarım ev: içi görünür, ocak ortada
+        const ev = A.koy(
+          `<g transform="translate(860 772)"><path d="M-250 0V-250H250V0z" fill="#e8d2a6" ${cz(5)}/><path d="M-210 0V-214H210V0z" fill="#5a3a2a"/><path d="M-300-240L0-420 300-240z" fill="#a8452c" ${cz(5)}/><path d="M-236-262h470M-176-298h350M-110-338h220" stroke="#6e2415" stroke-width="5"/><path class="an-delik" d="M50-352l66 6 34 50-56 14-60-18z" fill="#14203c" ${cz(4)}/></g>`,
+        );
+        const n = A.P('nine', 760, 768, 0.56, { yon: -1 }),
+          c = A.P('cocuk', 950, 768, 0.5, { yon: 1 }),
+          d = A.P('dervis', 430, 786, 0.74, { yon: 1, hiz: 240 });
+        n.k.durus({ kas: 1, bas: 6 });
+        c.j('kork', 0.2);
+        const dl = ev.querySelector('.an-delik');
+        let ak = 1;
+        const q = o.kis
+          ? null
+          : A.koy(
+              '<path d="M944 470L934 760" stroke="#cfe2f2" stroke-width="7" stroke-dasharray="26 18" class="an-damla"/>',
+            );
+        if (o.kis) dl.style.display = 'none';
+        d.yuru(o.kis ? 610 : 560);
+        d.j('topla', 1.5);
+        A.sonra(2.1, () => {
+          ak = 0;
+          if (o.kis) A.atesYak(860, 762, 0.8);
+          else {
+            const t = A.koy(
+              `<g transform="translate(962 455) rotate(24)"><g class="an-tahta"><path d="M-74-26H74V26H-74z" fill="#c98f5a" ${cz(5)}/><path d="M-62-6H60M-56 10H64" stroke="#8a5a34" stroke-width="4"/><circle cx="-60" r="6" fill="#2a1a18"/><circle cx="60" r="6" fill="#2a1a18"/></g></g>`,
+              1,
+            );
+            A.sonra(0.3, () => {
+              A.titre();
+              q.remove();
+              A.sac(16, () => ({ ...A.KIV(962, 455), r: '#ffe0a0', o: A.ar(0.4, 0.9) }));
+            });
+          }
+          A.ses('tuttu');
+        });
+        A.sonra(2.7, () => {
+          n.j('kalp');
+          c.j('alkis');
+          d.j('kalp', 0.3);
+          A.yaz(
+            o.kis
+              ? 'Tipi bacadan içeri baktı, ateşi gördü, vazgeçti.'
+              : 'Yağmur bir süre deliği aradı, bulamadı, komşuya gitti.',
+          );
+        });
+        A.bitir(5.6);
+      },
+      f,
+    );
+  }
 
   // ——— SEMAH MEYDANI ——— ritim oynanırken derviş mumlu meydanda döner, her doğru vuruş bir mum yakar
   function meydan(n) {
@@ -833,5 +1004,22 @@
       },
     };
   }
-  window.ANLAR = { ara, iz, golge, yara, meydan, bak, yerli, zindan, cikis, yoldas, dogus, makam, yaraAl, yapi };
+  window.ANLAR = {
+    ara,
+    iz,
+    golge,
+    yara,
+    meydan,
+    bak,
+    yerli,
+    zindan,
+    cikis,
+    yoldas,
+    dogus,
+    makam,
+    yaraAl,
+    yapi,
+    sisGec,
+    dam,
+  };
 }

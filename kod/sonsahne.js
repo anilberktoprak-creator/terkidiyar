@@ -274,8 +274,9 @@
       g.globalCompositeOperation = 'lighter';
       const R = 230 * a.s * (0.9 + 0.1 * S(t * 8.3 + a.f)),
         q = g.createRadialGradient(a.x, a.y - 40 * a.s, 0, a.x, a.y - 40 * a.s, R);
-      q.addColorStop(0, '#ff9a3a66');
-      q.addColorStop(1, '#ff5a0a00');
+      const [c0, c1] = a.r || ['#ff9a3a66', '#ff5a0a00'];
+      q.addColorStop(0, c0);
+      q.addColorStop(1, c1);
       g.fillStyle = q;
       g.fillRect(a.x - R, a.y - 40 * a.s - R, 2 * R, 2 * R);
       g.globalCompositeOperation = 'source-over';

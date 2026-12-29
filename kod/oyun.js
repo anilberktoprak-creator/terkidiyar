@@ -184,6 +184,11 @@
       }
     }
   }
+  // SİSE KARIŞ: sonraki yürüyüşte tek zar atarsın, bey toprağında kimse seni görmez
+  const beyYakin = () => SATILIR.some(i => S.mulk[i] === 'bey' && Math.abs(i - S.kon) <= 6 && i !== S.kon),
+    damEl = () => DIYAR().top.find(t => (S.top?.[t] || 0) < 3);
+  // HAYÂL PERDESİ: oynanan oyunun sözü o devrin sonuna kadar köylerde dolaşır. S.hzy: {t: tas|sofra|sabir, d: devir}
+  const perde = t => S.hzy?.d === devirK() && S.hzy.t === t;
   const sisli = i => havaT() === 'sis' && !S.tay && S.f !== 'yeni' && Math.abs(halkaD(S.kon, i)) > 1;
   const yolRizik = (n = S.adim + (prova ? 1 : 0)) =>
       OZ('ayici', 1) && ['dag', 'su'].includes(KARELER[S.kon][1])
@@ -1039,6 +1044,7 @@
   const tefAdim = (n = S.adim + (prova ? 1 : 0)) => {
     if (!acildi('tef') || havaT() === 'sis') return 0;
     const b = S.s >= 6 ? 2 : 1;
+    if (perde('sabir') && n % 2) return 0;
     return kural('kirsehir') ? (n % 2 ? 0 : b) : kural('seyitgazi') ? b + 1 : b;
   };
   const sitma = h => (kural('elmali') && S.d === 2 && KARELER[h % 24][1] === 'su' ? 1 : 0);
@@ -1604,8 +1610,11 @@
   }
   function at() {
     if (yuruyor) return;
-    S.zar = [zar(), zar(), ...(Y('sefer5') ? [zar()] : []), ...(S.dyol ? [zar()] : [])];
-    S.dyol = 0;
+    if (S.sk) S.zar = [zar()];
+    else {
+      S.zar = [zar(), zar(), ...(Y('sefer5') ? [zar()] : []), ...(S.dyol ? [zar()] : [])];
+      S.dyol = 0;
+    }
     S.not = '';
     S.nef = 0;
     S.f = 'yol';
@@ -2072,6 +2081,7 @@
     return {
       ad: e.ad,
       tip: e.tip,
+      son: e.son,
       yol: ['g', 't', 'o'].sort((a, b) => e[b] - e[a])[0],
       yer,
       men: men.sort(() => Math.random() - 0.5).slice(0, 4),
@@ -2090,10 +2100,15 @@
       duruyor = y && (y === 'ortak' ? S.mulk[S.kon] === 'ortak' : S.yapi[S.kon] === y),
       L = KARTLAR.golge.filter(k => !S.gk[k.id]),
       yerli = duruyor ? L.filter(k => (y === 'ortak' ? k.ort : k.yp === y)) : [];
-    if (Math.random() > (yerli.length ? 0.6 : 0.16)) return 0;
+    // Yolu zindanda ya da açlıkta biten ömrün kendi kırık olayları var, öteki izlerden önce çıkar
+    const bitis = G.son || S.onk?.son,
+      kirik = yerli.length ? [] : L.filter(k => k.son?.includes(bitis));
+    if (Math.random() > (yerli.length ? 0.6 : kirik.length ? 0.3 : 0.16)) return 0;
     const A = yerli.length
       ? yerli
-      : L.filter(k => !k.yp && !k.ort && (!k.yolu || k.yolu === G.yol) && (!k.menk || G.men.length));
+      : kirik.length && Math.random() < 0.7
+        ? kirik
+        : L.filter(k => !k.son && !k.yp && !k.ort && (!k.yolu || k.yolu === G.yol) && (!k.menk || G.men.length));
     if (!A.length) return 0;
     G.n = G.d === dv ? G.n + 1 : 1;
     G.d = dv;
@@ -2220,6 +2235,8 @@
       S.tay = 0;
     }
     S.not = '';
+    const gizli = S.sk && !tay;
+    S.sk = 0;
     if (yon < 0) HATIRA.boz('geri');
     if (nefle) HATIRA.boz('nefes');
     S.yapt = [];
@@ -2238,7 +2255,12 @@
     } else {
       const q = KARELER[S.kon],
         o = q[2],
-        m = S.mulk[S.kon];
+        m = S.mulk[S.kon],
+        sizdi = gizli && m === 'bey';
+      if (sizdi) {
+        S.sg = S.adim;
+        S.not = ((S.not || '') + ' Beyin adamı sise baktı, sis ona baktı. Yanından geçtin, bac soran olmadı.').trim();
+      }
       if (o && (!S.gor?.[o] || o === 'kadi' || (o === 'magara' && S.d === 3))) {
         S.kart = o === 'magara' && S.d === 3 ? 'magara3' : o;
         (S.gor ??= {})[o] = 1;
@@ -2249,7 +2271,7 @@
               : S.iz.kadi?.n
                 ? enAz(['kadi2', 'kadi3'])
                 : diyarKarti('kadi');
-      } else if (m === 'bey') S.kart = cek('mulk');
+      } else if (m === 'bey' && !sizdi) S.kart = cek('mulk');
       else if (!asil && (ozSec() || HATIRA.sec() || FASIL.sec(q[1])));
       else {
         const y = KARTLAR.yoldas.filter(k => !S.tanis.includes(k.dost) && !(k.dost === 'ayici' && S.tip === 'ayici'));
@@ -2761,6 +2783,7 @@
       elde: [...S.diz],
       b: 'Aralarına bir deyiş koy',
       x: `${k.cat.map(d => DOST_[d].kisa).join(' ile ')} seni dinleyecek.`,
+      yuz: k.cat.map(d => yuzCiz(d)),
       ne: L => `${HUY[araHuy()]} zarı, gereken ${IZLER.araZor(L)}. Tutma şansı %${sans(araHuy(), IZLER.araZor(L))}`,
       dugme: L => `Söyle, şans %${sans(araHuy(), IZLER.araZor(L))}`,
       soyle(L, d) {
@@ -2783,6 +2806,8 @@
             tk: S.tk,
             iki: k.cat.map(d => (d === 'ayici' ? 'ayici_' : d)),
             dize: d,
+            ton: L.map(DEYIS.ton),
+            uyak: DEYIS.uyak(L),
             zar: z,
             ad: HUY[araHuy()] + ' zarı',
             oldu: R.ok || R.yarim,
@@ -3415,6 +3440,7 @@
       (tak('İşlemeli keşkül') ? 1 : 0) +
       (yarali('ayak') ? 1 : 0) +
       (el('roman') ? 1 : 0) +
+      perde('sofra') +
       (S.d === 3 ? 1 : 0) +
       (S.nasip === 'kesk' && KARELER[S.kon][1] === 'koy' ? 1 : 0);
   function isler() {
@@ -3426,10 +3452,10 @@
           'nefir',
           'Nefir üfle',
           {
-            k: 1,
+            ...(perde('tas') ? {} : { k: 1 }),
             ...(kok('nefirci') ? { n: 1 } : {}),
             ...(el('abdal') || S.tip === 'nefirci' ? {} : { s: kural('ankara') ? 2 : 1 }),
-            is: S.d === 2 ? 2 : 1,
+            is: (S.d === 2 ? 2 : 1) + perde('tas'),
             ...(S.tip === 'nefirci' || tak('Boynuzlu külah')
               ? { h: (S.tip === 'nefirci') + tak('Boynuzlu külah') + OZ('nefirci', 1) }
               : {}),
@@ -3498,6 +3524,21 @@
         ]);
     if (S.diz?.length && !asil) L.push(['deyis', 'Deyiş söyle', null, S.diz.length < 3]);
     if (sizKim()) L.push(['siz', IZLER.IZ[sizKim()].ad, null]);
+    if (S.kon && !asil) {
+      const h = havaT();
+      if (h === 'sis' && !S.sk && kez('siskar', 1) && beyYakin()) L.push(['siskar', 'Sise karış', {}]);
+      if (
+        (h === 'firtina' || h === 'yagmur') &&
+        kez('dam', 1) &&
+        ['koy', 'kasaba', 'pazar', 'tekke'].includes(KARELER[S.kon][1])
+      )
+        L.push([
+          'dam',
+          h === 'firtina' && S.d === 1 ? 'Ocak yak' : 'Dam onar',
+          { K: -1, r: 2, G: 1, ...(damEl() ? { tp: damEl() } : {}) },
+          S.mz.K < 1,
+        ]);
+    }
     if (S.mz.C > 0) L.push(['esrar', 'Cür’adanı dolaştır', null]);
     const ISKAPI = {
       nefir: 'is',
@@ -3508,6 +3549,8 @@
       ortak: 'mulk',
       baskin: 'mulk',
       hayrat: 'mal',
+      dam: 'mal',
+      siskar: 'mulk',
     };
     return L.filter(q => !ISKAPI[q[0]] || acildi(ISKAPI[q[0]])).map(q => [
       ...q.slice(0, 3),
@@ -3568,7 +3611,7 @@
     }
     o.className = '';
     void o.offsetWidth;
-    KUKLA.is(a === 'oz' ? OZIS[S.tip][3] : a);
+    KUKLA.is(a === 'oz' ? OZIS[S.tip][3] : { dam: 'topla', siskar: 'karis' }[a] || a);
     const yaz = () => c.map(x => x[0]).join(', ') + '.';
     if (a === 'esrar') {
       S.mz.C--;
@@ -3646,6 +3689,22 @@
     if (a === 'karis') {
       c = uygula(q[2]);
       S.not = rast(FISILTI[KARELER[S.kon][1]] || FISILTI.yol) + ' ' + yaz();
+    }
+    if (a === 'siskar') {
+      kezSay('siskar');
+      S.sk = 1;
+      c = [];
+      S.not = 'Sise girdin. Önce ayağın kayboldu, sonra sen. Şimdi seni gören, sisi gördüğünü sanır.';
+      ses('pir');
+    }
+    if (a === 'dam') {
+      kezSay('dam');
+      c = uygula(q[2]);
+      S.not =
+        (havaT() === 'firtina' && S.d === 1
+          ? 'Bir evin ocağı sönmüştü, son keresteni verdin. Tipi bacadan içeri baktı, vazgeçti. '
+          : 'Damın deliğini kapadın. Yağmur bir süre aradı, bulamadı, komşuya gitti. Onu da kapadın. ') + yaz();
+      ses('tuttu');
     }
     if (a === 'topla') {
       c = uygula(q[2]);
@@ -4077,6 +4136,32 @@
       ? `<p class="havas">${HAVA.simge(t, S.d === 1)}<span><b>${havaAd(t)}, ${S.hv.n} yürüyüş daha.</b> ${HAVAL[t][1]}</span></p>`
       : '';
   };
+  const PERDE = {
+      tas: ['Taşlama', 'Nefir üfleyince Kınanma gelmez, İsyan 1 fazla artar.'],
+      sofra: ['Paylaşma oyunu', 'Dilenince Rızık 1 fazla.'],
+      sabir: ['Sabır kıssası', 'Teftiş iki yürüyüşte bir durur.'],
+    },
+    perdeSatir = () =>
+      S.hzy?.d === devirK()
+        ? `<p class="havas perdes">${FASIL.perdeSimge(S.hzy.t)}<span><b>${PERDE[S.hzy.t][0]} dilden dile.</b> ${PERDE[S.hzy.t][1]} Bu devir boyunca.</span></p>`
+        : '',
+    yaraIpucu = L =>
+      L.some(q => q[0].startsWith('sar_') && !q[3])
+        ? '<p class="yaraip">Sarmazsan yolda bazı gözler bu izi tanır.</p>'
+        : '';
+  // Perde kapanınca oyunun gölgesi durağın üstüne mühür gibi düşer
+  function perdeMuhur() {
+    if (!S.hzy?.y || S.f !== 'zar') return;
+    delete S.hzy.y;
+    if (AZ) return;
+    const [x, y] = NOKTALAR[S.kon],
+      e = document.createElement('div');
+    e.className = 'perdemuhur';
+    e.style.cssText = `left:${x / 16}%;top:${y / 10}%`;
+    e.innerHTML = FASIL.perdeSimge(S.hzy.t);
+    $('tahta').append(e);
+    setTimeout(() => e.remove(), 4200);
+  }
   function havaCiz(yeni) {
     const t = yeni ? '' : havaT(),
       b = $('hava');
@@ -4361,7 +4446,10 @@
     };
   function ciz(odak) {
     cizim(odak);
-    if (!asil) window.ANLAR?.bak(S, AN);
+    if (!asil) {
+      perdeMuhur();
+      window.ANLAR?.bak(S, AN);
+    }
   }
   function cizim(odak) {
     if (kurulu !== (BOLGE[S.bol] ? S.bol : 'tokat')) {
@@ -4380,6 +4468,7 @@
     const yeni = S.f === 'yeni';
     tasKoy(yeni ? -1 : S.kon);
     taslar(yeni);
+    $('tahta').classList.toggle('sisteyim', !yeni && !!S.sk);
     {
       const g = S.f === 'kart' || S.f === 'sonuc' || S.f === 'bedel' ? HEPSI[S.kart]?.pir : null;
       $('mevsim').textContent = yeni ? '' : S.ruya ? 'Heyhat Sahrası' : g ? g[0] : `${S.d}. devir. ${DIYAR().mev[S.d]}`;
@@ -4546,25 +4635,27 @@
                     ? `Bir meclis kurulur. Cür’a −1${kusYol() ? '. ' + DOST_[kusYol().id].kisa + ' yumuşar' : ''}`
                     : q[0] === 'siz'
                       ? 'Bir söylenti bırak. Devirde bir'
-                      : q[0] === 'tezgah'
-                        ? q[3]
-                          ? 'Bu devirde alacağını aldın'
-                          : 'Eşya al, hakkından yemez. Devirde bir'
-                        : q[0] === 'deyis'
-                          ? S.diz.length < 3
-                            ? `3 dize gerek, sende ${S.diz.length}`
-                            : `${S.diz.length} dizen var, üçünü birleştir`
-                          : q[0] === 'uyu'
-                            ? 'Heyhat Sahrası, ' + (tak('Müttekâ') ? 'dört' : 'üç') + ' durak'
-                            : q[0] === 'sema'
-                              ? etkiYaz(q[2]) + (S.yara?.length ? '. Üç dönüş yarayı uyuşturur' : '. Döndükçe artar')
-                              : etkiYaz(q[2]) || 'Bir avuç adak';
+                      : q[0] === 'siskar'
+                        ? 'Sonraki yolda tek zar. Bey toprağında bac yok'
+                        : q[0] === 'tezgah'
+                          ? q[3]
+                            ? 'Bu devirde alacağını aldın'
+                            : 'Eşya al, hakkından yemez. Devirde bir'
+                          : q[0] === 'deyis'
+                            ? S.diz.length < 3
+                              ? `3 dize gerek, sende ${S.diz.length}`
+                              : `${S.diz.length} dizen var, üçünü birleştir`
+                            : q[0] === 'uyu'
+                              ? 'Heyhat Sahrası, ' + (tak('Müttekâ') ? 'dört' : 'üç') + ' durak'
+                              : q[0] === 'sema'
+                                ? etkiYaz(q[2]) + (S.yara?.length ? '. Üç dönüş yarayı uyuşturur' : '. Döndükçe artar')
+                                : etkiYaz(q[2]) || 'Bir avuç adak';
       H = `<p class="yer">${yer}${GN}</p><h2>${S.kon ? 'Konakta' : 'Yol seni bekliyor'}</h2>${IP}${not}${HATIRA.niyetSatir()}<p>${kal > 0 ? `Yola çıkmadan ${kal === 3 ? 'üç iş' : kal === 2 ? (S.yapt.length ? 'iki iş daha' : 'iki iş') : 'bir iş daha'} yapabilirsin.` : 'Bu konakta yapacağını yaptın.'} ${(n => {
         const y = yolRizik(S.adim + 1);
         return y
           ? `Bu yürüyüş ${y} Rızık götürür${sofraYuk(S.adim + 1) ? ', sofran kalabalık' : ''}.`
           : 'Bu yürüyüş Rızık götürmez.';
-      })()}</p>${havaSatir()}${gorevler(S.kon)
+      })()}</p>${havaSatir()}${perdeSatir()}${yaraIpucu(L)}${gorevler(S.kon)
         .map(
           q =>
             `<button class="gvb ${q[0]}" data-gb="${q[0]}" data-g="${q[1]}" ${q[4] ? 'disabled' : ''}>${yuzYeni(GOREV[q[1]].yuz)}<span>${q[2]}<small>${q[3]}</small></span></button>`,
@@ -4592,7 +4683,7 @@
       const m = S.sem,
         son = m.n >= SEMSON,
         dl = semDolu();
-      H = `<p class="yer">${yer}${GN}</p><h2>Semah</h2><div class="semd" role="img" aria-label="${m.n}. dönüş, en çok ${SEMSON}">${[1, 2, 3, 4].map(i => `<i class="${i <= m.n ? 'v' : ''}"></i>`).join('')}</div><p><b>${SEMSOZ[m.n]}</b></p>${m.z ? `<p class="zr">${m.z}</p>` : ''}<p>Durursan <b>Hâl +${m.h}</b> senin. ${son ? 'Bundan ötesi yok.' : dl ? 'Hâlin dolmak üzere, fazlası taşar.' : 'Bir daha dönersen Hâl 1 artar. Düşersen kazancın gider, <b>Kınanma +1, Şüphe +1</b>.'}${m.n < 3 && S.yara?.length ? ' Üçüncü dönüşten sonra yaranı bedelsiz sararsın.' : ''}${m.n < 4 && semYol() ? ' Dördüncüde seyredenlerden biri ardına düşer.' : ''}</p><div class="uc isler semb"><button data-sm="dur">Dur<small>Hâl +${m.h}</small></button>${asil ? '' : `<button data-sm="ritim" class="ritb" ${son || dl ? 'disabled' : ''}>Ritimle dön<small>${son || dl ? 'Yeter' : 'Bendire uy, vuruşta bas'}</small></button>`}<button data-sm="don" ${son || dl ? 'disabled' : ''}>${asil ? 'Bir daha dön' : 'Zarla dön'}<small>${son || dl ? 'Yeter' : `Ayakta kalma %${sans('cezbe', semHedef())}, Cezbe zarı`}</small></button></div>`;
+      H = `<p class="yer">${yer}${GN}</p><h2>Semah</h2><div class="semd" role="img" aria-label="${m.n}. dönüş, en çok ${SEMSON}">${[1, 2, 3, 4].map(i => `<i class="${i <= m.n ? 'v' : ''}"></i>`).join('')}</div><p><b>${SEMSOZ[m.n]}</b></p>${m.z ? `<p class="zr">${m.z}</p>` : ''}<p>Durursan <b>Hâl +${m.h}</b> senin. ${son ? 'Bundan ötesi yok.' : dl ? 'Hâlin dolmak üzere, fazlası taşar.' : 'Bir daha dönersen Hâl 1 artar. Düşersen kazancın gider, <b>Kınanma +1, Şüphe +1</b>.'}${m.n < 3 && S.yara?.length ? ' Üçüncü dönüşten sonra yaranı bedelsiz sararsın. Sarmazsan yolda bazı gözler bu izi tanır.' : ''}${m.n < 4 && semYol() ? ' Dördüncüde seyredenlerden biri ardına düşer.' : ''}</p><div class="uc isler semb"><button data-sm="dur">Dur<small>Hâl +${m.h}</small></button>${asil ? '' : `<button data-sm="ritim" class="ritb" ${son || dl ? 'disabled' : ''}>Ritimle dön<small>${son || dl ? 'Yeter' : 'Bendire uy, vuruşta bas'}</small></button>`}<button data-sm="don" ${son || dl ? 'disabled' : ''}>${asil ? 'Bir daha dön' : 'Zarla dön'}<small>${son || dl ? 'Yeter' : `Ayakta kalma %${sans('cezbe', semHedef())}, Cezbe zarı`}</small></button></div>`;
     }
     if (S.f === 'soylenti') {
       const w = S.siz || sizKim(),
@@ -4647,7 +4738,7 @@
         .join('')}</div><button class="yan" data-a="insayok">Vazgeç</button>`;
     if (S.f === 'yol') {
       const y = yollar();
-      H = `<p class="yer">${yer}</p><h2>${S.tay ? 'Tayy-i mekân' : S.nef ? 'Nefesin seni nereye götürsün?' : 'Hangi yoldan?'}</h2><p>${S.nef ? 'Zarı dinlemiyorsun. İstediğin kadar ileri.' : S.tay ? 'Haritada parlayan duraklardan birine bas. Yol kalmadı, yalnız varmak var.' : new Set(S.zar).size === 1 ? `Zarların hepsi ${S.zar[0]}.` : `Zarlar ${S.zar.slice(0, -1).join(', ')} ve ${S.zar.at(-1)}. Birini seç.`}${!S.tay && S.d === 1 && !Y('sefer2') && (DIYAR().kar || []).length ? ' Kar altındaki duraklar atlanır.' : ''}${kural('dersim') && !S.nef && Math.max(...S.zar) > 4 ? ' Yol sarp, bir çırpıda en çok 4 durak.' : ''}${havaT() === 'firtina' && !S.nef && !S.tay && Math.max(...S.zar) > 3 ? ' ' + havaAd() + ' var, bir çırpıda en çok 3 durak.' : ''}${havaT() === 'sis' && !S.tay ? ' Sis çökmüş, iki durak ötesi seçilmiyor.' : ''} ${S.tay ? '' : 'Tahtada parlayan kareye de basabilirsin.'}</p><div class="yollar">${(S.tay
+      H = `<p class="yer">${yer}</p><h2>${S.tay ? 'Tayy-i mekân' : S.nef ? 'Nefesin seni nereye götürsün?' : 'Hangi yoldan?'}</h2><p>${S.nef ? 'Zarı dinlemiyorsun. İstediğin kadar ileri.' : S.tay ? 'Haritada parlayan duraklardan birine bas. Yol kalmadı, yalnız varmak var.' : S.zar.length === 1 ? `Siste tek zar yuvarlandı: ${S.zar[0]}. Bey toprağından bac ödemeden geçersin.` : new Set(S.zar).size === 1 ? `Zarların hepsi ${S.zar[0]}.` : `Zarlar ${S.zar.slice(0, -1).join(', ')} ve ${S.zar.at(-1)}. Birini seç.`}${!S.tay && S.d === 1 && !Y('sefer2') && (DIYAR().kar || []).length ? ' Kar altındaki duraklar atlanır.' : ''}${kural('dersim') && !S.nef && Math.max(...S.zar) > 4 ? ' Yol sarp, bir çırpıda en çok 4 durak.' : ''}${havaT() === 'firtina' && !S.nef && !S.tay && Math.max(...S.zar) > 3 ? ' ' + havaAd() + ' var, bir çırpıda en çok 3 durak.' : ''}${havaT() === 'sis' && !S.tay ? ' Sis çökmüş, iki durak ötesi seçilmiyor.' : ''} ${S.tay ? '' : 'Tahtada parlayan kareye de basabilirsin.'}</p><div class="yollar">${(S.tay
         ? []
         : y
       )
@@ -4656,7 +4747,7 @@
             m = S.mulk[h];
           if (h < 24 && sisli(h))
             return `<button data-y="${n}" data-h="${h}" class="sisy" style="animation-delay:${0.1 + i * 0.07}s;--r:#cfd8de">${HAVA.simge('sis')}<span>Sisin içi</span><small>${n < 0 ? -n + ' geri' : h - S.kon + ' ileri'}</small></button>`;
-          return `<button data-y="${n}" data-h="${h % 24}" style="animation-delay:${0.1 + i * 0.07}s;--r:${RENK[q[1]]}"><svg viewBox="0 0 48 48" aria-hidden="true">${SG.yer(q)}</svg><span>${h === 24 ? adi(0) : q[0].replace('- ', '')}</span><small>${n < 0 ? -n + ' geri' : h - S.kon + ' ileri'}${h === 24 ? '. Devir biter' : m === 'bey' ? '. <b class="kt">Beyin malı</b>' : m === 'ortak' ? '. <b class="iy">Ortak</b>' : ''}</small></button>`;
+          return `<button data-y="${n}" data-h="${h % 24}" style="animation-delay:${0.1 + i * 0.07}s;--r:${RENK[q[1]]}"><svg viewBox="0 0 48 48" aria-hidden="true">${SG.yer(q)}</svg><span>${h === 24 ? adi(0) : q[0].replace('- ', '')}</span><small>${n < 0 ? -n + ' geri' : h - S.kon + ' ileri'}${h === 24 ? '. Devir biter' : m === 'bey' ? `. <b class="kt">Beyin malı</b>${S.sk ? ', siste geçersin' : ''}` : m === 'ortak' ? '. <b class="iy">Ortak</b>' : ''}</small></button>`;
         })
         .join(
           '',
@@ -5773,7 +5864,7 @@
       ad: RUTBE[v].b[S.rut[v] - 1][0],
       soz: `${RUTBE[v].ad} yolunda ${ROMA[S.rut[v]]}. makam. Pir nişanı taktı, bölük el bağladı.`,
     }),
-    eski: () => ({ eski: TIP[S.glg?.tip] ? S.glg.tip : 'meczup', ad: S.glg?.ad || '' }),
+    eski: () => ({ eski: TIP[S.glg?.tip] ? S.glg.tip : 'meczup', ad: S.glg?.ad || '', son: S.glg?.son || S.onk?.son }),
   };
   const ses = a => window.SES?.efekt(a);
   const HEYBE = HEYBE_KUR({
