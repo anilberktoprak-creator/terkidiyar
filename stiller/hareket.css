@@ -3041,3 +3041,29 @@ html.supheli #supgol {
   filter: grayscale(0.75);
   opacity: 0.72;
 }
+
+/* Hızır makamındaki kadının elindeki buhur */
+.buhur path {
+  animation: buhur 3.2s ease-in-out infinite;
+}
+.buhur path + path {
+  animation-delay: -1.6s;
+}
+@keyframes buhur {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buhur path {
+    animation: none;
+  }
+}

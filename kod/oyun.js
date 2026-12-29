@@ -5018,7 +5018,13 @@
       const ic = ['kadi', 'pazar', 'magara', 'ruya', 'zindan', 'ocak'].includes(yr),
         ocak = !yeni && !dus && ['tekke', 'ocak'].includes(yr),
         kir =
-          !yeni && !dus && !ic && S.f !== 'son' && S.d !== 1 && vakit() !== 'gece' && yr !== 'deniz' && yr !== 'makam';
+          !yeni &&
+          !dus &&
+          !ic &&
+          S.f !== 'son' &&
+          S.d !== 1 &&
+          vakit() !== 'gece' &&
+          !['deniz', 'makam', 'tunel'].includes(yr);
       HAVA.kur(yeni || dus ? '' : havaT(), S.d === 1, ic, ocak ? 'ocak' : kir ? 'acik' : '');
     }
     HAREKET.sahne({

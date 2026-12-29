@@ -1313,10 +1313,10 @@
       () => {
         zemin('canli_oba');
         const L = [
-            P('kadin', 560, 710, 0.72, { yon: 1 }),
-            P('coban', 430, 706, 0.72, { yon: 1 }),
-            P('nine', 1010, 710, 0.7),
-            P('ihtiyar', 1140, 706, 0.72),
+            P('avsarkadin', 560, 710, 0.72, { yon: 1 }),
+            P('avsar', 430, 706, 0.72, { yon: 1 }),
+            P('barakkadin', 1010, 710, 0.7),
+            P('barak', 1140, 706, 0.72),
           ],
           d = P('dervis', 780, 724, 0.78, { yon: 1 });
         L.forEach((k, i) => k.j(i % 2 ? 'kalp' : 'selam', 0.6 + i * 0.4));
@@ -1349,9 +1349,9 @@
       () => {
         zemin('canli_makam');
         const L = [
-            P('kayikci', 980, 712, 0.72),
+            P('nuskadin', 980, 712, 0.72),
             P('ermeni', 560, 708, 0.72, { yon: 1 }),
-            P('nine', 430, 706, 0.7, { yon: 1 }),
+            P('ermenikadin', 430, 706, 0.72, { yon: 1 }),
           ],
           d = P('dervis', 760, 724, 0.78, { yon: 1 }),
           su = (n, x, y) =>

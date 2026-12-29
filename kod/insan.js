@@ -493,9 +493,57 @@ const YUZ_ZEMIN = ['#d9b45a', '#a98bcb', '#7fb5b5', '#dc93a4', '#9fbf83', '#d9a0
 const yuzH = y =>
     [...((y.deri || '') + (y.tac || '') + (y.sakal || '') + (y.yazma || ''))].reduce((a, c) => a + c.charCodeAt(0), 0),
   yuzRenk = y => (y.post ? '#8a5a34' : ['#7a5bb0', '#1f4e8c', '#1f7a45', '#b5352a', '#2f8f9a'][yuzH(y) % 5]);
+// Toplulukların başlıkları: yüz tarifinde baslik: 'avsar' diye yazılır, portrede de sahnede de aynı çizim çıkar
+const ORTU = (c, k = '') =>
+  `<path fill-rule="evenodd" d="M150-4q60 4 54 82 2 60 22 88-30 10-46-6l6-28q10-28 4-64-4-26-40-28-36 2-40 28-6 36 4 64l6 28q-16 16-46 6 20-28 22-88-6-78 54-82z" fill="${c}" ${cz()}/>${k}`;
+const PULLAR = (y, e, c, n = 7, r = 5) =>
+  `<g fill="${c}" ${cz(1.8)}>${Array.from({ length: n }, (_, i) => {
+    const u = (i / (n - 1)) * 2 - 1;
+    return `<circle cx="${(150 + u * 42).toFixed(1)}" cy="${(y + e * u * u).toFixed(1)}" r="${r}"/>`;
+  }).join('')}</g>`;
+const ORGU = c =>
+  [1, -1]
+    .map(
+      q =>
+        `<g transform="translate(150 0) scale(${q} 1)"><path d="M42 70q16 40 8 78 4 44-6 74" fill="none" stroke="${INK}" stroke-width="17" stroke-linecap="round"/><path d="M42 70q16 40 8 78 4 44-6 74" fill="none" stroke="${c}" stroke-width="11.500" stroke-linecap="round"/><path d="M47 96l12 6M46 116l12 6M45 138l11 6M45 160l11 6M42 182l11 6" ${cz(2)}/><path d="M36 214h16v12h-16z" fill="#c22f25" ${cz(2)}/></g>`,
+    )
+    .join('');
+const BASLIK = {
+  avsar: () =>
+    `<path d="M108 48Q112-26 146-40q42 8 48 88-44-20-86 0z" fill="#a9764a" ${cz()}/><path d="M124-4q24-12 54 0M118 18q32-14 68 0" fill="none" stroke="#7a4f2e" stroke-width="3"/><path d="M99 60q51-30 102 0l-2-26q-49-26-98 0z" fill="#3a2a30" ${cz()}/><path d="M104 46q46-24 92 0" fill="none" stroke="#d0442b" stroke-width="5" stroke-dasharray="9 6"/><path d="M196 44q18 8 14 40l-12-4q2-20-8-28z" fill="#3a2a30" ${cz(2.4)}/>`,
+  avsarkadin: () =>
+    ORTU('#fdf6e8') +
+    `<path d="M103 54q47-28 94 0l-6-52q-41-22-82 0z" fill="#c22f25" ${cz()}/><path d="M108 24q42-22 84 0" fill="none" stroke="#f0bd3a" stroke-width="5"/><path d="M112 12l8-8 8 6 8-8 8 6 8-7 8 7 8-6 8 7 8-5" fill="none" stroke="#fdf6e8" stroke-width="3"/>` +
+    PULLAR(39, 13, '#f0bd3a'),
+  barak: () =>
+    ORTU(
+      '#fdf6e8',
+      '<g stroke="#b5352a" stroke-width="2.200" fill="none"><path d="M112 14q38-22 76 0M102 78q-2 44-18 78M94 84q0 36-14 62M198 78q2 44 18 78M206 84q0 36 14 62"/></g>',
+    ) +
+    `<path d="M102 46q48-26 96 0" fill="none" stroke="${INK}" stroke-width="19"/><path d="M103 41q47-25 94 0M102 51q48-26 96 0" fill="none" stroke="#4a3a34" stroke-width="5.500"/>`,
+  barakkadin: () =>
+    ORTU('#4a2f6b') +
+    `<path d="M100 54q50-28 100 0l8-66q-58-34-116 0z" fill="#2a2036" ${cz()}/><path d="M96 14q54-30 108 0M94-4q56-32 112 0" fill="none" stroke="#a8437a" stroke-width="7"/><path d="M99 34q51-28 102 0" fill="none" stroke="#e0a92e" stroke-width="4"/>` +
+    PULLAR(38, 14, '#dfe7ec', 8, 4.6),
+  nus: () =>
+    `<path d="M118 20Q122-18 150-20q28 2 32 40z" fill="#2f8a63" ${cz()}/><path d="M99 58Q92 14 150 8q58 6 51 50-51-22-102 0z" fill="#fdf6e8" ${cz()}/><path d="M103 44q42-30 94-20M112 26q42-14 84 20M130 12q26 4 58 30" fill="none" stroke="#b9a99a" stroke-width="2.600"/>`,
+  nuskadin: () =>
+    ORTU(
+      '#fdf6e8',
+      `<path d="M103 48q47-26 94 0l-1-13q-46-24-92 0z" fill="#2f8a63" ${cz(2.4)}/><path d="M112 37l4-4M126 31l4-3M142 28h5M158 28h5M173 31l4 3M187 36l4 4" stroke="#f0bd3a" stroke-width="4" stroke-linecap="round"/><path d="M90 146q-4 10-8 14M210 146q4 10 8 14" stroke="#2f8a63" stroke-width="5"/>`,
+    ),
+  ermenikadin: () =>
+    ORTU('#f3ead8') +
+    `<path d="M106 50q44-22 88 0l-10-54q-34-14-68 0z" fill="#8e1d3a" ${cz()}/><path d="M118 2q32-14 64 0" fill="none" stroke="#e0a92e" stroke-width="4"/><path d="M106 36q44-22 88 0" fill="none" stroke="#e0a92e" stroke-width="4"/>` +
+    PULLAR(38, 13, '#f0bd3a', 9, 4),
+  ermenikiz: () =>
+    ORGU('#3a2420') +
+    `<path d="M106 60Q104 10 150 8q46 2 44 52-10-26-44-26T106 60z" fill="#3a2420" ${cz()}/><path d="M112 32q38-20 76 0l-8-36q-30-12-60 0z" fill="#c9463a" ${cz()}/>` +
+    PULLAR(28, 9, '#f0bd3a', 6, 4),
+};
 const yuzBas = y => {
   const h = yuzH(y);
-  return `${basCiz({ ten: y.deri, sakal: y.sakal, biyik: y.biyik ? y.sac || INK : 0, sac: !y.tac && !y.kulah && !y.yazma && y.sac, kas: y.sakal || y.sac || '#3a2420', kupe: y.kulah ? 1 : 0, cizgi: h % 3 })}${y.yazma ? `<path fill-rule="evenodd" d="M150-4q60 4 54 82 2 60 22 88-30 10-46-6l6-28q10-28 4-64-4-26-40-28-36 2-40 28-6 36 4 64l6 28q-16 16-46 6 20-28 22-88-6-78 54-82z" fill="${y.yazma}" ${cz()}/><path d="M106 44q44-22 88 0" stroke="#d0442b" stroke-width="7" stroke-dasharray="7 6" fill="none"/>` : ''}${y.tac ? `<path d="M98 54Q96 10 128-4q22-18 48 2 30 12 26 56-52-20-104 0z" fill="${y.tac}" ${cz()}/><path d="M104 40q30-30 78-32M100 52q44-34 98-14M126 0q30 4 60 40" stroke="${koyu(y.tac, 0.28)}" stroke-width="2.600" fill="none"/>` : ''}${y.kulah ? `<path d="M106 54Q118-30 158-34l32 88q-42-16-84 0z" fill="${y.kulah}" ${cz()}/>` : ''}${y.bas ? `<path d="M104 50q46-22 92 0l0 16q-46-20-92 0z" fill="${y.bas}" ${cz()}/>` : ''}`;
+  return `${basCiz({ ten: y.deri, sakal: y.sakal, biyik: y.biyik ? y.sac || INK : 0, sac: !y.tac && !y.kulah && !y.yazma && !y.baslik && y.sac, kas: y.sakal || y.sac || '#3a2420', kupe: y.kulah ? 1 : 0, cizgi: h % 3 })}${y.yazma ? `<path fill-rule="evenodd" d="M150-4q60 4 54 82 2 60 22 88-30 10-46-6l6-28q10-28 4-64-4-26-40-28-36 2-40 28-6 36 4 64l6 28q-16 16-46 6 20-28 22-88-6-78 54-82z" fill="${y.yazma}" ${cz()}/><path d="M106 44q44-22 88 0" stroke="#d0442b" stroke-width="7" stroke-dasharray="7 6" fill="none"/>` : ''}${y.tac ? `<path d="M98 54Q96 10 128-4q22-18 48 2 30 12 26 56-52-20-104 0z" fill="${y.tac}" ${cz()}/><path d="M104 40q30-30 78-32M100 52q44-34 98-14M126 0q30 4 60 40" stroke="${koyu(y.tac, 0.28)}" stroke-width="2.600" fill="none"/>` : ''}${y.kulah ? `<path d="M106 54Q118-30 158-34l32 88q-42-16-84 0z" fill="${y.kulah}" ${cz()}/>` : ''}${y.bas ? `<path d="M104 50q46-22 92 0l0 16q-46-20-92 0z" fill="${y.bas}" ${cz()}/>` : ''}${y.baslik ? BASLIK[y.baslik]() : ''}`;
 };
 function yuzYeni(y, ek = '') {
   const h = yuzH(y),

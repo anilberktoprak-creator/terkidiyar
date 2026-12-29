@@ -797,6 +797,33 @@
       'cocuk',
     ),
     h(
+      'oniki',
+      ['mr_agit', [0, 1, 2]],
+      'On üçüncü dize',
+      'Yolun üstünde on iki atlı, hepsi nalsız, hepsi geri dönüyor. En öndeki Avşar delikanlısı seni görünce atından iniyor. “Anam bizim için ağıt yakmıştı,” diyor, “sen de o çadırdaydın. Ordugâhta duyduk. İnsan kendi ağıdını duyunca kılıcı kaldıramıyor.” Arkasındaki on bir atlı başını sallıyor. “Şimdi eve gidiyoruz. Ama ağıt bitti mi, onu bilmiyoruz.”',
+      [
+        [
+          'Son dizeyi sen söyle',
+          ['dil', 8],
+          { h: 3, o: 2 },
+          '“Geldiler,” dedin, o kadar. On iki at birden kişnedi. Dize uyaksız kaldı, kimse aldırmadı.',
+          { h: 1, G: 1 },
+          'Uyak ararken atlar yürüdü. Arkadan bağırdın, rüzgâr aldı götürdü. Belki obaya sizden önce varır.',
+        ],
+        [
+          'Bir ata bin, obaya kadar götürsünler',
+          { r: 2, y: 1, h: 1 },
+          'On iki atlıya bir de sen eklendin. Uzaktan sayan nine on üçe gelince durdu, baştan saydı.',
+        ],
+        [
+          'Nalsız atları göster: “İz bırakmaz bunlar”',
+          { s: -2, g: 1 },
+          'Güldüler. O gün bugün, arayan on iki atlıyı değil on iki yeli arıyor.',
+        ],
+      ],
+      'avsar,genc',
+    ),
+    h(
       'elizi',
       ['sv_han', [0, 1]],
       'Elini arayan',

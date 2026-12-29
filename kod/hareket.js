@@ -44,6 +44,7 @@
     sofraT = 0,
     vakit = '',
     isikK = 0;
+  const CARK = 'gorseller/cark.webp';
   const hazirla = bol => {
     D = YERCANLI[bol] || YERCANLI.tokat;
     su = D.i.map(a => {
@@ -258,6 +259,19 @@
           }
         }
       });
+    // Asi’nin su çarkları: ırmak ters akar, çark da ters döner
+    if (D?.c) {
+      const im = (RES[CARK] ??= Object.assign(new Image(), { src: CARK }));
+      if (im.complete && im.naturalWidth)
+        for (const [i, [x, y, b]] of D.c.entries()) {
+          g.save();
+          g.globalAlpha = 1;
+          g.translate(x, y);
+          g.rotate(-t * (0.3 + 0.08 * i));
+          g.drawImage(im, -b / 2, -b / 2, b, b);
+          g.restore();
+        }
+    }
     // mevsim: kar, çiçek, yaprak
     for (const p of tohum) {
       const e = 1 + 0.5 * Math.sin(t * 0.4 + p.y * 0.002);

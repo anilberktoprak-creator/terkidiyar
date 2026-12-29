@@ -1875,7 +1875,7 @@
           'Menteşe direndi. Ama pir “haklısın” dedi, kapıyı açık tutup ayağını dayadı.',
         ],
       ],
-      'seyh,coban',
+      'seyh,avsar',
     );
     dv(
       2,
@@ -1901,7 +1901,7 @@
           'Kimi peynir sardı, kimi beşiğe koydu. O yıl defter yaylaya çıktı, geri inmedi.',
         ],
       ],
-      'coban,molla',
+      'barak,molla',
     );
     isyan(
       'Kesilen üzengiler',
@@ -1952,7 +1952,7 @@
           'Bir çadırın direği sıkıştı. Kalan, direği tutandı.',
         ],
       ],
-      '+coban',
+      '+barak',
     );
     kadi(
       'Su başının davası',
@@ -1976,7 +1976,7 @@
         ],
         ['Başını eğ, harcı öde', { s: -3, h: -1, k: -1 }, 'Makbuz verdi. Üstünde “su” yazıyordu, kuruydu.'],
       ],
-      '+coban',
+      '+avsar,barak',
     );
     mevsim(
       1,
@@ -1997,7 +1997,7 @@
           '“Bölünürse üşür,” dedi. Çömleğin başına kırk kişi siz geldiniz.',
         ],
       ],
-      'nine,kadin',
+      'avsarnine,avsarkadin',
     );
     mevsim(
       2,
@@ -2018,7 +2018,7 @@
           'Göç geçince yolun iki yanındaki çocuklar süslüydü. Develer hafiflemişti, vergi de.',
         ],
       ],
-      'kiz,kahya',
+      'barakkadin,kahya',
     );
     esrar(
       'Kepeneğin altında',
@@ -2038,7 +2038,7 @@
           'Yağmur ağzına doldu. Duman dışarı kaçtı, bir koyun keyiflendi.',
         ],
       ],
-      'abdal,coban',
+      'abdal,avsar',
     );
     dus(
       'Uzaktan bir köpek havlaması',
@@ -2104,7 +2104,7 @@
           'Ter tuz oldu, yün terledi. Akşam ikisinden de birer avuç vardı heybende.',
         ],
       ],
-      'kadin,tuccar',
+      'avsarkadin,tuccar',
     );
     yer(
       2,
@@ -2131,7 +2131,7 @@
           '“Bir,” dediler. “Ama biri eskiden kalabalıkmış.”',
         ],
       ],
-      'ihtiyar,tahsildar',
+      'barak,tahsildar',
     );
     yer(
       3,
@@ -2158,7 +2158,7 @@
           'Ertesi gün kepenek yoktu. Dağ kısık bir sesle “sağ ol” dedi, ya da rüzgârdı.',
         ],
       ],
-      'coban',
+      'avsar',
     );
   });
 
@@ -2214,7 +2214,7 @@
           'İki ihtiyar bir daha “buyur” dedi, bu sefer sana. Gemi kuzeye gitti, içinde ne olduğunu yalnız martılar sordu.',
         ],
       ],
-      'ihtiyar,ermeni',
+      'nus,ermeni',
     );
     isyan(
       'Geri yürüyen kuyruk',
@@ -2265,7 +2265,7 @@
           'Bir gömlek yırtıldı. Kıyıda kalan, sahibiydi.',
         ],
       ],
-      '+kadin',
+      '+nuskadin',
     );
     kadi(
       'Irmağın davası',
@@ -2314,7 +2314,7 @@
           'Kavga ettiler. Kavganın sıcağı da bir şeydi, üç ağaç ondan kurtuldu.',
         ],
       ],
-      'kadin,cocuk',
+      'nuskadin,cocuk',
     );
     mevsim(
       2,

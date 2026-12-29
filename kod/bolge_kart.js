@@ -2496,7 +2496,7 @@
       'mr_yurt',
       'Bir karış yurt',
       20,
-      kadin2,
+      { deri: '#c98a5e', baslik: 'barakkadin', kim: 'barakkadin' },
       'Barak kadını avucunda bir tutam toprak tutuyor. “Horasan’dan,” diyor. “Dedem bir yere serpecekti, her durduğumuz yerden kaldırdılar. Fırat’a götür, suyu tadına baksın. Kabul ederse Nizip’te bir asma dibine göm. Bizi kaldırırlar, toprağı kaldıramazlar.”',
       ['Toprağı mendiline bağla', '“Dökülürse?” dedin. “Döküldüğü yer yurttur,” dedi.'],
       [
@@ -2526,7 +2526,7 @@
       'mr_oniki',
       'On iki atlı',
       6,
-      kadin,
+      { deri: '#d9a47c', baslik: 'avsarkadin', kim: 'avsarkadin' },
       '“Oğlum Maraş kalesinde,” diyor Avşar kadını. “On iki kişiydiler, hepsinin atı bizim. Celâl’in peşine süreceklermiş. Şu ağıdı götür, surun dibinde söyle. Atlar sesimi tanır.”',
       ['Ağıdı ezberle', 'Üç kere söyledi, üçü de başkaydı. “Hangisi?” dedin. “Üçü de,” dedi.'],
       [
@@ -2984,7 +2984,7 @@
       'at_sac',
       'Yedi yıllık saç',
       6,
-      kadin,
+      { deri: '#dba67a', baslik: 'nuskadin', kim: 'nuskadin' },
       '“Oğlum hastaydı,” diyor Süveydiyeli kadın. “Hızır’a adadım: yedi yıl makas değmeyecek, sonra kapısında kesilecek. Yedi yıl bugün doldu. Berber korkuyor, adak saçı kesmek ağırmış.” Senin kafana bakıyor, kaşına, yüzüne. “Sen bu işi biliyorsun belli.”',
       ['Usturanı bile', 'Çocuk arkasına saklandı. Saçı topuğundaydı. “Benimki de uzundu,” dedin, inanmadı.'],
       [
@@ -3019,7 +3019,7 @@
       'at_ipek',
       'Koyundaki tohum',
       11,
-      kadin2,
+      { deri: '#e0ae82', baslik: 'ermenikadin', kim: 'ermenikadin' },
       'Ermeni nine avucunu açıyor: bir bez, içinde haşhaş gibi kara taneler. “İpekböceği tohumu,” diyor. “Sıcak ister. Biz koynumuzda taşırız, kırk gün. Ben yaşlandım, soğudum. Dut açana kadar sende kalsın. Sakın terleme, sakın üşüme. Sakın öfkelenme, onu da duyarlar.”',
       ['Bezi göğsüne bağla', 'Kalbinin üstüne geldi. Bir süre sonra hangisi atıyor, ayıramadın.'],
       [
