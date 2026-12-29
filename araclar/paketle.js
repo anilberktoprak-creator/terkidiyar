@@ -10,7 +10,7 @@ const KOK = path.join(__dirname, '..');
 // SIRA ÖNEMLİ: her dosya kendinden öncekilerin adlarını kullanabilir. Yeni dosyayı buraya ekle
 const KOD = `hata telefon
   kartlar kartlar2 yoldas olaylar rutbe ruya gorev siir_mevsim agac ozel_agac ozel_kart hatira menakib fasil yara izler hesap
-  egitim bolge bnok bolge_kart diyar_kart
+  egitim bolge bnok bolge_kart diyar_kart yeni_dus
   sahne kilik kukla kadro insan hayvan yapibuyuk giyim ses canli resimcan sozluk ayar simge yer_canli buyuk ritim deyis hava hareket
   sahne_canli sahneoyna heybe
   oyun_veri oyun
