@@ -40,6 +40,7 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
 .indir { display: block; padding: 14px 22px 15px; color: #fff; text-decoration: none; background: #101a3ae6; box-shadow: 0 0 0 2px #e0a92e99; border-radius: 3px 20px; }
 .indir b { display: block; font-size: 25px; line-height: 1.2; }
 .indir span { font-size: 17px; }
+.indir:last-child { order: 1; }
 .indir.bas, .indir:hover { background: #b5352a; }
 .indir:hover { box-shadow: 0 0 0 3px #ffd76a; }
 .ek { margin-top: 18px; width: min(100%, 430px); padding: 10px 16px; font-size: 18px; background: #101a3acc; border-radius: 3px 16px; }
@@ -78,6 +79,7 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
   <div class="dugmeler">
     <a class="indir bas" data-ne="windows" href="https://github.com/zebercet60/celalname/releases/download/v1.0.0/Celalname-Kurulum-1.0.0.exe"><b>Bilgisayara indir</b><span>Windows, 182 MB</span></a>
     <a class="indir" data-ne="android" href="https://github.com/zebercet60/celalname/releases/download/v1.0.0/Celalname-1.0.0.apk"><b>Telefona indir</b><span>Android 8 ve üstü, 77 MB</span></a>
+    <a class="indir" href="https://zebercet.itch.io/celalname"><b>itch.io’da aç</b><span>Aynı dosyalar, yorum da yazabilirsin</span></a>
   </div>
   <p class="ek">Kurduktan sonra internetsiz oynanır. iPhone ya da Mac kullanıyorsan <a href="../">tarayıcıda oyna</a>.</p>
 </section>
@@ -114,7 +116,7 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
 // Telefonla gelene telefon sürümünü öne al
 if (/Android/i.test(navigator.userAgent)) {
   document.querySelectorAll('[data-ne=android]').forEach(e => e.classList.add('once'));
-  document.querySelectorAll('.indir').forEach(e => e.classList.toggle('bas', e.dataset.ne === 'android'));
+  document.querySelectorAll('.indir[data-ne]').forEach(e => e.classList.toggle('bas', e.dataset.ne === 'android'));
 }
 </script>
 </body>
