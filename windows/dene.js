@@ -60,6 +60,9 @@ async function kapat(o) {
   if (await o.p.evaluate(() => !document.getElementById('intro').hidden)) await bas(o.p, '#i-atla');
   await bekle(1500);
   await o.p.screenshot({ path: path.join(resim, 'menu.png') });
+  // Yeni sürüm haberi: kurulu oyun sitedeki numarayı okuyabilmeli
+  const cek = u => o.p.evaluate(u => fetch(u, { mode: 'cors' }).then(r => r.json()).then(j => j.ad, () => 'okunmadı'), u).catch(() => 'yok');
+  assert.match(await cek('https://zebercet60.github.io/celalname/windows/surum.json'), /^\d+\.\d+\.\d+$/);
   await o.p.click('#g-tam');
   await bekle(1500);
   assert(await o.p.evaluate(() => !!document.fullscreenElement && innerHeight === screen.height), 'tam ekran');

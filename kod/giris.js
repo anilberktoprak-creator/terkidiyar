@@ -253,6 +253,37 @@
     OYUN.hatirlat();
   }
   $('g-surum').textContent = 'Sürüm ' + window.SURUM;
+  // YENİ SÜRÜM HABERİ: kurulu oyun (exe, apk) kendi güncellenmez. Sitedeki numara büyükse ana menüde haber verir,
+  // basınca indirme sayfası dışarıda açılır. İnternet yoksa sessizce geçer. Tarayıcıda hiç bakmaz, orası zaten yenidir
+  // Dik telefonda düğmelerin üstüne binmesin diye listenin başına girer, ötekilerde sağ altta durur
+  const YENI = $('g-yeni');
+  YENI.remove();
+  let bakilan = 0,
+    yeniAd = '';
+  function yeniYer() {
+    if (ek !== 'ana' || !yeniAd) return YENI.remove();
+    YENI.innerHTML = `Yeni sürüm var: ${yeniAd}<small>İndirmek için bas</small>`;
+    if ($('giris').classList.contains('dik')) $('liste').prepend(YENI);
+    else $('g-surum').before(YENI);
+  }
+  addEventListener('resize', () => setTimeout(yeniYer, 300));
+  const yeniMi = (a, b) => {
+    const [x, y] = [a, b].map(s => s.split('.').map(Number)),
+      i = x.findIndex((n, j) => n !== y[j]);
+    return i >= 0 && x[i] > y[i];
+  };
+  function yeniSurum() {
+    if (!(window.CELAL_APP || location.protocol === 'celalname:') || Date.now() - bakilan < 36e5) return;
+    bakilan = Date.now();
+    fetch('https://zebercet60.github.io/celalname/windows/surum.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(({ ad }) => {
+        if (!/^\d+\.\d+\.\d+$/.test(ad) || !yeniMi(ad, window.SURUM)) return;
+        yeniAd = ad;
+        yeniYer();
+      })
+      .catch(() => {});
+  }
   let ek = 'ana',
     eminlik = '',
     surdu = 0; // sayfa açıldıktan sonra ilk “Devam et”te Muharrem Dede hatırlatır
@@ -288,6 +319,8 @@
     L.classList.toggle('dogrudan', ek === 'dogrudan');
     L.classList.toggle('yukle', ek === 'yukle');
     L.innerHTML = h;
+    yeniYer();
+    if (ek === 'ana') yeniSurum();
   }
   const git = e => {
     ek = e;

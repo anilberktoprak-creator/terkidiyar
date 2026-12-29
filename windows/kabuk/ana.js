@@ -20,9 +20,9 @@ app.setPath('userData', path.join(app.getPath('appData'), 'Celalname'));
 protocol.registerSchemesAsPrivileged([
   { scheme: 'celalname', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } },
 ]);
-// Oyun hiçbir yere bağlanmaz: Chromium'un kendi arka plan istekleri de çıkmasın
+// Oyun yalnız "yeni sürüm var mı" diye kendi sitesine bakar (kod/giris.js). Chromium'un kendi arka plan istekleri çıkmasın
 app.commandLine.appendSwitch('no-proxy-server');
-app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND');
+app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND , EXCLUDE zebercet60.github.io');
 let pencere = null;
 
 async function ver(istek) {
