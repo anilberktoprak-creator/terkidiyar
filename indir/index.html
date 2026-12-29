@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<!-- İNDİRME SAYFASI: oyundan ayrıdır, paket/ ile ilgisi yoktur, kayıtlara dokunmaz.
+     Yeni sürümde: dosyaları GitHub'da Releases bölümüne koy, sonra buradaki "v1.0.0" ve "1.0.0" yazılarını ve boyutları değiştir. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Celâlname’yi indir</title>
+<meta name="description" content="1519 Tokat’ında bir kalenderi dervişinin yolculuğu. Android telefona ve Windows bilgisayara kur, internetsiz oyna.">
+<meta name="theme-color" content="#0b1a33">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zebercet60.github.io/celalname/indir/">
+<meta property="og:title" content="Celâlname’yi indir">
+<meta property="og:description" content="Android telefona ve Windows bilgisayara kur, internetsiz oyna.">
+<meta property="og:image" content="https://zebercet60.github.io/celalname/indir/onizleme.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../ikon192.png">
+<link rel="apple-touch-icon" href="../ikon180.png">
+<style>
+@font-face { font-family: Rakkas; font-display: swap; src: url(../yazilar/yazi_rakkas.woff2) format("woff2"); }
+@font-face { font-family: Alegreya; font-weight: 400; font-display: swap; src: url(../yazilar/yazi_alegreya_400.woff2) format("woff2"); }
+@font-face { font-family: Alegreya; font-weight: 700; font-display: swap; src: url(../yazilar/yazi_alegreya_700.woff2) format("woff2"); }
+* { box-sizing: border-box; min-width: 0; }
+html { background: #0b1a33; }
+body { margin: 0; color: #fdf1f3; font: 19px/1.5 Alegreya, Georgia, serif; }
+h1, h2 { font-family: Rakkas, Alegreya, serif; font-weight: 400; line-height: 1.08; margin: 0; color: #f3cf6a; }
+p { margin: 0; }
+a { color: #ffd76a; }
+:focus-visible { outline: 3px solid #ffd76a; outline-offset: 3px; }
+
+/* Üst: oyunun açılış ekranı */
+.kapak { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 36px max(24px, 6vw); background: linear-gradient(90deg, #101a3af2, #101a3a00 68%), url(../gorseller/kapak.webp) 60% 100% / cover; }
+.kunye { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 22px; align-items: center; max-width: 640px; }
+.kunye img { width: clamp(104px, 13vw, 176px); height: auto; filter: drop-shadow(0 8px 14px #0009); }
+h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 #0b1226; }
+.kunye p { font-size: 21px; line-height: 1.35; margin-top: 10px; max-width: 19em; }
+.dugmeler { display: flex; flex-direction: column; gap: 14px; margin-top: 30px; width: min(100%, 430px); }
+.indir { display: block; padding: 14px 22px 15px; color: #fff; text-decoration: none; background: #101a3ae6; box-shadow: 0 0 0 2px #e0a92e99; border-radius: 3px 20px; }
+.indir b { display: block; font-size: 25px; line-height: 1.2; }
+.indir span { font-size: 17px; }
+.indir.bas, .indir:hover { background: #b5352a; }
+.indir:hover { box-shadow: 0 0 0 3px #ffd76a; }
+.ek { margin-top: 18px; width: min(100%, 430px); padding: 10px 16px; font-size: 18px; background: #101a3acc; border-radius: 3px 16px; }
+
+/* Alt: kurarken ne yapılır */
+.kur { padding: 56px max(24px, 6vw) 64px; }
+.kur > h2 { font-size: 40px; }
+.kur > p { margin-top: 10px; max-width: 44em; }
+.iki { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; margin: 28px 0; max-width: 1100px; }
+.kart { background: #fdf1e0; color: #2b1526; border-radius: 3px 24px; padding: 24px 26px; }
+.kart h2 { color: #a32a20; font-size: 30px; }
+.kart ol { margin: 14px 0 0; padding-left: 1.3em; }
+.kart li { margin-bottom: 10px; }
+.kart a { color: #a32a20; }
+.once { order: -1; }
+
+@media (max-width: 700px) {
+  .kapak { justify-content: flex-start; padding: 32px 20px 46vw; background: linear-gradient(#101a3a99, #101a3a00 70%), url(../gorseller/kapak.webp) 66% 100% / auto 100%; }
+  .kunye { column-gap: 14px; }
+  .kunye img { width: clamp(84px, 25vw, 112px); }
+  h1 { font-size: clamp(36px, 12vw, 56px); }
+  .kunye p { font-size: 18px; margin-top: 6px; }
+  .dugmeler { width: 100%; margin-top: 24px; }
+  .kur { padding: 40px 20px 48px; }
+  .kur > h2 { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="kapak">
+  <div class="kunye">
+    <img src="../gorseller/amblem.webp" alt="" width="560" height="560">
+    <div><h1>Celâlname</h1><p>Tokat, 1519. Kaşını, saçını, adını bıraktın. Geriye yol kaldı.</p></div>
+  </div>
+  <div class="dugmeler">
+    <a class="indir bas" data-ne="windows" href="https://github.com/zebercet60/celalname/releases/download/v1.0.0/Celalname-Kurulum-1.0.0.exe"><b>Bilgisayara indir</b><span>Windows, 182 MB</span></a>
+    <a class="indir" data-ne="android" href="https://github.com/zebercet60/celalname/releases/download/v1.0.0/Celalname-1.0.0.apk"><b>Telefona indir</b><span>Android 8 ve üstü, 77 MB</span></a>
+  </div>
+  <p class="ek">Kurduktan sonra internetsiz oynanır. iPhone ya da Mac kullanıyorsan <a href="../">tarayıcıda oyna</a>.</p>
+</section>
+
+<section class="kur">
+  <h2>Kurarken</h2>
+  <p>Oyun mağazadan gelmediği için telefonun ya da bilgisayarın uyarı gösterebilir. Yalnız bu sayfadan indirdiğin dosyayı kur.</p>
+  <div class="iki">
+    <div class="kart" data-ne="windows">
+      <h2>Bilgisayarda</h2>
+      <ol>
+        <li>İnen <b>Celalname-Kurulum-1.0.0.exe</b> dosyasını aç.</li>
+        <li>Tarayıcı dosyayı bekletirse indirilenler listesinde dosyanın yanındaki menüden <b>saklamayı</b> seç.</li>
+        <li>“Windows kişisel bilgisayarınızı korudu” yazısı çıkarsa <b>Ek bilgi</b>’ye, sonra <b>Yine de çalıştır</b>’a bas.</li>
+        <li>Kurulum bitince oyun masaüstünde durur.</li>
+      </ol>
+      <p>Exe inmiyorsa <a href="https://github.com/zebercet60/celalname/releases/download/v1.0.0/Celalname-Kurulum-1.0.0.zip">zip olarak indir</a>, içindeki dosyayı aç. Windows hiç izin vermiyorsa oyunu <a href="../">tarayıcıda oynayabilirsin</a>.</p>
+    </div>
+    <div class="kart" data-ne="android">
+      <h2>Telefonda</h2>
+      <ol>
+        <li>İnen <b>Celalname-1.0.0.apk</b> dosyasına dokun. Bulamazsan Dosyalar uygulamasında İndirilenler’e bak.</li>
+        <li>Telefon bu kaynaktan yüklemeye izin vermediğini söylerse <b>Ayarlar</b>’a dokun, izni aç, geri dön.</li>
+        <li><b>Yükle</b>’ye dokun.</li>
+        <li>Google Play Protect uygulamayı tanımadığını söylerse taramasına izin ver, sonra yüklemeyi sürdür.</li>
+      </ol>
+      <p>Kurduktan sonra verdiğin izni aynı yerden kapatabilirsin.</p>
+    </div>
+  </div>
+  <p>Tarayıcıda başladığın oyun kendiliğinden gelmez. Oradan kayıt dosyanı indirip kurduğun oyunda açabilirsin.</p>
+</section>
+</main>
+<script>
+// Telefonla gelene telefon sürümünü öne al
+if (/Android/i.test(navigator.userAgent)) {
+  document.querySelectorAll('[data-ne=android]').forEach(e => e.classList.add('once'));
+  document.querySelectorAll('.indir').forEach(e => e.classList.toggle('bas', e.dataset.ne === 'android'));
+}
+</script>
+</body>
+</html>
