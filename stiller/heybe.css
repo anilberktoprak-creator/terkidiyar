@@ -1,13 +1,9 @@
 /* HEYBE: eşya penceresi, sürükleyerek takma */
 .dyer button,
 .dheybe button {
-  cursor: grab;
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y;
-}
-.dheybe button:disabled {
-  cursor: default;
 }
 .dyer {
   border-radius: 3px 13px;
@@ -104,7 +100,12 @@ html:not(.az) .dsoz.dikkat {
 /* taşırken */
 #defterim.tasiyor,
 #defterim.tasiyor * {
-  cursor: grabbing !important;
+  cursor:
+    url(../gorseller/imlec_3.png) 13 3,
+    grabbing !important;
+  cursor:
+    image-set(url(../gorseller/imlec_3.png) 1x, url(../gorseller/imlec_4.png) 2x) 13 3,
+    grabbing !important;
 }
 .kalkti {
   opacity: 0.4;

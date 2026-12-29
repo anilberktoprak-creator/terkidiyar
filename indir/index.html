@@ -43,6 +43,17 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
 .indir.bas, .indir:hover { background: #b5352a; }
 .indir:hover { box-shadow: 0 0 0 3px #ffd76a; }
 
+/* Orta: oyunun içinden */
+.oyundan { padding: 56px max(24px, 6vw) 0; max-width: 1400px; margin: 0 auto; }
+.oyundan h2 { font-size: 40px; }
+.resimler { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 22px; margin-top: 24px; }
+.resimler figure { margin: 0; }
+.resimler figure:first-child { grid-column: 1 / -1; }
+.resimler a { display: block; box-shadow: 0 0 0 2px #e0a92e99; border-radius: 3px 20px; overflow: hidden; }
+.resimler a:hover { box-shadow: 0 0 0 3px #ffd76a; }
+.resimler img { display: block; width: 100%; height: auto; }
+.resimler figcaption { margin-top: 8px; }
+
 /* Alt: kurarken ne yapılır */
 .kur { padding: 56px max(24px, 6vw) 64px; }
 .kur > h2 { font-size: 40px; }
@@ -62,6 +73,9 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
   h1 { font-size: clamp(36px, 12vw, 56px); }
   .kunye p { font-size: 18px; margin-top: 6px; }
   .dugmeler { width: 100%; margin-top: 24px; }
+  .oyundan { padding: 40px 20px 0; }
+  .oyundan h2 { font-size: 34px; }
+  .resimler { grid-template-columns: 1fr; gap: 20px; }
   .kur { padding: 40px 20px 48px; }
   .kur > h2 { font-size: 34px; }
 }
@@ -80,6 +94,17 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
   </div>
 </section>
 
+<section class="oyundan">
+  <h2>Oyunun içinden</h2>
+  <div class="resimler">
+    <figure><a href="oyundan-2-konya-haritasi.webp"><img src="oyundan-2-konya-haritasi.webp" alt="Konya haritası, sağda Mevlânâ türbesinde geçen bir olay ve üç seçenek" width="1600" height="900" loading="lazy"></a><figcaption>Konya haritası baharda. Her durakta başka bir olay, her seçimin bir bedeli var.</figcaption></figure>
+    <figure><a href="oyundan-5-dervisler.webp"><img src="oyundan-5-dervisler.webp" alt="Dervişler, bir ayı ve bir geyik yan yana duruyor" width="1600" height="900" loading="lazy"></a><figcaption>Yedi derviş, yedi ayrı yol.</figcaption></figure>
+    <figure><a href="oyundan-3-atisma.webp"><img src="oyundan-3-atisma.webp" alt="İki âşık karşılıklı atışıyor, altta seçilecek dizeler" width="1600" height="900" loading="lazy"></a><figcaption>Zöhre Bacı ile atışma: ayağa uygun dizeyle karşılık ver.</figcaption></figure>
+    <figure><a href="oyundan-4-maras-kis.webp"><img src="oyundan-4-maras-kis.webp" alt="Karlı Maraş haritası ve bir ağıtçı olayı" width="1600" height="900" loading="lazy"></a><figcaption>Maraş’ta kış. Kar bazı durakları kapatır.</figcaption></figure>
+    <figure><a href="oyundan-1-yola-cikis.webp"><img src="oyundan-1-yola-cikis.webp" alt="Bir derviş ile köpeği gün doğarken yola çıkıyor, Muharrem Dede anlatıyor" width="1600" height="900" loading="lazy"></a><figcaption>Hikâyeyi Muharrem Dede anlatır.</figcaption></figure>
+  </div>
+</section>
+
 <section class="kur">
   <h2>Kurarken</h2>
   <p>Oyun mağazadan gelmediği için telefonun ya da bilgisayarın uyarı gösterebilir. Yalnız <a href="https://zebercet.itch.io/celalname">itch.io sayfamızdan</a> indirdiğin dosyayı kur. İndirirken bağış sorulursa boş geçebilirsin. Kurduktan sonra oyun internetsiz oynanır.</p>
@@ -87,7 +112,7 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
     <div class="kart" data-ne="windows">
       <h2>Bilgisayarda</h2>
       <ol>
-        <li>İnen <b>zip</b> dosyasını aç, içindeki <b>Celalname-Kurulum</b> dosyasını çalıştır.</li>
+        <li>İnen <b>Celalname-Kurulum</b> dosyasını çalıştır. Zip olarak indiyse önce onu aç.</li>
         <li>Tarayıcı dosyayı bekletirse indirilenler listesinde dosyanın yanındaki menüden <b>saklamayı</b> seç.</li>
         <li>“Windows kişisel bilgisayarınızı korudu” yazısı çıkarsa <b>Ek bilgi</b>’ye, sonra <b>Yine de çalıştır</b>’a bas.</li>
         <li>Kurulum bitince oyun masaüstünde durur.</li>

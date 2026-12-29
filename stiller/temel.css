@@ -883,7 +883,9 @@ summary {
   margin-bottom: 4px;
 }
 
-/* ---- İmleçler, kitap sayfası, süsler, giriş ekranı ---- */
+/* ---- İmleçler, kitap sayfası, süsler, giriş ekranı ----
+   Oyunun imleçleri yalnız burada tanımlanır. Başka dosyada cursor: pointer yazma, buradakini ezer;
+   düğme olmayan tıklanır bir öğe ekleyince adını aşağıdaki listeye kat. */
 html,
 body,
 #giris {
@@ -901,7 +903,17 @@ a,
 .huylar label,
 input[type="range"],
 input[type="checkbox"],
-input[type="radio"] {
+input[type="radio"],
+#giris.a-el .on,
+#a-soz,
+#sonsahne,
+#ritim,
+#hayal,
+#mevsim,
+#mevbil,
+#panel :is([data-mal], .h, .tp, .toprak),
+body.gecilir,
+body.gecilir main {
   cursor:
     url(../gorseller/imlec_3.png) 13 3,
     pointer;
@@ -2184,177 +2196,8 @@ main #olcu {
     inset 0 0 0 7px #f0bd3a,
     0 0 34px #f0bd3a;
 }
-/* müzik çalar */
-#calar {
-  position: relative;
-  color: #fff;
-}
 header {
   z-index: 12;
-}
-#giris > #calar {
-  position: absolute;
-  top: 16px;
-  right: 18px;
-  z-index: 3;
-}
-#calar button {
-  color: #fff;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.c-ac {
-  background: var(--koyu) !important;
-  padding: 0 14px !important;
-  font-weight: 700;
-}
-#giris .c-ac {
-  background: #2b0f35d0 !important;
-}
-.c-ac:hover {
-  background: #13626b !important;
-}
-.c-cubuk {
-  display: flex;
-  gap: 3px;
-  align-items: flex-end;
-  height: 18px;
-}
-.c-cubuk u {
-  width: 4px;
-  height: 100%;
-  background: var(--altin);
-  transform-origin: 50% 100%;
-  animation: cubuk 0.7s ease-in-out infinite alternate;
-}
-.c-cubuk u:nth-child(2) {
-  animation-duration: 0.5s;
-  animation-delay: -0.3s;
-}
-.c-cubuk u:nth-child(3) {
-  animation-duration: 0.9s;
-  animation-delay: -0.6s;
-}
-.c-cubuk.dur u {
-  animation: none;
-  transform: scaleY(0.25);
-}
-@keyframes cubuk {
-  from {
-    transform: scaleY(0.25);
-  }
-}
-.c-panel {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  width: 276px;
-  background: #0a383e;
-  border-radius: 6px 6px 20px 6px;
-  padding: 16px;
-  box-shadow:
-    0 0 0 2px #f0bd3a,
-    0 12px 30px #0009;
-  z-index: 40;
-}
-.acik .c-panel {
-  display: grid;
-  gap: 12px;
-  animation: pv 0.18s ease-out;
-}
-.c-ust b {
-  font:
-    400 28px/1.1 Rakkas,
-    serif;
-  color: var(--altin);
-  display: block;
-}
-.c-panel small {
-  font-size: 15px;
-  opacity: 0.85;
-}
-.c-iz {
-  height: 6px;
-  background: #ffffff2e;
-  border-radius: 3px;
-  margin-top: 9px;
-  overflow: hidden;
-}
-.c-iz i {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--altin);
-  transition: width 0.5s linear;
-}
-.c-tus {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-}
-#calar .c-tus button {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #ffffff1c;
-  padding: 0;
-  justify-content: center;
-}
-.c-tus svg {
-  width: 20px;
-  height: 20px;
-}
-#calar .c-tus .buyuk {
-  width: 58px;
-  height: 58px;
-  background: #c22f25;
-}
-#calar .c-tus button:hover {
-  background: #13626b;
-}
-#calar .c-tus .buyuk:hover {
-  background: #d9402f;
-}
-.c-liste b,
-.c-liste small {
-  white-space: nowrap;
-}
-.c-liste {
-  display: grid;
-  gap: 4px;
-}
-#calar .c-liste button {
-  background: none;
-  justify-content: space-between;
-  padding: 0 10px;
-  min-height: 42px;
-  border-radius: 4px 14px;
-}
-#calar .c-liste button:hover {
-  background: #ffffff1c;
-}
-#calar .c-liste .simdi {
-  background: #f0bd3a;
-  color: #2b1526;
-}
-.c-panel label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-weight: 700;
-}
-.c-panel input {
-  accent-color: #f0bd3a;
-}
-.c-panel input[type="checkbox"] {
-  width: 22px;
-  height: 22px;
-}
-.c-panel input[type="range"] {
-  width: 150px;
 }
 /* sözlük kitabı */
 #sozluk {
@@ -2669,9 +2512,6 @@ header {
   .s-ad {
     font-size: 28px;
     padding-right: 90px;
-  }
-  .c-ac span {
-    display: none;
   }
   header button {
     padding: 0 12px;

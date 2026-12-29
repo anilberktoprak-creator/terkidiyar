@@ -1165,9 +1165,11 @@
     }
     return 5 * E;
   }
+  // resim: müzik penceresindeki kare, gorseller/ içinden
   const PARCALAR = [
     {
       ad: 'Yol havası',
+      resim: 'sahne_yol',
       ne: 'Bağlama, 9/8',
       dosya: 'sesler/muzik_yol.mp3',
       dg: 1,
@@ -1177,9 +1179,18 @@
         return OLCU;
       },
     },
-    { ad: 'Dem deyişi', ne: 'Bağlama, 7/8', dosya: 'sesler/muzik_deyis.mp3', dg: 1, n: 1 + HSIRA.length * 2, f: deyis },
+    {
+      ad: 'Dem deyişi',
+      resim: 'sahne_tekke',
+      ne: 'Bağlama, 7/8',
+      dosya: 'sesler/muzik_deyis.mp3',
+      dg: 1,
+      n: 1 + HSIRA.length * 2,
+      f: deyis,
+    },
     {
       ad: 'Halka zikri',
+      resim: 'sahne_sedir',
       ne: 'Bendir ve nefes',
       dosya: 'sesler/muzik_zikir.mp3',
       dg: 1,
@@ -1189,6 +1200,7 @@
     },
     {
       ad: 'Teber düğünü',
+      resim: 'sahne_oba',
       ne: 'Davul, zurna',
       dosya: 'sesler/muzik_dugun.mp3',
       dg: 0.93,
@@ -1198,6 +1210,7 @@
     },
     {
       ad: 'Heyhat',
+      resim: 'sahne_ruya',
       ne: 'Ney ve dem',
       dosya: 'sesler/muzik_dus.mp3',
       atla: 5,
@@ -1206,21 +1219,171 @@
       f: heyhat,
       g: 1.15,
     },
-    { ad: 'Munzur', ne: 'Bağlama, 10/8', dosya: 'sesler/muzik_uzak.mp3', dg: 1, n: MZS.length * 2, f: munzur, g: 1.35 },
-    { ad: 'Kar geçidi', ne: 'Kemane, çan', dosya: 'sesler/muzik_kis.mp3', dg: 1, n: KGS.length * 2, f: kar, g: 1.1 },
+    {
+      ad: 'Munzur',
+      bol: 'dersim',
+      resim: 'sahne_su',
+      ne: 'Bağlama, 10/8',
+      dosya: 'sesler/muzik_uzak.mp3',
+      dg: 1,
+      n: MZS.length * 2,
+      f: munzur,
+      g: 1.35,
+    },
+    {
+      ad: 'Kar geçidi',
+      resim: 'sahne_kar',
+      ne: 'Kemane, çan',
+      dosya: 'sesler/muzik_kis.mp3',
+      dg: 1,
+      n: KGS.length * 2,
+      f: kar,
+      g: 1.1,
+    },
     // DOSYADAN ÇALANLAR: kayıtlı parçalar. yer: hangi ekranın müziği, don: başa dönerken sonla başın üst üste bindiği saniye
-    { ad: 'Taş odada semah', ne: 'Ana ekran', yer: 'ana', dosya: 'sesler/muzik_ana.mp3', don: 4, n: 1, g: 1.04 },
-    { ad: 'Ocak başı', ne: 'Giriş hikâyesi', yer: 'hikaye', dosya: 'sesler/muzik_hikaye.mp3', don: 4.5, n: 1, g: 1.04 },
+    {
+      ad: 'Taş odada semah',
+      resim: 'sahne_direk',
+      ne: 'Ana ekran',
+      yer: 'ana',
+      dosya: 'sesler/muzik_ana.mp3',
+      don: 4,
+      n: 1,
+      g: 1.04,
+    },
+    {
+      ad: 'Ocak başı',
+      resim: 'sahne_ocak',
+      ne: 'Giriş hikâyesi',
+      yer: 'hikaye',
+      dosya: 'sesler/muzik_hikaye.mp3',
+      don: 4.5,
+      n: 1,
+      g: 1.04,
+    },
     {
       ad: 'Kapıda biri var',
-      ne: 'Kadı, emin, hafiye',
+      resim: 'sahne_kadi',
+      ne: 'Kadı ya da emin',
       yer: 'gerilim',
       dosya: 'sesler/muzik_gerilim.mp3',
       don: 2.5,
       n: 1,
       g: 0.93,
     },
-    { ad: 'Divan önünde', ne: 'İstanbul finali', yer: 'final', dosya: 'sesler/muzik_final.mp3', don: 4, n: 1, g: 1.1 },
+    {
+      ad: 'Divan önünde',
+      resim: 'sahne_kale',
+      ne: 'İstanbul finali',
+      yer: 'final',
+      dosya: 'sesler/muzik_final.mp3',
+      don: 4,
+      n: 1,
+      g: 1.1,
+    },
+    // 1.1: DİYARLARIN VE SONLARIN MÜZİĞİ. bol: karışık çalarken yalnız o diyarda çıkar. Yenileri hep sona eklenir, kayıtlı sıra bozulmasın
+    {
+      ad: 'Göç yolu',
+      resim: 'muzik_maras',
+      ne: 'Maraş diyarı',
+      bol: 'maras',
+      dosya: 'sesler/muzik_maras.mp3',
+      n: 1,
+      g: 1,
+    },
+    {
+      ad: 'Ters akan su',
+      resim: 'muzik_antakya',
+      ne: 'Antakya diyarı',
+      bol: 'antakya',
+      dosya: 'sesler/muzik_antakya.mp3',
+      n: 1,
+      g: 1,
+    },
+    {
+      ad: 'Meram',
+      resim: 'muzik_konya',
+      ne: 'Konya diyarı',
+      bol: 'konya',
+      dosya: 'sesler/muzik_konya.mp3',
+      n: 1,
+      g: 1,
+    },
+    {
+      ad: 'Yıldız Dağı',
+      resim: 'muzik_sivas',
+      ne: 'Sivas diyarı',
+      bol: 'sivas',
+      dosya: 'sesler/muzik_sivas.mp3',
+      n: 1,
+      g: 1,
+    },
+    {
+      ad: 'Bozkır ocağı',
+      resim: 'muzik_kirsehir',
+      ne: 'Kırşehir diyarı',
+      bol: 'kirsehir',
+      dosya: 'sesler/muzik_kirsehir.mp3',
+      n: 1,
+      g: 1,
+    },
+    {
+      ad: 'Çarşı kepengi',
+      resim: 'muzik_ankara',
+      ne: 'Ankara diyarı',
+      bol: 'ankara',
+      dosya: 'sesler/muzik_ankara.mp3',
+      n: 1,
+      g: 1,
+    },
+    {
+      ad: 'Işıklar',
+      resim: 'muzik_seyitgazi',
+      ne: 'Seyitgazi diyarı',
+      bol: 'seyitgazi',
+      dosya: 'sesler/muzik_seyitgazi.mp3',
+      n: 1,
+      g: 1,
+    },
+    {
+      ad: 'Sedir gölgesi',
+      resim: 'muzik_elmali',
+      ne: 'Elmalı diyarı',
+      bol: 'elmali',
+      dosya: 'sesler/muzik_elmali.mp3',
+      n: 1,
+      g: 1,
+    },
+    {
+      ad: 'Taş oda',
+      resim: 'muzik_zindan',
+      ne: 'Zindan ve açlık',
+      yer: 'zindan',
+      don: 5,
+      dosya: 'sesler/muzik_zindan.mp3',
+      n: 1,
+      g: 1,
+    },
+    {
+      ad: 'Yol burada bitti',
+      resim: 'muzik_agit',
+      ne: 'Yarıda kalan yol',
+      yer: 'agit',
+      don: 4,
+      dosya: 'sesler/muzik_agit.mp3',
+      n: 1,
+      g: 1,
+    },
+    {
+      ad: 'Menzil',
+      resim: 'muzik_menzil',
+      ne: 'Varılan yol',
+      yer: 'menzil',
+      don: 4,
+      dosya: 'sesler/muzik_menzil.mp3',
+      n: 1,
+      g: 1,
+    },
   ];
   // KISA SESLER: dosyası olan dosyadan çalar, olmayan ya da yüklenemeyen eskisi gibi tarayıcıda üretilir. [dosya, seviye]
   const EFK = {
@@ -1357,7 +1520,7 @@
     gecmis = [];
   function cek() {
     if (!torba.length) {
-      torba = PARCALAR.map((_, i) => i).filter(i => i !== parca && !PARCALAR[i].yer);
+      torba = PARCALAR.map((_, i) => i).filter(i => i !== parca && !PARCALAR[i].yer && !PARCALAR[i].bol);
       for (let i = torba.length; i-- > 1;) {
         const j = Math.floor(Math.random() * (i + 1));
         [torba[i], torba[j]] = [torba[j], torba[i]];
@@ -1600,7 +1763,7 @@
       c?.suspend();
     },
     durum: () => c?.state,
-    parcalar: PARCALAR.map(p => ({ ad: p.ad, ne: p.ne, yer: p.yer })),
+    parcalar: PARCALAR.map(p => ({ ad: p.ad, ne: p.ne, yer: p.yer, bol: p.bol, resim: p.resim })),
     dinle: f => dinleyen.add(f),
     hal: () => ({
       parca,

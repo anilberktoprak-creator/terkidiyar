@@ -377,10 +377,10 @@
           'Gün batarken sıranın sonunu gördün. Sonu yoktu, sen de sıradaydın.',
         ],
         [
-          'Bir türkü başlat, tempoyu yavaşlat',
+          'Bir türkü başlat, orakları yavaşlat',
           ['dil', 8],
           { o: 3, y: 1, k: 1 },
-          'Türkü ağırdı, oraklar ona uydu. Kâhya bağırdı ama tempoyu tutturamadı.',
+          'Türkü ağırdı, oraklar ona uydu. Kâhya bağırdı ama türküyü hızlandıramadı.',
           { r: 1, s: 1 },
           'Türkü yanlış perdeden çıktı, herkes hızlandı.',
         ],
@@ -1888,7 +1888,7 @@
       yuz: { deri: '#dda277', sakal: '#2b1526', tac: '#c22f25' },
       dost: '“Sen geçen gün bana bir şey demiştin,” diyor. “Uykum kaçtı, zararını sana yazacaktım, vazgeçtim.”',
       dusman:
-        'Terazinin altını çoktan kontrol etmiş, senetleri de koynuna sokmuş. “Buyur,” diyor, “yiyecek kâğıt yok bugün.”',
+        'Terazinin altını çoktan yoklamış, senetleri de koynuna sokmuş. “Buyur,” diyor, “yiyecek kâğıt yok bugün.”',
       deli: 'Seni müşterilere gösteriyor: “İşte anlattığım derviş.” Reklama çevirmiş.',
       boyun: '“Ortağım geldi,” diyor. En ağır küfür bu.',
       galip: '“Geçenki borcun duruyor,” diyor. Borcun yoktu. Artık var.',

@@ -168,6 +168,14 @@
       });
     dosyaNot = '';
     try {
+      if (window.UYGULAMA) {
+        const s = await UYGULAMA.kaydet(ad, yazi);
+        if (s === 'hata') throw 0;
+        if (s === 'tamam')
+          dosyaNot = 'Dosya kaydedildi. Geri yüklemek için “Kaydı yükle” içinden “Dosyadan aç” de, bu dosyayı seç.';
+        if (ek === 'kaydet' || ek === 'yukle') ciz();
+        return;
+      }
       const D = window.claude?.use
         ? await Promise.race([claude.use('downloads'), new Promise(r => setTimeout(r, 4000, null))])
         : null;
@@ -244,15 +252,25 @@
     kapat();
     OYUN.hatirlat();
   }
+  $('g-surum').textContent = 'Sürüm ' + window.SURUM;
   let ek = 'ana',
     eminlik = '',
     surdu = 0; // sayfa açıldıktan sonra ilk “Devam et”te Muharrem Dede hatırlatır
+  // OYUNU İLK AÇAN: ne eğitime girmiş ne oynamış. Eğitim öne çıkar, ötekiler kararır; doğrudan başlamak yine serbest
+  const yeniGelen = () =>
+    !oku('terkidiyar_egitim') && !suren() && !oku('terkidiyar_gorulen') && !GOZ.some(n => oku(K(n)));
+  const dedeSoz = t =>
+    `<div class="g-dede"><i aria-hidden="true">${portreDede()}</i><p><b>Muharrem Dede</b>${t}</p></div>`;
   function ciz() {
     const L = $('liste');
     let h = '';
-    const v = suren();
+    const v = suren(),
+      ilk = (ek === 'ana' || ek === 'dogrudan') && yeniGelen();
+    $('giris').classList.toggle('ilk', ilk);
+    if (ek === 'dogrudan')
+      h = `${dedeSoz('Dur hele can. Bu oyunda zar atmaktan çok iş var: semah, deyiş, düş, yoldaşlar, yapılar, hayat ağacı… Doğrudan girersen bazılarını hiç fark etmeden geçersin. Önce benimle bir ısın.')}<button class="bas" data-m="egitim">Önce eğitime gir</button><button data-m="yenikesin">Yine de doğrudan başla</button><button data-m="ana">Geri</button>`;
     if (ek === 'ana')
-      h = `${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v ? '' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}<button data-m="egitim">Eğitim</button><button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length ? `<button data-m="raf">Menakıbname rafı</button>` : ''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
+      h = `${ilk ? dedeSoz('Hoş geldin can. İlk kez geliyorsan önce eğitime buyur. Oyunun nesi var nesi yok, orada elinden geçer.') + '<button class="bas g-egitim" data-m="egitim">Eğitim<small>Buradan başla</small></button>' : ''}${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v || ilk ? '' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}${ilk ? '' : '<button data-m="egitim">Eğitim</button>'}<button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length ? `<button data-m="raf">Menakıbname rafı</button>` : ''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
     if (ek === 'kaydet' || ek === 'yukle')
       h = `<h2>${ek === 'kaydet' ? 'Nereye kaydedilsin?' : 'Kaydı yükle'}</h2>${GOZ.map(n => {
         const k = oku(K(n));
@@ -261,13 +279,13 @@
         '',
       )}${ek === 'kaydet' ? '<button data-m="indir">Dosya olarak indir<small>Başka bir cihazda sürdürmek ya da saklamak için</small></button>' : gelen ? `<button class="bas" data-m="dosyaac">${v && gelen.oyun ? 'Süren oyunun yerine bunu aç' : 'Bunu aç'}<small>${gelen.oyun ? ozet({ ...gelen.oyun, zaman: gelen.zaman }) : 'Kayıtlar, çerağlar ve menakıbnameler'}</small></button>` : '<button data-m="dosya">Dosyadan aç<small>Başka bir cihazda indirdiğin kayıt</small></button><input id="a-dosya" type="file" accept=".json,application/json" hidden>' + (v ? '' : '<button data-m="indir">Dosya olarak indir<small>Kayıtlar, çerağlar ve menakıbnameler</small></button>')}${dosyaNot ? `<p class="alt" role="status">${dosyaNot}</p>` : ''}<button data-m="ana">Geri</button>`;
     if (ek === 'ayar')
-      h = `<h2>Ayarlar</h2><label class="satir">Müzik<input id="a-muzik" type="range" min="0" max="1" step=".05" value="${A.muzik}"></label><label class="satir">Rüzgâr ve efektler<input id="a-efekt" type="range" min="0" max="1" step=".05" value="${A.efekt}"></label><label class="satir">Büyük yazı<input id="a-buyuk" type="checkbox" ${A.buyuk ? 'checked' : ''}></label><label class="satir">Hareketler<input id="a-canli" type="checkbox" ${AZ ? '' : 'checked'}></label>${v ? `<button data-m="kapi">Yolun kapısı: ${OYUN.zorAd()}</button>` : ''}<button data-m="ana">Geri</button>`;
+      h = `<h2>Ayarlar</h2><label class="satir">Müzik<input id="a-muzik" type="range" min="0" max="1" step=".05" value="${A.muzik}"></label><label class="satir">Rüzgâr ve efektler<input id="a-efekt" type="range" min="0" max="1" step=".05" value="${A.efekt}"></label><label class="satir">Büyük yazı<input id="a-buyuk" type="checkbox" ${A.buyuk ? 'checked' : ''}></label><label class="satir">Hareketler<input id="a-canli" type="checkbox" ${AZ ? '' : 'checked'}></label><p class="alt">Sürüm ${window.SURUM}</p>${v ? `<button data-m="kapi">Yolun kapısı: ${OYUN.zorAd()}</button>` : ''}<button data-m="ana">Geri</button>`;
     if (ek === 'kapi')
       h = `<h2>Yolun kapısı</h2><div class="kapiayar">${OYUN.zorSec('kapi')}</div><button data-m="ayar">Geri</button>`;
     if (ek === 'cikis')
-      h =
-        '<h2>Yolun açık olsun</h2><p class="alt">Oyunun olduğu yerde duruyor. Sekmeyi ya da paneli kapatabilirsin.</p><button data-m="don">Geri dön</button>';
+      h = `<h2>Yolun açık olsun</h2><p class="alt">Oyunun olduğu yerde duruyor.${window.UYGULAMA ? '</p><button class="bas" data-m="appkapat">Uygulamayı kapat</button>' : ' Sekmeyi ya da paneli kapatabilirsin.</p>'}<button data-m="don">Geri dön</button>`;
     L.classList.toggle('iki', ek === 'ana');
+    L.classList.toggle('dogrudan', ek === 'dogrudan');
     L.classList.toggle('yukle', ek === 'yukle');
     L.innerHTML = h;
   }
@@ -360,7 +378,8 @@
       kapat();
       EGITIM.basla(ac);
     } else if (m === 'sozluk') SOZLUK_.ac();
-    else if (m === 'yeni') {
+    else if (m === 'yeni' && yeniGelen()) git('dogrudan');
+    else if (m === 'yeni' || m === 'yenikesin') {
       if (suren() && eminlik !== 'yeni') {
         eminlik = 'yeni';
         ciz();
@@ -373,7 +392,8 @@
     } else if (m === 'cikis') {
       SES.sustur();
       git('cikis');
-    } else if (m === 'don') git('ana');
+    } else if (m === 'appkapat') UYGULAMA.kapat();
+    else if (m === 'don') git('ana');
     else git(m);
   });
   $('liste').addEventListener('change', ev => {
@@ -400,63 +420,7 @@
     SES.bas();
     SOZLUK_.ac();
   });
-  // MÜZİK ÇALAR: parça seç, durdur, sırayla aksın ya da tek parça dönsün
-  const C = $('calar'),
-    simge = {
-      cal: '<path d="M6 4l14 8-14 8z"/>',
-      dur: '<path d="M5 4h5v16H5zM14 4h5v16h-5z"/>',
-      ileri: '<path d="M4 4l11 8-11 8zM16 4h4v16h-4z"/>',
-      geri: '<path d="M20 4L9 12l11 8zM4 4h4v16H4z"/>',
-    },
-    im = k => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${simge[k]}</svg>`;
-  SES.kurulu(A.parca, A.sirayla, A.duruk);
-  const P = SES.parcalar;
-  C.innerHTML = `<button class="c-ac" data-c="ac" aria-expanded="false" aria-label="Müzik çalar"><i class="c-cubuk"><u></u><u></u><u></u></i><span></span></button><div class="c-panel"><div class="c-ust"><b></b><small></small><div class="c-iz"><i></i></div></div><div class="c-tus"><button data-c="geri" aria-label="Önceki parça">${im('geri')}</button><button data-c="dur" class="buyuk"></button><button data-c="ileri" aria-label="Sonraki parça">${im('ileri')}</button></div><div class="c-liste">${P.map((p, i) => `<button data-c="p${i}"><b>${p.ad}</b><small>${p.ne}</small></button>`).join('')}</div><label>Karışık çalsın<input type="checkbox" id="c-sira"></label><label>Ses<input type="range" id="c-ses" min="0" max="1" step=".05"></label></div>`;
-  // Yerinde günceller; düğmeler yeniden yaratılmaz, yoksa ilk tıklama boşa gider
-  function calarCiz() {
-    const h = SES.hal(),
-      q = k => C.querySelector(k);
-    if (!P[h.parca].yer) A.parca = h.parca;
-    A.sirayla = h.sirayla;
-    A.duruk = h.dur;
-    yaz('terkidiyar_ayar', A);
-    q('.c-ac span').textContent = q('.c-ust b').textContent = P[h.parca].ad;
-    q('.c-ust small').textContent = P[h.parca].ne;
-    q('.c-cubuk').classList.toggle('dur', !!h.dur);
-    const d = q('[data-c=dur]');
-    d.innerHTML = im(h.dur ? 'cal' : 'dur');
-    d.setAttribute('aria-label', h.dur ? 'Çal' : 'Durdur');
-    P.forEach((_, i) => q(`[data-c=p${i}]`).classList.toggle('simdi', i === h.parca));
-    q('#c-sira').checked = !!h.sirayla;
-    q('#c-ses').value = A.muzik;
-  }
-  SES.dinle(calarCiz);
-  calarCiz();
-  setInterval(() => {
-    if (C.classList.contains('acik')) C.querySelector('.c-iz i').style.width = SES.hal().oran * 100 + '%';
-  }, 500);
-  C.addEventListener('click', ev => {
-    const c = ev.target.closest('button')?.dataset.c;
-    if (!c) return;
-    if (c !== 'ac' && c !== 'dur') SES.otam();
-    if (c === 'ac') {
-      calarCiz();
-      C.classList.toggle('acik');
-      C.querySelector('.c-ac').setAttribute('aria-expanded', C.classList.contains('acik'));
-    } else if (c === 'dur') SES.durdur();
-    else if (c === 'ileri') SES.atla(1);
-    else if (c === 'geri') SES.atla(-1);
-    else SES.sec(+c.slice(1));
-  });
-  C.addEventListener('input', ev => {
-    if (ev.target.id === 'c-ses') {
-      A.muzik = +ev.target.value;
-      uygula();
-    } else SES.sirala(ev.target.checked);
-  });
-  addEventListener('pointerdown', ev => {
-    if (!ev.target.closest('#calar')) C.classList.remove('acik');
-  });
+  CALAR_KUR({ A, uygula, yaz });
   $('menu').addEventListener('click', () => {
     SES.bas();
     ac();
@@ -470,6 +434,20 @@
       else if (suren()) kapat();
     }
   });
+  // Uygulamada telefonun geri tuşu Esc gibi çalışır; ana menüde false döner ve uygulama arkaya geçer
+  if (window.UYGULAMA)
+    UYGULAMA.geri = () => {
+      if (C.classList.contains('acik')) {
+        C.classList.remove('acik');
+        return true;
+      }
+      const ustte = [INTRO, SOZLUK_, HIMMET, BASARIM, MENAKIB, FASIL].some(k => k.acikMi());
+      if (!ustte && ek === 'ana' && !$('giris').hidden && !$('giris').classList.contains('kapan')) return false;
+      (document.activeElement || document.body).dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+      );
+      return true;
+    };
   // İlk açılışta önce hikâye gelir, sonra başlık ekranı
   function hikaye() {
     $('giris').inert = true;
@@ -485,5 +463,7 @@
   });
   uygula();
   ac();
-  if (!INTRO.gorulmus()) hikaye();
+  window.GIRIS = { ac };
+  if (window.HATA?.donus() && suren()) kapat();
+  else if (!INTRO.gorulmus()) hikaye();
 }

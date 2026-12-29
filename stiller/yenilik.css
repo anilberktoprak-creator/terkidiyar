@@ -114,7 +114,6 @@
   grid-template-rows: auto 1fr auto;
   justify-items: center;
   padding: 2.2% 3%;
-  cursor: pointer;
   touch-action: none;
   outline: 0;
   user-select: none;
@@ -465,7 +464,6 @@
   font:
     700 17px/1.2 Alegreya,
     serif;
-  cursor: pointer;
 }
 #hava[hidden] {
   display: none;
@@ -1298,7 +1296,22 @@ html.az :is(.dyates, .dyates *, .dysag .uy) {
   background: #2a1233e6;
   border: 2px solid #a8763a;
   border-radius: 6px 16px;
-  cursor: pointer;
+}
+/* sürüm: sağ altta, sayısı windows/surum.json'dan gelir */
+#g-surum {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 4;
+  margin: 0;
+  padding: 2px 12px;
+  font:
+    700 16px Alegreya,
+    serif;
+  color: #fff6dc;
+  background: #101a3ad9;
+  border-radius: 3px 12px;
+  pointer-events: none;
 }
 #g-tam:hover,
 #g-tam:focus-visible {
@@ -1316,4 +1329,78 @@ header > button[hidden] {
   header > button {
     padding-inline: 10px !important;
   }
+}
+
+/* ---- Oyunu ilk açan: Eğitim parlar, gerisi kararır (giris.js, yeniGelen) ---- */
+#i-atla[hidden] {
+  display: none;
+}
+#giris .g-dede {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  grid-column: 1/-1;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 16px 10px 10px;
+  color: #2b1526;
+  background: #fbeed3;
+  border: 2px solid #f0bd3a;
+  border-radius: 6px 20px;
+}
+#giris .g-dede i {
+  flex: none;
+  width: 76px;
+  height: 84px;
+  overflow: hidden;
+  background: #12284a;
+  border-radius: 5px 14px;
+}
+#giris .g-dede svg {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#giris .g-dede p {
+  margin: 0;
+  font:
+    500 18px/1.35 Alegreya,
+    serif;
+}
+#giris .g-dede b {
+  display: block;
+  color: #8e1f1a;
+}
+/* tek parlayan yer Eğitim: gölgesi bütün ekranı karartır */
+#giris.ilk .liste .bas {
+  position: relative;
+  z-index: 1;
+  border-color: #ffd76a;
+  box-shadow:
+    0 0 0 3px #ffd76a,
+    0 0 46px 14px #ffb84aa6,
+    0 0 0 200vmax #0b061494 !important;
+}
+#giris .liste .g-egitim {
+  grid-column: 1/-1;
+  min-height: 66px;
+  font-size: 26px;
+}
+#giris.ilk .liste button:not(.bas):is(:hover, :focus-visible) {
+  position: relative;
+  z-index: 2;
+}
+#giris .liste.dogrudan {
+  width: min(100%, 520px);
+}
+#giris.ilk.yat .kunyelogo :is(.amblem, .alt) {
+  display: none;
+}
+#giris.ilk.yat .kunyelogo {
+  margin-bottom: 6px !important;
+}
+#giris.ilk .liste.dogrudan button:not(.bas) {
+  position: relative;
+  z-index: 2;
 }

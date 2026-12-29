@@ -8,17 +8,17 @@ const fs = require('fs'),
 const KOK = path.join(__dirname, '..');
 
 // SIRA ÖNEMLİ: her dosya kendinden öncekilerin adlarını kullanabilir. Yeni dosyayı buraya ekle
-const KOD = `telefon
+const KOD = `hata telefon uygulama
   kartlar kartlar2 yoldas olaylar rutbe ruya gorev siir_mevsim agac ozel_agac ozel_kart hatira menakib fasil yara izler hesap
-  egitim bolge bnok bolge_kart diyar_kart
+  egitim bolge bnok bolge_kart diyar_kart yeni_dus yeni_gorev
   sahne kilik kukla kadro insan hayvan yapibuyuk giyim ses canli resimcan sozluk ayar simge yer_canli buyuk ritim deyis hava hareket
   sahne_canli sahneoyna heybe
   oyun_veri oyun
-  hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay tamekran giris avlu sonsahne anlar muzik hiz`.split(
+  hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay tamekran calar giris avlu sonsahne anlar muzik hiz`.split(
   /\s+/,
 );
 // Sonra gelen öncekinin üstüne yazar. mobil.css yalnız telefonda iner, bu yüzden ayrı durur
-const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil'.split(' ');
+const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil calar hata'.split(' ');
 
 const oku = y => fs.readFileSync(path.join(KOK, y), 'utf8');
 const imza = t => crypto.createHash('sha256').update(t).digest('hex').slice(0, 10);
@@ -44,7 +44,13 @@ function kur() {
       for (const [, y] of oku(`${kl}/${f}${ek}`).matchAll(/((?:gorseller|sesler|yazilar)\/\w+\.\w+)/g))
         if (!fs.existsSync(path.join(KOK, y))) hata.push(`${kl}/${f}${ek}: ${y} bulunamadı`);
   // Aynı adı iki dosya birden kullanırsa birleştirme burada hata verir, oyuncuya gitmez
-  const js = ['window.AZ=false;\n', ...KOD.map(f => `/* ${f}.js */\n` + sikistir(oku(`kod/${f}.js`), 'js'))].join(';');
+  // Oyunda yazan sürüm: windows/ ve android/ ile aynı yerden gelir
+  const [surum, apk] = ['windows', 'android'].map(k => JSON.parse(oku(k + '/surum.json')).ad);
+  if (surum !== apk) hata.push(`Sürümler ayrı: windows ${surum}, android ${apk}`);
+  const js = [
+    `window.AZ=false;window.SURUM='${surum}';\n`,
+    ...KOD.map(f => `/* ${f}.js */\n` + sikistir(oku(`kod/${f}.js`), 'js')),
+  ].join(';');
   new vm.Script(js, { filename: 'paket/oyun.js' });
   const css = sikistir(STIL.map(f => oku(`stiller/${f}.css`)).join('\n'), 'css');
   const mobil = sikistir(oku('stiller/mobil.css'), 'css');

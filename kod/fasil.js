@@ -758,7 +758,7 @@
         uy([
           'Dalı bırak, semaha kalk',
           { h: 1 },
-          'Ayağa kalktın, etekliğin yoktu, dönünce oldu. Odun yığanlardan biri tempo tuttuğunu fark edip elini cebine soktu.',
+          'Ayağa kalktın, etekliğin yoktu, dönünce oldu. Odun yığanlardan biri usul tuttuğunu fark edip elini cebine soktu.',
         ]),
         ['Gece olunca kaç', { s: -2, r: -1 }, 'Kaçtın. Dağ arkandan baktı, kalkacaktı, oturdu.'],
       ],

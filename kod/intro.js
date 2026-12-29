@@ -228,6 +228,13 @@
     ).join('');
     kok.classList.add('soru');
   }
+  function gorulmus() {
+    try {
+      return localStorage.getItem('terkidiyar_intro') === '2';
+    } catch (e) {
+      return false;
+    }
+  }
   function kapat() {
     if (!acik) return;
     acik = false;
@@ -274,7 +281,7 @@
       if (!acik || window.SOZLUK_?.acikMi()) return;
       if (ev.key === 'Escape') {
         ev.stopImmediatePropagation();
-        kapat();
+        if (gorulmus()) kapat();
       } else if (ev.key === 'ArrowLeft') {
         kok.classList.remove('soru');
         geri();
@@ -303,17 +310,13 @@
       n = m = 0;
       kok.hidden = false;
       kok.classList.remove('cik', 'soru');
+      // Hikâyeyi ilk kez gören toptan atlayamaz: izler ya da tıklayarak ilerler
+      $('i-atla').hidden = !gorulmus();
       sahne.innerHTML = '';
       goster(1);
       kok.focus({ preventScroll: true });
     },
-    gorulmus() {
-      try {
-        return localStorage.getItem('terkidiyar_intro') === '2';
-      } catch (e) {
-        return false;
-      }
-    },
+    gorulmus,
     acikMi: () => acik,
   };
 }

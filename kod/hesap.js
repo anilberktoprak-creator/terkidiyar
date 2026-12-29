@@ -163,7 +163,7 @@
         ['s', '{de} kapıyı söktük, meydanda döndük. Kapısız ev gördün mü hiç?'],
         ['p', 'Kapısız ev korunmaz.'],
         ['s', 'Korunmadı. Muhbirin de girdi, o da döndü.'],
-        ['d', 'Kapıdaki nöbetçilerden biri yere baktı. Ayağı usul usul tempo tutuyordu.'],
+        ['d', 'Kapıdaki nöbetçilerden biri yere baktı. Ayağı belli belirsiz usul vuruyordu.'],
       ],
     ],
     t1: [
@@ -259,10 +259,10 @@
     aclik: 'Şahıs bir ağacın altında uyumaktadır. Uyandırılmamıştır. Dosya kapanmıştır.',
     fena: 'Şahıs evinde bulunamamıştır. Evi de bulunamamıştır. Yanan çerağa yağ parası çıkarılmamıştır.',
     terk: 'Şahıs taht odasına girmiş, bir tas bırakıp çıkmıştır. Tasın içine bakılmış, bir şey görülmemiştir.',
-    taht: 'Bu dosyanın padişahımızla ilgisi yoktur. İsim benzerliğidir.',
+    taht: 'Bu defterin padişahımızla ilgisi yoktur. İsim benzerliğidir.',
     huruc: 'Kale kapısının içeriden açık unutulduğu anlaşılmıştır. Kapıcı değiştirilmiştir.',
     bizim: 'Köyde ağa bulunamamıştır. Köylü, ağanın ne olduğunu sormuştur.',
-    yedi: 'Yedi ayrı yerde duman görülmüştür. Mevsim normalidir.',
+    yedi: 'Yedi ayrı yerde duman görülmüştür. Mevsim icabıdır.',
   };
   function kadi(s) {
     const V = new Set((s.men || []).map(q => q.k)),

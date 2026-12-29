@@ -5,12 +5,16 @@
     bas = 0,
     bos = 0,
     sonG = -1e9,
-    eski = -1;
+    eski = -1,
+    yurt = null;
   const G = document.getElementById('giris');
+  const diyarin = b => SES.parcalar.find(p => p.bol === b)?.ad || '';
   // dönen: hangi parça, ne kadar öncelikli
   function gerekli(S) {
+    if (S.f === 'son') return ['zindan', 'aclik', 'fena'].includes(S.son) ? 'Yol burada bitti' : S.son ? 'Menzil' : '';
     if (S.ruya) return 'Heyhat';
     if (S.f === 'semah') return 'Halka zikri';
+    if (S.zn) return 'Taş oda';
     const k = S.f === 'kart' ? OYUN.bilgi(S.kart) : null;
     if (!k || k.dost || k.dus) return '';
     return /^(teftis|hf_)/.test(S.kart) || KIM_.includes(k.kim) || (S.s >= 8 && !k.pir) ? 'Kapıda biri var' : '';
@@ -22,9 +26,9 @@
     oner() {
       const S = window.OYUN?.durum?.();
       if (!S || !G.hidden) return '';
-      if (S.d === 1 && Math.random() < 0.45) return 'Kar geçidi';
-      if (S.bol !== 'tokat' && Math.random() < 0.5) return 'Munzur';
-      return '';
+      const oz = diyarin(S.bol);
+      if (oz && Math.random() < 0.55) return oz;
+      return S.d === 1 && Math.random() < 0.45 ? 'Kar geçidi' : '';
     },
   };
   // KAPI TOKMAĞI: devletin adamı karşına çıkınca ya da Şüphe 8'i geçince bir kez vurur
@@ -85,6 +89,14 @@
         const ayni = eski === bul(simdi);
         simdi = '';
         SES.don(ayni ? 0 : eski);
+      }
+    } else {
+      // yeni bir diyara varınca oranın müziği girer
+      const b = OYUN.durum().bol,
+        i = bul(diyarin(b));
+      if (b !== yurt) {
+        yurt = b;
+        if (i >= 0 && i !== h.parca && h.sirayla && t - SES.elle() > 180000) SES.gir(i);
       }
     }
   }, 700);

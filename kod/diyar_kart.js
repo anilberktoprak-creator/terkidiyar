@@ -279,7 +279,7 @@
           'Nakış kaydı. Kaymış hâlini daha çok sevdiler.',
         ],
         [
-          'Tepenlere nefir üfle, tempo ver',
+          'Tepenlere nefir üfle, usul ver',
           { k: 1, y: 1, h: 1 },
           'Bir gecede üç keçe çıktı. Dördüncüsü siz uyurken kendiliğinden tepilmiş.',
         ],
@@ -410,7 +410,7 @@
         [
           'Davulcunun yanında dur',
           { h: 3, y: 1, t: 1, s: -1 },
-          'Elleri kanıyordu, sırayla vurdunuz. Hava bitince Malya’da rüzgâr bir an tempo tuttu.',
+          'Elleri kanıyordu, sırayla vurdunuz. Hava bitince Malya’da rüzgâr bir an usul tuttu.',
         ],
       ],
       'koylu,kadin',

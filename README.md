@@ -37,6 +37,9 @@ Ezel Akay, Emin Alper, Emre Kayış, Ömer Lütfi Barkan, Ahmet Yaşar Ocak, Cem
 - `kod/` oyunun kodu, `stiller/` görünüşü, `gorseller/` resimler, `sesler/` müzik ve sesler, `yazilar/` yazı tipleri
 - `paket/` oyuncunun indirdiği birleşik dosyalar. Elle değiştirilmez, `kod/` ve `stiller/` klasöründen üretilir
 - `araclar/paketle.js` paketi üretir, dosyaların sırası da orada yazar
+- `windows/` Windows uygulamasının kabuğu, `windows/derle.sh` kurulum dosyasını (exe) üretir
+- `android/` Android uygulamasının kabuğu, `android/derle.sh` apk dosyasını üretir
+- Yeni sürümde `windows/surum.json` ile `android/surum.json` içindeki `ad` (ve apk için `kod`) büyütülür. main'e girince `.github/workflows/itch.yml` iki dosyayı yapıp itch.io sayfasına yükler
 
 Bir şey değiştirince: `npm install` (ilk seferde), `npm run bicim`, `npm run paket`. Sonra `paket/` ve `index.html` de birlikte gönderilir. `npm run denetle` paketin güncel olup olmadığını söyler.
 

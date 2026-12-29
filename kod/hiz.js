@@ -29,6 +29,10 @@
   // Oyun sırasında kare aralığı ölçülür. Ortancası üst üste dört ölçümde 38 ms'yi geçerse (saniyede 26 karenin altı) sade görünüme geçilir
   const N = 45;
   let agir = 0;
+  const hafifle = () => {
+    window.HAFIF = true;
+    kok.classList.add('hafif');
+  };
   function olc() {
     if (window.HAFIF) return;
     let on = 0,
@@ -42,11 +46,17 @@
       L.sort((a, b) => a - b);
       agir = L[N >> 1] > 38 ? agir + 1 : 0;
       if (agir >= 4) {
-        window.HAFIF = true;
-        kok.classList.add('hafif');
+        hafifle();
+        // Aynı bilgisayar bir hafta boyunca baştan sade açılır, her seferinde yavaş başlamaz
+        try {
+          localStorage.setItem('terkidiyar_hafif', Date.now());
+        } catch (e) {}
       } else sonra(agir ? 700 : 6000);
     });
   }
   window.HAFIF = false;
+  try {
+    if (Date.now() - (+localStorage.getItem('terkidiyar_hafif') || 0) < 7 * 864e5) hafifle();
+  } catch (e) {}
   setTimeout(olc, 4000);
 }

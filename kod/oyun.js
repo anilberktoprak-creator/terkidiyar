@@ -140,7 +140,6 @@
     }
     S.f = 'zar';
     S.zrmin = S.zrl;
-    if (S.zrl === 0) S.r = Math.min(10, S.r + 2);
     if (S.zrl === 2) S.post = 0;
     S.gv = { al: {}, bit: [], dus: 0 };
     if (S.hep) {
@@ -157,7 +156,7 @@
     for (const k of SINIFKAPI[S.tip] || []) S.ac[k] = 1;
   }
   const yarali = id => !!S.yara?.includes(id);
-  const havaT = () => (!asil && !S.ruya && S.hv?.n > 0 ? S.hv.t : ''),
+  const havaT = () => ((!asil || egIzin.includes('hava')) && !S.ruya && S.hv?.n > 0 ? S.hv.t : ''),
     havaAd = (t = S.hv?.t, i = 0) => HAVAL[t === 'firtina' && S.d === 1 ? 'tipi' : t]?.[i] || '';
   function havaDon() {
     if (asil) return;
@@ -231,6 +230,7 @@
   let acilis = 1; // açılışta boş oyun, var olan kaydın üstüne yazılmaz
   // Eğitim sürerken asıl oyun kenarda bekler, hiçbir şey kaydedilmez
   let asil = null,
+    egIzin = '', // eğitimde kapalı duran işlerden o adımda açık olanlar
     egZar = [],
     egKart = '';
   // ÖNCEKİ DERVİŞ: yol bitince kim olduğu yazılır, sonraki yolculukta izine rastlanır
@@ -425,37 +425,39 @@
   const ozelK = k => k.ozl || k.dost || k.esik || k.cift || k.dus || k.gorev;
   // Her yeni donda yol bir derece sarplaşır, en çok 4’e kadar
   const zorN = (B = DIYAR()) => Math.max(B.zor, Math.min(4, B.zor + (S.don || 0)));
-  // ADIN YÜRÜR (Marifet kapısındaki ölçü): makam yükseldikçe adın duyulur. 4, 8, 12 ve 16. makamda zarlar birer zorlaşır; 4’ten sonra ağır Şüphe 1 fazla yazılır. Yeni donda adını kimse bilmez
+  // ADIN YÜRÜR (Marifet kapısındaki ölçü): makam yükseldikçe adın duyulur. Tarikat’ta dört, ötekilerde üç makamda bir zarlar birer zorlaşır; ilkinden sonra ağır Şüphe 1 fazla yazılır. 1.1’de üç kapı da biraz zorlaştı, oranlar araclar/deneme ile ölçülür. Yeni donda adını kimse bilmez
   // KAPILAR (zorluk): [ad, kime göre, zar farkı, adın duyulduğu makam aralığı, adın en çok kaç derece, neler değişir, adın kaçıncı derecelerinde Şüphe tabanı yükselir, ağır Şüphe adın kaçıncı derecesinde fazla yazılır]
   const ZORLUK = [
       [
         'Tarikat',
         'Yola ilk kez çıkana göre. Kolay kapı.',
         -1,
-        5,
-        2,
+        4,
+        4,
         [
           'Bütün zarlar 1 kolay.',
-          'Yola 2 fazla Rızık’la çıkarsın.',
-          'Makamın yükselse de zarlar en çok 2 zorlaşır.',
-          'Şüphe hiçbir zaman fazladan yazılmaz, tabanı da yükselmez.',
+          '4, 8, 12 ve 16. makamda adın duyulur, her seferinde zarlar 1 zorlaşır.',
+          'Adın ilk üç duyuluşunda Şüphe’nin inebileceği taban 1’er yükselir.',
+          '4. makamdan sonra 2 ve üstü Şüphe artışları 1 fazla yazılır.',
+          'Her devir dönüşünde Şüphe 1 artar.',
           'İlk yakalanışında kaleden bir çıkış yolu ararsın.',
           'Açlıktan ilk yığılışında biri seni kaldırır.',
         ],
-        [],
-        9,
+        [1, 2, 3],
+        1,
       ],
       [
         'Marifet',
         'Yolun kendi hâli. Orta kapı.',
         0,
-        4,
-        4,
+        3,
+        5,
         [
           'Zarlar olduğu gibi.',
-          '4, 8, 12 ve 16. makamda adın duyulur, her seferinde zarlar 1 zorlaşır.',
+          '3, 6, 9, 12 ve 15. makamda adın duyulur, her seferinde zarlar 1 zorlaşır.',
           'Adın ilk üç duyuluşunda Şüphe’nin inebileceği taban 1’er yükselir.',
-          '4. makamdan sonra 2 ve üstü Şüphe artışları 1 fazla yazılır.',
+          '3. makamdan sonra 2 ve üstü Şüphe artışları 1 fazla yazılır.',
+          'Her devir dönüşünde Şüphe 1 artar.',
           'İlk iki yılda yakalanırsan kaleden bir çıkış yolu ararsın, sonra yakalanış sondur.',
           'Açlıktan ilk yığılışında biri seni kaldırır.',
         ],
@@ -466,11 +468,11 @@
         'Hakikat',
         'Yolu bilene göre. Zor kapı.',
         1,
-        4,
-        5,
+        3,
+        6,
         [
           'Bütün zarlar 1 zor.',
-          '4, 8, 12, 16 ve 20. makamda adın duyulur, her seferinde zarlar 1 daha zorlaşır.',
+          '3, 6, 9, 12, 15 ve 18. makamda adın duyulur, her seferinde zarlar 1 daha zorlaşır.',
           'Adın ilk dört duyuluşunda Şüphe’nin inebileceği taban 1’er yükselir.',
           'Baştan beri 2 ve üstü Şüphe artışları 1 fazla yazılır.',
           'Her devir dönüşünde Şüphe 1 artar.',
@@ -511,6 +513,7 @@
                 'Adın saraya vardı',
                 'Adın fermanlarda geçiyor',
                 'Adını duymayan kalmadı',
+                'Adın menkıbelere karıştı',
               ][n] +
               `. Zarların ${+n} zor` +
               (zrl()[6].filter(x => +n >= x).length
@@ -1224,7 +1227,7 @@
       e = {};
     {
       const n = S.rut.g + S.rut.t + S.rut.o,
-        q = Math.min(2, Math.ceil(n / 3)) + (S.k >= 8 && !Y('sathB') ? 1 : 0) + (S.zrl === 2 ? 1 : 0);
+        q = Math.min(2, Math.ceil(n / 3)) + (S.k >= 8 && !Y('sathB') ? 1 : 0) + 1;
       if (q) L.push(...uygula({ s: q }).map(x => ['Adın yayıldı, ' + x[0], x[1]]));
       if (S.k > 2) L.push(...uygula({ k: -3 }).map(x => ['Halk unutur, ' + x[0], 0]));
       if (S.y > 6) L.push(...uygula({ y: 6 - S.y }).map(x => ['Kalabalık dağıldı, ' + x[0], x[1]]));
@@ -1301,6 +1304,7 @@
   const RETSURE = 40,
     retli = y => !!S.retz?.[y] && S.adim - S.retz[y].t < RETSURE * S.retz[y].n;
   const siraya = id => {
+    if (asil) return;
     if (!S.sira.includes(id) && S.kart !== id) S.sira.push(id);
   };
   // YARA: kıl payı bile sayılmayan zar yara açabilir; 4 eksikte ya da 1-1, 1-2'de kesin
@@ -1421,7 +1425,7 @@
   }
   // SAHTE İZ: peşindekine söylenti bırakırsın. Her takipçiye devirde bir kez, konaktaki bir işinin yerine
   const sizKim = () =>
-      !S.kon || asil
+      !S.kon || (asil && !egIzin.includes('siz'))
         ? ''
         : S.izci && kez('siz_izci', 1)
           ? 'izci'
@@ -1528,7 +1532,12 @@
     });
   }
   // KIRMIZI BAYRAK: beyin yerinde, devirde bir kez, konaktaki bir işin yerine. Halk hazırsa açılır: İsyan 5 ya da Yoldaş 4
-  const bayrakVar = () => !asil && !!S.kon && S.mulk[S.kon] === 'bey' && (S.isy >= 5 || S.y >= 4) && kez('bayrak', 1),
+  const bayrakVar = () =>
+      (!asil || egIzin.includes('bayrak')) &&
+      !!S.kon &&
+      S.mulk[S.kon] === 'bey' &&
+      (S.isy >= 5 || S.y >= 4) &&
+      kez('bayrak', 1),
     bayrakZor = q => q.zor + zorN() - (gonul() >= 3 ? 1 : 0) - (Y('sath3') ? 3 : 0),
     bayrakKapali = y =>
       y === 'o' && S.r < 2 ? 'Sofraya koyacak Rızık yok' : y === 't' && !bacNe() ? 'Burada zaten bac vermiyorsun' : '';
@@ -3650,7 +3659,7 @@
           S.sifa === S.adim || OZ('baci', 'b') ? {} : { r: -1 },
           S.sifa !== S.adim && !OZ('baci', 'b') && S.r < 2,
         ]);
-    if (S.diz?.length && !asil) L.push(['deyis', 'Deyiş söyle', null, S.diz.length < 3]);
+    if (S.diz?.length && (!asil || egIzin.includes('deyis'))) L.push(['deyis', 'Deyiş söyle', null, S.diz.length < 3]);
     if (sizKim()) L.push(['siz', IZLER.IZ[sizKim()].ad, null]);
     if (bayrakVar()) L.push(['bayrak', HESAPGUNU.BAYRAK.ad, null]);
     if (S.kon && !asil) {
@@ -4599,6 +4608,7 @@
     if (!asil) {
       perdeMuhur();
       window.ANLAR?.bak(S, AN);
+      window.HATA?.saglam(S);
     }
   }
   function cizim(odak) {
@@ -4841,7 +4851,7 @@
       const m = S.sem,
         son = m.n >= SEMSON,
         dl = semDolu();
-      H = `<p class="yer">${yer}${GN}</p><h2>Semah</h2><div class="semd" role="img" aria-label="${m.n}. dönüş, en çok ${SEMSON}">${[1, 2, 3, 4].map(i => `<i class="${i <= m.n ? 'v' : ''}"></i>`).join('')}</div><p><b>${SEMSOZ[m.n]}</b></p>${m.z ? `<p class="zr">${m.z}</p>` : ''}<p>Durursan <b>Hâl +${m.h}</b> senin. ${son ? 'Bundan ötesi yok.' : dl ? 'Hâlin dolmak üzere, fazlası taşar.' : 'Bir daha dönersen Hâl 1 artar. Düşersen kazancın gider, <b>Kınanma +1, Şüphe +1</b>.'}${m.n < 3 && S.yara?.length ? ' Üçüncü dönüşten sonra yaranı bedelsiz sararsın. Sarmazsan yolda bazı gözler bu izi tanır.' : ''}${m.n < 4 && semYol() ? ' Dördüncüde seyredenlerden biri ardına düşer.' : ''}</p><div class="uc isler semb"><button data-sm="dur">Dur<small>Hâl +${m.h}</small></button>${asil ? '' : `<button data-sm="ritim" class="ritb" ${son || dl ? 'disabled' : ''}>Ritimle dön<small>${son || dl ? 'Yeter' : 'Bendire uy, vuruşta bas'}</small></button>`}<button data-sm="don" ${son || dl ? 'disabled' : ''}>${asil ? 'Bir daha dön' : 'Zarla dön'}<small>${son || dl ? 'Yeter' : `Ayakta kalma %${sans('cezbe', semHedef())}, Cezbe zarı`}</small></button></div>`;
+      H = `<p class="yer">${yer}${GN}</p><h2>Semah</h2><div class="semd" role="img" aria-label="${m.n}. dönüş, en çok ${SEMSON}">${[1, 2, 3, 4].map(i => `<i class="${i <= m.n ? 'v' : ''}"></i>`).join('')}</div><p><b>${SEMSOZ[m.n]}</b></p>${m.z ? `<p class="zr">${m.z}</p>` : ''}<p>Durursan <b>Hâl +${m.h}</b> senin. ${son ? 'Bundan ötesi yok.' : dl ? 'Hâlin dolmak üzere, fazlası taşar.' : 'Bir daha dönersen Hâl 1 artar. Düşersen kazancın gider, <b>Kınanma +1, Şüphe +1</b>.'}${m.n < 3 && S.yara?.length ? ' Üçüncü dönüşten sonra yaranı bedelsiz sararsın. Sarmazsan yolda bazı gözler bu izi tanır.' : ''}${m.n < 4 && semYol() ? ' Dördüncüde seyredenlerden biri ardına düşer.' : ''}</p><div class="uc isler semb"><button data-sm="dur">Dur<small>Hâl +${m.h}</small></button>${asil && !egIzin.includes('ritim') ? '' : `<button data-sm="ritim" class="ritb" ${son || dl ? 'disabled' : ''}>Ritimle dön<small>${son || dl ? 'Yeter' : 'Bendire uy, vuruşta bas'}</small></button>`}<button data-sm="don" ${son || dl ? 'disabled' : ''}>${asil ? 'Bir daha dön' : 'Zarla dön'}<small>${son || dl ? 'Yeter' : `Ayakta kalma %${sans('cezbe', semHedef())}, Cezbe zarı`}</small></button></div>`;
     }
     if (S.f === 'soylenti') {
       const w = S.siz || sizKim(),
@@ -5995,7 +6005,7 @@
     kapiKoy,
     egit: {
       basla: d => {
-        asil = S;
+        asil ??= S;
         S = { ...JSON.parse(JSON.stringify(BOS)), ...d, tk: [] };
         eski = null;
         tur++;
@@ -6005,6 +6015,7 @@
         if (!asil) return;
         S = asil;
         asil = null;
+        egIzin = '';
         egZar = [];
         egKart = '';
         eski = null;
@@ -6014,6 +6025,9 @@
       },
       zar: L => (egZar = [...L]),
       kart: id => (egKart = id),
+      izin: x => (egIzin = x),
+      // ilk bekleyen yan işin durağı
+      gorevYeri: () => verenHam()[0]?.yer,
       yama: o => {
         Object.assign(S, o);
         ciz();

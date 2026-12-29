@@ -255,7 +255,6 @@
 /* HAYÂL PERDESİ */
 #hayal {
   background: #0b0509;
-  cursor: pointer;
   overflow: hidden;
 }
 #hayal > svg {
