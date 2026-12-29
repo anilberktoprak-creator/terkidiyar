@@ -21,8 +21,6 @@ window.OYUNCU = (() => {
         sap('M192 596V120', 6) +
           `<path d="M168 66v34q0 22 24 22t24-22V66M192 122V60" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M168 66v34q0 22 24 22t24-22V66M192 122V60" fill="none" stroke="#a9b6bf" stroke-width="7" stroke-linecap="round"/>`,
       );
-    E.terazi = () =>
-      `<path d="M186 296V196" ${cz(12)}/><path d="M186 296V196" stroke="#e0a92e" stroke-width="7"/><path d="M116 200h140" ${cz(12)}/><path d="M116 200h140" stroke="#e0a92e" stroke-width="7"/>${[116, 256].map(x => `<path d="M${x} 202l-24 62M${x} 202l24 62" ${cz(2.6)}/><path d="M${x - 32} 264h64q-6 26-32 26t-32-26z" fill="#e0a92e" ${cz()}/>`).join('')}`;
     E.kargi = () => dikili(sap('M192 596V-64', 7) + `<path d="M192-124l18 60h-36z" fill="#dfe6ea" ${cz(4)}/>`);
     E.saz = () =>
       `<g class="dikili" transform="rotate(-62 186 288)"><path d="M182 288h9v-180h-9z" fill="#7a4a30" ${cz(2.6)}/><path d="M180 108l-6-34h25l-6 34z" fill="#5a3420" ${cz(2.6)}/><path d="M186 262q44 22 34 74-10 38-34 38t-34-38q-10-52 34-74z" fill="#c98a4a" ${cz()}/><circle cx="186" cy="326" r="8" fill="#5a3420"/><path d="M184 112v240M189 112v240" stroke="#f3ead8" stroke-width="1.600"/></g>`;
@@ -68,7 +66,7 @@ window.OYUNCU = (() => {
         govde: GIYSI_('#c9302a', '#3d4a5a', '#1f4e8c'),
         b: { biyik: '#2b1526', kas: '#2b1526' },
         bas: sarik('#c9302a'),
-        el: E.mizrak(),
+        el: E.kargi(),
       });
     T.kizilbas = () =>
       k({
@@ -110,8 +108,7 @@ window.OYUNCU = (() => {
         b: { sakal: '#2b1f1c', kas: '#2b1f1c' },
         bas: sarik('#1f7a45', '#2f9a5e'),
       });
-    T.kesimci = () =>
-      KADRO.yuzlu(window.HATIR.bezirgan.yuz, { kol: '#8e1d16', govde: KF('#7a5bb0', '#f3ead8'), el: 'terazi' });
+    T.kesimci = () => KADRO.yuzlu(window.HATIR.bezirgan.yuz, { kol: '#8e1d16', govde: KF('#7a5bb0', '#f3ead8') });
     T.dirgenli = () =>
       KADRO.yuzlu(
         { deri: '#cf9468', sac: '#3a2420', biyik: 1, bas: '#c9463a' },
@@ -148,7 +145,7 @@ window.OYUNCU = (() => {
       });
   }
   const GIYSI_ = (a, b, c) => YELEK(a, b) + AVLU.parca.SALVAR(c);
-  const BOY = { cocuk: 0.64, cocuk2: 0.58, canakli: 0.62, kiz: 0.86, genc: 0.96 };
+  const BOY = { cocuk: 0.64, cocuk2: 0.58, canakli: 0.62, kiz: 0.86, genc: 0.96, ermenikiz: 0.88, mevcan: 0.94 };
 
   // ——— BASKI ——— bir kişinin bütün parçaları tek seferde, tek resme basılır
   class Sablon extends KUKLA.Kukla {
@@ -684,10 +681,18 @@ window.OYUNCU = (() => {
     if (this.E) {
       c.save();
       c.translate(H[0] - 186, H[1] - 288);
+      if (this.otur) {
+        // oturanın değneği döşemenin altına uzanmaz
+        c.beginPath();
+        c.rect(-300, -900, 1000, 1306 - (H[1] - 288));
+        c.clip();
+      }
       if (ss) don(c, ss * 9, 186, 288);
       par(c, v, 'esya');
       c.restore();
     }
+    // sahnenin kendi çizdiği eşya: avucun yerine asılır
+    this.asili?.(c, H[0], H[1], t);
     ON.ciz();
     c.restore();
   };

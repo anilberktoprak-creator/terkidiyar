@@ -118,6 +118,7 @@
               : GIYSI.yelek(g, '#8a5a34')),
       yuz: yuzBas(y, 1),
       el: o.el ? EL[o.el]() : '',
+      halka: o.halka ?? (y.post ? 1 : 0),
     });
   };
   const D_ = id => DOST_[id].yuz,
@@ -171,7 +172,7 @@
     mirza: () => yuzlu(D_('mirza'), { kol: '#2f8f9a', govde: GIYSI.kaftan('#2f8f9a'), el: 'kitap' }),
     saban: () =>
       yuzlu(D_('saban'), { kol: '#e0a92e', govde: GIYSI.yelek('#e0a92e', '#8f5530', '#7a5bb0'), el: 'cuval' }),
-    ayici_: () => yuzlu(D_('ayici'), { kol: '#5a3420', govde: KILIK.ayici.govde() }),
+    ayici_: () => yuzlu(D_('ayici'), { kol: '#5a3420', govde: KILIK.ayici.govde(), halka: 1 }),
     kadi_: () => yuzlu(H_('kadi'), { kol: '#6b2440', govde: GIYSI.kaftan('#6b2440', '#e0a92e'), el: 'kitap' }),
     bekci: () =>
       yuzlu(H_('bekci'), { kol: '#0e4b52', govde: GIYSI.yelek('#0e4b52', '#5f3a24', '#5d4a3a'), el: 'mizrak' }),
@@ -270,6 +271,7 @@
         ten: '#d9a47c',
         kol: '#d9a47c',
         govde: GIYSI.post('#a4683a', '#c9463a'),
+        halka: 1,
         yuz: basCiz({ ten: '#d9a47c', kupe: 1, cizgi: 1 }),
         bas: '<path d="M124 62q9-5 18 0M158 62q9-5 18 0" fill="none" stroke="#c22f25" stroke-width="3" stroke-linecap="round"/>',
         el: '',

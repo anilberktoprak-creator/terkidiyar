@@ -89,19 +89,19 @@ window.HIKAYEOYNA = (() => {
     sira = (ad, L, f) => L.map((k, i) => [ad + i, k, ...f(i)]);
   const KISILER = {
     oba: () => [
-      ['asci', 'gulbahar', 655, 692, 0.44, { durus: { on: [262, 244, 0.7, 0], salla: 0.5 } }],
+      ['asci', 'avsarkadin', 655, 692, 0.44, { durus: { on: [262, 244, 0.7, 0], salla: 0.5 } }],
       ['ana', 'lohusa', 500, 672, 0.42],
       ['kiz', 'kiz', 395, 690, 0.42],
       ['c1', 'cocuk', 1020, 694, 0.46, { yon: -1 }],
       ['c2', 'cocuk2', 1092, 690, 0.46, { yon: -1 }],
-      ['hasta', 'ihtiyar', 1172, 684, 0.43, { yon: -1 }],
-      ['isci', 'koylu', 1272, 690, 0.44, { yon: -1 }],
+      ['hasta', 'avsarnine', 1172, 684, 0.43, { yon: -1 }],
+      ['isci', 'avsar', 1272, 690, 0.44, { yon: -1 }],
       ['bey', 'bey', 1385, 684, 0.46, { yon: -1 }],
     ],
     defter: () => [
       ['koylu', 'koylu', 452, 672, 0.42, { durus: { bak: -1 } }],
       ['kadi', 'kadi_', 635, 690, 0.52],
-      ['bez', 'kesimci', 985, 690, 0.52, { yon: -1 }],
+      ['bez', 'kesimci', 1000, 690, 0.52, { yon: -1, eller: { on: [322, 172, 1, 0] } }],
       ['kadin', 'kadin', 1168, 672, 0.42, { yon: -1, durus: { bak: -1 } }],
     ],
     caldiran: () =>
@@ -118,7 +118,7 @@ window.HIKAYEOYNA = (() => {
             0.35,
             { yon: s ? -1 : 1, boya: AKSAM },
           ];
-        }),
+        }).filter((_, i) => i !== 9),
       ),
     yuz: () => [
       ['geyik', 'geyik', 310, 730, 0.62],
@@ -128,6 +128,7 @@ window.HIKAYEOYNA = (() => {
       ['k0', 'cocuk', 1392, 622, 0.36, { yon: -1 }],
       ['k1', 'kiz', 1456, 626, 0.33, { yon: -1 }],
       ['k2', 'cocuk2', 1522, 622, 0.36, { yon: -1 }],
+      ['gazi', 'd:gazi', 96, 700, 0.6],
       ['sair', 'd:sair', 310, 694, 0.6],
       ['hurufi', 'd:hurufi', 530, 698, 0.6],
       ['ayi', 'ayı', 716, 706, 0.76],
@@ -155,25 +156,38 @@ window.HIKAYEOYNA = (() => {
         'g',
         [
           'koylu',
-          'kadin',
+          'nuskadin',
           'dirgenli',
-          'ihtiyar',
+          'nus',
           'komsu',
-          'genc',
+          'mevlevi',
           'coban',
           'dirgenlik',
-          'usta',
+          'barak',
           'nine',
           'abdal',
-          'kiz',
+          'ermenikiz',
           'kervan',
-          'oduncu',
+          'avsarkadin',
         ],
         i => [i * 122 + 20, 602 + (i % 2) * 8, 0.3, { boya: AKSAM }],
       ),
       ...sira(
         'o',
-        ['oduncu', 'lohusa', 'koylu', 'cocuk', 'kadin', 'demirci', 'dirgenli', 'kiz', 'abdal', 'nine', 'coban', 'genc'],
+        [
+          'nuskadin',
+          'avsar',
+          'koylu',
+          'cocuk',
+          'barakkadin',
+          'mevlevi',
+          'dirgenli',
+          'ermenikiz',
+          'abdal',
+          'avsarkadin',
+          'coban',
+          'nus',
+        ],
         i => [i * 143 + 70, 656 + (i % 2) * 10, 0.36, { boya: AKSAM }],
       ),
       ...sira(
@@ -189,8 +203,8 @@ window.HIKAYEOYNA = (() => {
     sehir: () => [ben(655, 910, 0.86, { asasiz: 1, eller: { on: [258, 268, 0.6, 0], ar: [150, 290, -0.6, 0] } })],
     divan: () => [
       ['padisah', 'padisah', 1240, 832, 0.95, { yon: -1 }],
-      ['m0', 'muhafiz', 108, 700, 0.48, { bosEl: 1 }],
-      ['m1', 'muhafiz', 266, 700, 0.48, { bosEl: 1 }],
+      ['m0', 'muhafiz', 108, 700, 0.48],
+      ['m1', 'muhafiz', 266, 700, 0.48],
       ['kadin', 'kadin', 186, 724, 0.46],
       ['koylu', 'koylu', 352, 722, 0.46],
       ['katip', 'katip', 1006, 728, 0.48, { yon: -1 }],
@@ -200,13 +214,13 @@ window.HIKAYEOYNA = (() => {
       ['cellat', 'cellat2', 1720, 790, 0.56, { yon: -1 }],
     ],
     cem: () => [
-      ...sira('s', ['kadin', 'ihtiyar', 'komsu', 'koylu', 'nine', 'usta', 'kiz', 'hubyar', 'lohusa'], i => [
+      ...sira('s', ['kadin', 'nus', 'komsu', 'avsar', 'nine', 'mevlevi', 'kiz', 'hubyar', 'nuskadin'], i => [
         256 + i * 136,
         656 + abs(i - 4) * 7,
         0.37,
         { yon: i < 4.5 ? 1 : -1, oturan: ['#7a5bb0', '#6b8a7a', '#c98a4a', '#5d6b4a', '#4a5560'][i % 5] },
       ]),
-      ...sira('y', ['kervan', 'kadin', 'abdal', 'komsu', 'molla', 'oduncukadin'], i => [
+      ...sira('y', ['barak', 'avsarkadin', 'abdal', 'barakkadin', 'neyzen', 'oduncukadin'], i => [
         [150, 64, 146][i % 3] + (i > 2 ? [1300, 1472, 1308][i % 3] - [0, 0, 0][i % 3] : 0),
         [712, 770, 842][i % 3],
         [0.4, 0.43, 0.47][i % 3],
@@ -245,8 +259,8 @@ window.HIKAYEOYNA = (() => {
         boya: ['#1a1c4e', 0.12],
         eller: { on: [242, 322, 0.5, 0], ar: [58, 322, -0.5, 0] },
       }),
-      ['m0', 'muhafiz', 326, 800, 0.48, { bosEl: 1, boya: GECE }],
-      ['m1', 'muhafiz', 1362, 800, 0.48, { yon: -1, bosEl: 1, boya: GECE }],
+      ['m0', 'muhafiz', 326, 800, 0.48, { boya: GECE }],
+      ['m1', 'muhafiz', 1362, 800, 0.48, { yon: -1, boya: GECE }],
       ['katip', 'katip', 1720, 846, 0.52, { yon: -1, boya: ['#1a1c4e', 0.15] }],
       ['it', 'köpek', 560, 862, 0.52, { boya: ['#1a1c4e', 0.15] }],
     ],
@@ -559,7 +573,8 @@ window.HIKAYEOYNA = (() => {
           [
             /Bezirgân tarttı/,
             () => {
-              N.bez.j('kese', 0.4);
+              kez('tart');
+              N.bez.j('gul', 1.2);
               N.kadi.j('yaz', 2);
               N.koylu.j('utan', 2.4);
               N.kadin.j('kork', 2.8);
@@ -577,7 +592,7 @@ window.HIKAYEOYNA = (() => {
               N.a13.j('kork', 1);
               N.b13.j('kork', 1.6);
               N.a5.j('utan', 2);
-              N.b9.j('tasa', 2.2);
+              N.b10.j('tasa', 2.2);
             },
           ],
         ],
@@ -1103,6 +1118,101 @@ window.HIKAYEOYNA = (() => {
       }
       c.restore();
     };
+    // bezirgânın el terazisi: bir kefede köyün evi, ötekinde akçe. “Bezirgân tarttı” denince akçe ağır basar
+    const terazi = (g, hx, hy, z) => {
+      const u = st.ev.tart === undefined ? 0 : yum((t_() - st.ev.tart) / 1.4),
+        a = -0.05 + sin(z * 1.3) * 0.035 + u * (0.2 + sin(z * 2.1) * 0.02),
+        K_ = 92;
+      const bic = (d, r, w = 5) => {
+        const p = new Path2D(d);
+        if (r) {
+          g.fillStyle = r;
+          g.fill(p);
+        }
+        g.strokeStyle = INK;
+        g.lineWidth = w;
+        g.stroke(p);
+      };
+      g.save();
+      g.lineCap = g.lineJoin = 'round';
+      g.translate(hx, hy);
+      g.rotate(sin(z * 0.9) * 0.015);
+      g.scale(0.84, 0.84);
+      // askı halkası ve dil
+      for (const [r, w] of [
+        [INK, 9],
+        ['#e0a92e', 4.5],
+      ]) {
+        g.strokeStyle = r;
+        g.lineWidth = w;
+        g.beginPath();
+        g.moveTo(0, 6);
+        g.lineTo(0, 40);
+        g.stroke();
+      }
+      g.translate(0, 50);
+      for (const s_ of [-1, 1]) {
+        const x = s_ * K_ * cos(a),
+          y = s_ * K_ * sin(a);
+        g.save();
+        g.translate(x, y);
+        g.rotate(sin(z * 1.7 + s_) * 0.03 - a * 0.15);
+        g.strokeStyle = INK;
+        g.lineWidth = 3;
+        g.beginPath();
+        for (const q of [-44, 0, 44]) {
+          g.moveTo(0, 2);
+          g.lineTo(q, 118 + (q ? 0 : 7));
+        }
+        g.stroke();
+        if (s_ > 0) {
+          // akçeler
+          for (const [q, w] of [
+            [-22, 0],
+            [0, 0],
+            [22, 0],
+            [-11, 9],
+            [11, 9],
+            [0, 18],
+          ]) {
+            g.fillStyle = w > 9 ? '#fff6d8' : '#e8edf0';
+            g.strokeStyle = INK;
+            g.lineWidth = 3;
+            g.beginPath();
+            g.ellipse(q, 112 - w, 13, 7.5, 0, 0, TAU);
+            g.fill();
+            g.stroke();
+          }
+        } else {
+          bic('M-24 118V84H24V118z', '#e8b48a', 3.5);
+          bic('M-34 86L-18 58H18L34 86z', '#1f5a9a', 3.5);
+          bic('M-8 118V101q8-12 16 0V118z', '#3a2420', 3);
+        }
+        bic('M-52 116H52Q44 146 0 148-44 146-52 116z', '#c98a3a');
+        g.strokeStyle = '#f6d27a';
+        g.lineWidth = 4;
+        g.beginPath();
+        g.moveTo(-36, 126);
+        g.quadraticCurveTo(-28, 138, -8, 140);
+        g.stroke();
+        g.restore();
+      }
+      // kol
+      g.rotate(a);
+      bic(
+        `M${-K_ - 8}-3Q${-K_ / 2}-13 0-13 ${K_ / 2}-13 ${K_ + 8}-3V5Q${K_ / 2} 1 0 7 ${-K_ / 2} 1 ${-K_ - 8} 5z`,
+        '#e0a92e',
+        4,
+      );
+      bic('M-6-10L0-40 6-10z', '#f6d27a', 3);
+      g.beginPath();
+      g.arc(0, -3, 7, 0, TAU);
+      g.fillStyle = '#b5352a';
+      g.fill();
+      g.stroke();
+      g.restore();
+    };
+    const t_ = () => st.t || 0;
     // === SAHNELER
     const SAH = {
       ev(t, dt) {
@@ -1239,6 +1349,7 @@ window.HIKAYEOYNA = (() => {
             }
           } else varsayilan(o, t);
         }
+        N.bez.asili ??= terazi;
         ekip(t, dt || 0.03);
         if (kal) {
           et(kal[0], kal[1], { r: 0.32 + sin(t * 18) * 0.05 }, () => {
@@ -1262,34 +1373,92 @@ window.HIKAYEOYNA = (() => {
         }
       },
       caldiran(t, dt) {
+        const dik = [];
         for (const o of ob) {
           if (o.t === 'r')
             ciz(o, { y: o.y - o.h / 2, r: t * 0.12, sx: 1 + sin(t * 1.5) * 0.012, sy: 1 + sin(t * 1.5) * 0.012 });
-          else if (o.t === 'y') {
-            const L = o.n === 'sol',
-              g = v.width / S;
-            if (g < 1000) {
-              const p0 = L ? 190 : 1410;
-              c.save();
-              c.translate(800 + (L ? -1 : 1) * (g / 2 - 44), 170);
-              c.scale(0.72, 0.72);
-              c.translate(-p0, -204);
-              c.strokeStyle = INK;
-              c.lineWidth = 9;
-              c.beginPath();
-              c.moveTo(p0, 194);
-              c.lineTo(p0, 540);
-              c.stroke();
-              bayrak(o, t, L);
-              c.restore();
-            } else bayrak(o, t, L);
-          } else varsayilan(o, t);
+          else if (o.t === 'S' && o.w < 20) continue;
+          else if (o.t === 'y') dik.push([o, o.n === 'sol', v.width / S]);
+          else varsayilan(o, t);
         }
+        // sancak: gönderi toprağa saplı, dibi taşla berkitilmiş; arka sıranın önünde, ön sıranın ardında durur
+        const YS = 652,
+          sancak = ([o, L, g]) => {
+            const dar = g < 1000,
+              x = dar ? 800 + (L ? -1 : 1) * (g / 2 - 44) : L ? 230 : 1370,
+              b = dar ? 0.72 : 1,
+              ust = dar ? 168 : 196;
+            c.save();
+            c.lineCap = c.lineJoin = 'round';
+            c.fillStyle = 'rgba(30,16,24,.32)';
+            c.beginPath();
+            c.ellipse(x + 4, YS + 4, 46, 8, 0, 0, TAU);
+            c.fill();
+            for (const [r, w] of [
+              [INK, 13],
+              ['#7a4a30', 7.5],
+              ['#a4683a', 2],
+            ]) {
+              c.strokeStyle = r;
+              c.lineWidth = w;
+              c.beginPath();
+              c.moveTo(x - (w < 3 ? 2 : 0), ust - 12);
+              c.lineTo(x - (w < 3 ? 2 : 0), YS - 4);
+              c.stroke();
+            }
+            // alem
+            c.strokeStyle = INK;
+            c.lineWidth = 3.2;
+            c.fillStyle = '#e0a92e';
+            c.beginPath();
+            c.arc(x, ust - 20, 8, 0, TAU);
+            c.fill();
+            c.stroke();
+            c.beginPath();
+            if (L) {
+              c.arc(x, ust - 44, 16, -PI * 0.3, PI * 1.3);
+              c.quadraticCurveTo(x, ust - 32, x + 9.4, ust - 57);
+            } else {
+              c.moveTo(x, ust - 66);
+              c.quadraticCurveTo(x + 18, ust - 44, x, ust - 27);
+              c.quadraticCurveTo(x - 18, ust - 44, x, ust - 66);
+            }
+            c.closePath();
+            c.fill();
+            c.stroke();
+            c.save();
+            c.translate(x, ust);
+            c.scale(b, b);
+            c.translate(L ? -o.x0 : -o.x1, -o.y0);
+            bayrak(o, t, L);
+            c.restore();
+            for (const [dx, dy, r, k] of [
+              [-24, -4, 15, '#9a7480'],
+              [23, -4, 16, '#8a6478'],
+              [-1, 0, 18, '#a98088'],
+              [-39, 3, 9, '#8a6478'],
+              [38, 3, 10, '#a98088'],
+            ]) {
+              c.fillStyle = k;
+              c.strokeStyle = INK;
+              c.lineWidth = 3;
+              c.beginPath();
+              c.ellipse(x + dx, YS + dy, r, r * 0.72, 0, 0, TAU);
+              c.fill();
+              c.stroke();
+              c.fillStyle = 'rgba(255,220,200,.35)';
+              c.beginPath();
+              c.ellipse(x + dx - r * 0.25, YS + dy - r * 0.25, r * 0.4, r * 0.24, -0.4, 0, TAU);
+              c.fill();
+            }
+            c.restore();
+          };
         // iki ordu karşılıklı yürür, durur
         const m = var_(t, 190, 4.2);
         [...HEP]
           .sort((a, b) => a.y - b.y)
           .forEach((k, i) => {
+            if (k.y > YS) dik.splice(0).forEach(sancak);
             const s_ = k.yon;
             k.x0 ??= k.x;
             yerde(k, t, dt, k.x0 - s_ * m.d, k.y, { f: m.f * 1.6 + i * 0.7, g: m.g });

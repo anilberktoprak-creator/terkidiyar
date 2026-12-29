@@ -779,7 +779,7 @@
     },
     huruc() {
       zemin('arka_kafile');
-      const L = kalabalik(['nefirci', 'sipahi', 'koylu', 'abdal', 'kadin', 'oduncu', 'genc'], -900, 120, {
+      const L = kalabalik(['nefirci', 'sipahi', 'avsar', 'abdal', 'barakkadin', 'oduncu', 'genc'], -900, 120, {
           y: 712,
           b: 0.68,
           yon: 1,
@@ -883,7 +883,7 @@
           for (const k of [...kisi]) k.sil();
           zemin('canli_koy', 1.6);
           atesYak(866, 690, 1.15);
-          const D = ['koylu', 'kadin', 'abdal', 'dervis', 'komsu', 'genc', 'kiz', 'usta'].map((q, i) =>
+          const D = ['koylu', 'avsarkadin', 'abdal', 'dervis', 'nuskadin', 'mevcan', 'ermenikiz', 'barak'].map((q, i) =>
             P(q, 330 + i * 134, 716, 0.7),
           );
           halay(D);
