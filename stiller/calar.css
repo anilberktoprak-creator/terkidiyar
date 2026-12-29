@@ -97,11 +97,11 @@ html.az .c-cubuk u {
   display: none;
 }
 #muzik .mz-kutu {
-  --k: min(760px, 100vw - 28px, 100vh - 28px);
+  --k: min(880px, 100vw - 28px, 100vh - 28px);
   box-sizing: border-box;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
-  gap: 14px;
+  gap: 10px;
   width: var(--k);
   height: var(--k);
   padding: 16px 20px 20px;
@@ -155,16 +155,16 @@ html.az .c-cubuk u {
 }
 #muzik .mz-simdi {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-columns: 200px minmax(0, 1fr);
   gap: 18px;
   align-items: center;
-  padding: 12px;
+  padding: 8px 12px;
   background: #00000038;
   border-radius: 6px 20px;
 }
 #muzik .mz-res {
   align-self: stretch;
-  min-height: 170px;
+  min-height: 146px;
   background: #2b0f35 50% / cover;
   border: 2px solid #a8763a;
   border-radius: 5px 16px;
@@ -246,8 +246,8 @@ html.az .c-cubuk u {
 }
 #muzik .mz-liste {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
   grid-auto-rows: max-content;
   align-content: start;
   min-height: 0;
@@ -260,14 +260,14 @@ html.az .c-cubuk u {
   display: grid;
   gap: 0;
   align-content: start;
-  padding: 6px 6px 8px;
+  padding: 5px 6px 4px;
   text-align: left;
 }
 #muzik .mz-kr {
   position: relative;
   display: block;
-  height: 84px;
-  margin-bottom: 6px;
+  height: 48px;
+  margin-bottom: 4px;
   background: #2b0f35 50% / cover;
   border-radius: 4px 12px;
 }
@@ -314,7 +314,8 @@ html.az .c-cubuk u {
   }
   #muzik .mz-kutu {
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100dvh;
     padding: 12px 14px;
     border: 0;
     border-radius: 0;
@@ -335,6 +336,16 @@ html.az .c-cubuk u {
   }
   #muzik .mz-karis span {
     display: none;
+  }
+}
+@media (max-width: 900px) {
+  #muzik .mz-liste {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  #muzik .mz-liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-height: 600px) and (orientation: landscape) {
@@ -365,11 +376,23 @@ html.az .c-cubuk u {
   }
 }
 /* 768 boyundaki dizüstünde üç sıra kaydırmadan görünsün */
-@media (min-height: 601px) and (max-height: 800px) {
-  #muzik .mz-kr {
-    height: 62px;
+@media (min-height: 601px) and (max-height: 800px) and (min-width: 1100px) {
+  #muzik .mz-kutu {
+    width: 1060px;
+    gap: 10px;
+    padding-bottom: 12px;
   }
-  #muzik .mz-res {
-    min-height: 150px;
+  #muzik .mz-liste {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  #muzik .mz-kr {
+    height: 42px;
+  }
+  #muzik .mz-tus .mz-ana {
+    min-width: 50px;
+    height: 50px;
+  }
+  #muzik .mz-iz {
+    margin: 5px 0 6px;
   }
 }
