@@ -293,12 +293,12 @@
   const atisSonuc = p =>
     p >= 5
       ? [
-          { n: 1, h: 1, G: 1, A: 1 },
+          { n: 1, h: 1, G: 1, A: 1, y: 1, izs: 1 },
           '{ad} kopuzunu yere koydu, bu bir kere olurmuş. “Yenildim,” demedi, “dinledim,” dedi. Halk senin son dizeni mırıldanarak dağıldı.',
         ]
       : p >= 3
         ? [
-            { h: 1, G: 1 },
+            { h: 1, G: 1, izs: 1 },
             'İkiniz de sustunuz, kim yendi belli olmadı. Halk iki tarafa da ekmek bıraktı, sonra ekmekler de karıştı.',
           ]
         : [
@@ -1527,7 +1527,7 @@
       if (HEPSI_(S.kart).dmu) {
         S.ruya = null;
         S.f = 'zar';
-        S.not = 'Sabah oldu. Menkıbe eskisi gibi duruyor, sen durmuyorsun.';
+        S.not = 'Sabah oldu. Menkıbe eskisi gibi duruyor, sen durmuyorsun. ' + u.dusYol();
         return;
       }
       r.n++;

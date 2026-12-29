@@ -1693,6 +1693,8 @@
     },
     gecikme: () => (c?.state === 'running' ? Math.min(0.35, c.outputLatency || c.baseLatency || 0) : 0),
     // vuruşları önceden dizer: [kaçıncı saniye, düm mü, ne kadar sert]
+    // Efektler şu an kulağa gider mi: ritim oyunu sese mi göze mi güveneceğini bundan bilir
+    duyulur: () => !!c && c.state === 'running' && !!A.efekt,
     ritim(L, once) {
       if (!c || c.state !== 'running' || !A.efekt) return null;
       const t = c.currentTime + once,

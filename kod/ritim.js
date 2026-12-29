@@ -31,9 +31,11 @@
   // tur: kaçıncı dönüş. pay: huydan ve ağaçtan gelen kolaylık (sn). af: kaç vuruş kaçabilir. bit(tuttu, kaç vuruş, kaçı tuttu)
   function oyna({ tur, pay = 0, af = 1, bit }) {
     if (suren) return;
+    // Ses duyulmuyorsa yalnız göze bakılır, dokunuşta parmak gecikir: ikisinde de pay biraz genişler
     const T = TUR[tur] || TUR[4],
       ara = 60 / T.hiz,
-      P = Math.min(0.27, T.pay + pay, ara * 0.46);
+      GEN = window.SES?.duyulur?.() === false || matchMedia('(pointer:coarse)').matches ? 0.03 : 0,
+      P = Math.min(0.27, T.pay + pay + GEN, ara * 0.46);
     const buyudu = window.BUYUK?.ac({ sure: 0 }),
       e = document.createElement('div');
     e.id = 'ritim';
@@ -54,7 +56,9 @@
       kacan = 0,
       tutan = 0,
       bitti = false,
-      sayi = -1;
+      sayi = -1,
+      son = -1,
+      sessiz = false;
     const kur = () => {
       V = Array.from({ length: T.v }, (_, i) => ({ z: (GIRIS + i) * ara, h: 0 }));
       kacan = tutan = 0;
@@ -67,11 +71,20 @@
         ],
         r = window.SES?.ritim(L, 0.55);
       sus = r?.sus;
+      sessiz = !r;
+      son = -1;
       t0 = performance.now() + (r ? r.gec : 0.55) * 1000;
     };
     const an = () => (performance.now() - t0) / 1000;
     const say = () => {
-      soz.textContent = kacan > af ? 'Ayağın dolandı' : kacan === af && af ? 'Bir daha kaçırma' : 'Vuruşa denk bas';
+      soz.textContent =
+        kacan > af
+          ? 'Ayağın dolandı'
+          : kacan === af && af
+            ? 'Bir daha kaçırma'
+            : sessiz
+              ? 'Halka deriye değince bas'
+              : 'Vuruşa denk bas';
     };
     function kapat(ok) {
       if (bitti) return;
@@ -169,7 +182,7 @@
         const n = Math.min(GIRIS, Math.floor(t / ara) + 1);
         if (n !== sayi) {
           sayi = n;
-          soz.textContent = `${GIRIS + 1 - n}`;
+          soz.textContent = (sessiz ? 'Ses yok, halkaya bak: ' : '') + (GIRIS + 1 - n);
         }
       } else if (t >= GIRIS * ara - ara * 0.3 && sayi !== 99 && t < 1e6) {
         sayi = 99;
@@ -180,11 +193,25 @@
           kac(q);
           if (bitti) return;
         }
-      let H = '';
+      // her vuruşta davul ışır, sayılırken de: ses kapalıyken ritim gözle tutulur
+      const vu = Math.floor(t / ara);
+      if (t >= 0 && t < 1e6 && vu !== son && vu < GIRIS + T.v) {
+        son = vu;
+        dv.classList.remove('vur');
+        void dv.offsetWidth;
+        dv.classList.add('vur');
+      }
+      let H = `<circle r="60" fill="none" stroke="#fff6dc" stroke-width="2.5" stroke-dasharray="5 6" opacity=".9"/>`;
+      if (t >= 0 && t < (GIRIS - 0.5) * ara) {
+        const u = 1 - (t / ara - vu);
+        if (vu < GIRIS - 2)
+          H += `<circle r="${(60 + 24 * u).toFixed(1)}" fill="none" stroke="#fff6dc" stroke-width="2" opacity="${(0.7 - 0.5 * u).toFixed(2)}"/>`;
+      }
+      const ilk = V.find(q => !q.h);
       for (const q of V) {
         const u = (q.z - t) / (ara * 2);
         if (q.h || u < -0.12 || u > 1) continue;
-        H += `<circle r="${(60 + 48 * Math.max(0, u)).toFixed(1)}" fill="none" stroke="${u < P / (ara * 2) ? '#fff3c4' : '#ffb04a'}" stroke-width="${(3 + 5 * (1 - kis(u, 0, 1))).toFixed(1)}" opacity="${kis(1.15 - u, 0, 1).toFixed(2)}"/>`;
+        H += `<circle r="${(60 + 48 * Math.max(0, u)).toFixed(1)}" fill="none" stroke="${u < P / (ara * 2) ? '#fff3c4' : '#ffb04a'}" stroke-width="${((q === ilk ? 5 : 2.5) + 5 * (1 - kis(u, 0, 1))).toFixed(1)}" opacity="${(kis(1.15 - u, 0, 1) * (q === ilk ? 1 : 0.55)).toFixed(2)}"/>`;
       }
       hk.innerHTML = H;
       if (V.every(q => q.h)) return kapat(true);

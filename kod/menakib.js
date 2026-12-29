@@ -222,7 +222,7 @@
         ? 5
         : /^atis/.test(k)
           ? 4
-          : /^ht_|^pir/.test(k)
+          : /^ht_|^pir|^yk|^gl_|^ara|^iz/.test(k)
             ? 5
             : /^esik|^git|^oz/.test(k)
               ? 4
@@ -300,6 +300,8 @@
     s.men = [...L, { k, b: s.bol, y: s.yil, ...(/^yp/.test(k) ? { n: s.kon } : {}), ...(ek ? { ek } : {}) }].slice(-90);
   }
   function kart(k, i, ok, e = {}) {
+    if (k.c[i]?.ara) return yaz('ara');
+    if (k.c[i]?.yara) return yaz('yk:' + k.id);
     if (k.esik) {
       if (e.rut) yaz(k.id);
       else if (e.ret) yaz('ret');
@@ -509,6 +511,7 @@ ${
     kaldir,
     birles,
     cumleler: M,
+    cumle,
     acikMi: () => !!acik,
     oku() {
       const s = S();

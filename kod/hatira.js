@@ -1439,6 +1439,11 @@
     // Kavgada kim memnun, kim küskün
     taraf(k, i, ok) {
       const [a, b] = k.ters ? [k.cat[1], k.cat[0]] : k.cat;
+      if (i > 2)
+        return [
+          [a, 1],
+          [b, 1],
+        ];
       return i === 0
         ? [
             [a, 2],
@@ -1460,6 +1465,7 @@
               ];
     },
     tarafYaz(k, i) {
+      if (i > 2) return '';
       const ad = q => DOST_[q].kisa,
         [[a], [b]] = HATIRA.taraf(k, 0);
       return i === 0
