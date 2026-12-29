@@ -1282,3 +1282,38 @@ html.az :is(.dyates, .dyates *, .dysag .uy) {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ---- Tam ekran ve Topluluklar düğmeleri ---- */
+#g-tam {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 5;
+  min-height: 44px;
+  padding: 0 18px;
+  font:
+    700 17px Alegreya,
+    serif;
+  color: #fff6dc;
+  background: #2a1233e6;
+  border: 2px solid #a8763a;
+  border-radius: 6px 16px;
+  cursor: pointer;
+}
+#g-tam:hover,
+#g-tam:focus-visible {
+  border-color: #ffd76a;
+}
+#g-tam[hidden],
+header > button[hidden] {
+  display: none !important;
+}
+/* dar pencerede beş altı düğme tek sıraya sığsın */
+@media (min-width: 620px) and (max-width: 1240px) {
+  header {
+    column-gap: 9px !important;
+  }
+  header > button {
+    padding-inline: 10px !important;
+  }
+}

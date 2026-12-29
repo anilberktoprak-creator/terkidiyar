@@ -101,7 +101,8 @@
 }
 html.az #canlik,
 html.az #kenar,
-html.az #korhale {
+html.az #korhale,
+html.az #mevgec {
   display: none;
 }
 #tahta[data-mv="1"] .mevk {
@@ -139,7 +140,7 @@ html.az #korhale {
 }
 .gezgin .gz {
   display: block;
-  transition: transform 0.22s;
+  transition: transform 0.26s ease-in-out;
 }
 .gezgin .tas {
   display: block;
@@ -447,7 +448,7 @@ html.az :is(.goz, .eteg, .kesk, .pnur) {
 }
 /* kart: önce resim, sonra yazı */
 .kutu.gel.sahneli {
-  animation: acil 0.62s 0.34s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  animation: acil 0.5s 0.16s cubic-bezier(0.2, 0.85, 0.25, 1) both;
   transform-origin: 50% 0;
 }
 @keyframes acil {
@@ -607,15 +608,27 @@ html.az :is(.goz, .eteg, .kesk, .pnur) {
   box-shadow:
     inset 0 0 14vmin #ff5a1a66,
     inset 0 0 4vmin #ff9a3a77;
-  animation: korne 3.8s ease-in-out infinite alternate;
 }
-@keyframes korne {
-  from {
-    filter: brightness(0.6);
-  }
-  to {
-    filter: brightness(1.25);
-  }
+/* soluk alan yalnız iki kenar şerididir: soluğu hareket.js verir (nefes) */
+#korhale::before,
+#korhale::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 15vmin;
+  background: linear-gradient(90deg, #ff7a2a80, #ff5a1a2e 45%, #ff5a1a00);
+  opacity: var(--nef, 0.6);
+}
+#korhale::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+:root:not([data-kor="3"], [data-kor="4"], [data-kor="r"], [data-kor="m"]) #korhale::before,
+:root:not([data-kor="3"], [data-kor="4"], [data-kor="r"], [data-kor="m"]) #korhale::after {
+  display: none;
 }
 :root[data-kor="2"] #korhale {
   opacity: 0.18;
@@ -2787,4 +2800,270 @@ body.gecilir #gecnot.var {
 #liste .alt[role="status"] {
   margin: 4px 0 8px;
   max-width: 44ch;
+}
+
+/* RESİM CANLI: resmin içindeki bulut, duman, alev, fener, dal (kod/resimcan.js) */
+.rc-tam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#giris .rc-tam {
+  inset: auto;
+  left: 0;
+  top: 0;
+  width: 1600px;
+  height: 900px;
+  transform-origin: 0 0;
+}
+#giris .kapak {
+  overflow: hidden;
+}
+.rc-d {
+  opacity: 0.4;
+}
+.rc-i {
+  opacity: 0.55;
+}
+.rc-a {
+  transform-origin: 0 0;
+}
+.rc-f {
+  transform-origin: 1014px 186px;
+}
+.rc-c {
+  transform-origin: 898px 536px;
+}
+html:not(.az) .rc-b {
+  animation: rcbulut 30s ease-in-out infinite alternate;
+}
+html:not(.az) .rc-i {
+  animation: rcisik 3s ease-in-out infinite;
+}
+html:not(.az) .rc-a {
+  animation: rcalev 0.8s ease-in-out infinite alternate;
+}
+html:not(.az) .rc-d {
+  animation: rcduman 7.2s linear infinite;
+}
+html:not(.az) .rc-f {
+  animation: rcbayrak 2.6s ease-in-out infinite;
+}
+html:not(.az) .rc-c {
+  animation: rccaput 3.8s ease-in-out infinite;
+}
+html:not(.az) .rc-dal {
+  animation: rcdal 4s ease-in-out infinite alternate;
+}
+html:not(.az) .b-parla {
+  animation: rcnur 4.6s ease-in-out infinite;
+}
+@keyframes rcbulut {
+  from {
+    transform: translateX(calc(var(--k) * -1));
+  }
+  to {
+    transform: translateX(var(--k));
+  }
+}
+@keyframes rcisik {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  22% {
+    opacity: 0.8;
+  }
+  34% {
+    opacity: 0.55;
+  }
+  58% {
+    opacity: 0.95;
+  }
+  76% {
+    opacity: 0.5;
+  }
+}
+@keyframes rcalev {
+  from {
+    transform: scale(0.92, 0.86) skewX(-5deg);
+  }
+  to {
+    transform: scale(1.05, 1.16) skewX(6deg);
+  }
+}
+@keyframes rcduman {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.55, 0.4);
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, -34px) scale(1.7, 1.15);
+  }
+}
+@keyframes rcbayrak {
+  0%,
+  100% {
+    transform: skewY(-4deg);
+  }
+  35% {
+    transform: skewY(6deg) scaleX(0.94);
+  }
+  65% {
+    transform: skewY(1deg) scaleX(1.03);
+  }
+}
+@keyframes rccaput {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+  45% {
+    transform: rotate(-9deg) scaleY(1.03);
+  }
+  70% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes rcdal {
+  from {
+    transform: rotate(-0.8deg);
+  }
+  to {
+    transform: rotate(0.9deg);
+  }
+}
+@keyframes rcnur {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+/* makam nuru: resimle aynı kutu, yüzün ışığı nefes alır */
+.b-parla {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  width: 100%;
+  height: calc(100% + 8px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+:root[data-kor="m"] #korhale {
+  opacity: 1;
+}
+/* ŞÜPHE GÖLGESİ: 8 ve üstünde köşeler kararır */
+#supgol {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  display: none;
+}
+html.supheli #supgol {
+  display: block;
+}
+/* dört ayrı köşe: ortası boş kalır. Soluğu hareket.js verir (nefes) */
+#supgol i {
+  position: absolute;
+  width: 34vmin;
+  height: 34vmin;
+  left: 0;
+  top: 0;
+  background: radial-gradient(circle at 0 0, #07030ef0, #07030eb0 38%, #07030e00 70%);
+  opacity: var(--nef, 0.6);
+}
+#supgol i:nth-child(2n) {
+  left: auto;
+  right: 0;
+  rotate: 90deg;
+}
+#supgol i:nth-child(n + 3) {
+  top: auto;
+  bottom: 0;
+  rotate: -90deg;
+}
+#supgol i:nth-child(4) {
+  rotate: 180deg;
+}
+/* TUTMAYAN ZAR: kart sarsılırken üstünden bir gölge geçer */
+.kutu.sars {
+  animation:
+    sars 0.4s,
+    kararti 0.8s ease-out;
+}
+.kutu.cevir.sars {
+  animation:
+    cevir 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+    sars 0.4s 0.42s,
+    kararti 0.85s 0.4s ease-out;
+}
+@keyframes kararti {
+  0% {
+    filter: brightness(1);
+  }
+  22% {
+    filter: brightness(0.5);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+/* MEVSİM GEÇİŞİ */
+#mevgec {
+  position: fixed;
+  inset: 0;
+  z-index: 14;
+  overflow: hidden;
+  pointer-events: none;
+}
+#mevgec svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 72px;
+}
+
+/* bac kalkan yerde bayrak durur ama solmuştur */
+.kare.bacsiz .mulk {
+  filter: grayscale(0.75);
+  opacity: 0.72;
+}
+
+/* Hızır makamındaki kadının elindeki buhur */
+.buhur path {
+  animation: buhur 3.2s ease-in-out infinite;
+}
+.buhur path + path {
+  animation-delay: -1.6s;
+}
+@keyframes buhur {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buhur path {
+    animation: none;
+  }
 }

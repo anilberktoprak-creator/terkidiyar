@@ -139,6 +139,7 @@ if (window.TEL) {
   // menü sayfası: üstteki düğmeler ve alttaki bilgiler buraya taşınır
   const H = document.querySelector('header');
   $('sozdugme').innerHTML = im('kitap') + 'Sözlük';
+  $('topdugme').innerHTML = im('kunye') + 'Topluluklar';
   $('menu').innerHTML = im('ev') + 'Ana menü, kayıt ve ayarlar';
   const msay = el('div', { id: 'msay', hidden: true });
   msay.setAttribute('role', 'dialog');
@@ -163,7 +164,7 @@ if (window.TEL) {
     if (ev.target.closest('.mkapa')) msay.hidden = true;
   });
   H.addEventListener('click', ev => {
-    if (ev.target.closest('#sozdugme,#menu') && sayfa) ac(sayfa);
+    if (ev.target.closest('#sozdugme,#topdugme,#menu') && sayfa) ac(sayfa);
   });
   // üst şeritte küçük portre
   const por = el('button', { id: 'mportre' });

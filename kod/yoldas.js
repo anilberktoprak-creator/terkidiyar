@@ -101,6 +101,39 @@ const DOST_ = {
     atis: ['“{o} çok kelime kullanıyor.”', '“{o} bir kere ulusa rahatlardı.”'],
   },
 };
+// Sofrada oturanın yeni gelene ilk sözü: KARSILA[oturan][gelen]
+const KARSILA = {
+  durmus: {
+    gulbahar: 'Durmuş kaşlarını indirdi: “Bacı gelmiş. Demek artık sıcak yemek var.”',
+    mirza: 'Durmuş: “Kitap taşıyorsun. Taş atmayı da bilir misin?”',
+    saban: 'Durmuş: “Bu ilk gürültüde kaçar. Yine de otursun, ayakları hızlıymış.”',
+    ayici: 'Durmuş yer açtı: “Bilek diye buna derim. Yanıma otur.”',
+  },
+  gulbahar: {
+    durmus: 'Gülbahar kâseyi uzattı: “Önce ye. Kavga soğumaz, çorba soğur.”',
+    mirza: 'Gülbahar: “Bu çocuk günlerdir harf yemiş. Ekmeğin büyüğünü verin.”',
+    saban: 'Gülbahar: “Doyunca başka biri olacaksın Şaban. Göreceğiz.”',
+    ayici: 'Gülbahar iki kaşık koydu: “Biri sana, biri de içindeki ayıya.”',
+  },
+  mirza: {
+    durmus: 'Mirza yüzüne baktı: “Alnında elif var. Doğru durmuş, eğilmemiş.”',
+    gulbahar: 'Mirza: “Yüzünde yanmış bir köyün harfleri var. Yine de gülüyor.”',
+    saban: 'Mirza: “Yüzünde tek harf okunuyor. O da açım diyor.”',
+    ayici: 'Mirza eğilip baktı: “Bu yüzü okuyamadım. Sakalın altında kalmış.”',
+  },
+  saban: {
+    durmus: 'Şaban ekmeğini arkasına sakladı: “Kılıcı bırakmış ama eli hâlâ kılıç tutuyor!”',
+    gulbahar: 'Şaban: “Kepçeyle gelmiş! Hak yolunun en doğru yolcusu budur.”',
+    mirza: 'Şaban: “Kitap ha? Ekmek sarılır ona. Yani, okuduktan sonra.”',
+    ayici: 'Şaban bir karış geri kaydı: “Ayıyı bırakmış, değil mi? Emin miyiz?”',
+  },
+  ayici: {
+    durmus: 'Ayıcı güldü: “Homm. Bunun da zinciri var. Boynunda değil, dişinde.”',
+    gulbahar: 'Ayıcı tencereye baktı, sonra bacıya. Uzun uzun güldü.',
+    mirza: 'Ayıcı: “Çok harf. Gel otur, ateş az konuşur.”',
+    saban: 'Ayıcı kahkahayı bastı: “Korkma. Ayı seni görse o kaçar.”',
+  },
+};
 {
   const G = (id, b, x, al, alT, ek) => ({
     id: 'gel_' + id,

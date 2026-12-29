@@ -22,8 +22,9 @@
       'r_kulhan',
       'zindan',
       'ocak',
+      'matbah',
     ]),
-    KAPALI = new Set(['kadi', 'magara', 'r_kulhan', 'zindan', 'ocak']),
+    KAPALI = new Set(['matbah', 'kadi', 'magara', 'r_kulhan', 'zindan', 'ocak']),
     GOLGE = new Set(['zindan', 'magara', 'r_kulhan', 'r_ates']);
   let W = 0,
     H = 0,
@@ -88,6 +89,12 @@
   const YERI = {
       dag: [0.71, 0.69, 0.7, 0.71, 0.7],
       deniz: [0.8, 0.8, 0.8, 0.8, 0.8],
+      dolap: [0.51, 0.53, 0.525, 0.505, 0.515],
+      direk: [0.71, 0.69, 0.7, 0.71, 0.7],
+      kubbe: [0.575, 0.55, 0.595, 0.6, 0.6],
+      obruk: [0.485, 0.485, 0.485, 0.485, 0.485],
+      tunel: [0.83, 0.82, 0.83, 0.85, 0.83],
+      makam: [0.83, 0.82, 0.83, 0.85, 0.83],
       frig: [0.63, 0.635, 0.635, 0.63, 0.63],
       gecit: [0.795, 0.79, 0.8, 0.78, 0.79],
       harabe: [0.6, 0.585, 0.605, 0.605, 0.605],
@@ -95,6 +102,7 @@
       kaplica: [0.575, 0.55, 0.595, 0.6, 0.6],
       kasaba: [0.61, 0.61, 0.62, 0.62, 0.62],
       koy: [0.565, 0.56, 0.58, 0.6, 0.585],
+      oba: [0.56, 0.55, 0.55, 0.56, 0.57],
       orman: [0.565, 0.545, 0.565, 0.58, 0.545],
       ova: [0.485, 0.485, 0.485, 0.485, 0.485],
       peri: [0.6, 0.61, 0.61, 0.61, 0.61],
@@ -106,12 +114,21 @@
       ziyaret: [0.625, 0.605, 0.62, 0.61, 0.6],
     },
     YAPILI = {
+      makam: [0.75, 0.945, 0.95],
+      direk: [0.475, 0.93, 0.82],
+      tunel: [0.46, 1, 0.925],
       frig: [0.4, 0.9, 0.84],
       peri: [0.26, 1.01, 0.8],
       tasoyma: [0.46, 0.815, 0.84],
       tekke: [0.5, 0.96, 0.76],
       ziyaret: [0.555, 0.8, 0.785],
     };
+  // Obadaki üç çadır [orta, yarı en, tepe, taban]: mevsim boyası bezlerine değmez
+  const CADIR = [
+    [0.4815, 0.108, 0.31, 0.694],
+    [0.6805, 0.074, 0.358, 0.64],
+    [0.9135, 0.085, 0.355, 0.67],
+  ];
   // Boyama uzun iş: her birkaç satırda bir durabilir (yield), arada oyun akmaya devam eder
   function* boya(im, m, L, ad) {
     const Uf = YERI[ad] || [0.6, 0.6, 0.6, 0.6, 0.6],
@@ -121,7 +138,12 @@
           i = q | 0;
         return Uf[i] + (Uf[i + 1] - Uf[i]) * (q - i);
       },
-      yapida = (x, y) => Yp && x > Yp[0] && x < Yp[1] && y < Yp[2],
+      yapida = (x, y) =>
+        ad === 'oba'
+          ? CADIR.some(
+              ([m, w, t, b]) => y > t && y < b && Math.abs(x - m) < 0.006 + w * Math.pow((y - t) / (b - t), 0.72),
+            )
+          : Yp && x > Yp[0] && x < Yp[1] && y < Yp[2],
       kozalak = ad === 'sedir';
     const c = document.createElement('canvas'),
       w = (c.width = im.width),
@@ -602,6 +624,28 @@
         rs(parca, p.sx, p.sy + y, p.w, h, p.x + 7 * Math.sin(t * 0.8 + y * 0.13), p.y + y, p.w, h);
       }
       g.globalAlpha = 1;
+    },
+    // su çarkı: Asi gibi ters döner
+    D(p, t, r) {
+      g.save();
+      g.translate(p.x + p.w / 2, p.y + p.h / 2);
+      g.rotate(-t * (0.32 + 0.12 * r));
+      rs(parca, p.sx, p.sy, p.w, p.h, -p.w / 2, -p.h / 2, p.w, p.h);
+      g.restore();
+    },
+    // kıpırdamayan parça: ateşin önündeki kazan
+    q(p) {
+      rs(parca, p.sx, p.sy, p.w, p.h, p.x, p.y, p.w, p.h);
+    },
+    // semazen: olduğu yerde döner, kâğıt gibi daralıp öbür yüzüne geçer
+    z(p, t, r) {
+      const c = Math.cos(-t * (1.5 + 0.35 * r) + p.f),
+        en = Math.sign(c || 1) * (0.5 + 0.5 * Math.abs(c));
+      g.save();
+      g.translate(p.x + p.w / 2, p.y + p.h);
+      g.scale(en, 1 + 0.012 * Math.sin(t * 3 + p.f));
+      rs(parca, p.sx, p.sy, p.w, p.h, -p.w / 2, -p.h, p.w, p.h);
+      g.restore();
     },
     w(p, t) {
       g.save();

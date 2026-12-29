@@ -653,6 +653,9 @@
     [775, 760, 120, 'Köprü', ['Üstümden geçen geçene. Hatırımı soran yok.']],
   ];
 
+  KAP.innerHTML = RESIMCAN.svg('kapak', 'none');
+  const KAPCAN = KAP.firstChild;
+
   // ——— YERLEŞİM ———
   let W = 0,
     H = 0,
@@ -699,6 +702,7 @@
     RS = Math.max(W / 1600, kh / 900);
     RX = (W - 1600 * RS) * 0.6;
     RY = kh - 900 * RS;
+    KAPCAN.style.transform = `translate(${RX}px, ${RY}px) scale(${RS})`;
     q('a-derv').setAttribute('transform', `translate(${DX} ${Z}) scale(${K}) translate(-150 -604)`);
     D.style.cssText = `left:${DX - 110 * K}px;top:${Z - 620 * K}px;width:${220 * K}px;height:${620 * K}px`;
     for (const a of gelen)

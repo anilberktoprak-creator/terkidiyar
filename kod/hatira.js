@@ -797,6 +797,60 @@
       'cocuk',
     ),
     h(
+      'kuyu',
+      ['kn_sems', [0, 1, 2]],
+      'Kuyudan gelen cevap',
+      'Uzak bir yolda bir kadın önünü kesiyor. Tanıyorsun: Konya’da kuyunun başında ekmek ufalayan. “Sen gittikten sonra,” diyor, “kuyu bir sabah cevap verdi.” Duruyor, soluklanıyor. “Bana değil. Sana. Ben de getirdim.” Avucu kapalı. İçinden kuş sesi geliyor.',
+      [
+        [
+          'Avucunu aç, dinle',
+          ['cezbe', 8],
+          { h: 3, n: 1 },
+          'Bir serçe çıktı, omzuna kondu, kulağına tek bir ses söyledi. Ne dediğini anladın, anlatmaya kalkınca ötüyordun.',
+          { h: 2 },
+          'Serçe uçtu, cevap onunla gitti. “Olsun,” dedi kadın, “ben yolda dinledim. Güzeldi.”',
+        ],
+        [
+          '“Sende kalsın. Yolu sen yürüdün”',
+          { o: 2, h: 1, G: 1 },
+          'Kadın uzun uzun baktı. Sonra avucunu kendi kulağına koydu, gülümsedi. Dönüşte kuyuya uğramamış.',
+        ],
+        [
+          'Heybendeki ekmeği bölüş, ufalayın',
+          { r: -1, h: 2, y: 1 },
+          'Bütün kuşlar indi. Kadın bir daha arkasına bakmadı, seninle yürüdü.',
+        ],
+      ],
+      'kadin',
+    ),
+    h(
+      'oniki',
+      ['mr_agit', [0, 1, 2]],
+      'On üçüncü dize',
+      'Yolun üstünde on iki atlı, hepsi nalsız, hepsi geri dönüyor. En öndeki Avşar delikanlısı seni görünce atından iniyor. “Anam bizim için ağıt yakmıştı,” diyor, “sen de o çadırdaydın. Ordugâhta duyduk. İnsan kendi ağıdını duyunca kılıcı kaldıramıyor.” Arkasındaki on bir atlı başını sallıyor. “Şimdi eve gidiyoruz. Ama ağıt bitti mi, onu bilmiyoruz.”',
+      [
+        [
+          'Son dizeyi sen söyle',
+          ['dil', 8],
+          { h: 3, o: 2 },
+          '“Geldiler,” dedin, o kadar. On iki at birden kişnedi. Dize uyaksız kaldı, kimse aldırmadı.',
+          { h: 1, G: 1 },
+          'Uyak ararken atlar yürüdü. Arkadan bağırdın, rüzgâr aldı götürdü. Belki obaya sizden önce varır.',
+        ],
+        [
+          'Bir ata bin, obaya kadar götürsünler',
+          { r: 2, y: 1, h: 1 },
+          'On iki atlıya bir de sen eklendin. Uzaktan sayan nine on üçe gelince durdu, baştan saydı.',
+        ],
+        [
+          'Nalsız atları göster: “İz bırakmaz bunlar”',
+          { s: -2, g: 1 },
+          'Güldüler. O gün bugün, arayan on iki atlıyı değil on iki yeli arıyor.',
+        ],
+      ],
+      'avsar,genc',
+    ),
+    h(
       'elizi',
       ['sv_han', [0, 1]],
       'Elini arayan',
@@ -1349,6 +1403,9 @@
     // Seçim yapıldı: hatırlanacaksa yaz, niyeti bozduysa bozulur. m: yoldaşların tepkisi
     secildi(k, i, e, ok, L) {
       const m = S.sonuc.m || [];
+      // Tokat yolundaki ihtiyar, Antakya’da ona ne dediğini hatırlar
+      if (k.id === 'nusayri') S.nus = i;
+      if (k.id === 'niksari') S.nik = i;
       if (k.id === 'zn_cikis' && S.zn?.kom) HATIRA.koy('ht_komsu', i);
       for (const h of KARTLAR.hatira)
         if (h.kay[0] === k.id && k.id !== 'zn_cikis' && h.kay[1].includes(i) && ok !== false) HATIRA.koy(h.id, i);

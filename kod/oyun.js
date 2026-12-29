@@ -344,6 +344,7 @@
     let g = TIP[S.tip][2][h];
     if (h === 'cesaret') g += rut('g', 1) + rut('g', 4) + el('turkmen');
     if (h === 'cezbe') g += el('isik');
+    if (h === 'dil') g += el('avsar');
     for (const n of S.tk) g += ESYALAR[n]?.[4]?.[h] || 0;
     for (const y of S.yara || []) g += YARA[y][4][h] || 0;
     if (h === 'cezbe') {
@@ -528,6 +529,26 @@
       return S[a] - o;
     },
     isaret = f => (f > 0 ? '+' : '−') + Math.abs(f);
+  // Gelecek Şüphe'yi savan güçler. Hem uygula hem yazılar buradan okur; hiçbir şeyi değiştirmez
+  function supOn(v) {
+    const not = [];
+    let kalkan = 0;
+    if (kok('meczup') && ['dag', 'su', 'yol'].includes(KARELER[S.kon][1]) && !--v) not.push('Dağlar seni sakladı');
+    if (v && kok('gazi') && kez('kalkan', 1)) {
+      kalkan = 1;
+      v = Math.max(0, v - 2);
+      not.push('Kalkanın Şüpheyi savdı');
+    }
+    if (v && OZ('meczup', 'b') && S.k >= 6 && !--v) not.push('Deliye kimse bakmadı');
+    return { v, not, kalkan };
+  }
+  function supSon(v) {
+    if (v < 2) return v;
+    const az =
+      (rut('t', 3) ? 1 : 0) + (yarali('lal') ? 1 : 0) + (S.tip === 'gazi' ? 1 : 0) + (tak('Çoban kepeneği') ? 1 : 0);
+    v = Math.max(1, v - az);
+    return v + (v > 1 && agirS() ? 1 : 0);
+  }
   function uygula(e) {
     const c = [];
     for (const a of Object.keys(e)) {
@@ -554,6 +575,23 @@
         }
         continue;
       }
+      if (a === 'hg') {
+        S.hgun = { n: v, b: S.bol };
+        continue;
+      }
+      if (a === 'izk') {
+        if (!prova && !S.izci && S.kon && acildi('mulk')) izKoy('Ambarın kilidi', c);
+        continue;
+      }
+      if (a === 'kus') {
+        // kavgadan yana olan yoldaş geri çekilmeye küser
+        const d = S.dost.find(d => DOST_[d.id].sev?.g > 1);
+        if (d && !(S.sonuc?.m || []).some(m => m[0] === d.id)) {
+          d.b = Math.max(0, d.b - 1);
+          c.push([DOST_[d.id].kisa + ' küstü', 1]);
+        }
+        continue;
+      }
       if (a === 'ns') {
         c.push(...FASIL.nasip(v));
         continue;
@@ -563,29 +601,12 @@
         continue;
       }
       if (a === 's' && v > 0) {
-        if (kok('meczup') && ['dag', 'su', 'yol'].includes(KARELER[S.kon][1])) {
-          v--;
-          e = { ...e, s: v };
-          if (!v) {
-            c.push(['Dağlar seni sakladı', 0]);
-            continue;
-          }
-        }
-        if (kok('gazi') && kez('kalkan', 1)) {
-          kezSay('kalkan');
-          v = Math.max(0, v - 2);
-          e = { ...e, s: v };
-          c.push(['Kalkanın Şüpheyi savdı', 0]);
-          if (!v) continue;
-        }
-        if (OZ('meczup', 'b') && S.k >= 6) {
-          v--;
-          e = { ...e, s: v };
-          if (!v) {
-            c.push(['Deliye kimse bakmadı', 0]);
-            continue;
-          }
-        }
+        const q = supOn(v);
+        if (q.kalkan) kezSay('kalkan');
+        for (const n of q.not) c.push([n, 0]);
+        v = q.v;
+        e = { ...e, s: v };
+        if (!v) continue;
       }
       if (!S.hep) {
         const q = ACKEY[a];
@@ -603,7 +624,7 @@
           S.e.push(v);
           const t = takVarsa(v);
           c.push([v + ' aldın' + (t ? '' : ESYALAR[v]?.[0] ? ', heybende' : ''), 0]);
-        }
+        } else c.push([v + ' zaten sende', 0], ...uygula({ A: 1 }));
       } else if (a === 'gv') {
         const [ne, id] = v;
         if (ne === 'al') {
@@ -730,17 +751,9 @@
       } else {
         if (a === 'g' && v > 0 && rut('t', 4)) continue;
         const o = S[a];
-        if (a === 's' && v > 1) {
-          const az =
-            (rut('t', 3) ? 1 : 0) +
-            (yarali('lal') ? 1 : 0) +
-            (S.tip === 'gazi' ? 1 : 0) +
-            (tak('Çoban kepeneği') ? 1 : 0);
-          if (az) e = { ...e, s: Math.max(1, v - az) };
-        }
         S[a] =
           a === 's'
-            ? Math.max(Math.min(o, supTaban()), Math.min(10, o + e.s + (e.s > 1 && agirS() ? 1 : 0)))
+            ? Math.max(Math.min(o, supTaban()), Math.min(10, o + supSon(v)))
             : Math.max(0, Math.min(a === 'g' || a === 't' || a === 'o' ? 199 : 10, o + v));
         const f = S[a] - o;
         if (a === 'k' && f > 0 && Y('sathB') && S.h < 10 && kez('melamet', 3)) {
@@ -1048,10 +1061,22 @@
     return kural('kirsehir') ? (n % 2 ? 0 : b) : kural('seyitgazi') ? b + 1 : b;
   };
   const sitma = h => (kural('elmali') && S.d === 2 && KARELER[h % 24][1] === 'su' ? 1 : 0);
+  // Maraş göç yurdudur: yol ve dağ durağında bir oba doyurur
+  // Asi ters akar: su durağında yazılanı geri götürür
+  const asi = h => (kural('antakya') && KARELER[h % 24][1] === 'su' ? 1 : 0);
+  // Konya ovası kuraktır: yol durağında gölge de su da yoktur
+  const kurak = h => (kural('konya') && KARELER[h % 24][1] === 'yol' ? 1 : 0);
+  const gocer = h => (kural('maras') && ['yol', 'dag'].includes(KARELER[h % 24][1]) ? 1 : 0);
   const say = t => SATILIR.filter(i => S.mulk[i] === t).length,
     adi = i => KARELER[i][0].replace('- ', ''),
     rast = a => a[Math.floor(Math.random() * a.length)];
-  const bacNe = () => (rut('g', 2) || OZ('gazi', 4) ? 0 : (say('bey') >= 6 ? 2 : 1) + (S.d === 3 ? 1 : 0));
+  // bayrağın altında utandırılan adam bir daha bac istemez. Yer beyden çıkarsa kayıt da silinir
+  const bacsiz = i => S.mulk[i] === 'bey' && !!S.bacs?.includes(S.bol + ':' + i),
+    bacsizBak = () => {
+      if (S.bacs?.length) S.bacs = S.bacs.filter(k => k.split(':')[0] !== S.bol || S.mulk[k.split(':')[1]] === 'bey');
+    };
+  const bacNe = (i = S.kon) =>
+    rut('g', 2) || OZ('gazi', 4) || bacsiz(i) ? 0 : (say('bey') >= 6 ? 2 : 1) + (S.d === 3 ? 1 : 0);
   // Bir diyarın bütün toprağı ortak olunca büyük sofra kurulur: orada bir daha mezat olmaz, emin eli boş döner
   const sofrada = () => !!S.sofra?.[S.bol],
     sofraBak = () => {
@@ -1134,8 +1159,12 @@
     return S.dost
       .map(d => {
         const v = k.c.map(c => (acikMi(c) ? deger(d.id, c) : null)),
-          en = v.reduce((m, q, i) => (q && q[0] > v[m][0] ? i : m), 0),
-          kotu = v.reduce((m, q, i) => (q && q[0] < v[m][0] ? i : m), 0),
+          ilk = Math.max(
+            0,
+            v.findIndex(q => q),
+          ), // ilk seçim kapalı olabilir
+          en = v.reduce((m, q, i) => (q && q[0] > v[m][0] ? i : m), ilk),
+          kotu = v.reduce((m, q, i) => (q && q[0] < v[m][0] ? i : m), ilk),
           fark = v[en][0] - v[kotu][0];
         return {
           id: d.id,
@@ -1215,6 +1244,18 @@
         q.n = 1;
       }
       if (el('sirac')) q.h = (q.h || 0) + 1;
+      if (el('barak')) q.r = (q.r || 0) + 2;
+      if (kural('maras') && S.d === 3) q.s = (q.s || 0) + 1;
+      if (el('mev')) {
+        q.r = (q.r || 0) + 1;
+        q.h = (q.h || 0) + 1;
+      }
+      if (el('nus')) q.s = (q.s || 0) - 1;
+      if (el('erm')) {
+        q.D = (q.D || 0) + 1;
+        q.A = (q.A || 0) + 1;
+      }
+      if (kural('antakya')) q.r = (q.r || 0) - 1;
       if (yarali('kov')) q.h = (q.h || 0) + 2;
       if (kural('elmali')) q.K = 2;
       if (Y('sefer3')) {
@@ -1337,9 +1378,12 @@
     )
       return;
     if (Math.random() > p) return;
+    izKoy(k.b, L);
+  }
+  function izKoy(b, L) {
     const n = 3 + 2 * Y('sefer4');
     S.izad = S.adim;
-    S.izci = { k: S.kon, n, b: k.b, yer: adi(S.kon) };
+    S.izci = { k: S.kon, n, b, yer: adi(S.kon) };
     L.push([`Bir iz bıraktın, hafiye peşinde: ${n} yürüyüş`, 1]);
   }
   function izSur(yon) {
@@ -1483,6 +1527,66 @@
         duman(NOKTALAR[S.kon], NOKTALAR[w === 'izci' ? halkaY(S.kon, 4 * y) : (S.emin?.h[0] ?? S.kon)]);
     });
   }
+  // KIRMIZI BAYRAK: beyin yerinde, devirde bir kez, konaktaki bir işin yerine. Halk hazırsa açılır: İsyan 5 ya da Yoldaş 4
+  const bayrakVar = () => !asil && !!S.kon && S.mulk[S.kon] === 'bey' && (S.isy >= 5 || S.y >= 4) && kez('bayrak', 1),
+    bayrakZor = q => q.zor + zorN() - (gonul() >= 3 ? 1 : 0) - (Y('sath3') ? 3 : 0),
+    bayrakKapali = y =>
+      y === 'o' && S.r < 2 ? 'Sofraya koyacak Rızık yok' : y === 't' && !bacNe() ? 'Burada zaten bac vermiyorsun' : '';
+  function bayrakSor(ne) {
+    const q = HESAPGUNU.BAYRAK.yol[ne];
+    if (!q || S.f !== 'bayrak' || !bayrakVar() || bayrakKapali(ne) || yuruyor) return;
+    const a = zar(),
+      b = zar(),
+      g = guc(q.huy),
+      d = bayrakZor(q),
+      top = zd(a) + zd(b) + g,
+      ok = top >= d || cift(a, b),
+      i = S.kon,
+      yer = adi(i);
+    kezSay('bayrak');
+    S.yapt.push('bayrak');
+    S.zar = [a, b];
+    S.f = 'zar';
+    const c = q.pay ? uygula({ r: -q.pay }) : [];
+    const dar = S.dar;
+    c.push(...uygula(ok ? q.e : q.kotu));
+    if (S.dar > dar) c.push(['Kabz +1', 1]);
+    if (ok && ne === 't') {
+      S.bacs = [...(S.bacs || []), S.bol + ':' + i];
+      c.unshift(['Burada bac kalktı', 0]);
+    }
+    if (!ok && ne === 'g' && top <= d - 3) {
+      S.sonuc = {};
+      yaraAl({ kim: 'subasi' }, 'cesaret', c);
+    }
+    if (ok) window.MENAKIB?.yaz('byr:' + ne);
+    S.not = `${ok ? q.tuttu : q.kac} Zarlar ${a} ve ${b}, ${HUY[q.huy]} ${g}. Toplam ${top}, gereken ${d}.${top < d && ok ? ' Ama zarlar çift, ebced tuttu.' : ''} ${c.map(x => x[0]).join(', ')}.`;
+    S.gun.unshift(`${yer}: bayrağın hesabı ${ok ? 'soruldu' : 'sorulamadı'}`);
+    kayit();
+    const an = S.adim;
+    yuruyor = 1;
+    ++tur;
+    const bit = () => {
+      yuruyor = 0;
+      if (S.adim !== an || S.f !== 'zar') return;
+      if (AZ) ses(ok ? 'tuttu' : 'olmadi');
+      isSonu();
+    };
+    if (AZ) return bit();
+    ANLAR.bayrak(
+      {
+        tip: S.tip,
+        tk: S.tk,
+        yol: ne,
+        tuttu: ok,
+        zar: S.zar,
+        ad: HUY[q.huy] + ' zarı',
+        yer: ANLAR.yerli(),
+        soz: ok ? q.tuttu : q.kac,
+      },
+      bit,
+    );
+  }
   // Söylenti haritada duman gibi gider
   function duman([x, y], [a, b]) {
     const t = $('tahta');
@@ -1538,8 +1642,15 @@
       .forEach((k, i) => k.classList.toggle('emhedef', !yeni && !S.ruya && !!S.emin?.h.includes(i)));
   }
   // Sayaçlar dolunca kartları sıraya girer
+  // HESAP GÜNÜ: yolculukta bir kez, en çok yürünen yolun kartı. Berabere ya da yol daha gençse olağan isyan gelir
+  const hesapYol = () => {
+    if (S.hgun || asil || !acildi('yol')) return '';
+    const [a, b] = ['g', 't', 'o'].sort((x, y) => S[y] - S[x]);
+    return S[a] >= 6 && S[a] > S[b] ? 'isyan_y' + a : '';
+  };
   function saatler(c) {
     sofraBak();
+    bacsizBak();
     if (!prova && S.s >= 7) HATIRA.boz('sir', c);
     if (!prova && S.mz.A + S.mz.K + S.mz.T + S.mz.D >= 16 && !S.gk.w_mal) siraya('w_mal');
     if (S.dar >= 5) {
@@ -1550,7 +1661,7 @@
       S.isy = 0;
       S.ilk ??= 'isyan';
       S.isyn = (S.isyn || 0) + 1;
-      siraya(diyarKarti('isyan', 'isyan2', 'isyan3'));
+      siraya(hesapYol() || diyarKarti('isyan', 'isyan2', 'isyan3'));
       if (OZ('nefirci', 't')) {
         const L = uygula({ s: -3, h: 1, ort: 1 }).map(x => ['Sur: ' + x[0], x[1]]);
         if (c) c.push(...L);
@@ -1706,7 +1817,7 @@
             ac = diyarAcik(id),
             bu = id === S.bol,
             bit = S.gv.bit.includes(B.ana);
-          return `<button class="anyer ${ac ? '' : 'kilitli'} ${bu ? 'bura' : ''} ${id === anSec ? 'secili' : ''}" data-an="${id}" style="left:${x / 16}%;top:${y / 8}%" aria-label="${B.ad}${ac ? '' : ', kilitli'}${bu ? ', buradasın' : ''}"><i>${ac ? `<svg viewBox="-9 -9 50 50">${{ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy }[id]}</svg>` : '<svg viewBox="0 0 32 32"><path d="M9 15v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#f3e6c8" stroke-width="4"/><path d="M6 14h20v14H6z" fill="#f3e6c8"/><circle cx="16" cy="20" r="3" fill="#2a1a18"/></svg>'}</i><b>${B.ad}</b>${bu ? '<em>Buradasın</em>' : bit ? '<em>İşi bitti</em>' : ''}</button>`;
+          return `<button class="anyer ${ac ? '' : 'kilitli'} ${bu ? 'bura' : ''} ${id === anSec ? 'secili' : ''}" data-an="${id}" style="left:${x / 16}%;top:${y / 8}%" aria-label="${B.ad}${ac ? '' : ', kilitli'}${bu ? ', buradasın' : ''}"><i>${ac ? `<svg viewBox="-9 -9 50 50">${{ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy, maras: IK.yol, antakya: IK.su, konya: IK.ziyaret }[id]}</svg>` : '<svg viewBox="0 0 32 32"><path d="M9 15v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#f3e6c8" stroke-width="4"/><path d="M6 14h20v14H6z" fill="#f3e6c8"/><circle cx="16" cy="20" r="3" fill="#2a1a18"/></svg>'}</i><b>${B.ad}</b>${bu ? '<em>Buradasın</em>' : bit ? '<em>İşi bitti</em>' : ''}</button>`;
         })
         .join('');
     const B = BOLGE[anSec],
@@ -2321,6 +2432,18 @@
         S.r--;
         S.not = ((S.not || '') + ' Su kıyısında sıtma var: Rızık −1.').trim();
       }
+      if (kurak(S.kon) && S.r > 0) {
+        S.r--;
+        S.not = ((S.not || '') + ' Ova kurak, gölge yok: Rızık −1.').trim();
+      }
+      if (asi(S.kon) && S.s > supTaban()) {
+        S.s--;
+        S.not = ((S.not || '') + ' Asi yazılanı geri götürdü: Şüphe −1.').trim();
+      }
+      if (gocer(S.kon) && S.r < 10) {
+        S.r++;
+        S.not = ((S.not || '') + ' Göçen bir oba seni sofrasına aldı: Rızık +1.').trim();
+      }
       const yp = YAPI[S.yapi[S.kon]];
       if (yp) {
         const L = uygula(rut('t', 2) ? { ...yp.ugra, r: (yp.ugra.r || 0) + 1 } : yp.ugra);
@@ -2447,14 +2570,7 @@
             ],
           ]),
       ...(S.gez.length > 1
-        ? [
-            [
-              'İstanbul’a yürü',
-              'istanbul',
-              yd >= 7,
-              `Yedi diyarın da ana işini ister, sende ${yd}. Oyunun en büyük sonu`,
-            ],
-          ]
+        ? [['İstanbul’a yürü', 'istanbul', yd >= 7, `Yedi diyarın ana işini ister, sende ${yd}. Oyunun en büyük sonu`]]
         : []),
       ...(S.gez.length > 1
         ? [
@@ -2462,7 +2578,7 @@
               'Yedi diyarın dumanını birleştir',
               'yedi',
               yd >= 7,
-              `Yedi diyarın da ana işini ister, sende ${yd}. Sessiz son`,
+              `Yedi diyarın ana işini ister, sende ${yd}. Sessiz son`,
             ],
           ]
         : []),
@@ -2742,6 +2858,12 @@
     dizeKal(k, e);
     S.sonuc.m = (S.sonuc.m || []).filter(m => dostum(m[0]));
     saatler(L);
+    // Oyunda parayla iş görülmez: akçe yalnız sözü geçince ya da bir yer mezatta satılınca şıngırdar
+    if (
+      /(^|[^a-zçğıöşü])(akçe(?! yok)|haraç|kese(yi|si|sin|nin|ne))/i.test(c[0] + ' ' + t) ||
+      L.some(x => /^Mezatta satıldı/.test(x[0]))
+    )
+      S.sonuc.pa = 1;
     S.f = 'sonuc';
     goster(c[0], zarli);
   }
@@ -2907,6 +3029,7 @@
       if (s) CANLI.soz(s[1]);
       if (s && /Hav|Homm|Hırr/.test(s[1])) o.className = 'hayvanca';
       else if (z) KUKLA.sonuc(S.sonuc.ok, S.sonuc.h, S.sonuc.y);
+      if (S.sonuc.pa) setTimeout(() => ses('akce'), z ? 600 : 250);
       if (z) {
         ses(S.sonuc.ok ? (S.sonuc.y ? 'kart' : 'tuttu') : 'olmadi');
         if (!S.sonuc.ok) {
@@ -2944,6 +3067,7 @@
           yara: S.yara?.length,
           bey: say('bey'),
           ortak: say('ortak'),
+          gun: HESAPGUNU.soru(S.hgun),
         },
         (k, f) => sec(i, [k, f]),
       );
@@ -3148,6 +3272,7 @@
     $('agsay').textContent = (S.f !== 'yeni' && S.hm) || '';
     $('agdugme').hidden = S.f === 'yeni' || !acildi('agac');
     $('gvdugme').hidden = S.f === 'yeni' || !acildi('gorev');
+    $('topdugme').hidden = S.f === 'yeni';
     if (S.f === 'yeni') $('agac').hidden = true;
     const L = S.f === 'yeni' ? [] : buGorev(),
       o = $('gorevs');
@@ -3210,7 +3335,7 @@
                 .map(id => {
                   const g = GOREV[id],
                     z = S.gv.al[id];
-                  return `<article>${yuzYeni(g.yuz)}<div><b>${g.ad}</b>${g.bol !== S.bol ? ` <small>(${BOLGE[g.bol].ad})</small>` : ''}<ol>${g.adim.map((q, i) => `<li class="${g.ana && i < 3 ? (z.g?.[i] ? 'ok' : 'su') : i < z.a ? 'ok' : i === z.a ? 'su' : ''}">${q[0]}</li>`).join('')}</ol>${g.odul ? `<small>Karşılığı: ${g.odul}</small>` : ''}</div>${g.ana ? '' : `<button data-birak="${id}">Bırak</button>`}</article>`;
+                  return `<article>${yuzYeni(g.yuz)}<div><b>${g.ad}</b>${g.bol !== S.bol ? ` <small>(${BOLGE[g.bol].ad})</small>` : ''}<ol>${g.adim.map((q, i) => `<li class="${g.ana && i < 3 ? (z.g?.[i] ? 'ok' : 'su') : i < z.a ? 'ok' : i === z.a ? 'su' : ''}">${q[0]}</li>`).join('')}</ol>${g.odul ? `<small>${odulYaz(id)}</small>` : ''}</div>${g.ana ? '' : `<button data-birak="${id}">Bırak</button>`}</article>`;
                 })
                 .join('') || '<p>Henüz bir işin yok. Haritada ünlem gördüğün durakta biri seni bekliyor.</p>'
             }</div><div class="dgor"><h3>Bekleyenler</h3>${
@@ -3222,7 +3347,10 @@
       const f = $('d-ic').querySelector('.dfig svg>g');
       if (f) KUKLA.dervis(f, S.tip, { kol: GIYIM.kol(S.tip, S.tk) || KILIK[S.tip].kolRenk || KILIK[S.tip].ten });
     }
-    document.querySelectorAll('#defterim [data-sek]').forEach(b => b.classList.toggle('simdi', b.dataset.sek === ne));
+    document.querySelectorAll('#defterim [data-sek]').forEach(b => {
+      b.classList.toggle('simdi', b.dataset.sek === ne);
+      if (b.dataset.sek === 'gorev') b.hidden = !acildi('gorev');
+    });
   }
   const giyilir = () => S.f !== 'yeni' && S.f !== 'son' && S.f !== 'bedel' && !yuruyor;
   function defterTik(ev) {
@@ -3315,7 +3443,7 @@
     kayit();
     gecis(() => {
       ciz(1);
-      ses('pir');
+      ses('dus');
     });
   }
   function kapiSec(id) {
@@ -3524,6 +3652,7 @@
         ]);
     if (S.diz?.length && !asil) L.push(['deyis', 'Deyiş söyle', null, S.diz.length < 3]);
     if (sizKim()) L.push(['siz', IZLER.IZ[sizKim()].ad, null]);
+    if (bayrakVar()) L.push(['bayrak', HESAPGUNU.BAYRAK.ad, null]);
     if (S.kon && !asil) {
       const h = havaT();
       if (h === 'sis' && !S.sk && kez('siskar', 1) && beyYakin()) L.push(['siskar', 'Sise karış', {}]);
@@ -3548,6 +3677,7 @@
       esrar: 'C',
       ortak: 'mulk',
       baskin: 'mulk',
+      bayrak: 'mulk',
       hayrat: 'mal',
       dam: 'mal',
       siskar: 'mulk',
@@ -3594,7 +3724,7 @@
     let c;
     const o = $('orta');
     if (a === 'deyis') return deyisAc();
-    if (a === 'insa' || a === 'tezgah' || a === 'siz') {
+    if (a === 'insa' || a === 'tezgah' || a === 'siz' || a === 'bayrak') {
       if (a === 'siz') S.siz = sizKim();
       S.f = a === 'siz' ? 'soylenti' : a;
       kayit();
@@ -3844,9 +3974,10 @@
   function semahDus(z) {
     const m = S.sem;
     S.f = 'zar';
-    const c = uygula(Y('semaA') ? { k: 1, h: Math.ceil(m.h / 2) } : { k: 1, s: 1 }),
+    const yari = Y('semaA') || kural('konya'),
+      c = uygula(yari ? { k: 1, h: Math.ceil(m.h / 2) } : { k: 1, s: 1 }),
       kala = ['pazar', 'kasaba', 'koy'].includes(KARELER[S.kon][1]);
-    S.not = `${rast(SEMDUS)} ${kala ? 'Çarşıdan biri “esrik bu” dedi, öteki gidip anlattı.' : 'Yoldan geçen biri gördü, gördüğünü de büyüttü.'} ${z} ${Y('semaA') ? 'Çark seni yarı yolda tuttu, Hâl kazancının yarısı kaldı' : 'Hâl kazancın gitti'}. ${c.map(x => x[0]).join(', ')}.`;
+    S.not = `${rast(SEMDUS)} ${kala ? 'Çarşıdan biri “esrik bu” dedi, öteki gidip anlattı.' : 'Yoldan geçen biri gördü, gördüğünü de büyüttü.'} ${z} ${yari ? (Y('semaA') ? 'Çark seni yarı yolda tuttu, Hâl kazancının yarısı kaldı' : 'Bu şehir düşeni de dönmüş sayar, Hâl kazancının yarısı kaldı') : 'Hâl kazancın gitti'}. ${c.map(x => x[0]).join(', ')}.`;
     S.gun.unshift(adi(S.kon) + ': semahta düştün');
     ses('olmadi');
     isSonu();
@@ -4036,14 +4167,26 @@
   }
   const mal = (a, v) => (v ? MAL[a][0] + ' ' + isaret(v) : '');
   const ETKI = {
+    e: v => (S.e.includes(v) ? v + ' (sende var, yerine Adak +1)' : v),
+    // Şüphe'yi savan güçler ne kadarını siliyorsa yazı da onu söyler
+    s: v => {
+      const n = v > 0 ? supSon(supOn(v).v) : v;
+      return n ? AD.s + ' ' + isaret(n) : 'Şüphe gelmez';
+    },
     zk: () => 'duvarın öbür yanıyla tanışırsın',
     eg: () => 'Eğe +1',
     nyt: v => HATIRA.niyetYaz(v),
+    hg: () => '',
+    izk: () => (S.izci ? '' : 'hafiye peşine düşer'),
+    kus: () => {
+      const d = S.dost.find(d => DOST_[d.id].sev?.g > 1);
+      return d ? DOST_[d.id].kisa + ' küsebilir' : '';
+    },
     ns: v => FASIL.NASIP[v][1],
     izs: () => (S.izci ? 'hafiye izini yitirir' : ''),
     yra: v => 'Yara: ' + YARA[v][0],
     tp: v => ((S.top?.[v] || 0) < 3 ? TOPLULUK[v][0] + ' ile yakınlaşırsın' : ''),
-    gv: ([ne, id]) => (ne === 'al' ? `Görevi alırsın${GOREV[id].odul ? '. Karşılığı: ' + GOREV[id].odul : ''}` : ''),
+    gv: ([ne, id]) => (ne === 'al' ? `Görevi alırsın${GOREV[id].odul ? '. ' + odulYaz(id) : ''}` : ''),
     torba: () => 'Fitne torbasını kaparsın',
     iz: v => HATIR[v].ad + ' yumuşar',
     bac: () => (bacNe() ? 'Rızık −' + bacNe() : 'senden bac istemezler'),
@@ -4077,14 +4220,20 @@
         feda: DOST_[id].kisa + ' ayrılır',
       })[ne],
   };
+  // Görevin vaat ettiği eşya her son seçimde gelmiyorsa bunu baştan söyler
+  function odulYaz(id) {
+    const o = GOREV[id].odul;
+    if (!o) return '';
+    const L = (HEPSI[id + '_s']?.c || []).flatMap(c => (Array.isArray(c[1]) ? [c[2], c[4]] : [c[1]])),
+      bazen = o in ESYALAR && L.some(e => e?.e !== o);
+    return (bazen ? 'Son seçimine göre: ' : 'Karşılığı: ') + o + (S.e.includes(o) ? ' (sende var)' : '');
+  }
   function etkiYaz(e) {
     return Object.entries(e)
       .filter(
         ([a]) => S.hep || !ACKEY[a] || acildi(ACKEY[a]) || (!SESSIZ.includes(a) && !['n', 'g', 't', 'o'].includes(a)),
       )
-      .map(([a, v]) =>
-        ETKI[a] ? ETKI[a](v) : a === 'e' ? v : a === 'p' ? v : AD[a] + ' ' + (v > 0 ? '+' : '−') + Math.abs(v),
-      )
+      .map(([a, v]) => (ETKI[a] ? ETKI[a](v) : a === 'p' ? v : AD[a] + ' ' + (v > 0 ? '+' : '−') + Math.abs(v)))
       .filter(Boolean)
       .join(', ');
   }
@@ -4200,6 +4349,7 @@
         k.querySelector('.mulk')?.remove();
         if (m) k.insertAdjacentHTML('beforeend', m === 'bey' ? BEY : ORTAK);
       }
+      k.classList.toggle('bacsiz', S.f !== 'yeni' && bacsiz(i));
       {
         const y = S.f === 'yeni' ? '' : S.yapi[i] || '';
         if ((k.dataset.yp || '') !== y) {
@@ -4434,7 +4584,7 @@
       )
       .join('')}</div>
 <div class="g-boluk k-halk${dn > 2 ? ' cok' : ''}">${S.dost.map(d => bir(d.id, yuzCiz(d.id), DOST_[d.id].kisa, `<i class="bag${d.b <= 1 ? ' az_' : ''}" aria-label="Bağ ${d.b}, en çok 6">${Array.from({ length: 6 }, (_, i) => `<u class="${i < d.b ? 'v' : ''}"></u>`).join('')}</i>`, DOST_[d.id].iyi + (d.b <= 1 ? '. Küsüyor' : d.b >= 5 ? '. Sana bağlı' : ''))).join('')}${S.p ? bir('hayvan', `<svg class="yuz" viewBox="${S.p === 'geyik' ? '0 -100 200 200' : S.p === 'ayı' ? '-10 -56 160 160' : '10 -6 160 160'}" aria-hidden="true"><rect x="-20" y="-110" width="260" height="300" fill="#9fbf83"/>${HAY[S.p] || ''}</svg>`, hayvan, `<small>${DOST[S.p]}</small>`, DOST[S.p]) : ''}${dn || !acildi('y') ? '' : '<p class="bosl">Bölüğünde henüz kimse yok.</p>'}</div>
-<div class="g-toprak k-devlet">${acildi('mulk') ? `<div class="ktop"><div class="toprak" aria-hidden="true"><i style="flex:${say('bey')}" class="b"></i><i style="flex:${SATILIR.length - say('bey') - say('ortak')}"></i><i style="flex:${say('ortak')}" class="o"></i></div><p class="tp" title="${say('bey') >= 6 ? 'Bey tekel kurdu, bac 1 arttı.' : 'Bey 6 yere varırsa bac 1 artar.'}"><span><s class="b"></s>Bey <b>${say('bey')}</b></span><span><s class="o"></s>Ortak <b>${say('ortak')}</b></span>${Object.keys(S.yapi).length ? `<span>Yapı <b>${Object.keys(S.yapi).length}</b></span>` : ''}<span>${sofrada() ? 'Sofra kuruldu' : bacNe() ? `Bac <b>${bacNe()}</b>` : 'Bac yok'}</span></p></div>` : '<p class="bosl">Yakalanma sınırı 10.</p>'}</div>
+<div class="g-toprak k-devlet">${acildi('mulk') ? `<div class="ktop"><div class="toprak" aria-hidden="true"><i style="flex:${say('bey')}" class="b"></i><i style="flex:${SATILIR.length - say('bey') - say('ortak')}"></i><i style="flex:${say('ortak')}" class="o"></i></div><p class="tp" title="${say('bey') >= 6 ? 'Bey tekel kurdu, bac 1 arttı.' : 'Bey 6 yere varırsa bac 1 artar.'}"><span><s class="b"></s>Bey <b>${say('bey')}</b></span><span><s class="o"></s>Ortak <b>${say('ortak')}</b></span>${Object.keys(S.yapi).length ? `<span>Yapı <b>${Object.keys(S.yapi).length}</b></span>` : ''}<span>${sofrada() ? 'Sofra kuruldu' : bacNe(-1) ? `Bac <b>${bacNe(-1)}</b>` : 'Bac yok'}</span></p></div>` : '<p class="bosl">Yakalanma sınırı 10.</p>'}</div>
 <div class="g-yol">${acildi('yol') ? `<small class="kbas_">Yolun</small>${yol('g')}${yol('t')}${yol('o')}` : kapaliCiz()}</div>`;
     if (degis && eskiYuz && !AZ) HAREKET.yuz(eskiYuz, o.querySelector('.pcer'), pn > +po, PORTRE[pn][0]);
   }
@@ -4549,7 +4699,8 @@
       $('orta').classList.toggle('kusdonu', !!r && FASIL.kusMu(kk));
       if (r) $('sahne').innerHTML = r;
       else {
-        $('sahne').innerHTML = yp && !gor ? `<g transform="translate(820 300) scale(3.4)">${YAPI_SVG[yp]}</g>` : '';
+        $('sahne').innerHTML =
+          yp && !gor ? `<g transform="translate(880 440) scale(.34)">${YAPIBUYUK.YAPI[yp]}</g>` : '';
         if (kartta && kk?.glg)
           $('sahne').insertAdjacentHTML(
             'beforeend',
@@ -4572,11 +4723,15 @@
     });
     document.documentElement.dataset.kor = yeni
       ? 1
-      : dus
-        ? 'r'
-        : gor
-          ? Math.max(3, portreKademe(S.h))
-          : portreKademe(S.h);
+      : S.f === 'kart' && HEPSI[S.kart]?.hesap
+        ? 'm' // Hesap Günü: kenarlardan meşale ışığı vurur
+        : dus
+          ? 'r'
+          : gor
+            ? Math.max(3, portreKademe(S.h))
+            : portreKademe(S.h);
+    // Şüphe 8 ve üstünde ekranın köşeleri kararır, ağır ağır soluk alır (#supgol)
+    document.documentElement.classList.toggle('supheli', !yeni && !dus && S.f !== 'son' && S.s >= 8);
     document.documentElement.classList.toggle('duste', dus);
     $('dus3').innerHTML =
       S.f === 'kap'
@@ -4635,21 +4790,24 @@
                     ? `Bir meclis kurulur. Cür’a −1${kusYol() ? '. ' + DOST_[kusYol().id].kisa + ' yumuşar' : ''}`
                     : q[0] === 'siz'
                       ? 'Bir söylenti bırak. Devirde bir'
-                      : q[0] === 'siskar'
-                        ? 'Sonraki yolda tek zar. Bey toprağında bac yok'
-                        : q[0] === 'tezgah'
-                          ? q[3]
-                            ? 'Bu devirde alacağını aldın'
-                            : 'Eşya al, hakkından yemez. Devirde bir'
-                          : q[0] === 'deyis'
-                            ? S.diz.length < 3
-                              ? `3 dize gerek, sende ${S.diz.length}`
-                              : `${S.diz.length} dizen var, üçünü birleştir`
-                            : q[0] === 'uyu'
-                              ? 'Heyhat Sahrası, ' + (tak('Müttekâ') ? 'dört' : 'üç') + ' durak'
-                              : q[0] === 'sema'
-                                ? etkiYaz(q[2]) + (S.yara?.length ? '. Üç dönüş yarayı uyuşturur' : '. Döndükçe artar')
-                                : etkiYaz(q[2]) || 'Bir avuç adak';
+                      : q[0] === 'bayrak'
+                        ? 'Üç yolu var, zar ister. Devirde bir'
+                        : q[0] === 'siskar'
+                          ? 'Sonraki yolda tek zar. Bey toprağında bac yok'
+                          : q[0] === 'tezgah'
+                            ? q[3]
+                              ? 'Bu devirde alacağını aldın'
+                              : 'Eşya al, hakkından yemez. Devirde bir'
+                            : q[0] === 'deyis'
+                              ? S.diz.length < 3
+                                ? `3 dize gerek, sende ${S.diz.length}`
+                                : `${S.diz.length} dizen var, üçünü birleştir`
+                              : q[0] === 'uyu'
+                                ? 'Heyhat Sahrası, ' + (tak('Müttekâ') ? 'dört' : 'üç') + ' durak'
+                                : q[0] === 'sema'
+                                  ? etkiYaz(q[2]) +
+                                    (S.yara?.length ? '. Üç dönüş yarayı uyuşturur' : '. Döndükçe artar')
+                                  : etkiYaz(q[2]) || 'Bir avuç adak';
       H = `<p class="yer">${yer}${GN}</p><h2>${S.kon ? 'Konakta' : 'Yol seni bekliyor'}</h2>${IP}${not}${HATIRA.niyetSatir()}<p>${kal > 0 ? `Yola çıkmadan ${kal === 3 ? 'üç iş' : kal === 2 ? (S.yapt.length ? 'iki iş daha' : 'iki iş') : 'bir iş daha'} yapabilirsin.` : 'Bu konakta yapacağını yaptın.'} ${(n => {
         const y = yolRizik(S.adim + 1);
         return y
@@ -4721,6 +4879,18 @@
         .join(
           '',
         )}<button data-a="insayok" style="animation-delay:.5s">${CERAG}<span>Vazgeç</span><small>Bugün yalan yok.</small></button></div>`;
+    }
+    if (S.f === 'bayrak') {
+      const Q = HESAPGUNU.BAYRAK;
+      H = `<p class="yer">${yer}${GN}</p><h2>${Q.b}</h2>${IP}<p>${Q.x}</p><div class="sec">${Object.entries(Q.yol)
+        .map(([y, q], i) => {
+          const kp = bayrakKapali(y),
+            p = sans(q.huy, bayrakZor(q));
+          return `<button data-byr="${y}" ${kp ? 'disabled' : ''} style="animation-delay:${0.2 + i * 0.1}s">${CERAG}<span>${q.ad}</span><small>${kp || `${HUY[q.huy]} zarı. ${q.pay ? 'Rızık −1. ' : ''}Tutarsa ${etkiYaz(q.e)}${q.ek ? ', ' + q.ek : ''}. Tutmazsa ${q.kot}.`}</small>${kp ? '' : `<span class="o ${p < 40 ? 'az' : p < 67 ? 'orta' : ''}">%${p}<span>şans</span></span>`}</button>`;
+        })
+        .join(
+          '',
+        )}<button data-a="insayok" style="animation-delay:.5s">${CERAG}<span>Vazgeç</span><small>Bez biraz daha sallansın.</small></button></div>`;
     }
     if (S.f === 'insa')
       H = `<p class="yer">${yer}${GN}</p><h2>Ne kuralım?</h2><p>Heybende: ${Object.keys(MAL)
@@ -4809,7 +4979,7 @@
           const by = sans(c[1][0], hedef(c) - PAY()) - sans(c[1][0], hedef(c)),
             y = sans(c[1][0], hedef(c)),
             kotu = kotuE(c, c[6] && S.deli ? c[6][0] : c[4]);
-          return `<button data-i="${i}" style="animation-delay:${0.35 + i * 0.1}s">${CERAG}<span>${c[0]}${oz(c)}${yz(i)}</span><small>${ct(i)}${HUY[c[1][0]]} zarı.${zorluk(c) ? ` ${zorluk(c) > 0 ? 'Zorlaştı +' : 'Kolaylaştı −'}${Math.abs(zorluk(c))}.` : ''}${tr(c)}${ny(c)}${c[6] && S.deli ? ' Numaranı biliyorlar.' : ''}${kotu.s > 0 ? ' Tutmazsa Şüphe artar.' : kotu.r < 0 ? ' Tutmazsa Rızık azalır.' : ''}</small><span class="o ${y < 40 ? 'az' : y < 67 ? 'orta' : ''}">%${y}<span>${by ? `+%${by} bedelli` : 'şans'}</span></span></button>`;
+          return `<button data-i="${i}" style="animation-delay:${0.35 + i * 0.1}s">${CERAG}<span>${c[0]}${oz(c)}${yz(i)}</span><small>${ct(i)}${HUY[c[1][0]]} zarı.${zorluk(c) ? ` ${zorluk(c) > 0 ? 'Zorlaştı +' : 'Kolaylaştı −'}${Math.abs(zorluk(c))}.` : ''}${tr(c)}${ny(c)}${c[6] && S.deli ? ' Numaranı biliyorlar.' : ''}${c[2]?.e && !S.e.includes(c[2].e) ? ` Tutarsa ${c[2].e}.` : ''}${kotu.s > 0 && supOn(kotu.s).v ? ' Tutmazsa Şüphe artar.' : kotu.r < 0 ? ' Tutmazsa Rızık azalır.' : ''}</small><span class="o ${y < 40 ? 'az' : y < 67 ? 'orta' : ''}">%${y}<span>${by ? `+%${by} bedelli` : 'şans'}</span></span></button>`;
         })
         .join('')}</div>${k.n ? `<details><summary>Tarih notu</summary>${k.n}</details>` : ''}${sozBag(k)}`;
     }
@@ -4854,7 +5024,20 @@
       o.classList.add(S.f === 'sonuc' ? 'cevir' : 'gel');
     }
     if (S.f === 'son') HIKAYEOYNA.kart(o, S.tip, S.tk);
-    HAVA.kur(yeni || dus ? '' : havaT(), S.d === 1, ['kadi', 'pazar', 'magara', 'ruya', 'zindan', 'ocak'].includes(yr));
+    {
+      // Ocak başında odun çıtırdar; kışın ve gece dışında, açık yolda kır sesi gelir
+      const ic = ['kadi', 'pazar', 'magara', 'ruya', 'zindan', 'ocak'].includes(yr),
+        ocak = !yeni && !dus && ['tekke', 'ocak'].includes(yr),
+        kir =
+          !yeni &&
+          !dus &&
+          !ic &&
+          S.f !== 'son' &&
+          S.d !== 1 &&
+          vakit() !== 'gece' &&
+          !['deniz', 'makam', 'tunel', 'obruk'].includes(yr);
+      HAVA.kur(yeni || dus ? '' : havaT(), S.d === 1, ic, ocak ? 'ocak' : kir ? 'acik' : '');
+    }
     HAREKET.sahne({
       odak,
       buyuk: S.f === 'kart' && /^(isyan|teftis)/.test(S.kart) ? { sure: 2600, ad: HEPSI[S.kart].b, ofke: true } : null,
@@ -4944,6 +5127,10 @@
     S.zrl = z ?? 1;
     ciz(1);
   };
+  // kart açılırken sahneye ya da haritaya basmak da yazıyı tamamlar
+  $('orta').addEventListener('click', ev => {
+    if (!ev.target.closest('button,a,summary,#olay')) $('olay').classList.add('hepsi');
+  });
   $('olay').addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b) {
@@ -4959,6 +5146,7 @@
     else if (d.e) eylem(d.e);
     else if (d.sm) d.sm === 'don' ? semahDon() : d.sm === 'ritim' ? semahRitim() : semahDur();
     else if (d.siz) izSal(d.siz);
+    else if (d.byr) bayrakSor(d.byr);
     else if (d.k) insa(d.k);
     else if (d.al) tezgahAl(d.al);
     else if (d.gb) gorevAc(d.gb, d.g);
@@ -5018,7 +5206,7 @@
       FASIL.dus();
       gecis(() => {
         ciz(1);
-        ses(/^isyan/.test(S.kart) && S.f === 'kart' ? 'nefir' : 'kart');
+        ses(S.f !== 'kart' ? 'kart' : S.ruya ? 'dus' : /^isyan/.test(S.kart) ? 'nefir' : 'kart');
       });
     } else if (d.a === 'yeni') gecis(sifir);
   });
@@ -5070,7 +5258,7 @@
         v = !gz && S.mulk[h] === 'ortak' && (rut('o', 2) || S.yedi[h] !== S.d) ? ortakV() : 0;
       return [
         dene(() => {
-          S.r = Math.min(10, S.r - yolRizik() - (gz ? 0 : sitma(h)) + v);
+          S.r = Math.min(10, S.r - yolRizik() - (gz ? 0 : sitma(h) + kurak(h) - gocer(h)) + v);
           S.h -= solar();
           S.tef = Math.min(TEFM(), S.tef + tefAdim());
           if (S.nef) {
@@ -5083,6 +5271,7 @@
             S.r = Math.min(10, S.r + 1);
           }
           if (havaT() === 'firtina' && S.s > supTaban()) S.s--;
+          if (!gz && asi(h) && S.s > supTaban()) S.s--;
           if (!gz && h < 24) {
             const q = S.kon;
             S.kon = h;
@@ -5104,6 +5293,11 @@
       return d.sm === 'dur'
         ? [dene(() => uygula({ h: S.sem.h }))]
         : [dene(() => uygula({ h: S.sem.h + 1 })), dene(() => uygula({ k: 1, s: 1 }))];
+    if (d.byr) {
+      const q = HESAPGUNU.BAYRAK.yol[d.byr],
+        r = q.pay ? { r: -q.pay } : {};
+      return [dene(() => uygula({ ...q.e, ...r })), dene(() => uygula({ ...q.kotu, ...r }))];
+    }
     if (d.siz) return d.siz === 'adak' ? [] : [dene(() => {}), dene(() => uygula({ s: 2 }))];
     if (d.k) return [dene(() => uygula(YAPI[d.k].kur))];
     if (
@@ -5113,6 +5307,7 @@
       d.e === 'uyu' ||
       d.e === 'deyis' ||
       d.e === 'siz' ||
+      d.e === 'bayrak' ||
       d.gb ||
       d.har
     )
@@ -5205,7 +5400,7 @@
         G(
           'al',
           'Yeni görev: ' + g.ad + '.',
-          `${g.odul ? 'Karşılığı: ' + g.odul + '.' : 'Seni bekleyen biri var.'}${yanGorev() >= 3 ? ' Önce elindeki işlerden birini bitirmelisin.' : ''}`,
+          `${g.odul ? odulYaz(g.id) + '.' : 'Seni bekleyen biri var.'}${yanGorev() >= 3 ? ' Önce elindeki işlerden birini bitirmelisin.' : ''}`,
           '!',
         );
     if (!i && acildi('gorev') && !S.gv.al[D.ana] && !S.gv.bit.includes(D.ana))
@@ -5275,7 +5470,7 @@
       G(
         'dik',
         'Beyin malı.',
-        bacNe() ? `Uğrarsan adamı bac ister: Rızık −${bacNe()}.` : 'Senden bac istemezler.',
+        bacNe(i) ? `Uğrarsan adamı bac ister: Rızık −${bacNe(i)}.` : 'Senden bac istemezler.',
         SG.BEY,
       );
     else if (m === 'ortak')
@@ -5324,6 +5519,9 @@
     // mevsim
     if (karda(i)) G('dik', 'Kar altında.', 'Yol buraya uğramaz, taş üstünden atlar.', SG.KAR);
     else if (yayla(i) && S.yayl?.[i] !== S.yil) G('iyi', 'Yayla açık.', 'İlk uğrayışta Rızık +1, Hâl +1.', SG.YAYLA);
+    if (asi(i)) G('iyi', 'Ters akan su.', 'Durursan Asi yazılanı geri götürür, Şüphe −1.', mini(SG.OLCU.s));
+    if (kurak(i)) G('dik', 'Kurak ova.', 'Durursan Rızık −1.', mini(SG.OLCU.r));
+    if (gocer(i)) G('iyi', 'Göç yolu.', 'Durursan bir oba doyurur, Rızık +1.', mini(SG.OLCU.r));
     if (sitma(i)) G('dik', 'Sıtma var.', 'Uğrarsan Rızık −1.', mini(SG.OLCU.r));
     const ac = acikDiyar();
     if ((i === D.gecit || !i) && ac.length)
@@ -5409,7 +5607,7 @@
       );
     else if (!bu)
       G('gec', 'Yolu açık.', S.gez.includes(id) ? 'Dönüş 2 Rızık götürür.' : 'İlk varışta Rızık +2, Şüphe −1.', '»');
-    return `<header><i style="--r:#f3dfb0">${mini({ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy }[id])}</i><div><h3>${B.ad}</h3><small>${bu ? 'Şimdi buradasın.' : S.gez.includes(id) ? 'Daha önce geldin.' : 'Hiç gitmedin.'}</small></div></header><p>${B.tan}</p><ul>${L.join('')}</ul>`;
+    return `<header><i style="--r:#f3dfb0">${mini({ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy, maras: IK.yol, antakya: IK.su, konya: IK.ziyaret }[id])}</i><div><h3>${B.ad}</h3><small>${bu ? 'Şimdi buradasın.' : S.gez.includes(id) ? 'Daha önce geldin.' : 'Hiç gitmedin.'}</small></div></header><p>${B.tan}</p><ul>${L.join('')}</ul>`;
   }
   document.body.insertAdjacentHTML('beforeend', '<aside id="bilgi" role="tooltip" hidden></aside>');
   let bilSaat = 0,
@@ -5553,7 +5751,7 @@
     return [
       '',
       'Toprak kimin?',
-      `Beyde ${say('bey')} yer, ortakta ${say('ortak')} yer. ${bacNe() ? `Bey toprağından geçerken ${bacNe()} Rızık bac verirsin. ` : ''}${say('bey') >= 6 ? 'Bey tekel kurdu, bac 1 arttı.' : 'Bey 6 yere varırsa bac 1 artar.'}`,
+      `Beyde ${say('bey')} yer, ortakta ${say('ortak')} yer. ${bacNe(-1) ? `Bey toprağından geçerken ${bacNe(-1)} Rızık bac verirsin. ` : ''}${say('bey') >= 6 ? 'Bey tekel kurdu, bac 1 arttı.' : 'Bey 6 yere varırsa bac 1 artar.'}`,
     ];
   }
   function panAc(e) {
@@ -5679,6 +5877,9 @@
     if (S.f !== 'yeni') defterAc(dAcik ? '' : 'gorev');
   });
   $('gorevs').addEventListener('click', () => defterAc('gorev'));
+  $('topdugme').addEventListener('click', () => {
+    if (S.f !== 'yeni') defterAc(dAcik === 'top' ? '' : 'top');
+  });
   addEventListener(
     'keydown',
     ev => {

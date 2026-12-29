@@ -14,6 +14,7 @@
     tip = '',
     kis = false,
     ic = false,
+    ort = '',
     guc = 0,
     son = 0,
     simsek = 0,
@@ -46,27 +47,29 @@
       x.fillRect(0, 0, 256, 96);
     }
   }
-  const damla = (w, h) => ({ x: rn(-120, w), y: rn(-h, h), v: rn(0.85, 1.2), b: rn(0.7, 1.2) });
+  const damla = (w, h) => ({ x: rn(-120, w), y: rn(-h, h), v: rn(0.85, 1.2), b: rn(0.7, 1.2), f: rn(0, 6.3) });
   function doldur() {
-    const n = { yagmur: 110, firtina: kis ? 210 : 170 }[tip] || 0;
+    const n = { yagmur: kis ? 130 : 110, firtina: kis ? 210 : 170 }[tip] || 0;
     D = Array.from({ length: n }, () => damla(1000, 460));
     M = Array.from({ length: Math.round(n * 1.1) }, () => damla(1600, 1000));
   }
   // yağmur çizgi, tipi tane; fırtınada ikisi de yan yatar
   function yag(g, L, w, h, k, d) {
     const f = tip === 'firtina',
-      vy = (kis ? 300 : 820) * k,
-      vx = f ? (kis ? 620 : 460) * k : 90 * k;
+      vy = (kis ? (f ? 300 : 74) : 820) * k,
+      vx = f ? (kis ? 620 : 460) * k : (kis ? 14 : 90) * k,
+      z = performance.now() / 1000;
     g.lineCap = 'round';
     if (kis) {
       g.fillStyle = '#fff';
       g.beginPath();
       for (const p of L) {
         p.y += vy * p.v * d;
-        p.x += vx * p.v * d;
+        // durgun karda her tane kendi salınımıyla iner; tipide rüzgâr hepsini yana savurur
+        p.x += (f ? vx * p.v : vx + 30 * k * Math.sin(z * p.v * 1.1 + p.f)) * d;
         if (p.y > h) {
           p.y = -10;
-          p.x = rn(-w * 0.4, w);
+          p.x = rn(f ? -w * 0.4 : 0, w);
         }
         if (p.x > w + 20) p.x = -20;
         g.moveTo(p.x + 3.2 * p.b * k, p.y);
@@ -174,7 +177,7 @@
     requestAnimationFrame(don);
     if (t - son < 32) return;
     const kapali = dur(),
-      s = kapali || !tip ? '' : ic ? 'ic' : kis && tip === 'firtina' ? 'tipi' : tip;
+      s = kapali ? '' : ort === 'ocak' ? ort : !tip ? ort : ic ? 'ic' : kis && tip === 'firtina' ? 'tipi' : tip;
     if (s !== sesli) {
       sesli = s;
       window.SES?.hava(s);
@@ -207,7 +210,8 @@
   };
   window.HAVA = {
     harita,
-    kur(t, k, i) {
+    // o: havadan ayrı çalan yer sesi, ocak ya da açık hava
+    kur(t, k, i, o = '') {
       if (t !== tip || k !== kis) {
         tip = t;
         kis = k;
@@ -215,6 +219,7 @@
         doldur();
       }
       ic = i;
+      ort = o;
     },
     simge: (t, k) =>
       `<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a1a18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none">${IK[t === 'firtina' && k ? 'tipi' : t] || ''}</g></svg>`,

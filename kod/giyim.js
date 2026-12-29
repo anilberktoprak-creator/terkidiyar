@@ -80,11 +80,12 @@
         return `<circle cx="${(150 + 43 * Math.sin(r)).toFixed(1)}" cy="${(160 + 16 * Math.cos(r)).toFixed(1)}" r="2.800"/>`;
       })
       .join('')}</g>`,
+    'Hızır bezi': `<path d="M106 160q44 26 88 0l4 13q-20 20-40 22l10 40-17-9-10 12-3-43q-24-4-36-22z" fill="#1f8a55" ${cz()}/><path d="M116 176q34 15 68 0" fill="none" stroke="#a9dcb8" stroke-width="4" stroke-linecap="round"/><circle cx="148" cy="190" r="10" fill="#2fa56a" ${cz()}/>`,
     'Diş kolyesi': `<path d="M112 168q38 66 76 0" fill="none" stroke="${INK}" stroke-width="7"/><path d="M112 168q38 66 76 0" fill="none" stroke="#6b3b2a" stroke-width="4"/><g fill="#fdf6e8" ${cz(2)}><path d="M113 173l0 25 13-14zM125 186l2 28 13-19zM138 197l12 34 12-34q-12 5-24 0zM160 195l13 19 2-28zM174 184l13 14 0-25z"/></g>`,
     'Teslim taşı': `<path d="M118 166l32 38 32-38" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M118 166l32 38 32-38" fill="none" stroke="#b5352a" stroke-width="4" stroke-linejoin="round"/><g transform="translate(150 220)"><path d="${yildiz(20, 15.5)}" fill="#f0d79a" ${cz(2.6)}/><circle r="7" fill="#fff3cf" stroke="#b5853a" stroke-width="2.600"/></g>`,
   };
-  const boynu = n =>
-    (n === 'Tavk-ı Haydarî' || n === 'Kangal tasması' ? '' : n ? es(n, BOYUN[n]) + TAVK() : TAVK()) +
+  const boynu = (n, t) =>
+    (n === 'Tavk-ı Haydarî' || n === 'Kangal tasması' ? '' : n ? es(n, BOYUN[n]) + TAVK(t) : TAVK(t)) +
     (n === 'Tavk-ı Haydarî' || n === 'Kangal tasması' ? es(n, BOYUN[n]) : '');
 
   // ——— SIRT ——— ar: bedenin arkası, on: göğsün iki yanı, kol: yenin rengi
@@ -128,6 +129,26 @@
     },
   };
 
+  {
+    const zik = (x, y, n, w) => `M${x} ${y}` + Array.from({ length: n }, (_, i) => `l${w} ${i % 2 ? 9 : -9}`).join('');
+    SIRT['Yarım kilim'] = {
+      renk: '#a83a5b',
+      ar: `<path d="M100 166Q80 186 80 280l-2 100 8 10 9-10 10 12 11-12 11 12 12-12 11 12 12-12 11 12 11-12 11 12 9-10 8 8-2-100q0-94-20-114z" fill="#2f7f96" ${cz()}/>`,
+      on: ayna(
+        `<path d="M94 176q14-14 40-14-4 36-13 76l-7 50H82q0-76 12-112z" fill="#a83a5b" ${cz()}/><path d="M82 288h32l-4 74-6 9-7-8-8 9-9-10z" fill="#2f7f96" ${cz()}/><path d="M83 282h32" stroke="#e0a92e" stroke-width="6"/><path d="${zik(92, 214, 4, 8)}M88 256l7-8 7 8 7-8 7 8" fill="none" stroke="#f3e6c8" stroke-width="4" stroke-linejoin="round"/><path d="M84 322l7-8 7 8 7-8 6 7" fill="none" stroke="#f3e6c8" stroke-width="4" stroke-linejoin="round"/>`,
+      ),
+    };
+  }
+
+  SIRT['Kara keçe'] = {
+    renk: '#2c2a33',
+    kol: '#2c2a33',
+    ar: `<path d="M102 168Q80 190 82 300q-8 90-10 170 78 24 156 0-2-80-10-170 2-110-20-132z" fill="#1f1d26" ${cz()}/>`,
+    on: ayna(
+      `<path d="M96 175q12-12 40-13-6 40-16 84-6 40-6 90l-4 136q-20 6-38 0 2-96 14-168 0-80 10-129z" fill="#2c2a33" ${cz()}/><path d="M131 164q-6 40-16 82-6 40-6 90l-4 134" fill="none" stroke="#7d7a8a" stroke-width="4"/><path d="M80 446l7-8 7 8 7-8 7 8" fill="none" stroke="#7d7a8a" stroke-width="3.400"/>`,
+    ),
+  };
+
   // ——— KOYUN ——— kuşağın üstünden görünür; (0,0) kuşağın üst kenarı
   const KOYUN = {
     'Mecmua': `<path d="M-15 2l-2-42h32l1 42z" fill="#b5352a" ${cz(2.6)}/><path d="M-10 0l-1-38" stroke="${ALT}" stroke-width="4"/><path d="M-3-30h12M-3-22h10" stroke="#f3dfb0" stroke-width="3"/>`,
@@ -136,6 +157,8 @@
     'Sahte berat': `<path d="M-15 2v-44h30v44z" fill="${KEM}" ${cz(2.6)}/><path d="M-9-35h18M-9-28h14" stroke="${INK}" stroke-width="2.400"/><circle cx="3" cy="-13" r="8.500" fill="#b5352a" ${cz(2.2)}/><path d="M-1-13h8M3-17v8" stroke="${KEM}" stroke-width="2.200"/>`,
     'Yol icazeti': `<path d="M-9 2v-42h18v42z" fill="${KEM}" ${cz(2.6)}/><path d="M-9-40q9-8 18 0-9 7-18 0z" fill="#d9c496" ${cz(2.4)}/><path d="M-10-18h20" stroke="#1f5a52" stroke-width="7"/><path d="M7-16l7 10M7-17l9 3" stroke="#1f5a52" stroke-width="3.400" stroke-linecap="round"/>`,
     'Munzur suyu': `<path d="M-17 2q-3-24 10-28h14q13 4 10 28z" fill="${D}" ${cz(2.6)}/><path d="M-6-26v-10H6v10z" fill="#a9dadb" ${cz(2.2)}/><path d="M-5-36v-7H5v7z" fill="#6b3b2a" ${cz(2.2)}/><path d="M-11-10q5-6 11 0t11 0" stroke="#a9dadb" stroke-width="4" fill="none"/>`,
+    'Şimşir tarak': `<path d="M-15-22q15-9 30 0v10h-30z" fill="#e0b562" ${cz(2.6)}/><path d="M-15-34h30v13h-30z" fill="#e0b562" ${cz(2.4)}/><path d="M-10-34v13M-5-34v13M0-34v13M5-34v13M10-34v13" stroke="${INK}" stroke-width="2"/><path d="M-8-17q8-4 16 0" fill="none" stroke="#b5352a" stroke-width="3"/>`,
+    'Toprak mendili': `<path d="M-17 2q-3-22 10-27h14q13 5 10 27z" fill="#8a5a34" ${cz(2.6)}/><path d="M-15-14q15 8 30 0l3 16h-36z" fill="${KEM}" ${cz(2.4)}/><path d="M0-25q-16-14-15-3 4 8 15 3 11 5 15-3 1-11-15 3z" fill="#2f7f96" ${cz(2.4)}/><path d="M-9-5h18" stroke="#a83a5b" stroke-width="4"/>`,
     'Yol lokması': `<path d="M-16 2l-1-22q17-9 34 0l-1 22z" fill="#fdf6e8" ${cz(2.6)}/><path d="M-12-22Q-10-38 0-38t12 16q-12-6-24 0z" fill="#c98a4a" ${cz(2.4)}/><path d="M-5-32l4 5M3-33l4 5" stroke="#8a5226" stroke-width="2.400"/><path d="M-15-10q15-7 30 0" stroke="#c9463a" stroke-width="4" fill="none"/>`,
     'Harâbî’nin kâğıdı': `<path d="M-15 2v-36h19l8 8V2z" fill="#f6ecd2" ${cz(2.6)}/><path d="M4-34v8h8" fill="none" ${cz(2)}/><path d="M-10-20h14M-10-12h16" stroke="#1f3f73" stroke-width="2.800"/><path d="M8 0L15-44l6 1L13 0z" fill="#1f3f73" ${cz(2)}/>`,
   };
@@ -157,6 +180,8 @@
       `<path d="${KUSAK[b]}" fill="#b5352a" ${cz(2.6)}/><path d="${b === 'kaftan' ? 'M88 328q62 19 124 0' : b === 'baci' ? 'M95 317q55 17 110 0' : 'M99 320q51 16 102 0'}" fill="none" stroke="#7e1f18" stroke-width="2.400"/><g transform="translate(150 ${b === 'kaftan' ? 338 : b === 'baci' ? 326 : 330})"><ellipse rx="21" ry="16" fill="#b9b3ad" ${cz()}/><path d="M-11-4q7-7 15-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
     'Ahi şeddi': b =>
       `<g transform="translate(110 ${b === 'kaftan' ? 334 : 326})"><path d="M-6 4l-12 62 14 4L4 6zM0 4l6 70 14-3L10 2z" fill="#1f7a45" ${cz(2.6)}/><path d="M-17 57l14 4M5 64l14-3" stroke="${ALT}" stroke-width="5"/></g><path d="${KUSAK[b]}" fill="#1f7a45" ${cz(2.6)}/><path d="${b === 'kaftan' ? 'M88 328q62 19 124 0' : b === 'baci' ? 'M95 317q55 17 110 0' : 'M99 320q51 16 102 0'}" fill="none" stroke="#7fc08f" stroke-width="2.600" stroke-dasharray="8 6"/><circle cx="110" cy="${b === 'kaftan' ? 335 : b === 'baci' ? 322 : 326}" r="10" fill="${ALT}" ${cz(2.4)}/>`,
+    'Ney': b =>
+      `<g transform="translate(106 ${b === 'kaftan' ? 330 : 322}) rotate(24)">${cift('M0-46V78', '#e0b562', 9)}<path d="M-5-22h10M-5 4h10M-5 30h10M-5 56h10" stroke="#a4683a" stroke-width="3"/><path d="M-6-56H6v12H-6z" fill="#3a2a30" ${cz(2.2)}/><g fill="${INK}"><circle cy="16" r="2"/><circle cy="24" r="2"/><circle cy="38" r="2"/><circle cy="46" r="2"/></g></g>`,
     'Yılan kamçı': () =>
       `<g transform="translate(-7 13)">${cift('M116 324q-22 14-8 32 18 14 22-4-2-18-20-10-18 14-6 38 10 12 4 26', '#6fa05a', 7)}<path d="M112 322q-4-14 8-17 13 0 12 11-6 10-20 6z" fill="#6fa05a" ${cz(2.6)}/><circle cx="123" cy="311" r="2.200" fill="${INK}"/><path d="M132 313l9-2M132 314l8 4" stroke="#c22f25" stroke-width="2.400"/></g>`,
   };
@@ -275,7 +300,7 @@
             cansol: !tek(L, 'bel') && !s?.kol,
             cansag: !tek(L, 'bel') && !s?.kol && !L.includes('Kudüm'),
           }),
-        boyun: boynu(bn),
+        boyun: boynu(bn, tip),
         sirt: s,
       };
     },
@@ -319,7 +344,7 @@
             ? cift(HALKA_, '#75828d', 13, 6)
             : bn === 'Kangal tasması'
               ? BOYUN[bn]
-              : TAVK().replace(/<circle[^>]*>/, ''),
+              : TAVK(tip, '', '', 1),
         bas: oz =>
           TAC[b] && tip !== 'baci' ? TAC[b].replace(/<circle cx="150" cy="54"[^>]*>/, '') : oz + basi(tip, b),
       };

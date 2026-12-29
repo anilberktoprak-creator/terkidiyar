@@ -301,6 +301,12 @@
     const dost = B.dost.length ? B.dost.slice(0, 3).join(', ') : '',
       sira = ['toprak', 'vergi', 'defter', 'aclik', 'ogul'];
     if (B.yara) sira.splice(1, 0, 'yara');
+    // Hesap Günü'nde ne yapıldıysa ilk soru odur
+    delete HESAP.gun;
+    if (B.gun) {
+      HESAP.gun = [B.gun[0], () => B.gun[1].map(([k, t]) => h(k, t))];
+      sira.unshift('gun');
+    }
     const dargin = B.bey > B.ortak;
     return [
       { n: 0, r: 'yuruyus', muzik: 'Yol havası', ses: 'nefir' },

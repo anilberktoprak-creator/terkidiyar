@@ -6,21 +6,21 @@ if(TEL)document.documentElement.classList.add('tel');
 </script><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0b1a33"><meta name="description" content="1519 Tokat’ında bir kalenderi dervişinin yolculuğu. Bir Zebercet oyunu."><meta property="og:title" content="Celâlname"><meta property="og:description" content="1519 Tokat’ında bir kalenderi dervişinin yolculuğu. Bir Zebercet oyunu."><meta property="og:type" content="website"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Celâlname</title><link rel="icon" type="image/png" href="ikon192.png"><link rel="apple-touch-icon" href="ikon180.png">
 <link rel="preload" href="yazilar/yazi_alegreya_400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="yazilar/yazi_rakkas.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="paket/oyun.js?v=664a56a68a" as="script" fetchpriority="high">
+<link rel="preload" href="paket/oyun.js?v=cb20f9b1e0" as="script" fetchpriority="high">
 <!-- Oyunun kodu kod/, görünüşü stiller/ klasöründedir. paket/ onlardan üretilir: npm run paket -->
 <script>if(TEL)document.write('<link rel="preload" href="paket/mobil.css?v=f6b1dd733a" as="style">')</script>
-<link rel="stylesheet" href="paket/oyun.css?v=63b9010be4"><script>if(TEL)document.write('<link rel="stylesheet" href="paket/mobil.css?v=f6b1dd733a">')</script>
+<link rel="stylesheet" href="paket/oyun.css?v=4b0965f0a6"><script>if(TEL)document.write('<link rel="stylesheet" href="paket/mobil.css?v=f6b1dd733a">')</script>
 </head><body>
 <div id="intro" hidden tabindex="-1" role="dialog" aria-label="Oyunun hikâyesi"><div id="i-sahne"></div><button id="i-atla">Hikâyeyi atla</button><div class="i-alt"><div class="i-kutu"><div class="i-por" id="i-dede" aria-hidden="true"></div><div class="i-por" id="i-anil" aria-hidden="true"></div><b id="i-ad"></b><p id="i-yazi" aria-live="polite"></p><div id="i-secim"></div><span class="i-ok" aria-hidden="true"></span></div><div class="i-cubuk"><button id="i-geri">Geri</button><div id="i-nokta" aria-hidden="true"></div><span class="i-ipucu">Devam etmek için tıkla</span></div></div></div>
 <div id="anadolu" hidden role="dialog" aria-modal="true" aria-label="Anadolu haritası"><div class="ankutu"><div class="anust"><h2>Anadolu</h2><p>Açık diyarı seç, yola düş. Kilitliler sıradaki işini bekliyor.</p><button data-kapa="1">Kapat</button></div><div class="anic"><div class="ankay"><div id="an-har"></div></div><div id="an-bil"></div></div></div></div>
 <div id="agac" hidden role="dialog" aria-modal="true" aria-label="Yol ağacı"><div class="ankutu"><div class="anust"><h2 id="ag-bas">Yol ağacı</h2><nav id="ag-sek" role="tablist" aria-label="Ağaçlar"></nav><p id="ag-acik">Dal gövdeden uca doğru açılır. Çatalda iki tomurcuktan birini seçersin.</p><button data-kapa="1">Kapat</button></div><div class="anic"><div class="ankay"><div id="ag-har"></div></div><div id="ag-bil"></div></div></div></div>
 <div id="defterim" hidden role="dialog" aria-modal="true" aria-label="Eşyalar ve görevler"><div class="dkutu"><nav><button data-sek="esya">Eşyalar</button><button data-sek="gorev">Görevler</button><button data-sek="top">Topluluklar</button><button data-kapa="1">Kapat</button></nav><div id="d-ic"></div></div></div>
 <div id="sozluk" hidden role="dialog" aria-modal="true" aria-label="Kalenderi sözlüğü"><div class="kitap"><div class="sayfa sol"><h2 class="s-ad">Kalenderi sözlüğü</h2><input id="s-ara" type="search" placeholder="Kelime ara" aria-label="Kelime ara" autocomplete="off"><div id="s-dizin"></div><p id="s-sayi"></p></div><div class="sayfa sag"><div id="s-madde" aria-live="polite"></div><div class="s-alt"><button id="s-liste">Dizin</button><button id="s-on">Önceki</button><button id="s-son">Sonraki</button></div></div><button id="s-kapat">Kapat</button></div></div>
-<div id="giris" role="dialog" aria-modal="true" aria-label="Celâlname giriş ekranı">
+<div id="giris" role="dialog" aria-modal="true" aria-label="Celâlname giriş ekranı"><button id="g-tam" type="button" hidden>Tam ekran</button>
 <div class="kapak"></div><canvas id="ruzgar"></canvas>
 <div class="on"><div class="kunyelogo"><img class="amblem" src="gorseller/amblem.webp" alt="" width="560" height="560"><h1>Celâlname</h1><p class="alt">Tokat, 1519. Kaşını, saçını, adını bıraktın. Geriye yol kaldı.</p></div><div class="liste" id="liste"></div></div></div>
 
-<header><h1><img src="gorseller/amblem.webp" alt="" width="44" height="44">Celâlname</h1><p id="yerad">Tokat, 1519. Bir kalenderi dervişinin masa oyunu.</p><div id="calar"></div><button id="agdugme" hidden>Ağaç <b id="agsay"></b></button><button id="gvdugme">Görevler <b id="gvsay"></b></button><button id="sozdugme">Sözlük</button><button id="menu">Menü</button></header>
+<header><h1><img src="gorseller/amblem.webp" alt="" width="44" height="44">Celâlname</h1><p id="yerad">Tokat, 1519. Bir kalenderi dervişinin masa oyunu.</p><div id="calar"></div><button id="agdugme" hidden>Ağaç <b id="agsay"></b></button><button id="gvdugme">Görevler <b id="gvsay"></b></button><button id="topdugme" hidden>Topluluklar</button><button id="sozdugme">Sözlük</button><button id="tamdugme" hidden>Tam ekran</button><button id="menu">Menü</button></header>
 <main>
 <div id="panel"><section id="olcu" aria-label="Ölçüler" hidden></section><section id="kunye" aria-label="Dervişin" hidden></section></div>
 <div><section class="cerceve" aria-label="Oyun tahtası"><div id="tahta"><div class="resim"></div><div class="gravur"></div><div class="ruyares"><div class="dus3" id="dus3"></div></div><div class="mevk"></div><div id="mevsim" title="Mevsimler ne getirir?"></div><div id="mevbil" hidden></div><button id="hava" hidden></button><button id="andugme" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2z" fill="#f1e2c2" stroke="#2a1a18" stroke-width="1.600"/><path d="M8 3v15M16 6v15" stroke="#b5352a" stroke-width="1.600"/></svg>Anadolu</button><button id="gorevs" hidden aria-label="Görev defterini aç"></button><div id="zar" aria-hidden="true"></div></div></section></div>
@@ -85,7 +85,19 @@ if(TEL)document.documentElement.classList.add('tel');
 <li><a href="https://islamansiklopedisi.org.tr/geyikli-baba">TDV, Geyikli Baba</a></li>
 <li><a href="https://islamansiklopedisi.org.tr/karagoz">TDV, Karagöz</a></li>
 <li><a href="https://islamansiklopedisi.org.tr/nusayrilik">TDV, Nusayrîlik</a></li>
-<li><a href="https://dergipark.org.tr/tr/download/article-file/1962957">Kaygusuz Abdal’ın bir şathiyesi üzerine</a></li></ul></details>
+<li><a href="https://dergipark.org.tr/tr/download/article-file/1962957">Kaygusuz Abdal’ın bir şathiyesi üzerine</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/dulkadirogullari">TDV, Dulkadıroğulları</a></li>
+<li><a href="https://dergipark.org.tr/tr/download/article-file/258202">Dulkadirli defterlerinde Avşarlar</a></li>
+<li><a href="https://dergipark.org.tr/tr/download/article-file/757275">Barak Türkmenlerinin iskânı</a></li>
+<li><a href="https://dergipark.org.tr/tr/download/article-file/2344863">Maraş çevresinde Ümmet Baba ve Dede Garkın</a></li>
+<li><a href="https://dergipark.org.tr/en/download/article-file/183114">16. yüzyılda Antakya nahiyesi</a></li>
+<li><a href="https://dergipark.org.tr/en/download/article-file/2581080">Hatay’da Hızır inanışları</a></li>
+<li><a href="https://dergipark.org.tr/en/download/article-file/998331">Antakya’da Ermeni köyleri</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/mevleviyye">Mevleviyye</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/mevlana-kulliyesi">Mevlânâ Külliyesi</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/sems-i-tebrizi">Şems-i Tebrîzî</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/divane-mehmed-celebi">Dîvâne Mehmed Çelebi</a></li>
+<li><a href="https://dergipark.org.tr/tr/download/article-file/398702">16. yüzyılda Konya</a></li></ul></details>
 </section>
-<script src="paket/oyun.js?v=664a56a68a"></script>
+<script src="paket/oyun.js?v=cb20f9b1e0"></script>
 </body></html>

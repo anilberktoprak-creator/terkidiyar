@@ -49,6 +49,16 @@
         g.strokeStyle = p.r;
         g.lineWidth = 1.5 + 5 * k;
         g.stroke();
+      } else if (p.i) {
+        g.globalAlpha = 0.75 * k;
+        g.beginPath();
+        g.arc(p.x, p.y, 5 + p.b * (1 - k * k), 0, 7);
+        g.strokeStyle = '#2b1526';
+        g.lineWidth = 1.5 + 2.5 * k;
+        g.stroke();
+        g.strokeStyle = '#ffd76a';
+        g.lineWidth = 0.8 + 1.4 * k;
+        g.stroke();
       } else if (p.t) {
         p.x += p.vx * d;
         p.y += p.vy * d;
@@ -116,6 +126,12 @@
     P.push({ h: 1, x, y, b, s: 0.75, o: -gec, r, yon });
     baslat();
   };
+  // dokunuş izi: suya düşen damla gibi tek ince halka
+  const iz = (x, y, b) => {
+    if (AZ) return;
+    P.push({ i: 1, x, y, b, s: 0.42, o: 0 });
+    baslat();
+  };
   // yerden kalkan toz
   const toz = (x, y, n = 5, guc = 40) => {
     if (AZ) return;
@@ -141,9 +157,8 @@
     'pointerdown',
     e => {
       const bt = e.target.closest?.('button,summary,label,a');
-      halka(e.clientX, e.clientY, bt ? 74 : 38);
-      if (bt) halka(e.clientX, e.clientY, 46, '#ff6a4d', 0.16, -1);
-      kivilcim(e.clientX, e.clientY, bt ? 22 : 9, bt ? 270 : 150);
+      // her dokunuşta tek hafif iz. Büyük halka ve kıvılcım zarın, kazancın, pirin anına kalsın
+      iz(e.clientX, e.clientY, bt ? 26 : 17);
       if (bt && !bt.disabled) setTimeout(() => window.SES?.efekt('tik'), 0);
     },
     true,
@@ -269,7 +284,7 @@
               if (!d.isConnected) return;
               const r = s.getBoundingClientRect();
               toz(r.left + r.width / 2, r.top + r.height / 2, [9, 6, 4, 2][n], [90, 64, 40, 24][n]);
-              if (n && n < 3) window.SES?.efekt('adim');
+              if (n && n < 3) window.SES?.efekt(n === 1 ? 'tikir' : 'tikir2');
             },
             i * 85 + v * 1380,
           ),
@@ -340,7 +355,7 @@
       ? t
       : String(t)
           .split(' ')
-          .map((w, i) => `<span class="kel" style="animation-delay:${120 + Math.min(i * 20, 1200)}ms">${w}</span>`)
+          .map((w, i) => `<span class="kel" style="animation-delay:${70 + Math.min(i * 15, 900)}ms">${w}</span>`)
           .join(' ');
   function soz(y) {
     if (AZ) return;
