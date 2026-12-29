@@ -1,0 +1,234 @@
+/* HEYBE: eşya penceresi, sürükleyerek takma */
+.dyer button,
+.dheybe button {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.dheybe button:disabled {
+  cursor: default;
+}
+.dyer {
+  border-radius: 3px 13px;
+  transition: opacity 0.15s;
+}
+.dyer .bos {
+  min-height: 46px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+.dheybe {
+  min-width: 0;
+}
+.dliste {
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: 9px;
+  padding: 3px 4px 6px 3px;
+}
+.dsoz {
+  min-height: 2.6em;
+}
+.dsoz.dikkat {
+  font-weight: 700;
+  color: #8e1d16;
+}
+html:not(.az) .dsoz.dikkat {
+  animation: dsoz 0.35s;
+}
+@keyframes dsoz {
+  from {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+.dheybe .dacik {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  font-size: 15px;
+}
+.dacik i {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px 7px;
+}
+.dacik i + i,
+.dacik .dolu {
+  margin-left: 10px;
+}
+.dacik .uygun,
+.dheybe button.uygun {
+  background: #cfe6a8;
+  box-shadow:
+    0 0 0 2px #4b7a22,
+    0 3px 0 #7fa04e;
+}
+.dacik .dolu,
+.dheybe button.dolu {
+  background: #f4bfae;
+  box-shadow:
+    0 0 0 2px #a8321f,
+    0 3px 0 #c97a66;
+}
+.dheybe button.takilmaz {
+  background: #e6d8b8;
+  opacity: 1;
+}
+.dheybe button.uygun:hover:not(:disabled) {
+  background: #dff2bd;
+}
+.dheybe button.dolu:hover:not(:disabled) {
+  background: #fbd0c2;
+}
+.dheybe button em {
+  display: block;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 15px;
+}
+.dheybe .uygun em {
+  color: #2f5510;
+}
+.dheybe .dolu em {
+  color: #8a1c10;
+}
+.dheybe .takilmaz em {
+  color: #5a3a2a;
+}
+/* taşırken */
+#defterim.tasiyor,
+#defterim.tasiyor * {
+  cursor: grabbing !important;
+}
+.kalkti {
+  opacity: 0.4;
+}
+.dyer.sonuk {
+  opacity: 0.35;
+}
+.dyer.acikyer .bos {
+  border: 2px solid #4b7a22;
+  background: #cfe6a8;
+  color: #2f5510;
+  font-weight: 700;
+}
+.dyer.degisir button {
+  box-shadow:
+    0 0 0 3px #a8321f,
+    0 3px 0 #c97a66;
+}
+.dyer.ustunde .bos {
+  background: #a9d46a;
+  box-shadow: 0 0 0 3px #4b7a22;
+}
+.dyer.ustunde button {
+  background: #ffe5a0;
+  box-shadow: 0 0 0 4px #e0a92e;
+}
+.dfig.ustunde {
+  box-shadow:
+    0 0 0 3px #a9d46a,
+    0 0 0 7px #4b7a22;
+}
+.dheybe.acikyer {
+  outline: 3px dashed #4b7a22;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+.dheybe.ustunde {
+  background: #cfe6a899;
+}
+.dtut {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fbf1da;
+  color: #2a1a18;
+  border-radius: 3px 13px;
+  padding: 6px 14px 6px 8px;
+  box-shadow:
+    0 0 0 2px #2a1a18,
+    0 10px 22px #0009;
+  line-height: 1.2;
+}
+.dtut .es {
+  width: 44px;
+  height: 44px;
+}
+.dtut b {
+  display: block;
+  font-size: 17px;
+}
+.dtut em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
+  color: #5a3a2a;
+}
+.dtut[data-is="koy"],
+.dtut[data-is="cikar"] {
+  background: #cfe6a8;
+}
+.dtut[data-is="koy"] em,
+.dtut[data-is="cikar"] em {
+  color: #2f5510;
+}
+.dtut[data-is="yanlis"],
+.dtut[data-is="dolu"] {
+  background: #f4bfae;
+}
+.dtut[data-is="yanlis"] em,
+.dtut[data-is="dolu"] em {
+  color: #8a1c10;
+}
+html:not(.az) .dyer .yeni {
+  animation: dyeni 0.7s;
+}
+@keyframes dyeni {
+  30% {
+    background: #a9d46a;
+    transform: scale(1.04);
+  }
+}
+html:not(.az) .dyer.goster button {
+  animation: dgoster 0.9s;
+}
+@keyframes dgoster {
+  25%,
+  75% {
+    background: #f4bfae;
+    box-shadow: 0 0 0 4px #a8321f;
+  }
+}
+@media (min-width: 861px) {
+  #d-ic:has(> .dyerler) {
+    grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1.08fr);
+  }
+  #defterim .dkutu:has(.dyerler) {
+    --boy: min(800px, calc(100vh - 32px));
+    box-sizing: border-box;
+    height: var(--boy);
+  }
+  .dliste {
+    max-height: max(240px, calc(var(--boy) - 272px));
+    overflow-y: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsoz.dikkat,
+  .dyer .yeni,
+  .dyer.goster button {
+    animation: none !important;
+  }
+}

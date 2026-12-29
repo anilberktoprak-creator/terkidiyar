@@ -1,0 +1,71 @@
+// PAKETLEYİCİ: kod/ ve stiller/ içindeki dosyaları sırayla birleştirip paket/ klasörüne yazar.
+// Oyuncunun tarayıcısı yalnız paket/ klasörünü indirir. kod/ ya da stiller/ değişince: npm run paket
+// npm run denetle: paket güncel mi, adı yazılan dosyalar yerinde mi diye bakar, hiçbir şey yazmaz
+const fs = require('fs'),
+  path = require('path'),
+  crypto = require('crypto'),
+  vm = require('vm');
+const KOK = path.join(__dirname, '..');
+
+// SIRA ÖNEMLİ: her dosya kendinden öncekilerin adlarını kullanabilir. Yeni dosyayı buraya ekle
+const KOD = `telefon
+  kartlar kartlar2 yoldas olaylar rutbe ruya gorev siir_mevsim agac ozel_agac ozel_kart hatira menakib fasil yara
+  egitim bolge bnok bolge_kart diyar_kart
+  sahne kilik kukla kadro insan hayvan giyim ses canli sozluk ayar simge yer_canli buyuk ritim deyis hava hareket
+  sahne_canli sahneoyna heybe
+  oyun_veri oyun
+  hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay giris avlu sonsahne muzik hiz`.split(/\s+/);
+// Sonra gelen öncekinin üstüne yazar. mobil.css yalnız telefonda iner, bu yüzden ayrı durur
+const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil'.split(' ');
+
+const oku = y => fs.readFileSync(path.join(KOK, y), 'utf8');
+const imza = t => crypto.createHash('sha256').update(t).digest('hex').slice(0, 10);
+
+function kur() {
+  const esbuild = require('esbuild');
+  const hata = [];
+  const sikistir = (t, loader) =>
+    esbuild.transformSync(t, { loader, minifyWhitespace: true, charset: 'utf8', legalComments: 'none' }).code;
+  // Listede olmayan dosya unutulmuş demektir
+  for (const [kl, L, ek] of [
+    ['kod', KOD, '.js'],
+    ['stiller', [...STIL, 'mobil'], '.css'],
+  ])
+    for (const f of fs.readdirSync(path.join(KOK, kl)))
+      if (!L.includes(f.replace(ek, ''))) hata.push(`${kl}/${f} paket listesinde yok (araclar/paketle.js)`);
+  // Tam adıyla yazılan resim, ses ve yazı dosyaları yerinde mi. Adı kodda parça parça kurulanlar burada görünmez
+  for (const [kl, L, ek] of [
+    ['kod', KOD, '.js'],
+    ['stiller', [...STIL, 'mobil'], '.css'],
+  ])
+    for (const f of L)
+      for (const [, y] of oku(`${kl}/${f}${ek}`).matchAll(/((?:gorseller|sesler|yazilar)\/\w+\.\w+)/g))
+        if (!fs.existsSync(path.join(KOK, y))) hata.push(`${kl}/${f}${ek}: ${y} bulunamadı`);
+  // Aynı adı iki dosya birden kullanırsa birleştirme burada hata verir, oyuncuya gitmez
+  const js = ['window.AZ=false;\n', ...KOD.map(f => `/* ${f}.js */\n` + sikistir(oku(`kod/${f}.js`), 'js'))].join(';');
+  new vm.Script(js, { filename: 'paket/oyun.js' });
+  const css = sikistir(STIL.map(f => oku(`stiller/${f}.css`)).join('\n'), 'css');
+  const mobil = sikistir(oku('stiller/mobil.css'), 'css');
+  // Adın sonundaki imza dosya değişince değişir: tarayıcı eski parçayla yeni parçayı karıştırmaz
+  const html = oku('index.html')
+    .replace(/paket\/oyun\.js\?v=\w*/g, 'paket/oyun.js?v=' + imza(js))
+    .replace(/paket\/oyun\.css\?v=\w*/g, 'paket/oyun.css?v=' + imza(css))
+    .replace(/paket\/mobil\.css\?v=\w*/g, 'paket/mobil.css?v=' + imza(mobil));
+  return [{ 'paket/oyun.js': js, 'paket/oyun.css': css, 'paket/mobil.css': mobil, 'index.html': html }, hata];
+}
+
+if (require.main === module) {
+  const [D, hata] = kur(),
+    denetle = process.argv.includes('--denetle');
+  fs.mkdirSync(path.join(KOK, 'paket'), { recursive: true });
+  for (const y in D) {
+    const eski = fs.existsSync(path.join(KOK, y)) ? oku(y) : '';
+    if (eski === D[y]) continue;
+    if (denetle) hata.push(`${y} güncel değil: npm run paket çalıştır`);
+    else fs.writeFileSync(path.join(KOK, y), D[y]);
+  }
+  for (const h of hata) console.log('HATA', h);
+  if (hata.length) process.exit(1);
+  console.log(denetle ? 'Paket güncel' : 'Paket hazır');
+}
+module.exports = { KOD, STIL };
