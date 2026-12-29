@@ -714,6 +714,14 @@
       alt.querySelectorAll('details[open]').forEach(e => (e.open = false));
   });
   function sigdir() {
+    // Kart açılırken dönerek gelir. Dönük hâliyle ölçülürse sığmıyor sanılır, sahne boş yere kalkar
+    const o = $('olay'),
+      doner = o.getAnimations?.().some(a => a.playState === 'running');
+    if (doner) o.style.animation = 'none';
+    olc();
+    if (doner) o.style.animation = '';
+  }
+  function olc() {
     const o = $('olay'),
       h = $('orta'),
       st = h.closest('main>div'),

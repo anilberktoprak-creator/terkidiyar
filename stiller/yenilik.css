@@ -600,3 +600,152 @@ html.az .ortayazi {
 .ozhikd article {
   grid-template-columns: minmax(0, 1fr) !important;
 }
+
+/* YARALI KAPILAR */
+#olay .sec button.yarali {
+  position: relative;
+  box-shadow:
+    0 0 0 2px #c22f25,
+    0 0 0 4px #e0a92e66;
+}
+#olay .sec button.yarali::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 16px 6px #e0581f;
+  opacity: 0.35;
+}
+html:not(.az):not(.hafif) #olay .sec button.yarali::after {
+  animation: yarasoluk 3.4s ease-in-out infinite;
+}
+@keyframes yarasoluk {
+  50% {
+    opacity: 0.85;
+  }
+}
+.yrk {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  color: #a3221a;
+  font-style: normal;
+  font-size: 15px;
+  white-space: nowrap;
+  vertical-align: -3px;
+}
+.yrk svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+/* ESKİ DERVİŞİN GÖLGESİ */
+.glgs {
+  filter: brightness(0.16) sepia(1) hue-rotate(190deg) blur(1.6px);
+  opacity: 0.4;
+}
+html:not(.az) .glgs {
+  animation: golgegel 7s ease-in-out infinite;
+  transform-origin: 170px 500px;
+}
+@keyframes golgegel {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: translate(26px, 4px) skewX(-3deg);
+  }
+  45%,
+  60% {
+    opacity: 0.55;
+    transform: none;
+  }
+}
+.kare .tutsu {
+  position: absolute;
+  left: 56%;
+  bottom: 78%;
+  width: 34%;
+  height: auto;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 3;
+}
+.tutsu path {
+  fill: none;
+  stroke: #fff6dc;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.75;
+  filter: drop-shadow(0 0 1px #2a1a18);
+}
+.tutsu path + path {
+  stroke: #e0a92e;
+  stroke-width: 1.8;
+}
+
+/* SAHTE İZ */
+.sduman {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+.sduman path {
+  fill: none;
+  stroke: #fff6dc;
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-dasharray: 34 100;
+  stroke-dashoffset: 34;
+  opacity: 0.8;
+  filter: blur(4px);
+  animation: dumangit 3s ease-in-out both;
+}
+.sduman path + path {
+  stroke: #6b5a7a;
+  stroke-width: 10;
+  animation-delay: 0.25s;
+}
+@keyframes dumangit {
+  to {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+.ytas.kandi svg {
+  animation: kandi 2.4s ease-in-out;
+}
+@keyframes kandi {
+  15%,
+  45% {
+    transform: scaleX(-1);
+  }
+  30%,
+  70% {
+    transform: none;
+  }
+}
+.ytas.uyandi svg {
+  animation: uyandi 0.6s ease-in-out 4;
+}
+@keyframes uyandi {
+  50% {
+    filter: drop-shadow(0 0 7px #ff3b1f) drop-shadow(0 0 3px #ff3b1f);
+    transform: scale(1.18);
+  }
+}
+
+/* Ritim: her vuruşta davul ışır, ses kapalıyken de göz takip eder */
+.rtdavul.vur {
+  animation: rtvur 0.26s ease-out;
+}
+@keyframes rtvur {
+  from {
+    filter: brightness(1.18) drop-shadow(0 0 14px #ffd76a);
+  }
+}

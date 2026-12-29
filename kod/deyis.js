@@ -138,14 +138,14 @@
     const ciz = odak => {
       const tam = L.length === 3,
         ay = L.length ? D[L[L.length - 1]][1] : '',
-        e = tam ? O.yaz(etki(L, O.yer)) : '';
-      w.innerHTML = `<div class="dykutu"><h2>Deyiş kur</h2><p>Kulağında kalan dizelerden üçünü sırayla seç. Son dizeye adını koyarsın. Söylenen dize halkın olur, sende kalmaz.</p><div class="dyic"><div class="dyliste">${O.elde.map(i => `<button data-dz="${i}" aria-pressed="${L.includes(i)}" ${!L.includes(i) && tam ? 'disabled' : ''} title="${KONU[D[i][0]][2]}">${L.includes(i) ? `<i>${L.indexOf(i) + 1}</i>` : ''}<b>${D[i][2]}</b><span>${etiket(i)}</span></button>`).join('')}</div><div class="dysag"><ol>${[0, 1, 2].map(j => `<li class="${L[j] === undefined ? 'bos' : ''}">${L[j] === undefined ? '…' : D[L[j]][2]}</li>`).join('')}<li class="${tam ? 'ben' : 'bos'}">${tam ? kac(mahlas(O.ad, ay)) : '…'}</li></ol><div class="dyne" role="status">${
+        e = tam ? (O.ne ? O.ne(L) : O.yaz(etki(L, O.yer))) : '';
+      w.innerHTML = `<div class="dykutu"><h2>${O.b || 'Deyiş kur'}</h2><p>${O.x ? O.x + ' ' : ''}Kulağında kalan dizelerden üçünü sırayla seç. Son dizeye adını koyarsın. Söylenen dize halkın olur, sende kalmaz.</p><div class="dyic"><div class="dyliste">${O.elde.map(i => `<button data-dz="${i}" aria-pressed="${L.includes(i)}" ${!L.includes(i) && tam ? 'disabled' : ''} title="${KONU[D[i][0]][2]}">${L.includes(i) ? `<i>${L.indexOf(i) + 1}</i>` : ''}<b>${D[i][2]}</b><span>${etiket(i)}</span></button>`).join('')}</div><div class="dysag"><ol>${[0, 1, 2].map(j => `<li class="${L[j] === undefined ? 'bos' : ''}">${L[j] === undefined ? '…' : D[L[j]][2]}</li>`).join('')}<li class="${tam ? 'ben' : 'bos'}">${tam ? kac(mahlas(O.ad, ay)) : '…'}</li></ol><div class="dyne" role="status">${
         tam
-          ? `<b>${kac(e)}</b>${uyak(L) ? '<span class="dyuyak">Uyak tuttu: üç dize aynı ayakta.</span>' : '<span>Üç dizenin ayağı aynı olsaydı Nefes ve Feyz de gelirdi.</span>'}`
+          ? `<b>${kac(e)}</b>${uyak(L) ? '<span class="dyuyak">Uyak tuttu: üç dize aynı ayakta.</span>' : O.ne ? '<span>Sofra ve aşk dizesi yumuşatır, kavga ve taşlama kızdırır. Üç dizenin ayağı aynıysa iş kolaylaşır.</span>' : '<span>Üç dizenin ayağı aynı olsaydı Nefes ve Feyz de gelirdi.</span>'}`
           : Object.values(KONU)
               .map(k => `<span><em style="--kr:${k[1]}">${k[0]}</em> ${k[2]}</span>`)
               .join('')
-      }</div></div></div><div class="dyalt"><button class="yan" data-kapat="1">Vazgeç</button><button class="ana" data-soyle="1" ${tam ? '' : 'disabled'}>Söyle</button></div></div>`;
+      }</div></div></div><div class="dyalt"><button class="yan" data-kapat="1">Vazgeç</button><button class="ana" data-soyle="1" ${tam ? '' : 'disabled'}>${tam && O.dugme ? O.dugme(L) : 'Söyle'}</button></div></div>`;
       (
         (odak !== undefined && w.querySelector(`[data-dz="${odak}"]:not(:disabled)`)) ||
         w.querySelector(tam ? '[data-soyle]' : '[data-dz]:not(:disabled)')
