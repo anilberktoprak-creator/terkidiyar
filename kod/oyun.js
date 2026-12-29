@@ -140,7 +140,6 @@
     }
     S.f = 'zar';
     S.zrmin = S.zrl;
-    if (S.zrl === 0) S.r = Math.min(10, S.r + 2);
     if (S.zrl === 2) S.post = 0;
     S.gv = { al: {}, bit: [], dus: 0 };
     if (S.hep) {
@@ -426,37 +425,39 @@
   const ozelK = k => k.ozl || k.dost || k.esik || k.cift || k.dus || k.gorev;
   // Her yeni donda yol bir derece sarplaşır, en çok 4’e kadar
   const zorN = (B = DIYAR()) => Math.max(B.zor, Math.min(4, B.zor + (S.don || 0)));
-  // ADIN YÜRÜR (Marifet kapısındaki ölçü): makam yükseldikçe adın duyulur. 4, 8, 12 ve 16. makamda zarlar birer zorlaşır; 4’ten sonra ağır Şüphe 1 fazla yazılır. Yeni donda adını kimse bilmez
+  // ADIN YÜRÜR (Marifet kapısındaki ölçü): makam yükseldikçe adın duyulur. Tarikat’ta dört, ötekilerde üç makamda bir zarlar birer zorlaşır; ilkinden sonra ağır Şüphe 1 fazla yazılır. 1.1’de üç kapı da biraz zorlaştı, oranlar araclar/deneme ile ölçülür. Yeni donda adını kimse bilmez
   // KAPILAR (zorluk): [ad, kime göre, zar farkı, adın duyulduğu makam aralığı, adın en çok kaç derece, neler değişir, adın kaçıncı derecelerinde Şüphe tabanı yükselir, ağır Şüphe adın kaçıncı derecesinde fazla yazılır]
   const ZORLUK = [
       [
         'Tarikat',
         'Yola ilk kez çıkana göre. Kolay kapı.',
         -1,
-        5,
-        2,
+        4,
+        4,
         [
           'Bütün zarlar 1 kolay.',
-          'Yola 2 fazla Rızık’la çıkarsın.',
-          'Makamın yükselse de zarlar en çok 2 zorlaşır.',
-          'Şüphe hiçbir zaman fazladan yazılmaz, tabanı da yükselmez.',
+          '4, 8, 12 ve 16. makamda adın duyulur, her seferinde zarlar 1 zorlaşır.',
+          'Adın ilk üç duyuluşunda Şüphe’nin inebileceği taban 1’er yükselir.',
+          '4. makamdan sonra 2 ve üstü Şüphe artışları 1 fazla yazılır.',
+          'Her devir dönüşünde Şüphe 1 artar.',
           'İlk yakalanışında kaleden bir çıkış yolu ararsın.',
           'Açlıktan ilk yığılışında biri seni kaldırır.',
         ],
-        [],
-        9,
+        [1, 2, 3],
+        1,
       ],
       [
         'Marifet',
         'Yolun kendi hâli. Orta kapı.',
         0,
-        4,
-        4,
+        3,
+        5,
         [
           'Zarlar olduğu gibi.',
-          '4, 8, 12 ve 16. makamda adın duyulur, her seferinde zarlar 1 zorlaşır.',
+          '3, 6, 9, 12 ve 15. makamda adın duyulur, her seferinde zarlar 1 zorlaşır.',
           'Adın ilk üç duyuluşunda Şüphe’nin inebileceği taban 1’er yükselir.',
-          '4. makamdan sonra 2 ve üstü Şüphe artışları 1 fazla yazılır.',
+          '3. makamdan sonra 2 ve üstü Şüphe artışları 1 fazla yazılır.',
+          'Her devir dönüşünde Şüphe 1 artar.',
           'İlk iki yılda yakalanırsan kaleden bir çıkış yolu ararsın, sonra yakalanış sondur.',
           'Açlıktan ilk yığılışında biri seni kaldırır.',
         ],
@@ -467,11 +468,11 @@
         'Hakikat',
         'Yolu bilene göre. Zor kapı.',
         1,
-        4,
-        5,
+        3,
+        6,
         [
           'Bütün zarlar 1 zor.',
-          '4, 8, 12, 16 ve 20. makamda adın duyulur, her seferinde zarlar 1 daha zorlaşır.',
+          '3, 6, 9, 12, 15 ve 18. makamda adın duyulur, her seferinde zarlar 1 daha zorlaşır.',
           'Adın ilk dört duyuluşunda Şüphe’nin inebileceği taban 1’er yükselir.',
           'Baştan beri 2 ve üstü Şüphe artışları 1 fazla yazılır.',
           'Her devir dönüşünde Şüphe 1 artar.',
@@ -512,6 +513,7 @@
                 'Adın saraya vardı',
                 'Adın fermanlarda geçiyor',
                 'Adını duymayan kalmadı',
+                'Adın menkıbelere karıştı',
               ][n] +
               `. Zarların ${+n} zor` +
               (zrl()[6].filter(x => +n >= x).length
@@ -1225,7 +1227,7 @@
       e = {};
     {
       const n = S.rut.g + S.rut.t + S.rut.o,
-        q = Math.min(2, Math.ceil(n / 3)) + (S.k >= 8 && !Y('sathB') ? 1 : 0) + (S.zrl === 2 ? 1 : 0);
+        q = Math.min(2, Math.ceil(n / 3)) + (S.k >= 8 && !Y('sathB') ? 1 : 0) + 1;
       if (q) L.push(...uygula({ s: q }).map(x => ['Adın yayıldı, ' + x[0], x[1]]));
       if (S.k > 2) L.push(...uygula({ k: -3 }).map(x => ['Halk unutur, ' + x[0], 0]));
       if (S.y > 6) L.push(...uygula({ y: 6 - S.y }).map(x => ['Kalabalık dağıldı, ' + x[0], x[1]]));
