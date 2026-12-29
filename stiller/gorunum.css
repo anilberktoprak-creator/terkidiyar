@@ -3353,6 +3353,229 @@ html:not(.az) .kare.emhedef::after {
 .eg-birak:hover {
   color: #b5352a;
 }
+.eg-res {
+  height: 118px;
+  margin: 6px 0 2px;
+  background: 50% 62% / cover;
+  border-radius: 4px 16px;
+  box-shadow: 0 0 0 2px #2a1a18;
+}
+.eg-res[hidden] {
+  display: none;
+}
+/* oyuncu pencerede serbestçe çalışırken kutu çekilir */
+#egitim.cekil .eg-kutu {
+  display: none;
+}
+/* bölüm listesi */
+#egitim.listede .eg-isik,
+#egitim.listede .eg-kutu {
+  display: none;
+}
+.eg-liste {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 12px;
+  background: #0a1a30ee;
+  pointer-events: auto;
+}
+.eg-liste[hidden] {
+  display: none;
+}
+.eg-lkutu {
+  box-sizing: border-box;
+  width: min(1020px, 100%);
+  padding: 18px 22px 16px;
+  color: #2a1a18;
+  background: #f1e2c2 url(../gorseller/kagit.webp) 0 0/400px;
+  border-radius: 6px 28px;
+  box-shadow:
+    inset 0 0 0 5px #f1e2c2,
+    inset 0 0 0 7px #c9932e,
+    0 0 0 3px #2a1a18,
+    0 18px 50px #000b;
+}
+.eg-lust {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.eg-lust h2 {
+  margin: 0;
+  font:
+    400 34px/1.1 Rakkas,
+    serif;
+  color: #b5352a;
+}
+.eg-lust p {
+  margin: 4px 0 0;
+  font-size: 19px;
+  line-height: 1.35;
+}
+.eg-bol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 12px;
+}
+.eg-bol button {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 8px 10px 10px;
+  text-align: left;
+  color: #fff6dc;
+  background: #0f2f4a;
+  border: 3px solid transparent;
+  border-radius: 5px 18px;
+}
+.eg-bol button:hover {
+  background: #174468;
+}
+.eg-bol button.sira {
+  background: #b5352a;
+  border-color: #ffd76a;
+}
+.eg-bol button:focus-visible,
+.eg-lalt button:focus-visible {
+  outline: 3px solid #2a1a18;
+  outline-offset: 2px;
+}
+.eg-bol i {
+  display: block;
+  height: 84px;
+  margin-bottom: 5px;
+  background: 50% 62% / cover;
+  border-radius: 3px 12px;
+}
+.eg-bol b {
+  font-size: 19px;
+  line-height: 1.2;
+}
+.eg-bol small {
+  font-size: 16px;
+  line-height: 1.25;
+}
+.eg-bol em {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 1px 10px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
+  color: #2a1a18;
+  background: #ffd76a;
+  border-radius: 3px 9px;
+}
+.eg-bol .tamam em {
+  color: #fff;
+  background: #2f7a45;
+}
+.eg-lalt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 700;
+}
+.eg-lalt button {
+  min-height: 44px;
+  padding: 6px 20px;
+  color: #fff;
+  background: #2a1a18;
+  font-weight: 700;
+  border-radius: 3px 14px;
+}
+@media (max-width: 760px) {
+  .eg-liste {
+    place-items: start center;
+    padding: 6px;
+  }
+  .eg-lkutu {
+    padding: 12px 12px 10px;
+  }
+  .eg-lust {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .eg-lust h2 {
+    font-size: 27px;
+  }
+  .eg-lust p {
+    font-size: 17px;
+  }
+  .eg-bol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .eg-bol button {
+    grid-template-columns: 92px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 6px;
+  }
+  .eg-bol i {
+    grid-row: 1 / 3;
+    height: 58px;
+    margin: 0;
+  }
+  .eg-bol em {
+    top: 6px;
+    right: 8px;
+  }
+  .eg-res {
+    height: 96px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .eg-liste {
+    place-items: start center;
+    padding: 6px;
+  }
+  .eg-lkutu {
+    padding: 10px 14px;
+  }
+  .eg-bol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 5px 0;
+  }
+  .eg-lust {
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+  .eg-lust h2 {
+    font-size: 22px;
+  }
+  .eg-lust p {
+    margin: 0;
+    font-size: 16px;
+  }
+  .eg-bol b {
+    font-size: 17px;
+  }
+  .eg-bol em {
+    top: 4px;
+    right: 6px;
+  }
+  .eg-bol button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 5px 7px;
+  }
+  .eg-bol i {
+    grid-row: auto;
+    height: 22px;
+    margin-bottom: 1px;
+  }
+  .eg-res {
+    display: none;
+  }
+}
 @media (max-width: 619px) {
   .eg-kutu {
     grid-template-columns: 62px minmax(0, 1fr);

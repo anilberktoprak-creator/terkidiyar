@@ -507,12 +507,24 @@ if (window.TEL) {
     hazirla(h) {
       if (h === egSon) return;
       egSon = h;
-      const ist = /^#kunye/.test(h) ? 'kunye' : /^#(sozdugme|menu)/.test(h) ? 'menu' : '';
+      const ist = /^#kunye/.test(h) ? 'kunye' : /^#(sozdugme|topdugme|calar|menu)/.test(h) ? 'menu' : '';
       if (sayfa !== ist) {
         if (ist) ac(ist);
         else ac(sayfa);
       }
-      if (buyuk) buyut(false);
+      // haritadaki bir yer gösterilecekse harita büyür ve o yer ortaya gelir
+      const har = /^\.(kare|ytas)/.test(h);
+      if (buyuk !== har) buyut(har);
+      if (har)
+        for (const t of [60, 380])
+          setTimeout(() => {
+            const e = document.querySelector(h),
+              c = cer.getBoundingClientRect(),
+              r = e?.getBoundingClientRect();
+            if (!r || !buyuk) return;
+            cer.scrollLeft += r.left + r.width / 2 - c.left - c.width / 2;
+            cer.scrollTop += r.top + r.height / 2 - c.top - c.height / 3;
+          }, t);
     },
   };
   // geri tuşu ve Esc açık sayfayı kapatır

@@ -157,7 +157,7 @@
     for (const k of SINIFKAPI[S.tip] || []) S.ac[k] = 1;
   }
   const yarali = id => !!S.yara?.includes(id);
-  const havaT = () => (!asil && !S.ruya && S.hv?.n > 0 ? S.hv.t : ''),
+  const havaT = () => ((!asil || egIzin.includes('hava')) && !S.ruya && S.hv?.n > 0 ? S.hv.t : ''),
     havaAd = (t = S.hv?.t, i = 0) => HAVAL[t === 'firtina' && S.d === 1 ? 'tipi' : t]?.[i] || '';
   function havaDon() {
     if (asil) return;
@@ -231,6 +231,7 @@
   let acilis = 1; // açılışta boş oyun, var olan kaydın üstüne yazılmaz
   // Eğitim sürerken asıl oyun kenarda bekler, hiçbir şey kaydedilmez
   let asil = null,
+    egIzin = '', // eğitimde kapalı duran işlerden o adımda açık olanlar
     egZar = [],
     egKart = '';
   // ÖNCEKİ DERVİŞ: yol bitince kim olduğu yazılır, sonraki yolculukta izine rastlanır
@@ -1301,6 +1302,7 @@
   const RETSURE = 40,
     retli = y => !!S.retz?.[y] && S.adim - S.retz[y].t < RETSURE * S.retz[y].n;
   const siraya = id => {
+    if (asil) return;
     if (!S.sira.includes(id) && S.kart !== id) S.sira.push(id);
   };
   // YARA: kıl payı bile sayılmayan zar yara açabilir; 4 eksikte ya da 1-1, 1-2'de kesin
@@ -1421,7 +1423,7 @@
   }
   // SAHTE İZ: peşindekine söylenti bırakırsın. Her takipçiye devirde bir kez, konaktaki bir işinin yerine
   const sizKim = () =>
-      !S.kon || asil
+      !S.kon || (asil && !egIzin.includes('siz'))
         ? ''
         : S.izci && kez('siz_izci', 1)
           ? 'izci'
@@ -1528,7 +1530,12 @@
     });
   }
   // KIRMIZI BAYRAK: beyin yerinde, devirde bir kez, konaktaki bir işin yerine. Halk hazırsa açılır: İsyan 5 ya da Yoldaş 4
-  const bayrakVar = () => !asil && !!S.kon && S.mulk[S.kon] === 'bey' && (S.isy >= 5 || S.y >= 4) && kez('bayrak', 1),
+  const bayrakVar = () =>
+      (!asil || egIzin.includes('bayrak')) &&
+      !!S.kon &&
+      S.mulk[S.kon] === 'bey' &&
+      (S.isy >= 5 || S.y >= 4) &&
+      kez('bayrak', 1),
     bayrakZor = q => q.zor + zorN() - (gonul() >= 3 ? 1 : 0) - (Y('sath3') ? 3 : 0),
     bayrakKapali = y =>
       y === 'o' && S.r < 2 ? 'Sofraya koyacak Rızık yok' : y === 't' && !bacNe() ? 'Burada zaten bac vermiyorsun' : '';
@@ -3650,7 +3657,7 @@
           S.sifa === S.adim || OZ('baci', 'b') ? {} : { r: -1 },
           S.sifa !== S.adim && !OZ('baci', 'b') && S.r < 2,
         ]);
-    if (S.diz?.length && !asil) L.push(['deyis', 'Deyiş söyle', null, S.diz.length < 3]);
+    if (S.diz?.length && (!asil || egIzin.includes('deyis'))) L.push(['deyis', 'Deyiş söyle', null, S.diz.length < 3]);
     if (sizKim()) L.push(['siz', IZLER.IZ[sizKim()].ad, null]);
     if (bayrakVar()) L.push(['bayrak', HESAPGUNU.BAYRAK.ad, null]);
     if (S.kon && !asil) {
@@ -4842,7 +4849,7 @@
       const m = S.sem,
         son = m.n >= SEMSON,
         dl = semDolu();
-      H = `<p class="yer">${yer}${GN}</p><h2>Semah</h2><div class="semd" role="img" aria-label="${m.n}. dönüş, en çok ${SEMSON}">${[1, 2, 3, 4].map(i => `<i class="${i <= m.n ? 'v' : ''}"></i>`).join('')}</div><p><b>${SEMSOZ[m.n]}</b></p>${m.z ? `<p class="zr">${m.z}</p>` : ''}<p>Durursan <b>Hâl +${m.h}</b> senin. ${son ? 'Bundan ötesi yok.' : dl ? 'Hâlin dolmak üzere, fazlası taşar.' : 'Bir daha dönersen Hâl 1 artar. Düşersen kazancın gider, <b>Kınanma +1, Şüphe +1</b>.'}${m.n < 3 && S.yara?.length ? ' Üçüncü dönüşten sonra yaranı bedelsiz sararsın. Sarmazsan yolda bazı gözler bu izi tanır.' : ''}${m.n < 4 && semYol() ? ' Dördüncüde seyredenlerden biri ardına düşer.' : ''}</p><div class="uc isler semb"><button data-sm="dur">Dur<small>Hâl +${m.h}</small></button>${asil ? '' : `<button data-sm="ritim" class="ritb" ${son || dl ? 'disabled' : ''}>Ritimle dön<small>${son || dl ? 'Yeter' : 'Bendire uy, vuruşta bas'}</small></button>`}<button data-sm="don" ${son || dl ? 'disabled' : ''}>${asil ? 'Bir daha dön' : 'Zarla dön'}<small>${son || dl ? 'Yeter' : `Ayakta kalma %${sans('cezbe', semHedef())}, Cezbe zarı`}</small></button></div>`;
+      H = `<p class="yer">${yer}${GN}</p><h2>Semah</h2><div class="semd" role="img" aria-label="${m.n}. dönüş, en çok ${SEMSON}">${[1, 2, 3, 4].map(i => `<i class="${i <= m.n ? 'v' : ''}"></i>`).join('')}</div><p><b>${SEMSOZ[m.n]}</b></p>${m.z ? `<p class="zr">${m.z}</p>` : ''}<p>Durursan <b>Hâl +${m.h}</b> senin. ${son ? 'Bundan ötesi yok.' : dl ? 'Hâlin dolmak üzere, fazlası taşar.' : 'Bir daha dönersen Hâl 1 artar. Düşersen kazancın gider, <b>Kınanma +1, Şüphe +1</b>.'}${m.n < 3 && S.yara?.length ? ' Üçüncü dönüşten sonra yaranı bedelsiz sararsın. Sarmazsan yolda bazı gözler bu izi tanır.' : ''}${m.n < 4 && semYol() ? ' Dördüncüde seyredenlerden biri ardına düşer.' : ''}</p><div class="uc isler semb"><button data-sm="dur">Dur<small>Hâl +${m.h}</small></button>${asil && !egIzin.includes('ritim') ? '' : `<button data-sm="ritim" class="ritb" ${son || dl ? 'disabled' : ''}>Ritimle dön<small>${son || dl ? 'Yeter' : 'Bendire uy, vuruşta bas'}</small></button>`}<button data-sm="don" ${son || dl ? 'disabled' : ''}>${asil ? 'Bir daha dön' : 'Zarla dön'}<small>${son || dl ? 'Yeter' : `Ayakta kalma %${sans('cezbe', semHedef())}, Cezbe zarı`}</small></button></div>`;
     }
     if (S.f === 'soylenti') {
       const w = S.siz || sizKim(),
@@ -5996,7 +6003,7 @@
     kapiKoy,
     egit: {
       basla: d => {
-        asil = S;
+        asil ??= S;
         S = { ...JSON.parse(JSON.stringify(BOS)), ...d, tk: [] };
         eski = null;
         tur++;
@@ -6006,6 +6013,7 @@
         if (!asil) return;
         S = asil;
         asil = null;
+        egIzin = '';
         egZar = [];
         egKart = '';
         eski = null;
@@ -6015,6 +6023,9 @@
       },
       zar: L => (egZar = [...L]),
       kart: id => (egKart = id),
+      izin: x => (egIzin = x),
+      // ilk bekleyen yan işin durağı
+      gorevYeri: () => verenHam()[0]?.yer,
       yama: o => {
         Object.assign(S, o);
         ciz();
