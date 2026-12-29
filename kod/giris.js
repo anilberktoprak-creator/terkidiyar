@@ -261,7 +261,7 @@
         '',
       )}${ek === 'kaydet' ? '<button data-m="indir">Dosya olarak indir<small>Başka bir cihazda sürdürmek ya da saklamak için</small></button>' : gelen ? `<button class="bas" data-m="dosyaac">${v && gelen.oyun ? 'Süren oyunun yerine bunu aç' : 'Bunu aç'}<small>${gelen.oyun ? ozet({ ...gelen.oyun, zaman: gelen.zaman }) : 'Kayıtlar, çerağlar ve menakıbnameler'}</small></button>` : '<button data-m="dosya">Dosyadan aç<small>Başka bir cihazda indirdiğin kayıt</small></button><input id="a-dosya" type="file" accept=".json,application/json" hidden>' + (v ? '' : '<button data-m="indir">Dosya olarak indir<small>Kayıtlar, çerağlar ve menakıbnameler</small></button>')}${dosyaNot ? `<p class="alt" role="status">${dosyaNot}</p>` : ''}<button data-m="ana">Geri</button>`;
     if (ek === 'ayar')
-      h = `<h2>Ayarlar</h2><label class="satir">Müzik<input id="a-muzik" type="range" min="0" max="1" step=".05" value="${A.muzik}"></label><label class="satir">Rüzgâr ve efektler<input id="a-efekt" type="range" min="0" max="1" step=".05" value="${A.efekt}"></label><label class="satir">Büyük yazı<input id="a-buyuk" type="checkbox" ${A.buyuk ? 'checked' : ''}></label><label class="satir">Hareketler<input id="a-canli" type="checkbox" ${AZ ? '' : 'checked'}></label>${v ? `<button data-m="kapi">Yolun kapısı: ${OYUN.zorAd()}</button>` : ''}<button data-m="ana">Geri</button>`;
+      h = `<h2>Ayarlar</h2><label class="satir">Müzik<input id="a-muzik" type="range" min="0" max="1" step=".05" value="${A.muzik}"></label><label class="satir">Rüzgâr ve efektler<input id="a-efekt" type="range" min="0" max="1" step=".05" value="${A.efekt}"></label><label class="satir">Büyük yazı<input id="a-buyuk" type="checkbox" ${A.buyuk ? 'checked' : ''}></label><label class="satir">Hareketler<input id="a-canli" type="checkbox" ${AZ ? '' : 'checked'}></label><p class="alt">Sürüm ${window.SURUM}</p>${v ? `<button data-m="kapi">Yolun kapısı: ${OYUN.zorAd()}</button>` : ''}<button data-m="ana">Geri</button>`;
     if (ek === 'kapi')
       h = `<h2>Yolun kapısı</h2><div class="kapiayar">${OYUN.zorSec('kapi')}</div><button data-m="ayar">Geri</button>`;
     if (ek === 'cikis')
@@ -485,5 +485,7 @@
   });
   uygula();
   ac();
-  if (!INTRO.gorulmus()) hikaye();
+  window.GIRIS = { ac };
+  if (window.HATA?.donus() && suren()) kapat();
+  else if (!INTRO.gorulmus()) hikaye();
 }

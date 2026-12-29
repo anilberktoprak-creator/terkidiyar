@@ -4599,6 +4599,7 @@
     if (!asil) {
       perdeMuhur();
       window.ANLAR?.bak(S, AN);
+      window.HATA?.saglam(S);
     }
   }
   function cizim(odak) {

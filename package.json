@@ -4,7 +4,9 @@
   "scripts": {
     "paket": "node araclar/paketle.js",
     "denetle": "node araclar/paketle.js --denetle",
-    "bicim": "prettier --write kod stiller araclar"
+    "bicim": "prettier --write kod stiller araclar",
+    "dene:kural": "node araclar/deneme/kurallar.js",
+    "dene:ekran": "node araclar/deneme/tarayici.js"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
@@ -17,6 +19,13 @@
     "objectWrap": "collapse",
     "quoteProps": "preserve",
     "embeddedLanguageFormatting": "off",
-    "overrides": [{ "files": "*.css", "options": { "singleQuote": false } }]
+    "overrides": [
+      {
+        "files": "*.css",
+        "options": {
+          "singleQuote": false
+        }
+      }
+    ]
   }
 }

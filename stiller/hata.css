@@ -1,0 +1,88 @@
+/* Hata penceresi (kod/hata.js). Her şeyin üstünde durur */
+#hata {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow: auto;
+  background: #0b0614d9;
+}
+#hata section {
+  box-sizing: border-box;
+  width: min(100%, 560px);
+  padding: 26px 28px 20px;
+  text-align: center;
+  color: #2b1526;
+  background: #fbeed3;
+  border: 3px solid #a8763a;
+  border-radius: 8px 26px;
+  box-shadow: 0 18px 60px #000a;
+}
+#hata h2 {
+  margin: 0 0 10px;
+  font:
+    400 32px/1.15 Rakkas,
+    serif;
+  color: #8e1f1a;
+}
+#hata p {
+  margin: 0 0 18px;
+  font:
+    500 19px/1.45 Alegreya,
+    serif;
+}
+#hata .h-tus {
+  display: grid;
+  gap: 10px;
+}
+#hata .h-tus button {
+  min-height: 48px;
+  padding: 8px 18px;
+  font:
+    700 19px/1.25 Alegreya,
+    serif;
+  color: #2b1526;
+  background: #f3dcae;
+  border: 2px solid #a8763a;
+  border-radius: 6px 16px;
+}
+#hata .h-tus .bas {
+  color: #fff6dc;
+  background: #8e1f1a;
+}
+#hata small {
+  display: block;
+  font:
+    500 16px/1.3 Alegreya,
+    serif;
+}
+#hata .h-alt {
+  margin: 16px 0 0;
+  font-size: 17px;
+}
+#hata .h-alt button {
+  min-height: 44px;
+  padding: 0 4px;
+  font:
+    700 17px Alegreya,
+    serif;
+  color: #8e1f1a;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
+#hata button:focus-visible {
+  outline: 3px solid #2b93a0;
+  outline-offset: 2px;
+}
+@media (max-height: 460px) {
+  #hata section {
+    width: min(100%, 720px);
+    padding: 12px 20px 8px;
+  }
+  #hata p {
+    margin-bottom: 10px;
+  }
+}

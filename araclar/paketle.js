@@ -8,7 +8,7 @@ const fs = require('fs'),
 const KOK = path.join(__dirname, '..');
 
 // SIRA ÖNEMLİ: her dosya kendinden öncekilerin adlarını kullanabilir. Yeni dosyayı buraya ekle
-const KOD = `telefon
+const KOD = `hata telefon
   kartlar kartlar2 yoldas olaylar rutbe ruya gorev siir_mevsim agac ozel_agac ozel_kart hatira menakib fasil yara izler hesap
   egitim bolge bnok bolge_kart diyar_kart
   sahne kilik kukla kadro insan hayvan yapibuyuk giyim ses canli resimcan sozluk ayar simge yer_canli buyuk ritim deyis hava hareket
@@ -18,7 +18,7 @@ const KOD = `telefon
   /\s+/,
 );
 // Sonra gelen öncekinin üstüne yazar. mobil.css yalnız telefonda iner, bu yüzden ayrı durur
-const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil'.split(' ');
+const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil hata'.split(' ');
 
 const oku = y => fs.readFileSync(path.join(KOK, y), 'utf8');
 const imza = t => crypto.createHash('sha256').update(t).digest('hex').slice(0, 10);
