@@ -1,8 +1,8 @@
-# Terk-i Diyar
+# Celâlname
 
 Tokat, 1519. Kaşını, saçını, adını bıraktın. Geriye yol kaldı.
 
-Terk-i Diyar, bir Kalenderi dervişinin yolculuğunu anlatan bir masa ve rol yapma oyunudur. Zar atar, yolunu seçer, karşına çıkan olaylarda karar verirsin. Yol Tokat’ta başlar, Anadolu’dan geçip İstanbul’a uzanır.
+Celâlname, bir Kalenderi dervişinin yolculuğunu anlatan bir masa ve rol yapma oyunudur. Zar atar, yolunu seçer, karşına çıkan olaylarda karar verirsin. Yol Tokat’ta başlar, Anadolu’dan geçip İstanbul’a uzanır.
 
 **[Oyunu oyna](https://anilberktoprak-creator.github.io/terkidiyar/)**
 

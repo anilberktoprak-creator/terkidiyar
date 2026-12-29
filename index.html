@@ -3,10 +3,10 @@
 // TELEFON MU? Oyun tek: telefonda aynı sayfa mobil.css ve mobil.js katmanını giyer. #telefon ve #masaustu elle seçtirir
 window.TEL=location.hash==='#telefon'||location.hash!=='#masaustu'&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
 if(TEL)document.documentElement.classList.add('tel');
-</script><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0b1a33"><meta name="description" content="1519 Tokat’ında bir kalenderi dervişinin yolculuğu. Bir Zebercet oyunu."><meta property="og:title" content="Terk-i Diyar"><meta property="og:description" content="1519 Tokat’ında bir kalenderi dervişinin yolculuğu. Bir Zebercet oyunu."><meta property="og:type" content="website"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Terk-i Diyar</title><link rel="icon" type="image/png" href="ikon192.png"><link rel="apple-touch-icon" href="ikon180.png">
+</script><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0b1a33"><meta name="description" content="1519 Tokat’ında bir kalenderi dervişinin yolculuğu. Bir Zebercet oyunu."><meta property="og:title" content="Celâlname"><meta property="og:description" content="1519 Tokat’ında bir kalenderi dervişinin yolculuğu. Bir Zebercet oyunu."><meta property="og:type" content="website"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Celâlname</title><link rel="icon" type="image/png" href="ikon192.png"><link rel="apple-touch-icon" href="ikon180.png">
 <link rel="preload" href="yazilar/yazi_alegreya_400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="yazilar/yazi_rakkas.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="paket/oyun.js?v=b012496795" as="script" fetchpriority="high">
+<link rel="preload" href="paket/oyun.js?v=664a56a68a" as="script" fetchpriority="high">
 <!-- Oyunun kodu kod/, görünüşü stiller/ klasöründedir. paket/ onlardan üretilir: npm run paket -->
 <script>if(TEL)document.write('<link rel="preload" href="paket/mobil.css?v=f6b1dd733a" as="style">')</script>
 <link rel="stylesheet" href="paket/oyun.css?v=63b9010be4"><script>if(TEL)document.write('<link rel="stylesheet" href="paket/mobil.css?v=f6b1dd733a">')</script>
@@ -16,11 +16,11 @@ if(TEL)document.documentElement.classList.add('tel');
 <div id="agac" hidden role="dialog" aria-modal="true" aria-label="Yol ağacı"><div class="ankutu"><div class="anust"><h2 id="ag-bas">Yol ağacı</h2><nav id="ag-sek" role="tablist" aria-label="Ağaçlar"></nav><p id="ag-acik">Dal gövdeden uca doğru açılır. Çatalda iki tomurcuktan birini seçersin.</p><button data-kapa="1">Kapat</button></div><div class="anic"><div class="ankay"><div id="ag-har"></div></div><div id="ag-bil"></div></div></div></div>
 <div id="defterim" hidden role="dialog" aria-modal="true" aria-label="Eşyalar ve görevler"><div class="dkutu"><nav><button data-sek="esya">Eşyalar</button><button data-sek="gorev">Görevler</button><button data-sek="top">Topluluklar</button><button data-kapa="1">Kapat</button></nav><div id="d-ic"></div></div></div>
 <div id="sozluk" hidden role="dialog" aria-modal="true" aria-label="Kalenderi sözlüğü"><div class="kitap"><div class="sayfa sol"><h2 class="s-ad">Kalenderi sözlüğü</h2><input id="s-ara" type="search" placeholder="Kelime ara" aria-label="Kelime ara" autocomplete="off"><div id="s-dizin"></div><p id="s-sayi"></p></div><div class="sayfa sag"><div id="s-madde" aria-live="polite"></div><div class="s-alt"><button id="s-liste">Dizin</button><button id="s-on">Önceki</button><button id="s-son">Sonraki</button></div></div><button id="s-kapat">Kapat</button></div></div>
-<div id="giris" role="dialog" aria-modal="true" aria-label="Terk-i Diyar giriş ekranı">
+<div id="giris" role="dialog" aria-modal="true" aria-label="Celâlname giriş ekranı">
 <div class="kapak"></div><canvas id="ruzgar"></canvas>
-<div class="on"><div class="kunyelogo"><img class="amblem" src="gorseller/amblem.webp" alt="" width="560" height="560"><h1>Terk-i Diyar</h1><p class="alt">Tokat, 1519. Kaşını, saçını, adını bıraktın. Geriye yol kaldı.</p></div><div class="liste" id="liste"></div></div></div>
+<div class="on"><div class="kunyelogo"><img class="amblem" src="gorseller/amblem.webp" alt="" width="560" height="560"><h1>Celâlname</h1><p class="alt">Tokat, 1519. Kaşını, saçını, adını bıraktın. Geriye yol kaldı.</p></div><div class="liste" id="liste"></div></div></div>
 
-<header><h1><img src="gorseller/amblem.webp" alt="" width="44" height="44">Terk-i Diyar</h1><p id="yerad">Tokat, 1519. Bir kalenderi dervişinin masa oyunu.</p><div id="calar"></div><button id="agdugme" hidden>Ağaç <b id="agsay"></b></button><button id="gvdugme">Görevler <b id="gvsay"></b></button><button id="sozdugme">Sözlük</button><button id="menu">Menü</button></header>
+<header><h1><img src="gorseller/amblem.webp" alt="" width="44" height="44">Celâlname</h1><p id="yerad">Tokat, 1519. Bir kalenderi dervişinin masa oyunu.</p><div id="calar"></div><button id="agdugme" hidden>Ağaç <b id="agsay"></b></button><button id="gvdugme">Görevler <b id="gvsay"></b></button><button id="sozdugme">Sözlük</button><button id="menu">Menü</button></header>
 <main>
 <div id="panel"><section id="olcu" aria-label="Ölçüler" hidden></section><section id="kunye" aria-label="Dervişin" hidden></section></div>
 <div><section class="cerceve" aria-label="Oyun tahtası"><div id="tahta"><div class="resim"></div><div class="gravur"></div><div class="ruyares"><div class="dus3" id="dus3"></div></div><div class="mevk"></div><div id="mevsim" title="Mevsimler ne getirir?"></div><div id="mevbil" hidden></div><button id="hava" hidden></button><button id="andugme" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2z" fill="#f1e2c2" stroke="#2a1a18" stroke-width="1.600"/><path d="M8 3v15M16 6v15" stroke="#b5352a" stroke-width="1.600"/></svg>Anadolu</button><button id="gorevs" hidden aria-label="Görev defterini aç"></button><div id="zar" aria-hidden="true"></div></div></section></div>
@@ -87,5 +87,5 @@ if(TEL)document.documentElement.classList.add('tel');
 <li><a href="https://islamansiklopedisi.org.tr/nusayrilik">TDV, Nusayrîlik</a></li>
 <li><a href="https://dergipark.org.tr/tr/download/article-file/1962957">Kaygusuz Abdal’ın bir şathiyesi üzerine</a></li></ul></details>
 </section>
-<script src="paket/oyun.js?v=b012496795"></script>
+<script src="paket/oyun.js?v=664a56a68a"></script>
 </body></html>
