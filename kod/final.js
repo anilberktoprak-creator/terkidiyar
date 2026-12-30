@@ -12,7 +12,7 @@
     yazi = $('f-yazi'),
     secim = $('f-secim');
   const padisah = () =>
-    `<svg viewBox="40 -64 220 286" aria-hidden="true"><path d="M30 236q4-68 74-76h92q70 8 74 76z" fill="#1f7a45" ${cz()}/><path d="M126 164l24 72 24-72z" fill="#c9463a" ${cz()}/><path d="M104 160q-26 20-34 70M196 160q26 20 34 70" fill="none" stroke="#e0a92e" stroke-width="9"/><path d="M133 122v42q17 14 34 0v-42z" fill="#d9a47c" ${cz()}/>${basCiz({ ten: '#d9a47c', kas: '#2a1f1c', sakal: '#2a1f1c', kupe: 0 })}<path d="M92 58Q78-46 150-52q72 6 58 110-58-30-116 0z" fill="#fdf9ee" ${cz()}/><path d="M92 40q54-44 114-6M90 18q58-46 118-8M96-6q52-40 106-4" fill="none" stroke="#c9b99a" stroke-width="4"/><path d="M150-8l-9-34 9-20 9 20z" fill="#c22f25" ${cz(1.6)}/></svg>`;
+    `<svg viewBox="30 -98 240 356" aria-hidden="true"><path d="M18 290q2-92 84-112h96q82 20 84 112z" fill="${KANUNI.kaftan}" ${cz()}/><path d="M138 216l12 60 12-60z" fill="#c9463a" ${cz(2.4)}/>${KANUNI.benek(62, 246)}${KANUNI.benek(238, 246)}${KANUNI.yaka()}${KANUNI.yuz()}${KANUNI.kavuk()}</svg>`;
   const KIM = {
     d: ['Muharrem Dede', 0, portreDede],
     a: ['Anıl', 1, () => portreAnil()],

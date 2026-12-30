@@ -21,8 +21,14 @@
       'M121 76q4',
       'M172 92l12',
       'M122 84q10',
+      // Kanuni’nin yüzü (oyuncu.js)
+      'M154 77c0',
+      'M146 77c0',
+      'M150 115q-9',
+      'M142 125q8',
+      'M120 72q12',
     ],
-    KAS = ['M116 72q14-11', 'M118 73q13'];
+    KAS = ['M116 72q14-11', 'M118 73q13', 'M120 72q12'];
   const ELCIZ = 'M-12 6q-4-24 6-30 4 12 6 14l6-22q8 2 4 24 12-8 14 0-4 22-16 28-16 2-20-14z',
     YUMRUK = 'M-11 4q-5-20 10-22 16 0 13 20-10 12-23 2z';
   // sem: semah dönüşü, yere: çöküp oturma, agz: hayvan gibi bağırma, bos: asayı bırakan sol el
