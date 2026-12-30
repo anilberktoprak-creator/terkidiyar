@@ -446,7 +446,7 @@
     );
     kadi(
       'Ahinin şahitliği',
-      'Kırşehir kadısının önünde bir pabuç duruyor. Dericiler getirmiş: tabanı kâğıttan. Yapanı dama atacaklar, kadı izin istiyor sanıyor, ahiler haber veriyor. Sonra kadı sana dönüyor: “Sen niye yalınayaksın? Bunun da bir suçu olmalı.”',
+      'Kırşehir kadısının önünde bir pabuç duruyor. Dericiler getirmiş: tabanı kâğıttan. Yapanı dama atacaklar, kadı izin istiyor sanıyor, ahiler haber veriyor. Sonra kadı eğilip senin ayağına bakıyor: “Ya seninkini kim yaptı? Bunun da bir suçu olmalı.”',
       [
         [
           '“Benim pabucumu yapan henüz utanıyor”',
@@ -454,7 +454,7 @@
           { h: 2, o: 1, s: -2 },
           'Dericiler başını öne eğdi, kadı ayağını masanın altına çekti. Onunki de kâğıttı.',
           { s: 2, k: 1 },
-          '“Yalınayak, dilli,” yazdı kâtip.',
+          '“Ayağı tozlu, dili uzun,” yazdı kâtip.',
         ],
         [
           'Pabucu başına giy, selam ver',

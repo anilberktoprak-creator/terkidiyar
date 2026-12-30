@@ -911,7 +911,7 @@
   const kim = d => (d === 'ayici' ? 'ayici_' : d),
     yerli = () => {
       const y = document.getElementById('zem').dataset.y;
-      return y && !['zindan', 'ocak'].includes(y) ? y : 'yol';
+      return y && !['zindan', 'ocak', 'saray', 'saray_oda'].includes(y) ? y : 'yol';
     };
 
   // ——— KIRMIZI BAYRAK ——— o: {tip, tk, yol: g|o|t, tuttu, zar, ad, yer, soz}. Direk, bez ve sonuç: yanar, sofraya serilir ya da gölgede kalır

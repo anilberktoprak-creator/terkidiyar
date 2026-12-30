@@ -608,7 +608,7 @@
     );
     p(
       'p_evran',
-      ['Ahi Evran', { deri: '#c98a5e', sakal: '#4a3a34', cubbe: '#1f7a45' }],
+      ['Ahi Evran', { deri: '#c98a5e', sakal: '#4a3a34', cubbe: '#1f7a45', ay: 'cizme #8f5530' }],
       'Yılanla oturan',
       'Işık deri kokuyor. Bir adam, kucağında uyuyan koca bir yılan, elinde bir ayakkabı köselesi. “Herkes yılanı sorar,” diyor. “Kimse ayakkabıyı sormaz. Sen neyi sordun?”',
       'Ahi Evran (13. yy) Anadolu ahiliğinin kurucusu, dericilerin pîri kabul edilir. Adı ejderha, büyük yılan anlamındaki “evran”la birlikte anlatılır.',
@@ -627,7 +627,7 @@
     );
     p(
       'p_kadincik',
-      ['Kadıncık Ana', { deri: '#e3b48c', cubbe: '#b5352a', tac: '#fdf6e8' }],
+      ['Kadıncık Ana', { deri: '#e3b48c', cubbe: '#b5352a', tac: '#fdf6e8', ay: 'nakis' }],
       'Eteği yıldızlı',
       'Bir kadın ışığın içinde etek silkeliyor. Un dökülüyor, un yere değmeden kuş oluyor. “Tarihi erkekler yazdı,” diyor, “hamuru sormadılar. Sen sor.”',
       'Kadıncık Ana (Fatma Bacı, Kutlu Melek adlarıyla da anılır) Hacı Bektaş’ın yolunu sürdüren kişi olarak anlatılır; Âşıkpaşazâde Bacıyân-ı Rûm’dan söz eder.',
@@ -1306,7 +1306,7 @@
     );
     p(
       'p_battal',
-      ['Seyyid Battal Gazi', { deri: '#d59a6c', biyik: 1, tac: '#1f7a45', cubbe: '#8e1d16' }],
+      ['Seyyid Battal Gazi', { deri: '#d59a6c', biyik: 1, tac: '#1f7a45', cubbe: '#8e1d16', ay: 'cizme #c9302a' }],
       'Atının üstünde uyuyan',
       'Işık at teri kokuyor. Koca bir adam, atının boynuna yatmış. “Üç yüz destanda beni öldürdüler,” diyor, “hiçbirinde uyutmadılar. Biraz sus da uyuyayım.”',
       'Battal Gazi, 8. yüzyılda Bizans’a karşı savaşmış bir Emevî komutanının destanlaşmış adıdır. Mezarının Seyitgazi’de olduğuna inanılır; tekke onun adına kuruldu.',
@@ -1695,7 +1695,7 @@
     );
     p(
       'p_kureys',
-      ['Kureyş', { deri: '#c98a5e', sakal: '#f1ece2', cubbe: '#5a3420' }],
+      ['Kureyş', { deri: '#c98a5e', sakal: '#f1ece2', cubbe: '#5a3420', ay: 'carik' }],
       'Ayının üstünde',
       'Işık bir ayının üstünde geliyor. Yaşlı adam inmiyor. “Herkes ayıyı övdü,” diyor. “Bir tek duvar beni utandırdı. Sen neye binip geldin?”',
       'Kureyşan, Dersim’in en eski ve yaygın ocaklarından sayılır.',
@@ -2915,7 +2915,10 @@
     );
     p(
       'p_habib',
-      ['Habib-i Neccar', { deri: '#c98a5e', sakal: '#5a3420', nur: 1, cubbe: '#8a5a34', tac: '#f3e6c8' }],
+      [
+        'Habib-i Neccar',
+        { deri: '#c98a5e', sakal: '#5a3420', nur: 1, cubbe: '#8a5a34', tac: '#f3e6c8', ay: 'yemeni #8f5530' },
+      ],
       'Şehrin öbür ucundan koşan',
       'Işık bir marangozun kapısından sızıyor, içeride talaş uçuyor. Adamın elinde rende, boynunda ince bir çizgi. “Üç kişi geldi, doğruyu söyledi, taşa tuttular,” diyor. “Ben şehrin öbür ucundaydım. Koştum. Yetişmedim, ama koştum. Şimdi soruyorlar: niye koştun?”',
       'Yâsîn sûresinde, elçileri yalanlayan şehre “uzak ucundan koşarak gelen” ve öldürülen kişi, gelenekte Antakyalı marangoz Habib sayılır. Kur’an onun “Keşke kavmim bilseydi” dediğini anlatır. Buradaki konuşma kurmacadır.',
@@ -3452,7 +3455,10 @@
     );
     p(
       'p_mevlana',
-      ['Mevlânâ Celâleddin', { deri: '#d9a47c', sakal: '#8a6a4a', nur: 1, cubbe: '#2f6fa8', baslik: 'mevlana' }],
+      [
+        'Mevlânâ Celâleddin',
+        { deri: '#d9a47c', sakal: '#8a6a4a', nur: 1, cubbe: '#2f6fa8', baslik: 'mevlana', ay: 'mest' },
+      ],
       'Kapıyı içeriden çalan',
       'Işık dönerek geliyor. Ortasında bir adam, sarığı çözülmüş, bir ucu yerde. Kitapları ıslak, koltuğunun altında damlıyor. “Kırk yıl anlattım,” diyor, “kürsüden aşağı. Sonra yoksul giyimli biri katırımın gemini tuttu, bir şey sordu. O gün bugün cevap veremiyorum, onun yerine dönüyorum.” Sana bakıyor. “Sen de ona benziyorsun. Sor.”',
       'Mevlânâ, 1244’te Şems’le karşılaşana kadar Konya’da ders veren tanınmış bir âlimdi. Şems’in onun katırını durdurup soru sorması ve kitapları suya atması menkıbelerde anlatılır. “Kapıyı içeriden çalıyormuşum” düşüncesi bugün ona yakıştırılan sözlerdendir. Buradaki konuşma kurmacadır.',

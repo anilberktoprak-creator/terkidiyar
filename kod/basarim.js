@@ -1,7 +1,7 @@
 // KIRK MAKAM: kırk başarım, kırk çerağ. Biri olunca çerağı yanar; yeni oyuna başlasan da sönmez
 {
   const deg = o => Object.values(o || {}),
-    iyi = S => S.f === 'son' && S.son && S.son !== 'zindan' && S.son !== 'aclik',
+    iyi = S => S.f === 'son' && S.son && !['zindan', 'aclik', 'molla'].includes(S.son),
     gun = (S, r) => r.test(S.gun?.[0] || '');
   // [kimlik, ad, ne yapılır, sınama(S durum, H hafıza)]
   const MAKAM = [

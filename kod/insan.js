@@ -210,6 +210,7 @@ const KILIK = {
   },
   hurufi: {
     ten: '#dba67a',
+    ay: 'mest #2f8f9a',
     zemin: '#7fb5b5',
     harf: 1,
     govde: () =>
@@ -239,6 +240,7 @@ const KILIK = {
   },
   baci: {
     ten: '#e3b48c',
+    ay: 'nakis #b5352a #fdf6e8 #1f4e8c',
     zemin: '#dc93a4',
     kiz: 1,
     kolRenk: '#1f4e8c',
@@ -261,9 +263,81 @@ for (const t in KILIK) KILIK[t].tur = t;
 const KIL_BAS = k => ({ ten: k.ten, harf: k.harf, yara: k.yara, kupe: k.tur });
 const DAG = L =>
   `<g fill="none" stroke="#a8453a" stroke-width="3.400" stroke-linecap="round">${L.map(([x, y, h = 16]) => `<path d="M${x} ${y}q-3 ${h / 2} 0 ${h}"/>`).join('')}</g>`;
-// ayak bileğindeki halka yalnız kalenderî dervişlerde olur; öbür insanlar halka: 0 ile çizilir
+// ayak bileğindeki halka yalnız kalenderî dervişlerde olur; öbür insanlar halka: 0 ile çizilir, ayakkabı giyer
 const HALKA = d =>
   `<path d="${d}" stroke="${INK}" stroke-width="12" fill="none"/><path d="${d}" stroke="#e0a92e" stroke-width="7" fill="none"/>`;
+// ——— AYAKKABI ——— kalenderî derviş yalınayak gezer (yedi dervişten yalnız Hurufi ile Bacı giyer), öbür herkes giyinik basar. ay: 'tür renk paça nakış'
+// carik: ham deri, bağları dolağın üstünden çapraz çıkar. yemeni: alçak deri pabuç, içinde çorap. nakis: nakışlı yün çorapla yemeni
+// cizme: dize kadar deri. mest: yumuşak konçlu mest, üstüne pabuç. bez: ayağa sarılı çaput. potin: bugünün ayakkabısı
+// yalin: çıplak ayak, renk tenidir; yalnız yazısı öyle diyen kişide
+// Çizim sol ayak içindir, sağ ayak onun aynasıdır. Taban y=604
+const AYAKKABI = (ay = 'yemeni') => {
+  const [tur, r_, p_, n_] = ay.split(' '),
+    r =
+      r_ ||
+      { carik: '#8f5f38', yemeni: '#b5352a', nakis: '#7a2018', cizme: '#8e1d16', mest: '#e0a92e', bez: '#d9c9a8' }[
+        tur
+      ] ||
+      '#2a2230',
+    p = p_ || '#efe6d2',
+    k = koyu(r, 0.4),
+    pk = koyu(p, 0.32),
+    paca = `<path d="M112 400Q104 470 113 540L112 590H146L143 540q10-70 8-140z" fill="${p}" ${cz()}/>`,
+    kat = `<path d="M124 500q-2 34 1 60M136 506q2 30-1 54" fill="none" stroke="${pk}" stroke-width="2.200" stroke-linecap="round"/>`,
+    // alçak pabuç: burnu hafif kalkık, ağzı açık
+    pabuc = `<path d="M109 577Q104 587 96 588 90 588 86 583 80 592 87 600 91 604 99 604H147Q153 592 147 575 128 588 109 577z" fill="${r}" ${cz()}/><path d="M90 599q28 3 57-1" fill="none" stroke="${k}" stroke-width="3" stroke-linecap="round"/><path d="M110 585q17 8 37-1" fill="none" stroke="${k}" stroke-width="2"/>`;
+  switch (tur) {
+    case 'carik':
+      return (
+        paca +
+        `<path d="M110 508q18 8 35-3M111 524q17 8 33-3M112 540q16 8 32-3" fill="none" stroke="${pk}" stroke-width="2" stroke-linecap="round"/><path d="M112 506L144 526 112 546 146 568M145 506L112 526 144 546 111 568" fill="none" stroke="#5a3420" stroke-width="3.400" stroke-linejoin="round"/><path d="M110 566Q106 582 95 585 88 584 85 575 77 588 85 598 89 604 98 604H147Q154 590 147 564 129 576 110 566z" fill="${r}" ${cz()}/><path d="M112 572l3 7M121 575l1 7M130 576l0 7M139 574l-2 7" stroke="#f0dcb4" stroke-width="2.600" stroke-linecap="round"/><path d="M92 597q26 4 54-1" fill="none" stroke="${k}" stroke-width="2.600" stroke-linecap="round"/>`
+      );
+    case 'nakis': {
+      const n = n_ || '#b5352a';
+      return (
+        paca +
+        `<path d="M110 512q18 8 35-1M112 552q16 7 32 0" fill="none" stroke="${n}" stroke-width="4"/><path d="M112 536l6-9 6 10 6-10 6 10 7-10" fill="none" stroke="${n}" stroke-width="3.400" stroke-linejoin="round"/><path d="M118 568l4-5 4 5 4-5 4 5 4-5" fill="none" stroke="${n}" stroke-width="2.600"/>` +
+        pabuc
+      );
+    }
+    case 'cizme':
+      return (
+        paca +
+        `<path d="M105 484Q104 524 112 556L111 574Q106 587 96 588 90 588 86 582 79 592 86 600 90 604 98 604H147Q154 590 146 572L145 556Q153 520 152 482 129 496 105 484z" fill="${r}" ${cz()}/><path d="M106 494q23 11 46-2" fill="none" stroke="#e0a92e" stroke-width="4"/><path d="M116 512q0 26 5 44M113 560q14 8 31-1M114 569q14 7 30-1M90 598q28 4 57-1" fill="none" stroke="${k}" stroke-width="2.600" stroke-linecap="round"/><path d="M140 508q2 20-3 38" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round" opacity=".25"/>`
+      );
+    case 'mest':
+      return (
+        paca +
+        `<path d="M110 540Q113 560 108 590H148L145 538Q128 548 110 540z" fill="#2f2630" ${cz()}/><path d="M129 550v26" stroke="#6b5a66" stroke-width="2.400" stroke-linecap="round"/>` +
+        pabuc
+      );
+    case 'bez':
+      return (
+        paca +
+        `<path d="M112 530Q114 560 108 578 98 584 92 592 88 602 98 604H147Q152 590 146 568L144 528Q128 536 112 530z" fill="${r}" ${cz()}/><path d="M112 544q18 8 33-3M112 558q18 9 34-3M109 574q22 10 38-3M96 592q26-8 52-2" fill="none" stroke="${k}" stroke-width="2.600" stroke-linecap="round"/><path d="M113 538l-15 7 9 4-7 8 14-5" fill="${r}" ${cz(2.2)}/>`
+      );
+    case 'yalin':
+      return `<path d="M112 400Q104 470 116 540L108 582q-16 18-2 20h44q6-8-6-18l-2-44q10-70 8-136z" fill="${r}" ${cz()}/><path d="M122 470q6 8 16 2M126 500q0 30 2 50M118 592q8 4 20 2" fill="none" stroke="${k}" stroke-width="2.400" stroke-linecap="round"/>`;
+    case 'potin':
+      return (
+        paca +
+        kat +
+        `<path d="M110 572Q106 582 95 584 84 588 84 597V601H149Q151 586 147 570 128 580 110 572z" fill="${r}" ${cz()}/><path d="M83 602h67" ${cz(6)}/><path d="M114 582l10 3M112 588l10 3" stroke="#f3ead8" stroke-width="2.600" stroke-linecap="round"/>`
+      );
+  }
+  return paca + kat + pabuc;
+};
+// ek: [sol, sağ] ayak bileğine takılanlar. ad: uzun etekte yalnız ayak oynar
+const BACAKLAR = (ay, ek = [], ad = 'bacak') => {
+  const a = AYAKKABI(ay);
+  return `<g class="${ad} b"><g transform="translate(306 0) scale(-1 1)">${a}</g>${ek[1] || ''}</g><g class="${ad} a">${a}${ek[0] || ''}</g>`;
+};
+// bağdaş kuranın ayağında yün çorap
+const CORAP = (c = '#efe6d2', n = '#b5352a') =>
+  `<path d="M112 388q-30 16-48 2 6-18 34-16zM188 388q30 16 48 2-6-18-34-16z" fill="${c}" ${cz(2.6)}/><path d="M86 377l-6 15M94 377l-5 16M214 377l6 15M206 377l5 16" stroke="${n}" stroke-width="3"/>`;
+// Sapı kavrayan parmaklar: avuç sapın arkasında, parmak uçları önünde. x: sapın ortası, y: avucun ortası
+const PARMAK = (x, y, t = 'currentColor') =>
+  `<g fill="${t}" ${cz(2.2)}>${[-9, -1, 7].map((d, i) => `<rect x="${x - 12}" y="${y + d}" width="${[17, 18, 16][i]}" height="8.500" rx="4.200"/>`).join('')}</g>`;
 // ——— BÜTÜN VÜCUT ———
 function govdeCiz(k, o = {}) {
   const t = o.ten || k.ten,
@@ -271,7 +345,7 @@ function govdeCiz(k, o = {}) {
     kr = k.kolRenk || t;
   return `
 <ellipse cx="152" cy="606" rx="92" ry="11" fill="#3a2a20" opacity=".28"/>
-${k.kiz || o.uzunEtek ? `<g class="ayak a"><path d="M118 556q-14 34 0 44h36l-2-44z" fill="${t}" ${cz()}/>${o.zil?.[0] || ''}</g><g class="ayak b"><path d="M152 556v44h36q12-10-2-44z" fill="${t}" ${cz()}/>${o.zil?.[1] || ''}</g>` : `<g class="bacak b"><path d="M152 404q0 66 12 136l-2 44q-8 14 0 18h44q14-4-4-20l-8-42q8-70-2-140z" fill="${t}" ${cz()}/><path d="M170 470q8 6 16-2M180 500q2 30 0 50M172 592q10 4 22 0" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/>${o.halka === 0 ? '' : HALKA('M160 564q20 8 40-2')}${o.zil?.[3] || ''}</g><g class="bacak a"><path d="M112 400Q104 470 116 540L108 582q-16 18-2 20h44q6-8-6-18l-2-44q10-70 8-136z" fill="${t}" ${cz()}/><path d="M122 470q6 8 16 2M126 500q0 30 2 50M118 592q8 4 20 2" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/>${o.halka === 0 ? '' : HALKA('M108 562q18 10 38 2')}${o.zil?.[2] || ''}</g>`}
+${k.ay ? BACAKLAR(k.ay, k.kiz ? o.zil : [HALKA('M108 556q18 10 38 2') + (o.zil?.[2] || ''), HALKA('M160 558q20 8 38-2') + (o.zil?.[3] || '')], k.kiz ? 'ayak' : 'bacak') : k.kiz || o.uzunEtek ? `<g class="ayak a"><path d="M118 556q-14 34 0 44h36l-2-44z" fill="${t}" ${cz()}/>${o.zil?.[0] || ''}</g><g class="ayak b"><path d="M152 556v44h36q12-10-2-44z" fill="${t}" ${cz()}/>${o.zil?.[1] || ''}</g>` : o.halka === 0 ? BACAKLAR(o.ay) : `<g class="bacak b"><path d="M152 404q0 66 12 136l-2 44q-8 14 0 18h44q14-4-4-20l-8-42q8-70-2-140z" fill="${t}" ${cz()}/><path d="M170 470q8 6 16-2M180 500q2 30 0 50M172 592q10 4 22 0" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/>${HALKA('M160 564q20 8 40-2')}${o.zil?.[3] || ''}</g><g class="bacak a"><path d="M112 400Q104 470 116 540L108 582q-16 18-2 20h44q6-8-6-18l-2-44q10-70 8-136z" fill="${t}" ${cz()}/><path d="M122 470q6 8 16 2M126 500q0 30 2 50M118 592q8 4 20 2" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/>${HALKA('M108 562q18 10 38 2')}${o.zil?.[2] || ''}</g>`}
 <path d="M98 178q52-20 104 0 14 66-4 150H102q-18-84-4-150z" fill="${t}" ${cz()}/><path d="M132 122v44q18 14 36 0v-44z" fill="${t}" ${cz()}/><path d="M134 134q16 14 32 0v14q-16 10-32 0z" fill="${g}" opacity=".4"/>
 <g fill="none" stroke="${g}" stroke-width="2.600" stroke-linecap="round"><path d="M112 190q18 6 32 0M156 190q16 6 32 0M112 226q18 20 36 4M152 230q20 16 36-4M150 236v70M122 262q14 6 24 2M178 262q-14 6-24 2M126 284q12 5 20 1M174 284q-12 5-20 1"/></g><circle cx="126" cy="222" r="2.600" fill="${g}"/><circle cx="174" cy="222" r="2.600" fill="${g}"/>
 ${DAG([
@@ -281,7 +355,7 @@ ${DAG([
 ${k.govde()}${o.on || ''}
 ${
   o.arkaKol ??
-  `<g class="arkol">${cizgiUz('M104 188Q70 236 74 300L66 322', kr, 20)}${
+  `<g class="arkol${o.direk ? ' dolu' : ''}">${cizgiUz('M104 188Q70 236 74 300L66 322', kr, 20)}${
     kr === t
       ? DAG([
           [80, 232, 18],
@@ -291,27 +365,32 @@ ${
       : ''
   }<path d="M58 312q-6 22 8 26 16 0 16-20-6-14-24-6z" fill="${t}" ${cz(2.6)}/></g>`
 }
+${o.direk ? `<g class="direkon">${o.direk}${PARMAK(66, 321, t)}</g>` : ''}
 ${o.kup === 0 ? '' : `<g class="kesk"${o.keskul ? ' data-es="İşlemeli keşkül"' : ''}>${o.keskul || `<path d="M196 330l14 46" ${cz(3)} fill="none"/><path d="M184 372q24-10 58 2-2 38-30 38t-28-40z" fill="#5a2f18" ${cz()}/><path d="M184 372q28 12 58 2" fill="none" stroke="#e0a92e" stroke-width="5"/><path d="M190 370q22-36 46 2" fill="none" stroke="#8b98a3" stroke-width="3.500" stroke-dasharray="6 4"/>`}</g>`}`;
 }
 const NEFIR = `<g transform="translate(153 121)"><path d="M0-6Q46 6 78-30 96-54 128-66l16 40Q112-22 92 6 54 34 0 8z" fill="#f6eddc" ${cz()}/><path d="M124-68q22 14 22 46" stroke="${INK}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M124-68q22 14 22 46" stroke="#d0442b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M40 0l5 14M54-6l9 13M70-20l12 12" stroke="#b9a99a" stroke-width="3" fill="none"/><path d="M8-4l1 11" stroke="#e0a92e" stroke-width="6"/></g>`;
+const KAYIS = 'M-8 12Q6 22 22 9';
 const kolNefir = (c, t) =>
-  `<g id="kol">${NEFIR}${cizgiUz('M198 188Q246 214 238 168L222 136', c, 20)}<path d="M208 122q18-12 28 4 2 18-16 22-18-6-12-26z" fill="${t}" ${cz(2.6)}/><path d="M212 130l14-4M214 138l14-2" stroke="${koyu(t, 0.4)}" stroke-width="2"/>${
+  `<g id="kol">${NEFIR}${cizgiUz('M198 188Q270 184 212 131', c, 20)}<g transform="translate(-17 -9)"><path d="M208 122q18-12 28 4 2 18-16 22-18-6-12-26z" fill="${t}" ${cz(2.6)}/><path d="M212 130l14-4M214 138l14-2" stroke="${koyu(t, 0.4)}" stroke-width="2"/></g>${
     c === t
       ? DAG([
-          [232, 196, 16],
-          [222, 200, 16],
+          [238, 172, 14],
+          [230, 180, 14],
         ])
       : ''
   }</g>`;
 // haritada yürüyen: boru elinde, aşağıda; üflerken kalkar
 const kolYuru = (c, t) =>
-  `<g class="kol-in"><g transform="translate(212 316) rotate(100) translate(-222 -136)">${NEFIR}</g>${cizgiUz('M198 188Q228 246 212 316', c, 20)}<path transform="translate(212 316)" d="M-11 4q-5-20 10-22 16 0 13 20-10 12-23 2z" fill="${t}" ${cz(2.6)}/></g>`;
+  `<g class="kol-in"><g transform="translate(212 316) rotate(100) translate(-204 -127)">${NEFIR}</g>${cizgiUz('M198 188Q228 246 212 316', c, 20)}<path transform="translate(212 316)" d="M-11 4q-5-20 10-22 16 0 13 20-10 12-23 2z" fill="${t}" ${cz(2.6)}/></g>`;
+// nisan: [rütbe, takılılar] verilirse sancak, hâle ve sırık da çizilir
 // tk: takılı eşyalar. Verilmezse derviş kendi kılığıyla çizilir (açılış ekranı). direk: sırık başka katmanda çizilmediyse
 function dervisSvg(tip, o = {}) {
   const L = o.tk || [],
     k = GIYIM.kilik(tip, L),
-    kr = k.kolRenk || k.ten;
-  return `<g class="govde2"><g class="sirik">${o.arka || (L.length && GIYIM.direkVar(L) && !o.direksiz ? GIYIM.direk(L) : '')}</g>${GIYIM.arka(L)}${govdeCiz(k, { on: GIYIM.on(tip, L), keskul: GIYIM.keskul(L), zil: k.kiz ? [GIYIM.zil(L, 130, 566), GIYIM.zil(L, 176, 566)] : [0, 0, GIYIM.zil(L, 127, 566), GIYIM.zil(L, 180, 566)] })}<g class="bas2">${basCiz(KIL_BAS(k))}${k.bas}</g>${k.boyun}${o.kolsuz ? '' : o.yuru ? kolYuru(kr, k.ten) + kolNefir(kr, k.ten).replace('id="kol"', 'class="kol-bo"') : kolNefir(kr, k.ten)}</g>`;
+    kr = k.kolRenk || k.ten,
+    N = o.nisan,
+    direk = N ? direkCiz(...N) : L.length && GIYIM.direkVar(L) ? GIYIM.direk(L) : '';
+  return `<g class="govde2"><g class="sirik">${N && !o.nisansiz ? nisanCiz(N[0]) : ''}</g>${GIYIM.arka(L)}${govdeCiz(k, { direk, on: GIYIM.on(tip, L), keskul: GIYIM.keskul(L), zil: k.kiz ? [GIYIM.zil(L, 130, 566), GIYIM.zil(L, 176, 566)] : [0, 0, GIYIM.zil(L, 127, 566), GIYIM.zil(L, 180, 566)] })}<g class="bas2">${basCiz(KIL_BAS(k))}${k.bas}</g>${k.boyun}${o.kolsuz ? '' : o.yuru ? kolYuru(kr, k.ten) + kolNefir(kr, k.ten).replace('id="kol"', 'class="kol-bo"') : kolNefir(kr, k.ten)}</g>`;
 }
 // ——— SIRT ——— semah dönüşünde arkadan görünüş. Çizim önden bakar gibidir, dönerken kukla onu aynalar.
 // SIRTI: {g: kılığın arkası, b: başlığın arkası}. Yazılmayan başlık iki yandan da aynıdır
@@ -368,40 +447,45 @@ function dervisSirt(tip, L = []) {
     bas: `<path d="M111 88q-13-6-11 7 2 14 14 13M189 88q13-6 11 7-2 14-14 13" fill="${t}" ${cz(2.6)}/><path d="M132 156V126Q112 112 112 76 110 20 150 18 190 20 188 76 188 112 168 126V156z" fill="${t}"/><path d="M112 78Q110 20 150 18 190 20 188 78 187 92 182 102 176 98 170 108 160 104 150 110 140 104 130 108 124 98 118 102 113 92 112 78z" fill="${koyu(t, 0.2)}"/><path d="M132 156V126Q112 112 112 76 110 20 150 18 190 20 188 76 188 112 168 126V156" fill="none" ${cz()}/><ellipse cx="138" cy="36" rx="13" ry="7" fill="#fff" opacity=".2" transform="rotate(-24 138 36)"/><path d="M143 118q-2 12 0 24M157 118q2 12 0 24" fill="none" stroke="${kd}" stroke-width="2.200" stroke-linecap="round"/>${k.harf ? '<path d="M142 76q8-10 14 0 0 8-14 10" fill="none" stroke="#0e4b52" stroke-width="3.200" stroke-linecap="round"/>' : ''}${S.kupe ? '' : KP}${E.bas(S.b ? S.b(k) : k.bas)}${S.kupe ? KP : ''}`,
   };
 }
-// Rütbeler sırığa, hâleye ve kuşağa işlenir
-function nisanCiz(r, tk) {
+// Rütbeler sırığa, hâleye ve kuşağa işlenir. nisanCiz gövdenin arkasında kalanlar, direkCiz elde tutulan sırık
+const SAP = d => `<path d="${d}" stroke="${INK}" stroke-width="13"/><path d="${d}" stroke="#7a4a30" stroke-width="8"/>`;
+function direkCiz(r, tk) {
+  if (r.g) return SAP('M66 604V196') + (tk ? GIYIM.direk(tk, 1) : '');
+  return tk
+    ? GIYIM.direk(tk)
+    : `<path d="M66 604V150" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M66 604V150" stroke="#7a4a30" stroke-width="7" stroke-linecap="round"/><path d="M62 176q-44-6-58 26 28 18 58 6zM70 182q22 0 28 14-12 14-28 8z" fill="#c9d2d8" ${cz()}/>`;
+}
+function nisanCiz(r) {
   const M = n => MADEN[n];
   return (
     (r.t
       ? `<g transform="translate(150 74)">${Array.from({ length: 8 + r.t * 4 }, (_, i) => `<path transform="rotate(${(i * 360) / (8 + r.t * 4)}) translate(0 ${-92 - r.t * 4})" d="M-8 8Q-11-10 0-${18 + r.t * 4} 11-10 8 8z" fill="${M(r.t)}" ${cz(1.8)}/>`).join('')}<circle r="${88 + r.t * 4}" fill="none" stroke="${M(r.t)}" stroke-width="${3 + r.t}"/></g>`
       : '') +
     (r.g
-      ? `<g transform="translate(66 604)"><path d="M0 0V-${470 + r.g * 20}" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M0 0V-${470 + r.g * 20}" stroke="#7a4a30" stroke-width="8" stroke-linecap="round"/><g transform="translate(0 -${466 + r.g * 20})"><path d="M0 4q-${30 + r.g * 9}-12-${54 + r.g * 12} 2q14 18 0 ${32 + r.g * 9}q${24 + r.g * 6}-12 ${54 + r.g * 12} 0z" fill="#c9302a" stroke="${M(r.g)}" stroke-width="5"/><circle cy="-8" r="10" fill="${M(r.g)}" ${cz(2.4)}/></g></g>${tk ? GIYIM.direk(tk, 1) : ''}`
-      : tk
-        ? `<g>${GIYIM.direk(tk)}</g>`
-        : `<g><path d="M66 604V150" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M66 604V150" stroke="#7a4a30" stroke-width="7" stroke-linecap="round"/><path d="M62 176q-44-6-58 26 28 18 58 6zM70 182q22 0 28 14-12 14-28 8z" fill="#c9d2d8" ${cz()}/></g>`) +
+      ? `<g transform="translate(66 604)"><path d="M0 0V-${470 + r.g * 20}" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M0 0V-${470 + r.g * 20}" stroke="#7a4a30" stroke-width="8" stroke-linecap="round"/><g transform="translate(0 -${466 + r.g * 20})"><path d="M0 4q-${30 + r.g * 9}-12-${54 + r.g * 12} 2q14 18 0 ${32 + r.g * 9}q${24 + r.g * 6}-12 ${54 + r.g * 12} 0z" fill="#c9302a" stroke="${M(r.g)}" stroke-width="5"/><circle cy="-8" r="10" fill="${M(r.g)}" ${cz(2.4)}/></g></g>`
+      : '') +
     (r.o
       ? `<g transform="translate(262 604)"><path d="M-${34 + r.o * 5}-${26 + r.o * 3}h${68 + r.o * 10}q0 ${26 + r.o * 3}-${34 + r.o * 5} ${26 + r.o * 3}t-${34 + r.o * 5}-${26 + r.o * 3}z" fill="#3a2420" stroke="${M(r.o)}" stroke-width="5"/>${Array.from({ length: r.o }, (_, i) => `<circle cx="${(i - (r.o - 1) / 2) * 18}" cy="-${12 + r.o}" r="5" fill="${M(r.o)}"/>`).join('')}<path d="M-14-${36 + r.o * 3}q-8-12 0-24M12-${36 + r.o * 3}q-8-12 0-24" stroke="#fdf6e8" stroke-width="5" fill="none" stroke-linecap="round"/></g>`
       : '')
   );
 }
 let giyili = '';
-function kilikGiy(tip, tk = []) {
-  const z = tip + '|' + tk;
+function kilikGiy(tip, tk = [], r = { g: 0 }, ntk = null) {
+  const z = tip + '|' + tk + '|' + r.g + '|' + (ntk ? 1 : 0);
   if (giyili === z) return;
   const ilk = !giyili.startsWith(tip + '|');
   giyili = z;
   const e = document.getElementById('dervisic');
-  e.innerHTML = dervisSvg(tip, { kolsuz: 1, tk, direksiz: 1 });
+  e.innerHTML = dervisSvg(tip, { kolsuz: 1, tk, nisansiz: 1, nisan: [r, ntk] });
   KUKLA.giydir(e, tip, { kol: GIYIM.kol(tip, tk), tk });
   return !ilk;
 }
-function nisanTak(r, tk) {
+function nisanTak(r) {
   const e = document.getElementById('nisan'),
-    z = r.g + '-' + r.t + '-' + r.o + '|' + tk;
+    z = r.g + '-' + r.t + '-' + r.o;
   if (e.dataset.z === z) return;
   e.dataset.z = z;
-  e.innerHTML = nisanCiz(r, tk);
+  e.innerHTML = nisanCiz(r);
 }
 const bust = (ic, o = {}) =>
   `<svg class="${o.s || 'kbas'}" viewBox="${o.v || '50 -52 200 250'}" aria-hidden="true">${ic}</svg>`;
@@ -550,7 +634,7 @@ const BASLIK = {
 };
 // Dönen semazen: sağ avuç göğe, sol avuç yere. Ayağı (150,560)'ta
 const SEMAZEN = (sakal = '#6a4a34', ten = '#d9a47c') =>
-  `<path d="M140 470l-4 76q-2 14 14 14h20q-2-14-14-18l-2-72z" fill="${ten}" ${cz()}/><path d="M112 308Q100 390 8 452q-8 18 10 20 24 20 48 8 22 18 46 4 20 18 44 4 24 16 46 0 26 12 46-6 26 8 44-14 6-10-6-18-86-56-100-142z" fill="#fdf6e8" ${cz()}/><path d="M122 330Q112 420 66 478M136 332Q134 420 112 482M152 334v152M168 332q2 88 34 150M182 328q14 84 66 146" fill="none" stroke="#b9a99a" stroke-width="3"/><path d="M12 458q36 14 60 6 20 12 42 4 20 12 42 2 24 10 44-2 24 8 46-6 20 6 40-8" fill="none" stroke="#dccfb8" stroke-width="5"/>${[
+  `<path d="M140 470l-3 62h18l-1-62z" fill="#fdf6e8" ${cz()}/><path d="M137 516l-1 30q-2 14 14 14h22q0-12-16-18l-1-26q-9 5-18 0z" fill="#2f2630" ${cz()}/><path d="M112 308Q100 390 8 452q-8 18 10 20 24 20 48 8 22 18 46 4 20 18 44 4 24 16 46 0 26 12 46-6 26 8 44-14 6-10-6-18-86-56-100-142z" fill="#fdf6e8" ${cz()}/><path d="M122 330Q112 420 66 478M136 332Q134 420 112 482M152 334v152M168 332q2 88 34 150M182 328q14 84 66 146" fill="none" stroke="#b9a99a" stroke-width="3"/><path d="M12 458q36 14 60 6 20 12 42 4 20 12 42 2 24 10 44-2 24 8 46-6 20 6 40-8" fill="none" stroke="#dccfb8" stroke-width="5"/>${[
     ['M190 196Q244 180 262 84', 'M250 86q-4-26 12-30 18 4 12 30z'],
     ['M110 196Q56 214 34 268', 'M22 262q-10 24 4 32 18 2 22-22z'],
   ]
@@ -604,7 +688,7 @@ function pirSvg(a, o = {}) {
     HALE +
     govdeCiz(
       { ten: t, kolRenk: a.cubbe, govde: () => (a.post ? POST('#8a5a34') : '') + g },
-      { kup: 0, halka: a.cubbe ? 0 : 1 },
+      { kup: 0, halka: a.cubbe ? 0 : 1, ay: a.ay || 'mest' },
     ) +
     `<g class="bas2">${bs}</g>` +
     cizgiUz('M198 188Q236 240 214 282L186 292', a.cubbe || t, 20) +
@@ -635,8 +719,8 @@ const TESLIM = (x, y, q = 1) =>
     '',
   )}z" fill="#f0d79a" ${cz(3)}/><g stroke="#b5853a" stroke-width="1.800">${Array.from({ length: 12 }, (_, i) => `<path transform="rotate(${i * 30})" d="M0-8V-21"/>`).join('')}</g><circle r="8" fill="#fff3cf" stroke="#b5853a" stroke-width="2"/><path d="M-11-14q5-6 12-7" stroke="#fffaf0" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
 // bağdaş kurup oturan: taban y=404
-function oturanSvg({ bas, ust, kol, bacak, ten, kolD, alt = '' }) {
-  return `<ellipse cx="150" cy="400" rx="136" ry="16" fill="#1a0f0a" opacity=".3"/><path d="M84 300Q10 330 22 378q40 34 128 14 88 20 128-14 12-48-62-78z" fill="${bacak}" ${cz()}/><path d="M60 372q60-34 150 6M240 372q-50-30-104-8" fill="none" stroke="${koyu(bacak, 0.4)}" stroke-width="3.500"/><path d="M112 388q-30 16-48 2 6-18 34-16zM188 388q30 16 48 2-6-18-34-16z" fill="${ten}" ${cz(2.6)}/>${ust}<path d="M134 124v44q16 14 32 0v-44z" fill="${ten}" ${cz()}/><g class="bas2">${bas}</g>${kolD || `${cizgiUz('M96 196Q62 252 86 318L118 340', kol, 24)}${cizgiUz('M204 196Q238 252 214 318L182 340', kol, 24)}<circle cx="124" cy="342" r="13" fill="${ten}" ${cz(2.6)}/><circle cx="176" cy="342" r="13" fill="${ten}" ${cz(2.6)}/>`}${alt}`;
+function oturanSvg({ bas, ust, kol, bacak, ten, kolD, alt = '', corap = '' }) {
+  return `<ellipse cx="150" cy="400" rx="136" ry="16" fill="#1a0f0a" opacity=".3"/><path d="M84 300Q10 330 22 378q40 34 128 14 88 20 128-14 12-48-62-78z" fill="${bacak}" ${cz()}/><path d="M60 372q60-34 150 6M240 372q-50-30-104-8" fill="none" stroke="${koyu(bacak, 0.4)}" stroke-width="3.500"/>${corap || `<path d="M112 388q-30 16-48 2 6-18 34-16zM188 388q30 16 48 2-6-18-34-16z" fill="${ten}" ${cz(2.6)}/>`}${ust}<path d="M134 124v44q16 14 32 0v-44z" fill="${ten}" ${cz()}/><g class="bas2">${bas}</g>${kolD || `${cizgiUz('M96 196Q62 252 86 318L118 340', kol, 24)}${cizgiUz('M204 196Q238 252 214 318L182 340', kol, 24)}<circle cx="124" cy="342" r="13" fill="${ten}" ${cz(2.6)}/><circle cx="176" cy="342" r="13" fill="${ten}" ${cz(2.6)}/>`}${alt}`;
 }
 const dedeOtur = () =>
   oturanSvg({
@@ -644,11 +728,19 @@ const dedeOtur = () =>
     ust: YELEK('#efe6d2', '#6b4630'),
     kol: '#efe6d2',
     bacak: '#4a5560',
+    corap: CORAP('#e8dcc0', '#8a5a34'),
     ten: '#d9a47c',
     kolD: `${cizgiUz('M96 196Q62 252 86 318L118 340', '#efe6d2', 24)}<circle cx="124" cy="342" r="13" fill="#d9a47c" ${cz(2.6)}/><g class="elk">${cizgiUz('M204 196Q262 226 262 176L268 148', '#efe6d2', 24)}<path d="M256 146q-4-24 6-30 4 12 6 14l6-22q8 2 4 24 12-8 14 0-4 22-16 28-16 2-20-14z" fill="#d9a47c" ${cz(2.6)}/></g>`,
   });
 const anilOtur = () =>
-  oturanSvg({ bas: ANIL_BAS(), ust: KAZAK('#b5352a'), kol: '#b5352a', bacak: '#2c4a78', ten: '#e6b48e' });
+  oturanSvg({
+    bas: ANIL_BAS(),
+    ust: KAZAK('#b5352a'),
+    kol: '#b5352a',
+    bacak: '#2c4a78',
+    corap: CORAP('#f3ead8', '#2c4a78'),
+    ten: '#e6b48e',
+  });
 const portreDede = () =>
   `<svg viewBox="40 -34 220 256" aria-hidden="true"><path d="M36 236q4-66 70-74h88q66 8 70 74z" fill="#6b4630" ${cz()}/><path d="M112 164l-8 72h92l-8-72z" fill="#efe6d2" ${cz()}/><path d="M126 162l24 26 24-26" fill="none" ${cz()}/><path d="M133 122v44q17 16 34 0v-44z" fill="#d9a47c" ${cz()}/>${TESLIM(150, 194, 0.95)}<g class="bas2">${DEDE_BAS()}</g></svg>`;
 const portreAnil = s =>

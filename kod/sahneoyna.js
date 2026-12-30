@@ -23,8 +23,10 @@
       'zindan',
       'ocak',
       'matbah',
+      'saray',
+      'saray_oda',
     ]),
-    KAPALI = new Set(['matbah', 'kadi', 'magara', 'r_kulhan', 'zindan', 'ocak']),
+    KAPALI = new Set(['matbah', 'kadi', 'magara', 'r_kulhan', 'zindan', 'ocak', 'saray', 'saray_oda']),
     GOLGE = new Set(['zindan', 'magara', 'r_kulhan', 'r_ates']);
   let W = 0,
     H = 0,
@@ -696,7 +698,7 @@
   };
   // ——— SAHNEYE EKLENEN HAREKET ——— parçası kesilmemiş resimlerde yıldız, pencere, su, başak, buhar ve kuş çizilerek oynar
   // HAM: canlı resmi olmayan sahneler. F: çizilen ocak ateşi [tür, kaynak x y en boy, yeri x y]
-  const HAM = { zindan: [], ocak: [['F', 0, 0, 165, 124, 658, 247]] };
+  const HAM = { zindan: [], saray: [], saray_oda: [], ocak: [['F', 0, 0, 165, 124, 658, 247]] };
   const isima = (x, y, R, r1, r2, o) => {
     const q = g.createRadialGradient(x, y, 0, x, y, R);
     q.addColorStop(0, r1);
@@ -881,6 +883,26 @@
     [452, 217, 460, 11],
     [462, 226, 438, 73],
   ];
+  // Resmin bir parçasını kendi içinde esnetir: kenarlar yerinde durur, cx dikeyi f(0..1) kadar yana kayar. Arkada boşluk açılmaz
+  const esnet = (x, y, w, h, cx, d, f) => {
+    const a = arka.width / 1000,
+      b = arka.height / 460;
+    for (let q = 0; q < h; q += d) {
+      const n = Math.min(d, h - q),
+        k = cx + f((q + n / 2) / h),
+        Y = (y + q) * b;
+      g.drawImage(arka, x * a, Y, (cx - x) * a, n * b, x, y + q, k - x + 0.4, n + 0.5);
+      g.drawImage(arka, cx * a, Y, (x + w - cx) * a, n * b, k, y + q, x + w - k, n + 0.5);
+    }
+  };
+  // Saray odasının penceresinin içi ve biat kapısının boyalı camları
+  const ODAPEN = new Path2D('M696 252V130Q700 54 786 54T878 128V252z'),
+    CAM = [
+      new Path2D('M61 289V126Q80 96 112 94 146 98 164 128V289z'),
+      new Path2D('M242 289V126Q260 96 293 94 326 98 346 128V289z'),
+      new Path2D('M872 289V104Q880 96 888 94 922 98 939 126V289z'),
+    ];
+  let damlaV = 0;
   const ALT = {
     ova(t, r) {
       // başaklar kökünden sallanır, rüzgâr tarladan dalga dalga geçer
@@ -916,6 +938,228 @@
     },
   };
   const UST = {
+    // Biat kapısı: camlarda ağaç gölgesi, halıda gezen ışık, tahtın sorgucu ve taşları
+    saray(t, r) {
+      CAM.forEach((c, i) => {
+        g.save();
+        g.clip(c);
+        // yukarıdan sarkan iki dal, yaprakları rüzgârla oynar
+        g.fillStyle = g.strokeStyle = '#6b4a2a';
+        g.lineCap = 'round';
+        g.globalAlpha = 0.24;
+        const X = [58, 238, 948][i],
+          yn = i > 1 ? -1 : 1;
+        for (const [y0, L, e] of [
+          [104, 92, 0.42],
+          [150, 64, 0.62],
+        ]) {
+          const s = 0.05 * Math.sin(t * 0.9 + i + y0) + 0.05 * r * Math.sin(t * 2.1 + y0);
+          g.save();
+          g.translate(X, y0);
+          g.scale(yn, 1);
+          g.rotate(e + s);
+          g.beginPath();
+          g.lineWidth = 2.4;
+          g.moveTo(0, 0);
+          g.lineTo(L, 0);
+          g.stroke();
+          g.beginPath();
+          for (let k = 0; k < 7; k++) {
+            const x = L * (0.2 + k * 0.13),
+              a = (k % 2 ? 1 : -1) * (0.85 + 0.16 * Math.sin(t * 2.6 + k * 1.9 + i));
+            g.moveTo(x, 0);
+            g.ellipse(x + 10 * Math.cos(a), 10 * Math.sin(a), 10, 4, a, 0, TAU);
+          }
+          g.fill();
+          g.restore();
+        }
+        g.restore();
+      });
+      // arada bir güvercinin gölgesi camdan cama geçer
+      const w = (t % 17) / 2.6;
+      if (w < 1) {
+        const x = 30 + 350 * w,
+          k = Math.sin(t * 17);
+        g.save();
+        const iki = new Path2D(CAM[0]);
+        iki.addPath(CAM[1]);
+        g.clip(iki);
+        g.globalAlpha = 0.34;
+        g.fillStyle = '#4a3020';
+        g.beginPath();
+        g.ellipse(x, 176 - 34 * w, 13, 5, -0.12, 0, TAU);
+        const y = 176 - 34 * w;
+        g.ellipse(x + 13, y - 4, 4.5, 4, 0, 0, TAU);
+        g.moveTo(x - 10, y);
+        g.lineTo(x - 25, y + 7);
+        g.lineTo(x - 23, y - 1);
+        for (const [q, b] of [
+          [-7, 1],
+          [3, 0.8],
+        ]) {
+          g.moveTo(x - 7, y);
+          g.quadraticCurveTo(x + q - 9, y - 14 * k * b, x + q - 12, y - 30 * k * b);
+          g.quadraticCurveTo(x + q + 8, y - 18 * k * b, x + 8, y);
+        }
+        g.fill();
+        g.restore();
+      }
+      esnet(758, 20, 34, 37, 775, 2, u => (1.4 + 2 * r) * Math.pow(1 - u, 1.3) * Math.sin(t * 2.3));
+      isikla(() => {
+        [
+          [112, 0],
+          [293, 1],
+          [906, 2],
+        ].forEach(([x, i]) => {
+          const n = 0.1 + 0.05 * Math.sin(t * 0.5 + i * 1.8),
+            k = i > 1 ? -1 : 1,
+            q = g.createLinearGradient(0, 292, 0, 455);
+          q.addColorStop(0, '#ffe2a0');
+          q.addColorStop(1, '#ffe2a000');
+          g.fillStyle = q;
+          g.globalAlpha = n;
+          g.beginPath();
+          g.moveTo(x - 46, 298);
+          g.lineTo(x + 46, 298);
+          g.lineTo(x + k * 90 + 62, 455);
+          g.lineTo(x + k * 90 - 70, 455);
+          g.fill();
+        });
+        g.fillStyle = '#fff0c4';
+        for (let i = 0; i < 20; i++) {
+          const u = (t * 0.018 * (1 + (i % 3) * 0.4) + i * 0.173) % 1;
+          g.globalAlpha = 0.5 * Math.sin(u * Math.PI) * (0.5 + 0.5 * Math.sin(t * 1.2 + i * 2));
+          g.beginPath();
+          g.arc(80 + ((i * 97) % 330) + 40 * u + 9 * Math.sin(t * 0.4 + i), 430 - 230 * u, 1.2 + (i % 3) * 0.5, 0, TAU);
+          g.fill();
+        }
+      });
+      g.fillStyle = '#fff6d8';
+      for (const [x, y, f] of [
+        [691, 163, 0],
+        [859, 163, 2.1],
+        [775, 38, 4],
+        [720, 205, 1.2],
+        [828, 236, 3.3],
+      ])
+        pirilti(x, y, 6, Math.max(0, Math.sin(t * 1.1 + f)) ** 3);
+      g.globalAlpha = 1;
+    },
+    // Oda: mangal közü, pencerede tül ve bahçe, hokkadaki kalem, kendi dönen yaprak, aynadan geçen ışık
+    saray_oda(t, r) {
+      g.save();
+      g.clip(ODAPEN);
+      const es = (1.2 + 2.6 * r) * Math.sin(t * 1.1);
+      esnet(697, 124, 24, 80, 712, 3, u => es * Math.pow(1 - u, 1.5));
+      esnet(841, 114, 30, 86, 855, 3, u => 0.8 * es * Math.pow(1 - u, 1.5));
+      for (const [x, w, c, f] of [
+        [696, 44, 716, 0],
+        [740, 56, 770, 1.4],
+        [796, 42, 817, 2.6],
+        [838, 38, 857, 4],
+      ])
+        esnet(x, 208, w, 40, c, 3, u => (1 + 1.8 * r) * Math.sin(u * Math.PI) * Math.sin(t * 1.6 + f));
+      // kuşlar yolun üstünden geçer
+      const w = (t % 21) / 7;
+      if (w < 1) {
+        g.strokeStyle = '#3a2420';
+        g.lineWidth = 1.6;
+        g.lineCap = 'round';
+        for (let i = 0; i < 3; i++) {
+          const x = 680 + 215 * w - i * 13,
+            y = 96 + (i % 2) * 8 - 16 * w + 3 * Math.sin(t + i),
+            k = Math.sin(t * 7 + i);
+          g.beginPath();
+          g.moveTo(x - 6, y - 3.4 * k);
+          g.quadraticCurveTo(x - 2, y - 2 * k - 1, x, y);
+          g.quadraticCurveTo(x + 2, y - 2 * k - 1, x + 6, y - 3.4 * k);
+          g.stroke();
+        }
+      }
+      // tül: rüzgâr geldikçe içeri kabarır
+      const kab = 9 + 20 * r + 5 * Math.sin(t * 1.3),
+        ucu = 736 + kab + 4 * Math.sin(t * 1.9);
+      g.fillStyle = '#fff8ea';
+      g.strokeStyle = '#8a6a52';
+      g.lineWidth = 1.5;
+      g.globalAlpha = 0.62;
+      g.beginPath();
+      g.moveTo(690, 50);
+      g.lineTo(768, 50);
+      g.bezierCurveTo(742, 110, 722 + kab, 170, ucu, 246);
+      g.quadraticCurveTo(712 + kab / 2, 254, 690, 247);
+      g.fill();
+      g.stroke();
+      g.globalAlpha = 0.35;
+      for (const u of [0.3, 0.6]) {
+        g.beginPath();
+        g.moveTo(694 + 60 * u, 60);
+        g.bezierCurveTo(694 + 40 * u, 120, 694 + (28 + kab) * u, 180, 692 + (ucu - 692) * u, 249);
+        g.stroke();
+      }
+      g.restore();
+      g.globalAlpha = 1;
+      // hokkadaki kalem
+      esnet(882, 279, 32, 49, 900, 2, u => (0.8 + 2.4 * r) * Math.pow(1 - u, 1.4) * Math.sin(t * 2.7));
+      // defterin yaprağı arada bir kendi kendine döner
+      const z = (t % 13) / 1.7;
+      if (z < 1) {
+        const a = Math.PI * z * z * (3 - 2 * z),
+          x = 789 + 68 * Math.cos(a),
+          y = -30 * Math.sin(a);
+        g.fillStyle = '#fdf6e8';
+        g.strokeStyle = '#241523';
+        g.lineWidth = 2;
+        g.lineJoin = 'round';
+        g.beginPath();
+        g.moveTo(789, 348);
+        g.quadraticCurveTo((789 + x) / 2, 338 + y * 1.1, x, 345 + y);
+        g.lineTo(x + 5 * Math.cos(a), 379 + y);
+        g.quadraticCurveTo((789 + x) / 2, 370 + y * 1.1, 789, 382);
+        g.closePath();
+        g.fill();
+        g.stroke();
+      }
+      isikla(() => {
+        const n = 0.62 + 0.2 * Math.sin(t * 1.7) + 0.1 * Math.sin(t * 5.3);
+        isima(502, 380, 74, '#ff8a3a', '#ff4a1a00', 0.5 * n);
+        for (const [x, y, f] of [
+          [481, 380, 0],
+          [492, 379, 1.3],
+          [510, 382, 2.9],
+          [523, 379, 4.4],
+        ])
+          isima(x, y, 9, '#ffd76a', '#ff7a1a00', 0.35 + 0.55 * Math.max(0, Math.sin(t * 2.1 + f)));
+        g.fillStyle = '#ffc45a';
+        for (let i = 0; i < 6; i++) {
+          const u = (t * 0.21 + i * 0.37) % 1;
+          g.globalAlpha = Math.sin(u * Math.PI) * 0.9;
+          g.beginPath();
+          g.arc(484 + ((i * 13) % 38) + 9 * Math.sin(t * 1.4 + i * 2) * u, 376 - 82 * u, 1.7 * (1 - u * 0.5), 0, TAU);
+          g.fill();
+        }
+        isima(742, 112, 46, '#fff0c0', '#ffd08a00', 0.22 + 0.08 * Math.sin(t * 0.7));
+        // aynanın camından geçen ışık
+        const a = (t % 9) / 1.8;
+        if (a < 1) {
+          g.save();
+          g.beginPath();
+          g.ellipse(248, 164, 43, 63, 0, 0, TAU);
+          g.clip();
+          g.fillStyle = '#fff';
+          g.globalAlpha = 0.4 * Math.sin(a * Math.PI);
+          g.beginPath();
+          const x = 160 + 170 * a;
+          g.moveTo(x, 90);
+          g.lineTo(x + 24, 90);
+          g.lineTo(x - 22, 240);
+          g.lineTo(x - 46, 240);
+          g.fill();
+          g.restore();
+        }
+      });
+      buhar(t, 502, 368, 4, 0.7, 0.16);
+    },
     zindan(t) {
       g.fillStyle = '#fffbe0';
       pirilti(604, 97, 12 + 3 * Math.sin(t * 1.7), 0.35 + 0.5 * Math.abs(Math.sin(t * 1.1)));
@@ -947,6 +1191,11 @@
       // damla
       const w = t % 4.6,
         x = 352;
+      // damla suya değdiği an sesi de duyulur
+      if (w >= 1.65 && w < 2 && damlaV !== Math.floor(t / 4.6)) {
+        damlaV = Math.floor(t / 4.6);
+        window.SES?.efekt('damla');
+      }
       g.fillStyle = '#bcd0ff';
       if (w < 0.9) {
         g.globalAlpha = 0.9;

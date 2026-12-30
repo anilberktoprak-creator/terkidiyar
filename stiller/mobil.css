@@ -592,8 +592,10 @@ main .cerceve {
 .cerceve::-webkit-scrollbar {
   display: none;
 }
+/* üstteki boşluk mevsim yazısının ve en üst duraklardaki dervişin başının yeri */
 main #tahta {
-  height: 100% !important;
+  margin-top: 48px !important;
+  height: calc(100% - 48px) !important;
   width: auto !important;
   min-width: 100%;
   aspect-ratio: 1.6 !important;
@@ -1657,9 +1659,9 @@ main > .ortaperde {
     height: 138% !important;
   }
   .m-genel main #tahta {
-    height: 100% !important;
+    height: calc(100% - 48px) !important;
     width: auto !important;
-    margin: auto;
+    margin: 48px auto 0 !important;
   }
   .m-genel main #tahta .kare {
     width: 6.6% !important;

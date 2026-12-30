@@ -93,6 +93,7 @@ async function kartlar(c, u, w) {
             diz: [0, 3, 9, 17, 22, 33],
             gv: { al: {}, bit: [], dus: 0 },
             zn: kr.zn ? { kom: 1, eg: 1 } : null,
+            sry: kr.sry ? { b: 0 } : null,
             ruya: kr.dus ? { n: 0, kap: [] } : null,
             zrl: 1,
           },
@@ -332,12 +333,58 @@ async function kayitsiz(b, u) {
   await c.close();
 }
 
+// Okunmayan kayıt: uyarı gelmeli, son sağlam adım açılmalı. O da yoksa ana menü açılmalı. Sağlam kayıtta ve ilk gelişte uyarı çıkmamalı
+async function okunmayan(b, u, ne) {
+  const c = await b.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true }),
+    p = await c.newPage(),
+    kotu = m => hata(m, 'okunmayan ' + ne),
+    ac = async () => {
+      await p.waitForFunction(() => window.GIRIS && document.readyState === 'complete');
+      await p.waitForTimeout(1200);
+      return !!(await p.$('#hata'));
+    };
+  await p.route(/\.mp3/, r => r.abort());
+  await p.addInitScript(() => (localStorage.terkidiyar_intro = '2'));
+  await p.goto(u);
+  if (await ac()) kotu('ilk gelişte uyarı çıktı');
+  await p.evaluate(k => (localStorage.terkidiyar1 = k), ESKI[7]);
+  await p.reload();
+  if (await ac()) kotu('sağlam kayıtta uyarı çıktı');
+  const adim = await p.evaluate(ne => {
+    const a = OYUN.durum().adim;
+    localStorage.terkidiyar1 = localStorage.terkidiyar1.slice(0, 700);
+    if (ne === 'yok') localStorage.removeItem('terkidiyar_saglam');
+    return a;
+  }, ne);
+  await p.reload();
+  if (!(await ac())) kotu('kayıt bozuk, uyarı gelmedi');
+  else {
+    if (process.env.RESIM) await p.screenshot({ path: `${process.env.RESIM}.okunmayan.${ne}.png` });
+    if (ne === 'var') {
+      await Promise.all([p.waitForNavigation(), p.click('#hata [data-h=sagdon]')]);
+      const uy = await ac(),
+        s = await p.evaluate(() => [OYUN.durum().adim, document.getElementById('giris').hidden]);
+      if (uy || s[0] !== adim || !s[1]) kotu('son sağlam adım açılmadı ' + JSON.stringify([uy, adim, s]));
+    } else {
+      if (await p.$('#hata [data-h=sagdon]')) kotu('olmayan adım önerildi');
+      await p.click('#hata [data-h=kapat]');
+      const s = await p.evaluate(() => [!!document.querySelector('#hata'), document.getElementById('giris').hidden]);
+      if (s[0] || s[1]) kotu('ana menüye geçilmedi');
+    }
+    if ((await p.evaluate(() => localStorage.terkidiyar_okunmayan?.length)) !== 700) kotu('bozuk metin saklanmadı');
+  }
+  await c.close();
+}
+
 (async () => {
   const s = await require('./sunucu').ac(KOK),
     b = await pw.chromium.launch(process.env.KANAL ? { channel: process.env.KANAL } : {}),
     yeni = () => b.newContext({ viewport: { width: 1366, height: 768 } });
   const is = ad => NE === 'hepsi' || NE === ad;
-  if (is('hata')) await Promise.all([bozuk(b, s.u), geri(b, s.u), kayitsiz(b, s.u)]);
+  if (is('hata')) {
+    await Promise.all([bozuk(b, s.u), geri(b, s.u), kayitsiz(b, s.u)]);
+    await Promise.all(['var', 'yok'].map(ne => okunmayan(b, s.u, ne)));
+  }
   if (is('kart')) await Promise.all([...Array(P)].map(async (_, w) => kartlar(await yeni(), s.u, w)));
   if (is('rastgele')) await Promise.all([...Array(P)].map(async (_, w) => rastgele(await yeni(), s.u, w)));
   for (const y of s.eksik) hata('dosya bulunamadı: ' + y, '');

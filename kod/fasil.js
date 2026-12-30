@@ -1464,6 +1464,7 @@
     const al = Object.keys(s.gv?.al || {}).filter(i => GOREV[i]?.bol === s.bol),
       id = al.find(i => GOREV[i].ana) || al[0];
     if (s.zn) iki = s.zn.ac ? 'Açlıktan yığılmıştın, seni doyuran ocağın başındasın.' : 'Kaledesin, çıkışı arıyorsun.';
+    else if (s.sry) iki = 'Saraydasın, kavuk askıda seni bekliyor.';
     else if (s.ruya) iki = 'Düşün ortasındasın, uyanmadan karar verme de, ver de.';
     else if (s.r <= 2) iki = 'Heyben boşalmak üzere: önce dilen, sonra yürü.';
     else if (s.s >= 7) iki = 'Devletin gözü üstünde, Şüphe’yi biraz indir.';

@@ -316,7 +316,7 @@ const PIR = [
   },
   {
     id: 'p_barak',
-    pir: ['Barak Baba', { deri: '#c98a5e', boynuz: 1, cubbe: '#8f5530', biyik: 1 }],
+    pir: ['Barak Baba', { deri: '#c98a5e', boynuz: 1, cubbe: '#8f5530', biyik: 1, ay: 'carik' }],
     b: 'Hemşeri',
     x: 'Çıngırak sesi. Mavi ışıkta boynuzlu külahlı bir adam, belinde aşık kemikleri, dans ederek geliyor. “Tokatlıyım ben,” diyor Barak Baba. “Adım köpek demektir, pirim koydu. Seninki ne demek?”',
     n: 'Kaynakların çoğu Barak Baba’nın Tokat yakınlarında bir köyde doğduğunu yazar. Sarı Saltuk’un müridiydi; “Barak” köpek demektir. Moğol sarayında itibar gördü, 1307’de Gîlân’da öldürüldü.',

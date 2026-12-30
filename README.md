@@ -12,7 +12,7 @@ Tarayıcıda açılır, kurulum istemez. Telefonda kendiliğinden telefon sürü
 
 - Yedi derviş, her birinin kendi gücü
 - On diyar: Tokat, Sivas, Dersim, Kırşehir, Ankara, Seyitgazi, Elmalı, Maraş, Antakya, Konya
-- Üç yüzden fazla olay, on beş ayrı son
+- Üç yüzden fazla olay, on altı ayrı son
 - Yedi dervişin her birine özel hikâyeler, düşler ve kendi yetenek ağacı
 - Üç zorluk: Tarikat, Marifet, Hakikat
 - Açtıkça yeşeren bir hayat ağacı
@@ -35,6 +35,7 @@ Ezel Akay, Emin Alper, Emre Kayış, Ömer Lütfi Barkan, Ahmet Yaşar Ocak, Cem
 ## Klasörler
 
 - `kod/` oyunun kodu, `stiller/` görünüşü, `gorseller/` resimler, `sesler/` müzik ve sesler, `yazilar/` yazı tipleri
+- `kod/oyun/` oyunun kuralları, konularına göre 26 parça. Pakette tek dosya olarak birleşir, sırası `araclar/paketle.js` içinde yazar
 - `paket/` oyuncunun indirdiği birleşik dosyalar. Elle değiştirilmez, `kod/` ve `stiller/` klasöründen üretilir
 - `araclar/paketle.js` paketi üretir, dosyaların sırası da orada yazar
 - `windows/` Windows uygulamasının kabuğu, `windows/derle.sh` kurulum dosyasını (exe) üretir

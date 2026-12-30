@@ -84,7 +84,7 @@
       } else if (tip === 'dervis') {
         const T = o.tip || B.tip,
           tk = o.tip ? [] : B.tk;
-        q.innerHTML = dervisSvg(T, { arka: nisanCiz({ g: 0, t: 0, o: 0 }, tk), kolsuz: 1, tk });
+        q.innerHTML = dervisSvg(T, { nisan: [{ g: 0, t: 0, o: 0 }, tk], kolsuz: 1, tk });
         const kl = window.GIYIM?.kol(T, tk);
         this.k = KUKLA.dervis(q, T, kl ? { kol: kl } : {});
       } else {
@@ -328,9 +328,11 @@
   // oturan derviş ve eşyalar
   const oturan = (x, y, b, yon = 1) => {
     const k = window.GIYIM?.kilik(B.tip, B.tk || []) || KILIK[B.tip],
-      t = k.ten;
+      t = k.ten,
+      // kaftanlı iki derviş otururken de giyinik: [kumaş, orta şerit]
+      kf = k.sirt ? null : { hurufi: ['#f3ead8', '#2f8f9a'], sair: ['#7a5bb0', '#f3ead8'] }[B.tip];
     return koy(
-      `<g transform="translate(${x} ${y}) scale(${b * yon} ${b}) translate(-150 -404)">${oturanSvg({ bas: basCiz(KIL_BAS(k)) + k.bas, ust: `<path d="M98 178q52-20 104 0 14 66 0 150H100q-16-84-2-150z" fill="${k.kolRenk || t}" ${cz()}/>` + (!k.sirt && (B.tip === 'meczup' || B.tip === 'nefirci') ? POST() : ''), kol: k.kolRenk || t, bacak: B.tip === 'meczup' ? t : '#8f5530', ten: t })}${k.boyun || TAVK()}</g>`,
+      `<g transform="translate(${x} ${y}) scale(${b * yon} ${b}) translate(-150 -404)">${oturanSvg({ bas: basCiz(KIL_BAS(k)) + k.bas, ust: `<path d="M98 178q52-20 104 0 14 66 0 150H100q-16-84-2-150z" fill="${k.kolRenk || kf?.[0] || t}" ${cz()}/>${kf ? `<path d="M139 170h22v158h-22z" fill="${kf[1]}" ${cz(2.4)}/>` : ''}` + (!k.sirt && (B.tip === 'meczup' || B.tip === 'nefirci') ? POST() : ''), kol: k.kolRenk || t, bacak: B.tip === 'meczup' ? t : kf?.[0] || '#8f5530', ten: t, corap: k.ay ? CORAP('#fdf6e8', '#1f4e8c') : '' })}${k.boyun || TAVK()}</g>`,
     );
   };
   const CERAG_ = (x, y, s = 1) =>
@@ -648,6 +650,46 @@
           d.j('duy', 0.4);
           d.j('nefir', 3.4);
           sonra(3.6, () => ses('nefir'));
+        },
+      ];
+    },
+    // Saray mollası: masada sen, kapıda yine sen
+    molla() {
+      zemin('sahne_saray_oda');
+      const m = P('mollam', 1060, 742, 0.8),
+        yigin = (x, n) =>
+          [...Array(n).keys()].forEach(i =>
+            sonra(i * 0.35, () => {
+              belir(koy(DEFTERYIGIN(x + (i % 2) * 14, 760 - i * 62)), 0.5);
+              ses('tik');
+            }),
+          );
+      m.j('kasi', 0.8);
+      return [
+        0,
+        () => {
+          P('katip', 1720, 736, 0.74).yuru(1330, 150);
+          m.j('selam', 1.4);
+          yigin(1500, 3);
+        },
+        () => {
+          const d = P('dervis', -120, 742, 0.78, { yon: 1, sabit: 1 }).yuru(560, 170);
+          P('asker', -300, 736, 0.72, { yon: 1 }).yuru(330, 170);
+          m.bak(-1).j('sor', 3);
+          d.j('omuz', 5);
+        },
+        () => {
+          for (const k of kisi) if (k.tip === 'dervis') k.j('goster').soz(0.2);
+          m.j('dusun', 1.6);
+        },
+        () => {
+          for (const k of [...kisi]) if (k !== m) k.sol(0, 1.4);
+          belir(
+            koy(
+              `<g transform="translate(922 744)"><path d="M-54 0q-4-34 54-36 58 2 54 36z" fill="#c98a4a" ${cz(4)}/><path d="M-26-24l12 16M0-30v18M26-24L14-8" ${cz(3)} fill="none"/></g>`,
+            ),
+          );
+          m.k.durus({ bas: 9, bak: 0, bak2: 1, kas: 1.1 });
         },
       ];
     },

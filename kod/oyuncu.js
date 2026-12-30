@@ -1,5 +1,51 @@
 // OYUNCU: hikâye ve final sahnelerindeki insanlarla hayvanlar. Oyunun kendi çizimleri (insan.js, giyim.js, hayvan.js)
 // bir kere tuvale basılır, sonra eklem eklem oynatılır. Duruşlar ve jestler kukla.js'in aynısıdır.
+// KANUNİ, otuzuna varmadan. 1520’de gören elçi: uzun, ince, yüzü zayıf ve kemikli, sakalı belli belirsiz.
+// İlk resimlerinde burnu kemerli, bıyığı ince, çenesi çıkık, kavuğu iri, yakası geniştir. Final portresi de bunu kullanır
+window.KANUNI = (() => {
+  const ten = '#e6bf9b',
+    kaftan = '#1f7a45',
+    k = koyu(ten, 0.34),
+    kil = '#3a2820',
+    benek = (x, y) =>
+      `<g transform="translate(${x} ${y})" fill="#e0a92e"><circle cx="-7" r="5"/><circle cx="7" r="5"/><circle cy="-11" r="5"/><path d="M-15 11q7-6 15 0t15 0" fill="none" stroke="#e0a92e" stroke-width="3.500" stroke-linecap="round"/></g>`;
+  return {
+    ten,
+    kaftan,
+    benek,
+    // ters: divanda ayna çevrilerek durur, burnu baktığı yana dönsün diye
+    yuz: ters => `
+<path d="M119 86q-13-7-12 7 2 15 15 14M181 86q13-7 12 7-2 15-15 14" fill="${ten}" ${cz(2.6)}/>
+<path d="M118 72Q117 20 150 18 183 20 182 72 182 100 172 122 165 146 150 148 135 146 128 122 118 100 118 72z" fill="${ten}" ${cz(3)}/>
+<path d="M179 62q4 38-14 68 21-18 18-58z" fill="${k}" opacity=".3"/>
+<g fill="none" stroke="${k}" stroke-width="1.900" stroke-linecap="round" opacity=".85"><path d="M124 101q7 5 8 15M176 101q-7 5-8 15M144 141q6-4 12 0"/></g>
+<g fill="none" stroke="${kil}" stroke-width="1.500" stroke-linecap="round" opacity=".5"><path d="M127 116l2 5M130 123l2 5M134 130l3 5M139 136l3 4M173 116l-2 5M170 123l-2 5M166 130l-3 5M161 136l-3 4M147 134v4M153 134v4"/></g>
+<g class="goz"><path d="M123 84q9-9 20-1-9 8-20 1zM160 83q10-8 19 1-10 7-19-1z" fill="#fffaf0" ${cz(2.2)}/><circle cx="134" cy="83" r="4.200"/><circle cx="169" cy="83" r="4.200"/></g>
+<path d="M120 72q12-9 25 0M158 72q12-9 23 1" fill="none" stroke="${kil}" stroke-width="4" stroke-linecap="round"/>
+<path d="${ters ? 'M146 77c0 4 3 5 7 8 5 5 5 11 8 19 1 5-3 7-7 4-4 4-8 3-11-1' : 'M154 77c0 4-3 5-7 8-5 5-5 11-8 19-1 5 3 7 7 4 4 4 8 3 11-1'}" fill="none" ${cz(2.6)}/>
+<path d="M150 116q-9-4-23 8 13-1 23-4 10 3 23 4-14-12-23-8z" fill="${kil}" ${cz(1.2)}/>
+<path d="M142 125q8 4 16 0-8-3-16 0z" fill="#b5594a" ${cz(1.4)}/>`,
+    kavuk: () => `
+<path d="M132-58q2-30 18-34 16 4 18 34z" fill="#b5352a" ${cz(2.6)}/><path d="M150-90v30M141-84q-3 12-3 24M159-84q3 12 3 24" stroke="#7a1c16" stroke-width="2.200" fill="none"/>
+<path d="M110 62Q66 44 74 0 84-62 150-64 216-62 226 0 234 44 190 62 150 40 110 62z" fill="#fdf9ee" ${cz()}/>
+<g fill="none" stroke="#c9b99a" stroke-width="3.600" stroke-linecap="round"><path d="M80 16Q128-34 206-34M78 34Q130-14 222-10M92 50Q140 8 226 14M112 52Q160 24 220 36M92-26Q120-46 160-56M82-4Q90 22 104 42"/></g>
+<path d="M150 4Q136-30 146-74q3-14 12-20-2 14 2 24 4 34-10 74zM150 4Q160-28 176-54q6-10 14-12-4 9-5 18-8 32-35 52z" fill="#2a1f1c" ${cz(1.6)}/>
+<path d="M150 22l-13-15 13-19 13 19z" fill="#e0a92e" ${cz(2.4)}/><circle cx="150" cy="6" r="6" fill="#c22f25" ${cz(1.8)}/>`,
+    // geniş samur yaka, uzun boynu açıkta bırakır
+    yaka: (y = 0) => `<g transform="translate(0 ${y})">
+<path d="M133 140v36l17 30 17-30v-36z" fill="${ten}" ${cz(2.6)}/><path d="M134 146q16 15 32 0v9q-16 13-32 0z" fill="${k}" opacity=".4"/><path d="M150 166q-6 6-1 12M141 160q0 12 6 24M160 160q0 12-6 24" fill="none" stroke="${k}" stroke-width="2.200" stroke-linecap="round"/>
+<path d="M133 157Q92 164 82 188q8 50 60 80l8-64-17-28zM167 157q41 7 51 31-8 50-60 80l-8-64 17-28z" fill="#5f3a24" ${cz()}/><g stroke="#3a2015" stroke-width="2.800" stroke-linecap="round" fill="none"><path d="M112 172l-5 10M98 186l-3 11M118 190l-4 11M104 208l-1 11M126 208l-3 11M120 230l0 10M136 226l-2 10M188 172l5 10M202 186l3 11M182 190l4 11M196 208l1 11M174 208l3 11M180 230l0 10M164 226l2 10"/></g></g>`,
+    govde: () =>
+      KAFTAN(kaftan, '#c9463a') +
+      benek(118, 300) +
+      benek(182, 300) +
+      benek(112, 372) +
+      benek(188, 372) +
+      benek(106, 440) +
+      benek(194, 440) +
+      window.KANUNI.yaka(),
+  };
+})();
 window.OYUNCU = (() => {
   const NS = 'http://www.w3.org/2000/svg',
     { sin, cos, abs, min, max, hypot, sqrt, atan2, PI } = Math,
@@ -15,35 +61,35 @@ window.OYUNCU = (() => {
       E = KADRO.EL,
       k = o => AVLU.parca.kisi(o),
       sap = (d, w = 8) => cizgiUz(d, '#7a4a30', w),
-      dikili = s => `<g class="dikili">${s}</g>`;
+      uzun = KADRO.uzun;
     E.dirgen = () =>
-      dikili(
+      uzun(
         sap('M192 596V120', 6) +
           `<path d="M168 66v34q0 22 24 22t24-22V66M192 122V60" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M168 66v34q0 22 24 22t24-22V66M192 122V60" fill="none" stroke="#a9b6bf" stroke-width="7" stroke-linecap="round"/>`,
       );
-    E.kargi = () => dikili(sap('M192 596V-64', 7) + `<path d="M192-124l18 60h-36z" fill="#dfe6ea" ${cz(4)}/>`);
+    E.kargi = () => uzun(sap('M192 596V-64', 7) + `<path d="M192-124l18 60h-36z" fill="#dfe6ea" ${cz(4)}/>`);
     E.saz = () =>
       `<g class="dikili" transform="rotate(-62 186 288)"><path d="M182 288h9v-180h-9z" fill="#7a4a30" ${cz(2.6)}/><path d="M180 108l-6-34h25l-6 34z" fill="#5a3420" ${cz(2.6)}/><path d="M186 262q44 22 34 74-10 38-34 38t-34-38q-10-52 34-74z" fill="#c98a4a" ${cz()}/><circle cx="186" cy="326" r="8" fill="#5a3420"/><path d="M184 112v240M189 112v240" stroke="#f3ead8" stroke-width="1.600"/></g>`;
     E.berat = () =>
       `<path d="M164 262h48v60h-48z" fill="#f3ead8" ${cz(2.6)}/><path d="M172 276h32M172 288h32M172 300h20" stroke="${INK}" stroke-width="2.400"/><path d="M198 306q12-18 12-52" fill="none" ${cz(3)}/><path d="M210 254q-12-18 2-44 14 24-2 44z" fill="#fdf6e8" ${cz(2.4)}/>`;
     E.canak = () =>
-      `<path d="M158 270q28 12 56 0 0 32-28 34t-28-34z" fill="#c9634a" ${cz()}/><path d="M158 270q28 12 56 0" fill="none" stroke="#f0c58a" stroke-width="4"/>`;
+      `<g class="avucta" transform="translate(0 -20)"><path d="M158 270q28 12 56 0 0 32-28 34t-28-34z" fill="#c9634a" ${cz()}/><path d="M158 270q28 12 56 0" fill="none" stroke="#f0c58a" stroke-width="4"/></g>`;
     const sarik = (t, c = '#fdf6e8', o = 1) =>
       `<g transform="translate(150 50) scale(${o}) translate(-150 -50)"><path d="M118 22Q122-34 150-40q28 6 32 62z" fill="${t}" ${cz()}/><path d="M94 60Q86 6 150 0q64 6 56 60-56-22-112 0z" fill="${c}" ${cz()}/><path d="M100 44q42-36 100-26M108 20q42-14 92 22" fill="none" stroke="#b9a99a" stroke-width="2.600"/></g>`;
     const tac = `<path d="M138-22v-30q12-10 24 0v30z" fill="#c22f25" ${cz()}/><path d="M102 58Q98-12 150-22q52 10 48 80-48-20-96 0z" fill="#c22f25" ${cz()}/><path d="M97 56q53-26 106 0v18q-53-22-106 0z" fill="#fdf6e8" ${cz()}/><path d="M150-18v56M128-10q-10 26-10 54M172-10q10 26 10 54" stroke="#8e1d16" stroke-width="2.600" fill="none"/>`;
     const KF = (c, ic, k_) => KAFTAN(c, ic, k_);
     T.padisah = () =>
       k({
-        ten: '#d9a47c',
-        kol: '#1f7a45',
-        govde:
-          KF('#1f7a45', '#c9463a') +
-          `<path d="M98 172q-14 60-18 140l26 6q0-80 18-150zM202 172q14 60 18 140l-26 6q0-80-18-150z" fill="#7a4a30" ${cz()}/><g stroke="#4a2a1a" stroke-width="3" stroke-linecap="round"><path d="M100 210l-6 12M96 250l-5 12M92 290l-4 12M200 210l6 12M204 250l5 12M208 290l4 12"/></g>`,
-        b: { sakal: '#2a1f1c', kas: '#2a1f1c' },
-        bas: `<path d="M92 58Q74-52 150-60q76 8 58 118-58-30-116 0z" fill="#fdf9ee" ${cz()}/><path d="M92 40q54-44 114-6M88 16q58-46 122-8M92-10q54-40 114-4M104-34q44-26 90 0" fill="none" stroke="#c9b99a" stroke-width="4"/><path d="M150-14q-22-40 0-92 22 52 0 92z" fill="#c22f25" ${cz(2.4)}/><circle cx="150" cy="-10" r="10" fill="#2f9aa8" stroke="#e0a92e" stroke-width="5"/>`,
+        ay: 'cizme #d9902e',
+        ten: KANUNI.ten,
+        kol: KANUNI.kaftan,
+        govde: KANUNI.govde(),
+        yuz: KANUNI.yuz(1),
+        bas: KANUNI.kavuk(),
       });
     T.vezir = () =>
       k({
+        ay: 'cizme #e0a92e',
         ten: '#d59a6c',
         kol: '#1f4e8c',
         govde: KF('#1f4e8c', '#f3ead8'),
@@ -52,6 +98,7 @@ window.OYUNCU = (() => {
       });
     T.katip = () =>
       k({
+        ay: 'mest',
         ten: '#dba67a',
         kol: '#7d4a88',
         govde: KF('#7d4a88', '#f3ead8'),
@@ -61,6 +108,7 @@ window.OYUNCU = (() => {
       });
     T.muhafiz = () =>
       k({
+        ay: 'cizme #e0a92e',
         ten: '#d59a6c',
         kol: '#c9302a',
         govde: GIYSI_('#c9302a', '#3d4a5a', '#1f4e8c'),
@@ -70,6 +118,7 @@ window.OYUNCU = (() => {
       });
     T.kizilbas = () =>
       k({
+        ay: 'cizme #2a2230',
         ten: '#d9a47c',
         kol: '#2f8f9a',
         govde: GIYSI_('#2f8f9a', '#b5352a', '#3d5a4a'),
@@ -79,6 +128,7 @@ window.OYUNCU = (() => {
       });
     T.kizilbas2 = () =>
       k({
+        ay: 'cizme #8e1d16',
         ten: '#dda277',
         kol: '#1f5a52',
         govde: KF('#1f5a52', '#e0a92e', '#c9463a'),
@@ -88,6 +138,7 @@ window.OYUNCU = (() => {
       });
     T.osmanli2 = () =>
       k({
+        ay: 'cizme #e0a92e',
         ten: '#d59a6c',
         kol: '#b5352a',
         govde: KF('#b5352a', '#f3ead8'),
@@ -98,44 +149,47 @@ window.OYUNCU = (() => {
     T.osmanli1 = () =>
       KADRO.yuzlu(
         { deri: '#d59a6c', sac: '#2b1526', biyik: 1, bas: '#1f7a45' },
-        { kol: '#c9302a', govde: GIYSI_('#c9302a', '#3d4a5a', '#1f4e8c'), el: 'kargi' },
+        { ay: 'cizme #c9302a', kol: '#c9302a', govde: GIYSI_('#c9302a', '#3d4a5a', '#1f4e8c'), el: 'kargi' },
       );
     T.celal = () =>
       k({
+        ay: 'mest',
         ten: '#d59a6c',
         kol: '#efe6d2',
         govde: KF('#efe6d2', '#1f7a45', '#1f7a45'),
         b: { sakal: '#2b1f1c', kas: '#2b1f1c' },
         bas: sarik('#1f7a45', '#2f9a5e'),
       });
-    T.kesimci = () => KADRO.yuzlu(window.HATIR.bezirgan.yuz, { kol: '#8e1d16', govde: KF('#7a5bb0', '#f3ead8') });
+    T.kesimci = () =>
+      KADRO.yuzlu(window.HATIR.bezirgan.yuz, { ay: 'mest #1f5a52', kol: '#8e1d16', govde: KF('#7a5bb0', '#f3ead8') });
     T.dirgenli = () =>
       KADRO.yuzlu(
         { deri: '#cf9468', sac: '#3a2420', biyik: 1, bas: '#c9463a' },
-        { kol: '#8a5a34', govde: GIYSI_('#8a5a34', '#3d5a4a', '#5d4a3a'), el: 'dirgen' },
+        { ay: 'carik', kol: '#8a5a34', govde: GIYSI_('#8a5a34', '#3d5a4a', '#5d4a3a'), el: 'dirgen' },
       );
     T.dirgenlik = () =>
       KADRO.yuzlu(
         { deri: '#d9a47c', sac: '#3a2420', yazma: '#efe6d2' },
-        { kol: '#b5352a', govde: GIYSI_('#b5352a', '#1f4e8c', '#7a5bb0'), el: 'dirgen' },
+        { ay: 'nakis', kol: '#b5352a', govde: GIYSI_('#b5352a', '#1f4e8c', '#7a5bb0'), el: 'dirgen' },
       );
     T.cellat2 = () =>
       KADRO.yuzlu(
         { deri: '#c98a5e', sac: '#1f181b', biyik: 1, bas: '#1f181b' },
-        { kol: '#5a1f1a', govde: KF('#5a1f1a', '#2a1a18', '#8b98a3'), el: 'balta' },
+        { ay: 'cizme #2a2230', kol: '#5a1f1a', govde: KF('#5a1f1a', '#2a1a18', '#8b98a3'), el: 'balta' },
       );
     T.zakir = () =>
       KADRO.yuzlu(
         { deri: '#cf9468', sakal: '#efe9df', tac: '#1f7a45' },
-        { kol: '#efe6d2', govde: GIYSI_('#efe6d2', '#6b4630', '#4a5560'), el: 'saz' },
+        { ay: 'yemeni #8f5530', kol: '#efe6d2', govde: GIYSI_('#efe6d2', '#6b4630', '#4a5560'), el: 'saz' },
       );
     T.zakir2 = () =>
       KADRO.yuzlu(
         { deri: '#d9a47c', sac: '#3a2420', biyik: 1, bas: '#1f4e8c' },
-        { kol: '#e0a92e', govde: GIYSI_('#e0a92e', '#7a2018', '#3d4a5a'), el: 'saz' },
+        { ay: 'yemeni', kol: '#e0a92e', govde: GIYSI_('#e0a92e', '#7a2018', '#3d4a5a'), el: 'saz' },
       );
     T.canakli = () =>
       k({
+        ay: 'nakis #8f5f38 #efe6d2 #2f8f9a',
         ten: '#e0ae82',
         kol: '#e0a92e',
         govde: YELEK('#e0a92e', '#c9463a') + AVLU.parca.SALVAR('#2f8f9a'),
@@ -175,8 +229,8 @@ window.OYUNCU = (() => {
   kutu.setAttribute('aria-hidden', 'true');
   kutu.style.cssText = 'position:fixed;left:-9999px;top:0;width:500px;height:900px;visibility:hidden';
   const YAPRAK = 'path,circle,ellipse,rect,line,polygon',
-    BAGDAS = (c, t) =>
-      `<path d="M84 300Q10 330 22 378q40 34 128 14 88 20 128-14 12-48-62-78z" fill="${c}" ${cz()}/><path d="M60 372q60-34 150 6M240 372q-50-30-104-8" fill="none" stroke="${koyu(c, 0.4)}" stroke-width="3.500"/><path d="M112 388q-30 16-48 2 6-18 34-16zM188 388q30 16 48 2-6-18-34-16z" fill="${t}" ${cz(2.6)}/>`;
+    BAGDAS = (c, corap) =>
+      `<path d="M84 300Q10 330 22 378q40 34 128 14 88 20 128-14 12-48-62-78z" fill="${c}" ${cz()}/><path d="M60 372q60-34 150 6M240 372q-50-30-104-8" fill="none" stroke="${koyu(c, 0.4)}" stroke-width="3.500"/>${corap}`;
   const bas_ = new Map();
   // tip: KADRO'daki ad, hayvan adı ya da 'd:' ile başlayan derviş. sec: {tk, R: baskı sıklığı, boya: [renk, güç], asasiz, oturan: bacak rengi}
   function bas(tip, sec = {}) {
@@ -232,8 +286,8 @@ window.OYUNCU = (() => {
           ? dervisSvg(tip, {
               kolsuz: 1,
               tk: sec.tk || [],
-              direksiz: 1,
-              arka: sec.asasiz ? ' ' : nisanCiz({ g: 0, t: 0, o: 0 }, sec.tk || []),
+              asasiz: sec.asasiz,
+              nisan: sec.asasiz ? 0 : [{ g: 0, t: 0, o: 0 }, sec.tk || []],
             })
           : KADRO.ciziv(tip);
         const s = (v.sab = new Sablon(
@@ -255,6 +309,7 @@ window.OYUNCU = (() => {
           if (s.K.contains(y)) {
             if (s.E?.contains(y)) L.push(['esya', y]);
             else if (s.N?.contains(y)) L.push(['nefir', y]);
+            else if (s.NB?.contains(y)) continue;
             else if (s.KE?.firstChild.contains(y)) L.push(['keskul', y]);
             continue;
           }
@@ -282,7 +337,7 @@ window.OYUNCU = (() => {
         }
         if (sec.oturan) {
           const o = document.createElementNS(NS, 'g');
-          o.innerHTML = BAGDAS(sec.oturan, s.ten || '#d9a47c');
+          o.innerHTML = BAGDAS(sec.oturan, CORAP());
           g.append(o);
           al(o, 'bagdas');
         }
@@ -394,7 +449,8 @@ window.OYUNCU = (() => {
   };
 
   const EL_ = new Path2D(KUKLA.ELCIZ),
-    YUM = new Path2D(KUKLA.YUMRUK);
+    YUM = new Path2D(KUKLA.YUMRUK),
+    KAYIS_ = new Path2D(KAYIS);
   // ——— KİŞİ ——— x,y: ayak yeri. b: boy. yon: 1 sağa, -1 sola bakar
 
   const TABAN = Object.create(KUKLA.Kukla.prototype);
@@ -443,9 +499,9 @@ window.OYUNCU = (() => {
         k.o = { asa: v.asa, nefir: v.der };
         k.dur = o.oturan
           ? k.E
-            ? { on: [196, 300, -1, 0], ar: [116, 338, -1, 0] }
+            ? { on: [v.sab.uzun ? 216 : 196, 300, -1, 0], ar: [116, 338, -1, 0] }
             : k.dur
-          : { on: k.E ? [188, 290, -1, 0] : v.der ? [206, 304, -1, 0] : [210, 314, -1, 0], ar: [70, 314, 1, 0] };
+          : { on: k.E ? [...v.sab.dur.on] : v.der ? [206, 304, -1, 0] : [210, 314, -1, 0], ar: [70, 314, 1, 0] };
         if (o.eller) Object.assign(k.dur, o.eller);
         k.d.on = [...k.dur.on];
         k.d.ar = [...k.dur.ar];
@@ -665,11 +721,25 @@ window.OYUNCU = (() => {
       const u = kis(m.nef),
         z = kis(m.nef * 5);
       c.save();
-      c.translate(206 + (H[0] - 206) * z, 304 + (H[1] - 304) * z);
+      c.translate(198 + (H[0] - 198) * z, 308 + (H[1] - 308) * z);
       c.rotate((96 * (1 - u) * PI) / 180);
-      c.translate(-222, -136);
+      c.translate(-204, -127);
       par(c, v, 'nefir');
       c.restore();
+      if (z <= 0.02) {
+        c.save();
+        c.translate(198, 308);
+        c.lineCap = 'round';
+        for (const [r, w] of [
+          [ink, 11],
+          [karis('#8f5530', bo), 5],
+        ]) {
+          c.strokeStyle = r;
+          c.lineWidth = w;
+          c.stroke(KAYIS_);
+        }
+        c.restore();
+      }
     }
     if (v.p.keskul && w > 0.02) {
       c.save();
@@ -678,6 +748,8 @@ window.OYUNCU = (() => {
       par(c, v, 'keskul');
       c.restore();
     }
+    // sapı kavrayan ya da kabı alttan tutan elde eşya öne gelir
+    if (v.sab?.onde && this.E) ON.ciz();
     if (this.E) {
       c.save();
       c.translate(H[0] - 186, H[1] - 288);
@@ -693,7 +765,7 @@ window.OYUNCU = (() => {
     }
     // sahnenin kendi çizdiği eşya: avucun yerine asılır
     this.asili?.(c, H[0], H[1], t);
-    ON.ciz();
+    if (!v.sab?.onde || !this.E) ON.ciz();
     c.restore();
   };
   // ——— HAYVAN ——— başı, kuyruğu, kulağı, dizleri oynar

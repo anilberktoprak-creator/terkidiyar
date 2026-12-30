@@ -38,7 +38,7 @@
   const kisi = o => {
     const t = o.ten || '#d9a47c',
       kr = o.kol;
-    return `<g class="govde2">${govdeCiz({ ten: t, kolRenk: kr, govde: () => o.govde }, { kup: 0, halka: o.halka || 0 })}<g class="bas2">${o.yuz || basCiz({ ten: t, kupe: 0, cizgi: 1, ...o.b })}${o.bas || ''}</g>${cizgiUz('M198 188Q236 240 214 282L186 292', kr, 20)}<path d="M176 282q-14 6-8 18 14 8 24-4 0-16-16-14z" fill="${t}" ${cz(2.6)}/>${o.el || ''}</g>`;
+    return `<g class="govde2">${govdeCiz({ ten: t, kolRenk: kr, govde: () => o.govde }, { kup: 0, halka: o.halka || 0, ay: o.ay })}<g class="bas2">${o.yuz || basCiz({ ten: t, kupe: 0, cizgi: 1, ...o.b })}${o.bas || ''}</g>${cizgiUz('M198 188Q236 240 214 282L186 292', kr, 20)}<path d="M176 282q-14 6-8 18 14 8 24-4 0-16-16-14z" fill="${t}" ${cz(2.6)}/>${o.el ? `<g color="${t}">${o.el}</g>` : ''}</g>`;
   };
   const kilik = t => dervisSvg(t, { kolsuz: 1 });
   const HAYAD = { ayi: 'ayı', kopek: 'köpek', geyik: 'geyik' },
@@ -48,6 +48,7 @@
       ad: 'Tahsildar',
       c: () =>
         kisi({
+          ay: 'cizme #8e1d16',
           kol: '#1f4e8c',
           govde: KAFTAN('#1f4e8c', '#f3ead8'),
           b: { biyik: '#2a1a18', kas: '#2a1a18' },
@@ -59,6 +60,7 @@
       ad: 'Köylü',
       c: () =>
         kisi({
+          ay: 'carik',
           ten: '#cf9468',
           kol: '#efe6d2',
           govde: YELEK('#efe6d2', '#8a5a34') + SALVAR('#5d6b4a'),
@@ -70,6 +72,7 @@
       ad: 'Köylü kadın',
       c: () =>
         kisi({
+          ay: 'nakis',
           ten: '#e3b48c',
           kol: '#c9463a',
           govde: YELEK('#c9463a', '#1f5a52') + SALVAR('#7a5bb0'),
@@ -80,6 +83,7 @@
       ad: 'Komşusu',
       c: () =>
         kisi({
+          ay: 'nakis #8f5530 #f3ead8 #1f5a52',
           ten: '#d9a47c',
           kol: '#2f8f9a',
           govde: YELEK('#2f8f9a', '#7a2018') + SALVAR('#c98a4a'),
@@ -91,6 +95,7 @@
       o: 0.64,
       c: () =>
         kisi({
+          ay: 'carik #a4683a #e8dcc0',
           ten: '#e0ae82',
           kol: '#e0a92e',
           govde: YELEK('#e0a92e', '#c9463a') + SALVAR('#2f8f9a'),
@@ -102,6 +107,7 @@
       ad: 'Molla',
       c: () =>
         kisi({
+          ay: 'mest #1f4e8c',
           kol: '#3d5a4a',
           govde: KAFTAN('#3d5a4a', '#f3ead8', '#c9bba8'),
           b: { sakal: '#4a3428', kas: '#4a3428' },
@@ -112,6 +118,7 @@
       ad: 'Kadı',
       c: () =>
         kisi({
+          ay: 'mest',
           kol: '#6b2440',
           govde: KAFTAN('#6b2440', '#e0a92e'),
           b: { sakal: '#cfc8be', uzun: 1, kas: '#cfc8be', cizgi: 3 },
@@ -122,6 +129,7 @@
       ad: 'Tüccar',
       c: () =>
         kisi({
+          ay: 'yemeni',
           ten: '#dba67a',
           kol: '#a4683a',
           govde: KAFTAN('#a4683a', '#1f7a45'),
@@ -135,6 +143,7 @@
       tepe: 75,
       c: () =>
         kisi({
+          ay: 'cizme #e0a92e',
           ten: '#d59a6c',
           kol: '#c9302a',
           govde: KAFTAN('#c9302a', '#1f4e8c'),
@@ -144,11 +153,24 @@
     },
     dede: {
       ad: 'Muharrem Dede',
-      c: () => kisi({ kol: '#efe6d2', govde: YELEK('#efe6d2', '#6b4630') + SALVAR('#4a5560'), yuz: DEDE_BAS() }),
+      c: () =>
+        kisi({
+          ay: 'potin #2a2230 #4a5560',
+          kol: '#efe6d2',
+          govde: YELEK('#efe6d2', '#6b4630') + SALVAR('#4a5560'),
+          yuz: DEDE_BAS(),
+        }),
     },
     anil: {
       ad: 'Anıl',
-      c: () => kisi({ ten: '#e6b48e', kol: '#b5352a', govde: SALVAR('#2c4a78') + KAZAK('#b5352a'), yuz: ANIL_BAS() }),
+      c: () =>
+        kisi({
+          ay: 'potin #f3ead8 #2c4a78',
+          ten: '#e6b48e',
+          kol: '#b5352a',
+          govde: SALVAR('#2c4a78') + KAZAK('#b5352a'),
+          yuz: ANIL_BAS(),
+        }),
     },
     baci: { ad: 'Bacı', c: () => kilik('baci') },
     gazi: { ad: 'Gazi', tepe: 70, c: () => kilik('gazi') },
@@ -729,7 +751,7 @@
   function giy(t) {
     tip = t;
     DK?.sil();
-    q('a-derv').innerHTML = `<g class="a-ic">${dervisSvg(t, { arka: nisanCiz({ g: 0, t: 0, o: 0 }), kolsuz: 1 })}</g>`;
+    q('a-derv').innerHTML = `<g class="a-ic">${dervisSvg(t, { nisan: [{ g: 0, t: 0, o: 0 }], kolsuz: 1 })}</g>`;
     DK = KUKLA.dervis(q('a-derv').firstChild, t, { acik: () => acikMi() });
   }
   function yeniDervis() {

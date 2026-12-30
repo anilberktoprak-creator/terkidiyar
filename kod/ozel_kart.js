@@ -1009,7 +1009,7 @@ const OZEL_HIK = {
               'Çorbayı içtiler, evi de aradılar. Kız arka pencereden senden hızlı çıkmıştı.',
             ],
           ],
-          'kiz',
+          'gelin',
         ],
         [
           'Topal at',

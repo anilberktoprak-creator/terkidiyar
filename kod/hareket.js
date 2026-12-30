@@ -26,7 +26,43 @@
     cv.width = Math.round(w * O);
     cv.height = Math.round(h * O);
   };
-  new ResizeObserver(boy).observe(tahta);
+  // en üst duraklarda başı üst çubuğun altında kalmasın: derviş önce durağın dibine iner, yetmezse biraz küçülür
+  let ustPay = 0,
+    tepeY = -30;
+  const kucult = (y, kw) => {
+    const u = (kw * 1.12) / 260,
+      boyu = (620 - tepeY) * u,
+      eksik = boyu - (y * H) / 1000 - kw * 0.22 - ustPay;
+    if (eksik <= 0) return [0, 1];
+    const in_ = Math.min(eksik, kw * 0.27);
+    return [in_, Math.max(0.55, 1 - (eksik - in_) / boyu)];
+  };
+  const tepeOlc = svg => {
+    const b = svg?.querySelector('.bas2');
+    if (b && W) tepeY = b.getBBox().y - 6;
+  };
+  const tasBoy = () => {
+    const e = tahta.querySelector('.kare.burada .tas');
+    if (!e || !tahta.clientWidth) return;
+    if (tahta.clientWidth !== W) boy();
+    const cer = tahta.parentNode,
+      pan = $('panel'),
+      altta = document.querySelector('#mhust #mevsim');
+    ustPay = /auto|scroll/.test(getComputedStyle(cer).overflowY)
+      ? Math.max(0, tahta.offsetTop - (altta ? altta.offsetTop + altta.offsetHeight : 0))
+      : pan
+        ? kis(tahta.getBoundingClientRect().top - pan.getBoundingClientRect().bottom - 3, 0, 60)
+        : 0;
+    tepeOlc(e);
+    const k = e.parentNode,
+      [a, o] = kucult((k.offsetTop / H) * 1000, k.offsetWidth);
+    e.style.setProperty('--ti', a.toFixed(1) + 'px');
+    e.style.setProperty('--tb', o.toFixed(3));
+  };
+  new ResizeObserver(() => {
+    boy();
+    tasBoy();
+  }).observe(tahta);
   let gor = true;
   new IntersectionObserver(e => (gor = e[e.length - 1].isIntersecting)).observe(tahta);
   const kapali = () => AZ || document.hidden || !$('giris').hidden || window.INTRO?.acikMi() || window.FINAL?.acikMi();
@@ -906,6 +942,7 @@
     yuz,
     sigdir,
     haritaKoy,
+    tasBoy,
     // derviş yol boyunca yürür
     yuru({ yol, ilk, ucu, tas, basla, adim, durak, gecerli, son }) {
       const kare = tahta.querySelector('.kare.burada'),
@@ -925,6 +962,7 @@
       e.style.width = tw + 'px';
       e.innerHTML = `<span class="gz">${tas}</span>`;
       tahta.append(e);
+      tepeOlc(e);
       basla();
       let t0 = 0,
         n = 0,
@@ -976,7 +1014,8 @@
             gz.style.transform = v < 0 ? 'scaleX(-1)' : '';
           }
         }
-        e.style.transform = `translate(${x * kk}px,${(y * H) / 1000 + kw * 0.22}px) translate(-50%,-97.7%)`;
+        const [in_, kc] = kucult(y, kw);
+        e.style.transform = `translate(${x * kk}px,${(y * H) / 1000 + kw * 0.22 + in_}px) translate(-50%,-100%) scale(${kc})`;
         const a = Math.floor((t - t0) / 230);
         if (a > ad && z < 0.97) {
           ad = a;
@@ -1046,7 +1085,10 @@
       if (o.mv) sonMv = o.mv;
       if (mv !== o.mv || b.dus !== o.dus) {
         mv = o.mv;
-        if (eskiMv && mv && eskiMv !== mv && b.bol === o.bol && !o.yeni && !b.yeni) mevsimGec(mv);
+        if (eskiMv && mv && eskiMv !== mv && b.bol === o.bol && !o.yeni && !b.yeni) {
+          mevsimGec(mv);
+          setTimeout(() => window.SES?.efekt('mevsim' + mv), 250);
+        }
         if (mv) eskiMv = mv;
         ek(mv);
         if (mv) resim(o.bol);
