@@ -122,6 +122,8 @@
       yuz: yuzBas(y, 1),
       el: o.el ? EL[o.el]() : '',
       halka: o.halka ?? (y.post ? 1 : 0),
+      // tarifte ayakkabı yazmıyorsa kılığına göre
+      ay: o.ay || (y.yazma ? 'nakis' : y.tac ? 'mest' : 'carik'),
     });
   };
   const D_ = id => DOST_[id].yuz,
@@ -172,28 +174,62 @@
   // kısa tarif: [yüz, giysi seçenekleri]
   const T = {
     durmus: () =>
-      yuzlu(D_('durmus'), { kol: '#b5352a', govde: GIYSI.yelek('#b5352a', '#5f3a24', '#3d4a5a'), el: 'kilic' }),
+      yuzlu(D_('durmus'), {
+        ay: 'cizme #5f3a24',
+        kol: '#b5352a',
+        govde: GIYSI.yelek('#b5352a', '#5f3a24', '#3d4a5a'),
+        el: 'kilic',
+      }),
     gulbahar: () =>
-      yuzlu(D_('gulbahar'), { kol: '#c9463a', govde: GIYSI.yelek('#c9463a', '#1f5a52', '#c98a4a'), el: 'kepce' }),
-    mirza: () => yuzlu(D_('mirza'), { kol: '#2f8f9a', govde: GIYSI.kaftan('#2f8f9a'), el: 'kitap' }),
+      yuzlu(D_('gulbahar'), {
+        ay: 'nakis #8f5530 #efe6d2 #1f5a52',
+        kol: '#c9463a',
+        govde: GIYSI.yelek('#c9463a', '#1f5a52', '#c98a4a'),
+        el: 'kepce',
+      }),
+    mirza: () => yuzlu(D_('mirza'), { ay: 'mest', kol: '#2f8f9a', govde: GIYSI.kaftan('#2f8f9a'), el: 'kitap' }),
     saban: () =>
-      yuzlu(D_('saban'), { kol: '#e0a92e', govde: GIYSI.yelek('#e0a92e', '#8f5530', '#7a5bb0'), el: 'cuval' }),
+      yuzlu(D_('saban'), {
+        ay: 'carik',
+        kol: '#e0a92e',
+        govde: GIYSI.yelek('#e0a92e', '#8f5530', '#7a5bb0'),
+        el: 'cuval',
+      }),
     ayici_: () => yuzlu(D_('ayici'), { kol: '#5a3420', govde: KILIK.ayici.govde(), halka: 1 }),
-    kadi_: () => yuzlu(H_('kadi'), { kol: '#6b2440', govde: GIYSI.kaftan('#6b2440', '#e0a92e'), el: 'kitap' }),
+    kadi_: () =>
+      yuzlu(H_('kadi'), { ay: 'mest', kol: '#6b2440', govde: GIYSI.kaftan('#6b2440', '#e0a92e'), el: 'kitap' }),
     bekci: () =>
-      yuzlu(H_('bekci'), { kol: '#0e4b52', govde: GIYSI.yelek('#0e4b52', '#5f3a24', '#5d4a3a'), el: 'mizrak' }),
-    kahya: () => yuzlu(H_('kahya'), { kol: '#7d4a88', govde: GIYSI.kaftan('#7d4a88'), el: 'kagit' }),
-    bezirgan: () => yuzlu(H_('bezirgan'), { kol: '#8e1d16', govde: GIYSI.kaftan('#8e1d16', '#e0a92e'), el: 'cuval' }),
+      yuzlu(H_('bekci'), {
+        ay: 'yemeni #2a2230',
+        kol: '#0e4b52',
+        govde: GIYSI.yelek('#0e4b52', '#5f3a24', '#5d4a3a'),
+        el: 'mizrak',
+      }),
+    kahya: () =>
+      yuzlu(H_('kahya'), { ay: 'yemeni #e0a92e', kol: '#7d4a88', govde: GIYSI.kaftan('#7d4a88'), el: 'kagit' }),
+    bezirgan: () =>
+      yuzlu(H_('bezirgan'), {
+        ay: 'yemeni #1f5a52',
+        kol: '#8e1d16',
+        govde: GIYSI.kaftan('#8e1d16', '#e0a92e'),
+        el: 'cuval',
+      }),
     subasi: () =>
-      yuzlu(H_('subasi'), { kol: '#1f4e8c', govde: GIYSI.yelek('#1f4e8c', '#c22f25', '#3a2a24'), el: 'kilic' }),
-    emin: () => yuzlu(H_('emin'), { kol: '#1f4e8c', govde: GIYSI.kaftan('#1f4e8c'), el: 'kagit' }),
+      yuzlu(H_('subasi'), {
+        ay: 'cizme #e0a92e',
+        kol: '#1f4e8c',
+        govde: GIYSI.yelek('#1f4e8c', '#c22f25', '#3a2a24'),
+        el: 'kilic',
+      }),
+    emin: () => yuzlu(H_('emin'), { ay: 'mest', kol: '#1f4e8c', govde: GIYSI.kaftan('#1f4e8c'), el: 'kagit' }),
     ulak: () =>
       yuzlu(
         { deri: '#d59a6c', sac: '#2b1526', biyik: 1, kulah: '#c9302a' },
-        { kol: '#1f5a52', govde: GIYSI.yelek('#1f5a52', '#e0a92e', '#8e1d16'), el: 'mektup' },
+        { ay: 'cizme #5f3a24', kol: '#1f5a52', govde: GIYSI.yelek('#1f5a52', '#e0a92e', '#8e1d16'), el: 'mektup' },
       ),
     katip: () =>
       g_().kisi({
+        ay: 'mest',
         ten: '#e0ae82',
         kol: '#7d4a88',
         govde: GIYSI.kaftan('#7d4a88', '#f3ead8', '#e0a92e'),
@@ -204,90 +240,134 @@
     // Saray mollası: kaşı uzamış dervişin kendisi
     mollam: () =>
       g_().kisi({
+        ay: 'mest',
         kol: '#1f5a52',
         govde: GIYSI.kaftan('#1f5a52', '#fdf6e8', '#e0a92e'),
         b: { sakal: '#4a3428', kas: '#2b1526' },
         bas: KAVUK('#c9302a', 1),
       }),
     kocakari: () =>
-      yuzlu(H_('kocakari'), { kol: '#6b4630', govde: GIYSI.yelek('#6b4630', '#7a2018', '#4a5560'), el: 'kepce' }),
+      yuzlu(H_('kocakari'), {
+        ay: 'nakis #5f3a24 #cfc8be #7a2018',
+        kol: '#6b4630',
+        govde: GIYSI.yelek('#6b4630', '#7a2018', '#4a5560'),
+        el: 'kepce',
+      }),
     coban: () =>
-      yuzlu(H_('coban'), { kol: '#efe6d2', govde: GIYSI.kaftan('#e8dcc0', '#c9a878', '#8a5a34'), el: 'degnek' }),
+      yuzlu(H_('coban'), {
+        ay: 'carik',
+        kol: '#efe6d2',
+        govde: GIYSI.kaftan('#e8dcc0', '#c9a878', '#8a5a34'),
+        el: 'degnek',
+      }),
     kayikci: () =>
-      yuzlu(H_('kayikci'), { kol: '#efe6d2', govde: GIYSI.yelek('#efe6d2', '#2f8f9a', '#1f4e8c'), el: 'kurek' }),
-    kervan: () => yuzlu(H_('kervan'), { kol: '#a4683a', govde: GIYSI.kaftan('#a4683a', '#1f7a45'), el: 'asa' }),
-    hubyar: () => yuzlu(H_('hubyar'), { kol: '#efe6d2', govde: GIYSI.yelek('#efe6d2', '#5f3a24'), el: 'balta' }),
+      yuzlu(H_('kayikci'), {
+        ay: 'yemeni #8f5530',
+        kol: '#efe6d2',
+        govde: GIYSI.yelek('#efe6d2', '#2f8f9a', '#1f4e8c'),
+        el: 'kurek',
+      }),
+    kervan: () =>
+      yuzlu(H_('kervan'), {
+        ay: 'cizme #8f5530',
+        kol: '#a4683a',
+        govde: GIYSI.kaftan('#a4683a', '#1f7a45'),
+        el: 'asa',
+      }),
+    hubyar: () =>
+      yuzlu(H_('hubyar'), { ay: 'carik', kol: '#efe6d2', govde: GIYSI.yelek('#efe6d2', '#5f3a24'), el: 'balta' }),
     molla_: () =>
-      yuzlu(H_('molla'), { kol: '#3d5a4a', govde: GIYSI.kaftan('#3d5a4a', '#f3ead8', '#c9bba8'), el: 'kitap' }),
+      yuzlu(H_('molla'), {
+        ay: 'mest #1f4e8c',
+        kol: '#3d5a4a',
+        govde: GIYSI.kaftan('#3d5a4a', '#f3ead8', '#c9bba8'),
+        el: 'kitap',
+      }),
     ihtiyar: () =>
       yuzlu(
         { deri: '#cf9468', sakal: '#f1ece2', tac: '#fdf6e8' },
-        { kol: '#6b8a7a', govde: GIYSI.kaftan('#6b8a7a'), el: 'degnek' },
+        { ay: 'yemeni #8f5530', kol: '#6b8a7a', govde: GIYSI.kaftan('#6b8a7a'), el: 'degnek' },
       ),
     nine: () =>
       yuzlu(
         { deri: '#c98a5e', sac: '#e8e2da', yazma: '#efe6d2' },
-        { kol: '#7a5bb0', govde: GIYSI.yelek('#7a5bb0', '#5a3420', '#4a5560'), el: 'degnek' },
+        {
+          ay: 'nakis #5f3a24 #cfc8be #7a5bb0',
+          kol: '#7a5bb0',
+          govde: GIYSI.yelek('#7a5bb0', '#5a3420', '#4a5560'),
+          el: 'degnek',
+        },
       ),
     kiz: () =>
       yuzlu(
         { deri: '#e6b48c', sac: '#5a3420', yazma: '#f0bd3a' },
-        { kol: '#2f8f9a', govde: GIYSI.yelek('#2f8f9a', '#c9463a', '#dc93a4') },
+        { ay: 'nakis #c9463a #fdf6e8 #2f8f9a', kol: '#2f8f9a', govde: GIYSI.yelek('#2f8f9a', '#c9463a', '#dc93a4') },
       ),
     genc: () =>
       yuzlu(
         { deri: '#dda277', sac: '#2b1526', kulah: '#c9463a' },
-        { kol: '#efe6d2', govde: GIYSI.yelek('#efe6d2', '#1f5a52', '#8a5a34') },
+        { ay: 'yemeni', kol: '#efe6d2', govde: GIYSI.yelek('#efe6d2', '#1f5a52', '#8a5a34') },
       ),
     usta: () =>
       yuzlu(
         { deri: '#d59a6c', sac: '#4a3428', biyik: 1, bas: '#8e1d16' },
-        { kol: '#efe6d2', govde: GIYSI.onluk(), el: 'cekic' },
+        { ay: 'yemeni #8f5530', kol: '#efe6d2', govde: GIYSI.onluk(), el: 'cekic' },
       ),
     demirci: () =>
       yuzlu(
         { deri: '#b5653f', sac: '#1f181b', biyik: 1, bas: '#3a2a24' },
-        { kol: '#b5653f', govde: GIYSI.onluk('#7a4a3a', '#3a2a24'), el: 'cekic' },
+        { ay: 'yemeni #3a2a24', kol: '#7d7466', govde: GIYSI.onluk('#7d7466', '#3a2a24'), el: 'cekic' },
       ),
     oduncu: () =>
       yuzlu(
         { deri: '#c98a5e', sakal: '#5a3420', kulah: '#1f5a45' },
-        { kol: '#8a5a34', govde: GIYSI.yelek('#8a5a34', '#3d5a4a', '#5d4a3a'), el: 'balta' },
+        { ay: 'carik', kol: '#8a5a34', govde: GIYSI.yelek('#8a5a34', '#3d5a4a', '#5d4a3a'), el: 'balta' },
       ),
     ermeni: () =>
       yuzlu(
         { deri: '#d9a47c', sakal: '#a8a098', kulah: '#4a3a4a' },
-        { kol: '#6b6478', govde: GIYSI.onluk('#6b6478', '#4a3a4a'), el: 'cekic' },
+        { ay: 'yemeni #2a2230', kol: '#6b6478', govde: GIYSI.onluk('#6b6478', '#4a3a4a'), el: 'cekic' },
       ),
     kesis: () =>
       yuzlu(
         { deri: '#dda277', sakal: '#4a4a4a', kulah: '#2a2430' },
-        { kol: '#3a3444', govde: GIYSI.kaftan('#3a3444', '#1f1a26', '#8b98a3'), el: 'tesbih' },
+        {
+          ay: 'yemeni #2a2230 #4a4552',
+          kol: '#3a3444',
+          govde: GIYSI.kaftan('#3a3444', '#1f1a26', '#8b98a3'),
+          el: 'tesbih',
+        },
       ),
     cellat: () =>
       yuzlu(
         { deri: '#c98a5e', sac: '#1f181b', biyik: 1, bas: '#1f181b' },
-        { kol: '#5a1f1a', govde: GIYSI.kaftan('#5a1f1a', '#2a1a18', '#8b98a3') },
+        { ay: 'cizme #2a2230', kol: '#5a1f1a', govde: GIYSI.kaftan('#5a1f1a', '#2a1a18', '#8b98a3') },
       ),
     bey: () =>
       yuzlu(
         { deri: '#e0ae82', sakal: '#4a3428', tac: '#e0a92e' },
-        { kol: '#8e1d16', govde: GIYSI.kaftan('#8e1d16', '#f3ead8') },
+        { ay: 'cizme #e0a92e', kol: '#8e1d16', govde: GIYSI.kaftan('#8e1d16', '#f3ead8') },
       ),
     asker: () =>
       yuzlu(
         { deri: '#d59a6c', sac: '#2b1526', biyik: 1, bas: '#1f7a45' },
-        { kol: '#c9302a', govde: GIYSI.yelek('#c9302a', '#3d4a5a', '#1f4e8c'), el: 'mizrak' },
+        { ay: 'cizme #c9302a', kol: '#c9302a', govde: GIYSI.yelek('#c9302a', '#3d4a5a', '#1f4e8c'), el: 'mizrak' },
       ),
     sipahi: () =>
       yuzlu(
         { deri: '#c98a5e', sakal: '#2b1526', bas: '#8f5530' },
-        { kol: '#5f3a24', govde: GIYSI.yelek('#5f3a24', '#8b98a3', '#3d4a5a'), el: 'kilic' },
+        { ay: 'cizme #5f3a24', kol: '#5f3a24', govde: GIYSI.yelek('#5f3a24', '#8b98a3', '#3d4a5a'), el: 'kilic' },
+      ),
+    // atı alınan ulak: yaya kalmış, ayakları bezle sarılı
+    atsiz: () =>
+      yuzlu(
+        { deri: '#d59a6c', sac: '#2b1526', biyik: 1, kulah: '#c9302a' },
+        { ay: 'bez', kol: '#1f5a52', govde: GIYSI.yelek('#1f5a52', '#8a5a34', '#5d4a3a') },
       ),
     seyh: () =>
       yuzlu(
         { deri: '#d59a6c', sakal: '#f7f3ea', tac: '#1f7a45' },
-        { kol: '#efe6d2', govde: GIYSI.kaftan('#efe6d2', '#1f7a45'), el: 'tesbih' },
+        { ay: 'mest', kol: '#efe6d2', govde: GIYSI.kaftan('#efe6d2', '#1f7a45'), el: 'tesbih' },
       ),
     abdal: () =>
       yuzlu(
@@ -307,41 +387,52 @@
     hafiye: () =>
       yuzlu(
         { deri: '#d9a47c', sac: '#3a2a24', biyik: 1, bas: '#4a5560' },
-        { kol: '#4a5560', govde: GIYSI.kaftan('#4a5560', '#2a3038', '#8b98a3'), el: 'fener' },
+        {
+          ay: 'yemeni #2a2230 #8b98a3',
+          kol: '#4a5560',
+          govde: GIYSI.kaftan('#4a5560', '#2a3038', '#8b98a3'),
+          el: 'fener',
+        },
       ),
-    odulcu: () => yuzlu({ deri: '#dda277', sac: '#4a3428', biyik: 1, bas: '#1f4e8c' }, { el: 'tepsi' }),
+    odulcu: () => yuzlu({ deri: '#dda277', sac: '#4a3428', biyik: 1, bas: '#1f4e8c' }, { ay: 'yemeni', el: 'tepsi' }),
     lohusa: () =>
       yuzlu(
         { deri: '#e3b48c', sac: '#5a3420', yazma: '#dc93a4' },
-        { kol: '#1f5a52', govde: GIYSI.yelek('#1f5a52', '#c9463a', '#7a5bb0'), el: 'cocuk' },
+        {
+          ay: 'nakis #dc93a4 #fdf6e8 #c9463a',
+          kol: '#1f5a52',
+          govde: GIYSI.yelek('#1f5a52', '#c9463a', '#7a5bb0'),
+          el: 'cocuk',
+        },
       ),
     asik_dertli: () =>
       yuzlu(
         { deri: '#cf9468', sakal: '#e8e2da', kulah: '#8f5530' },
-        { kol: '#7a5bb0', govde: GIYSI.kaftan('#7a5bb0', '#f3ead8'), el: 'saz' },
+        { ay: 'carik', kol: '#7a5bb0', govde: GIYSI.kaftan('#7a5bb0', '#f3ead8'), el: 'saz' },
       ),
     asik_zohre: () =>
       yuzlu(
         { deri: '#d59a6c', sac: '#2b1526', yazma: '#c9302a' },
-        { kol: '#1f7a6a', govde: GIYSI.yelek('#1f7a6a', '#7a2018', '#c98a4a'), el: 'saz' },
+        { ay: 'nakis', kol: '#1f7a6a', govde: GIYSI.yelek('#1f7a6a', '#7a2018', '#c98a4a'), el: 'saz' },
       ),
     asik_veli: () =>
       yuzlu(
         { deri: '#b5764a', sakal: '#4a3428', tac: '#efe6d2' },
-        { kol: '#3d5a4a', govde: GIYSI.kaftan('#3d5a4a', '#f3ead8', '#e0a92e'), el: 'saz' },
+        { ay: 'yemeni #8f5530', kol: '#3d5a4a', govde: GIYSI.kaftan('#3d5a4a', '#f3ead8', '#e0a92e'), el: 'saz' },
       ),
     hayalci: () =>
       yuzlu(
         { deri: '#a4683a', sac: '#1f181b', biyik: 1, bas: '#e0a92e' },
-        { kol: '#8e1d16', govde: GIYSI.kaftan('#8e1d16', '#1f5a52', '#e0a92e'), el: 'fener' },
+        { ay: 'yemeni #e0a92e', kol: '#8e1d16', govde: GIYSI.kaftan('#8e1d16', '#1f5a52', '#e0a92e'), el: 'fener' },
       ),
     oduncukadin: () =>
       yuzlu(
         { deri: '#d9a47c', sac: '#3a2420', yazma: '#c9463a' },
-        { kol: '#1f4e8c', govde: GIYSI.yelek('#1f4e8c', '#e0a92e', '#5d6b4a'), el: 'odun' },
+        { ay: 'carik', kol: '#1f4e8c', govde: GIYSI.yelek('#1f4e8c', '#e0a92e', '#5d6b4a'), el: 'odun' },
       ),
     harabi: () =>
       g_().kisi({
+        ay: 'potin #1f181b #1f2f5c',
         ten: '#e0ae82',
         kol: '#1f2f5c',
         govde: GIYSI.kaftan('#1f2f5c', '#f3ead8'),
@@ -350,61 +441,72 @@
         el: EL.kagit(),
       }),
     // Mevlevîler
-    mevlevi: () => yuzlu(YUZLER.mevlevi, { kol: '#3a3440', govde: TENNURE('') + HIRKA('#3a3440') }),
-    neyzen: () => yuzlu(YUZLER.neyzen, { kol: '#7a4a30', govde: TENNURE('') + HIRKA('#7a4a30'), el: 'ney' }),
-    mevcan: () => yuzlu(YUZLER.mevcan, { kol: '#1f6a68', govde: TENNURE('#1f6a68'), el: 'kepce' }),
-    divane: () => yuzlu(YUZLER.divane, { kol: '#c98a5e', govde: GIYSI.post('#8a5a34', '#1f6a68'), el: 'degnek' }),
+    mevlevi: () => yuzlu(YUZLER.mevlevi, { ay: 'mest #2f2630', kol: '#3a3440', govde: TENNURE('') + HIRKA('#3a3440') }),
+    neyzen: () =>
+      yuzlu(YUZLER.neyzen, { ay: 'mest #2f2630', kol: '#7a4a30', govde: TENNURE('') + HIRKA('#7a4a30'), el: 'ney' }),
+    mevcan: () => yuzlu(YUZLER.mevcan, { ay: 'mest #8f5530', kol: '#1f6a68', govde: TENNURE('#1f6a68'), el: 'kepce' }),
+    divane: () =>
+      yuzlu(YUZLER.divane, { kol: '#c98a5e', govde: GIYSI.post('#8a5a34', '#1f6a68'), el: 'degnek', halka: 1 }),
     // Maraş ve Antakya’nın toplulukları: başlık BASLIK’ta, giysi burada
     avsar: () =>
       yuzlu(YUZLER.avsar, {
+        ay: 'carik',
         kol: '#e8dcc0',
         govde: GIYSI.yelek('#efe6d2', '#7a2018', '#3d4a5a') + ABA('#e8dcc0', '#b5352a', 430),
         el: 'degnek',
       }),
     avsarkadin: () =>
       yuzlu(YUZLER.avsarkadin, {
+        ay: 'nakis #c22f25 #fdf6e8 #1f5a52',
         kol: '#b5352a',
         govde: GIYSI.kaftan('#b5352a', '#f3ead8') + ONBEZ(['#1f5a52', '#e0a92e', '#c22f25', '#2f6fa8']),
         el: 'kepce',
       }),
     avsarnine: () =>
       yuzlu(YUZLER.avsarnine, {
+        ay: 'nakis #5f3a24 #efe6d2 #7a2018',
         kol: '#5a3a5a',
         govde: GIYSI.kaftan('#5a3a5a', '#f3ead8', '#c98a4a') + ONBEZ(['#7a2018', '#e0a92e', '#3d4a5a', '#c98a4a']),
         el: 'degnek',
       }),
     barak: () =>
       yuzlu(YUZLER.barak, {
+        ay: 'cizme #b5352a',
         kol: '#f3ead8',
         govde: GIYSI.kaftan('#f3ead8', '#fdf6e8', '#b5352a') + ABA('#8a5a34', '#f3ead8', 400, 1),
         el: 'tesbih',
       }),
     barakkadin: () =>
       yuzlu(YUZLER.barakkadin, {
+        ay: 'yemeni #c22f25 #4a2f6b',
         kol: '#a8437a',
         govde: GIYSI.kaftan('#a8437a', '#2a2036', '#dfe7ec') + ONBEZ(['#2a2036', '#4a2f6b', '#2a2036', '#dfe7ec']),
         el: 'testi',
       }),
     nus: () =>
       yuzlu(YUZLER.nus, {
+        ay: 'yemeni #8f5530 #fdf6e8',
         kol: '#fdf6e8',
         govde: GIYSI.kaftan('#fdf6e8', '#cfe6d6', '#2f8a63') + ABA('#6f9a86', '#fdf6e8', 380),
         el: 'degnek',
       }),
     nuskadin: () =>
       yuzlu(YUZLER.nuskadin, {
+        ay: 'nakis #2f6fa8 #fdf6e8 #2f8a63',
         kol: '#2f6fa8',
         govde: GIYSI.kaftan('#2f6fa8', '#fdf6e8', '#2f8a63') + ONBEZ(['#fdf6e8', '#2f8a63', '#fdf6e8', '#e0a92e']),
         el: 'buhur',
       }),
     ermenikadin: () =>
       yuzlu(YUZLER.ermenikadin, {
+        ay: 'nakis #2a2230 #fdf6e8 #8e1d3a',
         kol: '#6b2440',
         govde: GIYSI.kaftan('#6b2440', '#efe6d2', '#c9d2d8') + ONBEZ(['#fdf6e8', '#c22f25', '#fdf6e8', '#1f5a52']),
         el: 'kepce',
       }),
     ermenikiz: () =>
       yuzlu(YUZLER.ermenikiz, {
+        ay: 'nakis #2a2230 #fdf6e8 #e0a92e',
         kol: '#fdf6e8',
         govde: GIYSI.kaftan('#c98a4a', '#fdf6e8', '#8e1d3a') + ONBEZ(['#8e1d3a', '#f0bd3a', '#8e1d3a', '#fdf6e8']),
         el: 'dut',

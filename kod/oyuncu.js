@@ -44,6 +44,7 @@ window.OYUNCU = (() => {
       });
     T.vezir = () =>
       k({
+        ay: 'cizme #e0a92e',
         ten: '#d59a6c',
         kol: '#1f4e8c',
         govde: KF('#1f4e8c', '#f3ead8'),
@@ -52,6 +53,7 @@ window.OYUNCU = (() => {
       });
     T.katip = () =>
       k({
+        ay: 'mest',
         ten: '#dba67a',
         kol: '#7d4a88',
         govde: KF('#7d4a88', '#f3ead8'),
@@ -61,6 +63,7 @@ window.OYUNCU = (() => {
       });
     T.muhafiz = () =>
       k({
+        ay: 'cizme #e0a92e',
         ten: '#d59a6c',
         kol: '#c9302a',
         govde: GIYSI_('#c9302a', '#3d4a5a', '#1f4e8c'),
@@ -70,6 +73,7 @@ window.OYUNCU = (() => {
       });
     T.kizilbas = () =>
       k({
+        ay: 'cizme #2a2230',
         ten: '#d9a47c',
         kol: '#2f8f9a',
         govde: GIYSI_('#2f8f9a', '#b5352a', '#3d5a4a'),
@@ -79,6 +83,7 @@ window.OYUNCU = (() => {
       });
     T.kizilbas2 = () =>
       k({
+        ay: 'cizme #8e1d16',
         ten: '#dda277',
         kol: '#1f5a52',
         govde: KF('#1f5a52', '#e0a92e', '#c9463a'),
@@ -88,6 +93,7 @@ window.OYUNCU = (() => {
       });
     T.osmanli2 = () =>
       k({
+        ay: 'cizme #e0a92e',
         ten: '#d59a6c',
         kol: '#b5352a',
         govde: KF('#b5352a', '#f3ead8'),
@@ -98,44 +104,47 @@ window.OYUNCU = (() => {
     T.osmanli1 = () =>
       KADRO.yuzlu(
         { deri: '#d59a6c', sac: '#2b1526', biyik: 1, bas: '#1f7a45' },
-        { kol: '#c9302a', govde: GIYSI_('#c9302a', '#3d4a5a', '#1f4e8c'), el: 'kargi' },
+        { ay: 'cizme #c9302a', kol: '#c9302a', govde: GIYSI_('#c9302a', '#3d4a5a', '#1f4e8c'), el: 'kargi' },
       );
     T.celal = () =>
       k({
+        ay: 'mest',
         ten: '#d59a6c',
         kol: '#efe6d2',
         govde: KF('#efe6d2', '#1f7a45', '#1f7a45'),
         b: { sakal: '#2b1f1c', kas: '#2b1f1c' },
         bas: sarik('#1f7a45', '#2f9a5e'),
       });
-    T.kesimci = () => KADRO.yuzlu(window.HATIR.bezirgan.yuz, { kol: '#8e1d16', govde: KF('#7a5bb0', '#f3ead8') });
+    T.kesimci = () =>
+      KADRO.yuzlu(window.HATIR.bezirgan.yuz, { ay: 'mest #1f5a52', kol: '#8e1d16', govde: KF('#7a5bb0', '#f3ead8') });
     T.dirgenli = () =>
       KADRO.yuzlu(
         { deri: '#cf9468', sac: '#3a2420', biyik: 1, bas: '#c9463a' },
-        { kol: '#8a5a34', govde: GIYSI_('#8a5a34', '#3d5a4a', '#5d4a3a'), el: 'dirgen' },
+        { ay: 'carik', kol: '#8a5a34', govde: GIYSI_('#8a5a34', '#3d5a4a', '#5d4a3a'), el: 'dirgen' },
       );
     T.dirgenlik = () =>
       KADRO.yuzlu(
         { deri: '#d9a47c', sac: '#3a2420', yazma: '#efe6d2' },
-        { kol: '#b5352a', govde: GIYSI_('#b5352a', '#1f4e8c', '#7a5bb0'), el: 'dirgen' },
+        { ay: 'nakis', kol: '#b5352a', govde: GIYSI_('#b5352a', '#1f4e8c', '#7a5bb0'), el: 'dirgen' },
       );
     T.cellat2 = () =>
       KADRO.yuzlu(
         { deri: '#c98a5e', sac: '#1f181b', biyik: 1, bas: '#1f181b' },
-        { kol: '#5a1f1a', govde: KF('#5a1f1a', '#2a1a18', '#8b98a3'), el: 'balta' },
+        { ay: 'cizme #2a2230', kol: '#5a1f1a', govde: KF('#5a1f1a', '#2a1a18', '#8b98a3'), el: 'balta' },
       );
     T.zakir = () =>
       KADRO.yuzlu(
         { deri: '#cf9468', sakal: '#efe9df', tac: '#1f7a45' },
-        { kol: '#efe6d2', govde: GIYSI_('#efe6d2', '#6b4630', '#4a5560'), el: 'saz' },
+        { ay: 'yemeni #8f5530', kol: '#efe6d2', govde: GIYSI_('#efe6d2', '#6b4630', '#4a5560'), el: 'saz' },
       );
     T.zakir2 = () =>
       KADRO.yuzlu(
         { deri: '#d9a47c', sac: '#3a2420', biyik: 1, bas: '#1f4e8c' },
-        { kol: '#e0a92e', govde: GIYSI_('#e0a92e', '#7a2018', '#3d4a5a'), el: 'saz' },
+        { ay: 'yemeni', kol: '#e0a92e', govde: GIYSI_('#e0a92e', '#7a2018', '#3d4a5a'), el: 'saz' },
       );
     T.canakli = () =>
       k({
+        ay: 'nakis #8f5f38 #efe6d2 #2f8f9a',
         ten: '#e0ae82',
         kol: '#e0a92e',
         govde: YELEK('#e0a92e', '#c9463a') + AVLU.parca.SALVAR('#2f8f9a'),
@@ -175,8 +184,8 @@ window.OYUNCU = (() => {
   kutu.setAttribute('aria-hidden', 'true');
   kutu.style.cssText = 'position:fixed;left:-9999px;top:0;width:500px;height:900px;visibility:hidden';
   const YAPRAK = 'path,circle,ellipse,rect,line,polygon',
-    BAGDAS = (c, t) =>
-      `<path d="M84 300Q10 330 22 378q40 34 128 14 88 20 128-14 12-48-62-78z" fill="${c}" ${cz()}/><path d="M60 372q60-34 150 6M240 372q-50-30-104-8" fill="none" stroke="${koyu(c, 0.4)}" stroke-width="3.500"/><path d="M112 388q-30 16-48 2 6-18 34-16zM188 388q30 16 48 2-6-18-34-16z" fill="${t}" ${cz(2.6)}/>`;
+    BAGDAS = (c, corap) =>
+      `<path d="M84 300Q10 330 22 378q40 34 128 14 88 20 128-14 12-48-62-78z" fill="${c}" ${cz()}/><path d="M60 372q60-34 150 6M240 372q-50-30-104-8" fill="none" stroke="${koyu(c, 0.4)}" stroke-width="3.500"/>${corap}`;
   const bas_ = new Map();
   // tip: KADRO'daki ad, hayvan adı ya da 'd:' ile başlayan derviş. sec: {tk, R: baskı sıklığı, boya: [renk, güç], asasiz, oturan: bacak rengi}
   function bas(tip, sec = {}) {
@@ -282,7 +291,7 @@ window.OYUNCU = (() => {
         }
         if (sec.oturan) {
           const o = document.createElementNS(NS, 'g');
-          o.innerHTML = BAGDAS(sec.oturan, s.ten || '#d9a47c');
+          o.innerHTML = BAGDAS(sec.oturan, CORAP());
           g.append(o);
           al(o, 'bagdas');
         }

@@ -269,7 +269,7 @@
         ],
         ['Sus, yoluna git', { h: -1, s: -1 }, 'Arkandan seslenmedi. Kendi adımların kulağına nal sesi gibi geldi.'],
       ],
-      'sipahi',
+      'atsiz',
     ),
     h(
       'bebek',
