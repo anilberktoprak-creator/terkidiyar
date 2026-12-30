@@ -217,6 +217,19 @@
     ['zn_cikis:2x', 'Mahpus, mesai bitiminde herkesle birlikte çıkmıştır. Heybesi emanettedir, sahibi beklenmektedir.'],
     ['zn_cikis:3', 'Adı geçen tövbe etmiştir. Tövbesi dosyasındadır. Kendisi dosyasında değildir.'],
     ['zn_cikis:4', 'Mahpus yerindedir. Yüzünün değiştiği, boyunun uzadığı görülmüş, zindan havasına yorulmuştur.'],
+    [
+      'sr_defter:1',
+      'Sarayda bir defter, bir kavuk ve bir molla eksiktir. Pencere yerindedir. Bahçıvan gülleri saymaktadır.',
+    ],
+    ['sr_mektup:0', 'Tuğralı mektup, affedilmiş olarak geri dönmüştür. Affın hangi kaleme yazılacağı sorulmuştur.'],
+    [
+      'sr_mektup:1',
+      'Bir dervişin devlete şart koştuğu görülmüştür. Şart gizlidir, bütün kadılara okunmak üzere gönderilmiştir.',
+    ],
+    [
+      'sr_mektup:1x',
+      'Bir dervişin devlete şart koştuğu görülmüştür. Şart gizlidir, bütün kadılara okunmak üzere gönderilmiştir.',
+    ],
     ['tahrir:0', 'Tahrir defteri, üzerinde oturulmak suretiyle ısıtılmıştır. Kış masrafına yazılsın.'],
     ['kesim:2', 'Mezat kürsüsü soğuk nedeniyle yakılmıştır. Köylünün ısındığına dair şikâyet gelmemiştir.'],
     ['kesim:0', 'Üç köyün satışında ödeme hava olarak teklif edilmiştir. Hazinede havanın karşılığı aranmaktadır.'],
@@ -256,6 +269,7 @@
   ];
   const KADI_SON = {
     zindan: 'Şahıs kaleye konulmuştur. Pencereden dışarı bir keşkül uzattığı görülmüş, israf sayılmıştır.',
+    molla: 'Şahıs ıslah olmuştur. Islah olan şahsın kim olduğu bulunamamıştır.',
     aclik: 'Şahıs bir ağacın altında uyumaktadır. Uyandırılmamıştır. Dosya kapanmıştır.',
     fena: 'Şahıs evinde bulunamamıştır. Evi de bulunamamıştır. Yanan çerağa yağ parası çıkarılmamıştır.',
     terk: 'Şahıs taht odasına girmiş, bir tas bırakıp çıkmıştır. Tasın içine bakılmış, bir şey görülmemiştir.',

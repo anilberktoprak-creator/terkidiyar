@@ -122,6 +122,8 @@ const ozMetin = t =>
         const [t, in_] = IZLER.kim(S.glg?.tip);
         return a === 'eski' ? t : buyuk1(a === 'Eski' ? t : in_);
       })
+      .replace('{mektup}', () => SARAY.soz(S.tip))
+      .replace('{adlar}', () => SARAY.adlar(S))
       .replace(/\{menkibe\}/g, () => esc(S.glg?.men?.[0] || '')),
   ozGiris = k => (k.on && S.hik?.s.length ? (k.on[S.hik.s.at(-1)] || '') + ' ' : '');
 const ozEtiket = k => {
@@ -135,11 +137,13 @@ const ozEtiket = k => {
           ? 'Önceki yolculuğundan bir iz'
           : FASIL.etiket(k)
             ? FASIL.etiket(k)
-            : k.kay || k.ozl
-              ? esc(HATIRA.etiket(k))
-              : KARTLAR.sinif.includes(k)
-                ? `Yalnız ${TIP[k.tip][0]} yaşar`
-                : '';
+            : k.sr
+              ? SARAY.etiket(S)
+              : k.kay || k.ozl
+                ? esc(HATIRA.etiket(k))
+                : KARTLAR.sinif.includes(k)
+                  ? `Yalnız ${TIP[k.tip][0]} yaşar`
+                  : '';
   return t ? `<p class="ozet">${t}</p>` : '';
 };
 // Kendi ağacının konağa varınca işleyen güçleri

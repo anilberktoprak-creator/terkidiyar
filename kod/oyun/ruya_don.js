@@ -119,6 +119,7 @@ function donDeg(tip) {
     if (e.gk[k]) S.gk[k] = 1;
   }
   S.kisg = e.kisg;
+  if (e.mek) S.mek = e.mek; // padişah bir kez yazar
   S.gv.bit = (e.gv?.bit || []).filter(i => GOREV[i]?.ana);
   if (e.e.includes('Yol icazeti')) (S.e.push('Yol icazeti'), takDuz());
   S.gor = {};

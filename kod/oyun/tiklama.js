@@ -50,7 +50,7 @@ $('olay').addEventListener('click', ev => {
   else if (d.a === 'devam') {
     const es = KARTLAR.esrar.some(k => k.id === S.kart);
     S.f = 'zar';
-    if (HATIRA.zindan());
+    if (HATIRA.zindan() || SARAY.ilerle(S));
     else if (bitti()) {
       S.ruya = null;
     } else if (S.ruya) {

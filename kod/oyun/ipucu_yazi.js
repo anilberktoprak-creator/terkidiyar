@@ -165,6 +165,7 @@ const ETKI = {
   eg: () => 'Eğe +1',
   nyt: v => HATIRA.niyetYaz(v),
   hg: () => '',
+  sr: v => (v === 'kac' ? 'Teftiş sıfırlanır' : ''),
   izk: () => (S.izci ? '' : 'hafiye peşine düşer'),
   kus: () => {
     const d = S.dost.find(d => DOST_[d.id].sev?.g > 1);

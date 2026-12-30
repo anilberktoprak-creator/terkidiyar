@@ -224,7 +224,7 @@
           ? 4
           : /^ht_|^pir|^yk|^gl_|^ara|^iz/.test(k)
             ? 5
-            : /^esik|^git|^oz/.test(k)
+            : /^esik|^git|^oz|^sr_(mektup|defter)/.test(k)
               ? 4
               : /^gel|^dilek/.test(k)
                 ? 3
@@ -258,6 +258,8 @@
       'Sonunda bir taç giymiş, bir oda almış, bir ada cevap vermiş. Bazı geceler başını açıp avluda dururmuş. Kimse sormazmış.',
     zindan:
       'Kale kapısı bu sefer açılmamış. Keşkülünü pencereden tek bir yıldıza uzatmış. Keşkül boş gelmemiş, derler.',
+    molla:
+      'Saraya girmiş, kavuk giymiş. Râvi buraya kadar anlatır, sonra susar. Bu menkıbenin gerisi yazılmamıştır, yeri boş bırakılmıştır.',
     aclik:
       'Bir ağacın dibine oturmuş, kalkmamış. Bir çoban üstüne kepeneğini örtmüş. Orası sonra ziyaret olmuş, adını yanlış koymuşlar. Doğrusu bu kitaptadır.',
     riza: 'Sonunda dağın görünmeyen yüzünde bir şehir kurmuşlar. Kapısı varmış, kilidi yokmuş. Yolunu soranlara “acıkınca bulursun” derlermiş.',
@@ -367,14 +369,16 @@
     const son = [BITIS[s.son] || ''],
       D = (s.dost || []).map(d => DOST_[d.id]?.kisa).filter(Boolean),
       yp = Object.keys(s.yapi || {}).length;
-    if (D.length)
+    // Saray mollasının kitabı yarım kalır: arkasına bir şey eklenmez
+    const yarim = s.son === 'molla';
+    if (D.length && !yarim)
       son.push(
         `Son güne kadar yanında ${D.length > 1 ? D.slice(0, -1).join(', ') + ' ile ' + D.at(-1) : D[0]} yürümüş.`,
       );
-    if (s.p) son.push(`Bir de ${s.p} varmış. Menkıbenin aslını o bilir, kimse sormamış.`);
-    if (s.nyb > 1)
+    if (s.p && !yarim) son.push(`Bir de ${s.p} varmış. Menkıbenin aslını o bilir, kimse sormamış.`);
+    if (s.nyb > 1 && !yarim)
       son.push(`Yolda ${s.nyb} niyetini tutmuş. Bozduklarını kimseye söylememiş, bize söylemiş, biz de yazmadık.`);
-    if (yp > 1) son.push(`Arkasında ${yp} çatı kalmış, hiçbirinde adı yazmazmış.`);
+    if (yp > 1 && !yarim) son.push(`Arkasında ${yp} çatı kalmış, hiçbirinde adı yazmazmış.`);
     return {
       ad,
       tip: s.tip,

@@ -200,6 +200,7 @@ function basla_sec(i, b) {
         bey: say('bey'),
         ortak: say('ortak'),
         gun: HESAPGUNU.soru(S.hgun),
+        mektup: SARAY.soru(S.mek),
       },
       (k, f) => sec(i, [k, f]),
     );

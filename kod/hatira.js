@@ -1409,7 +1409,7 @@
       if (k.id === 'zn_cikis' && S.zn?.kom) HATIRA.koy('ht_komsu', i);
       for (const h of KARTLAR.hatira)
         if (h.kay[0] === k.id && k.id !== 'zn_cikis' && h.kay[1].includes(i) && ok !== false) HATIRA.koy(h.id, i);
-      if (!S.ny || (k.ozl && !k.cat)) return;
+      if (!S.ny || (k.ozl && !k.cat && !k.sr)) return;
       const b = HATIRA.bozar(k.c[i], e) || (S.ny.id === 'gonul' && m.some(q => q[1] < 0));
       if (b) bozuldu(L);
     },
@@ -1435,7 +1435,7 @@
       if (!n || !c) return 0;
       e = e || (Array.isArray(c[1]) ? c[2] : c[1]);
       if (n === 'el') return e.g > 0;
-      if (n === 'bas') return !!e.bac || (e.s < 0 && (e.h < 0 || e.k < 0)) || (e.r > 0 && e.h < 0);
+      if (n === 'bas') return e.sr === 'yol' || !!e.bac || (e.s < 0 && (e.h < 0 || e.k < 0)) || (e.r > 0 && e.h < 0);
       return 0;
     },
     boz(id, L) {

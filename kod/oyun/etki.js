@@ -44,6 +44,26 @@ function uygula(e) {
       }
       continue;
     }
+    // Kanuni’nin mektubu (saray.js): verilen cevap ve sarayda olanlar
+    if (a === 'sr') {
+      S.mek = { n: v === 'biat' ? 'yol' : v === 'imza' ? 'molla' : v, b: S.bol };
+      if (v === 'yol') S.sry = { b: 0 };
+      if (v === 'biat') {
+        const s = Math.min(S.s, supTaban()) - S.s,
+          r = kirp('r', Math.max(0, 8 - S.r), 10);
+        S.s += s;
+        c.push(['Affedildin', 0]);
+        if (s) c.push(['Şüphe ' + isaret(s), 0]);
+        if (r) c.push(['Rızık ' + isaret(r), 0]);
+      }
+      if ((v === 'imza' || v === 'kac') && S.sry) S.sry.son = v;
+      if (v === 'kac') {
+        const f = kirp('tef', -S.tef, TEFM());
+        S.emin = null;
+        if (f) c.push(['Defter gitti, Teftiş ' + isaret(f), 0]);
+      }
+      continue;
+    }
     if (a === 'nyt') {
       c.push(...HATIRA.niyetTut(v));
       continue;
@@ -231,7 +251,7 @@ function uygula(e) {
       const o = S[a];
       S[a] =
         a === 's'
-          ? Math.max(Math.min(o, supTaban()), Math.min(10, o + supSon(v)))
+          ? Math.max(Math.min(o, supTaban()), Math.min(HEPSI[S.kart]?.sr ? 9 : 10, o + supSon(v))) // saraydan gelen tek başına zindana atmaz
           : Math.max(0, Math.min(a === 'g' || a === 't' || a === 'o' ? 199 : 10, o + v));
       const f = S[a] - o;
       if (a === 'k' && f > 0 && Y('sathB') && S.h < 10 && kez('melamet', 3)) {
@@ -250,7 +270,7 @@ function uygula(e) {
   return c;
 }
 function bitti() {
-  if (S.zn) return 0;
+  if (S.zn || S.sry) return 0;
   if (S.r <= 0 && S.f === 'kart' && (devirMi(S.kart) || S.kart === 'son')) {
     S.r = 1;
     S.not = ((S.not || '') + ' Eşiğe aç vardın, ocak seni geri çevirmedi: Rızık 1.').trim();

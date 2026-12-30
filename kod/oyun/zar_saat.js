@@ -65,6 +65,7 @@ function saatler(c) {
   bacsizBak();
   if (!prova && S.s >= 7) HATIRA.boz('sir', c);
   if (!prova && S.mz.A + S.mz.K + S.mz.T + S.mz.D >= 16 && !S.gk.w_mal) siraya('w_mal');
+  if (!prova && SARAY.vakti(S, un())) siraya('sr_mektup');
   if (S.dar >= 5) {
     S.dar = 0;
     siraya('bast_' + S.tip);

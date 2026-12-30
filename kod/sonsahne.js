@@ -651,6 +651,46 @@
         },
       ];
     },
+    // Saray mollası: masada sen, kapıda yine sen
+    molla() {
+      zemin('sahne_saray_oda');
+      const m = P('mollam', 1060, 742, 0.8),
+        yigin = (x, n) =>
+          [...Array(n).keys()].forEach(i =>
+            sonra(i * 0.35, () => {
+              belir(koy(DEFTERYIGIN(x + (i % 2) * 14, 760 - i * 62)), 0.5);
+              ses('tik');
+            }),
+          );
+      m.j('kasi', 0.8);
+      return [
+        0,
+        () => {
+          P('katip', 1720, 736, 0.74).yuru(1330, 150);
+          m.j('selam', 1.4);
+          yigin(1500, 3);
+        },
+        () => {
+          const d = P('dervis', -120, 742, 0.78, { yon: 1, sabit: 1 }).yuru(560, 170);
+          P('asker', -300, 736, 0.72, { yon: 1 }).yuru(330, 170);
+          m.bak(-1).j('sor', 3);
+          d.j('omuz', 5);
+        },
+        () => {
+          for (const k of kisi) if (k.tip === 'dervis') k.j('goster').soz(0.2);
+          m.j('dusun', 1.6);
+        },
+        () => {
+          for (const k of [...kisi]) if (k !== m) k.sol(0, 1.4);
+          belir(
+            koy(
+              `<g transform="translate(922 744)"><path d="M-54 0q-4-34 54-36 58 2 54 36z" fill="#c98a4a" ${cz(4)}/><path d="M-26-24l12 16M0-30v18M26-24L14-8" ${cz(3)} fill="none"/></g>`,
+            ),
+          );
+          m.k.durus({ bas: 9, bak: 0, bak2: 1, kas: 1.1 });
+        },
+      ];
+    },
     aclik() {
       zemin('canli_sedir');
       koy(

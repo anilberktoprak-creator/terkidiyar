@@ -11,7 +11,8 @@
   const diyarin = b => SES.parcalar.find(p => p.bol === b)?.ad || '';
   // dönen: hangi parça, ne kadar öncelikli
   function gerekli(S) {
-    if (S.f === 'son') return ['zindan', 'aclik', 'fena'].includes(S.son) ? 'Yol burada bitti' : S.son ? 'Menzil' : '';
+    if (S.f === 'son')
+      return ['zindan', 'aclik', 'fena', 'molla'].includes(S.son) ? 'Yol burada bitti' : S.son ? 'Menzil' : '';
     if (S.ruya) return 'Heyhat';
     if (S.f === 'semah') return 'Halka zikri';
     if (S.zn) return 'Taş oda';

@@ -70,6 +70,9 @@
       mizrak: () => dik(sap('M192 596V60', 6) + `<path d="M192 14l14 46h-28z" fill="#c9d2d8" ${c2()}/>`),
       kagit: () =>
         `<path d="M166 266h42v52h-42z" fill="#f3ead8" ${c2()} transform="rotate(-8 186 290)"/><path d="M174 280l24-3M175 290l24-3M176 300l16-2" stroke="${INK}" stroke-width="2"/>`,
+      // Kanuni’nin mektubu: açılmış tomar, tuğra, kızıl mühür
+      mektup: () =>
+        `<g transform="rotate(-6 186 290)"><path d="M150 214h76v104h-76z" fill="#fdf6e8" ${c2()}/><path d="M144 206q44-12 88 0v14q-44-12-88 0zM144 314q44-12 88 0v14q-44-12-88 0z" fill="#e0a92e" ${c2(2.2)}/><path d="M168 250q-12-20 6-22 14 2 8 20M176 248v-24M186 248v-26M196 248v-22M164 250q26 10 46-4 10-12-6-12-12 4-4 14" fill="none" stroke="#8a5a12" stroke-width="3" stroke-linecap="round"/><path d="M162 268h50M162 278h50M162 288h34" stroke="${INK}" stroke-width="2.2"/><circle cx="208" cy="302" r="10" fill="#c9302a" ${c2(2.2)}/></g>`,
       tepsi: () =>
         `<g class="dikili"><ellipse cx="196" cy="280" rx="46" ry="12" fill="#c98a4a" ${c2()}/><path d="M162 276q34-44 68 0z" fill="#fdf6e8" ${c2()}/></g>`,
       cocuk: () =>
@@ -163,6 +166,9 @@
       .join('');
   const ONBEZ = r =>
     `<path d="M112 336h76l12 132q-50 16-100 0z" fill="${r[0]}" ${cz(2.6)}/><path d="M108 372q42 9 84 0M103 428q47 12 94 0" stroke="${r[1]}" stroke-width="12" fill="none"/><path d="M106 400l9-8 9 10 9-10 9 11 9-11 9 11 9-11 9 10 9-10 7 7" stroke="${r[3]}" stroke-width="4.500" fill="none"/><path d="M101 452q49 13 98 0" stroke="${r[2]}" stroke-width="7" fill="none"/>`;
+  // Saray kavuğu: yüksek külah, çevresinde kalın tülbent. tas: önünde sorguç
+  const KAVUK = (c, tas) =>
+    `<path d="M112 20Q112-62 150-72 188-62 188 20z" fill="${c}" ${cz()}/><path d="M122-30q28-12 56 0" stroke="${koyu(c, 0.35)}" stroke-width="3.4" fill="none"/><path d="M96 60Q76 4 110 0q40-14 80 0 34 4 14 60-54-20-108 0z" fill="#fdf6e8" ${cz()}/><path d="M94 42q48-42 108-32M104 54q50-34 104-28" fill="none" stroke="#b9a99a" stroke-width="2.8"/>${tas ? `<path d="M150 2q-10-26 2-44 12 20-2 44z" fill="#f3ead8" ${cz(2.4)}/><circle cx="150" cy="10" r="8" fill="#1f7a5a" ${cz(2.4)}/>` : ''}`;
   // kısa tarif: [yüz, giysi seçenekleri]
   const T = {
     durmus: () =>
@@ -181,6 +187,28 @@
     subasi: () =>
       yuzlu(H_('subasi'), { kol: '#1f4e8c', govde: GIYSI.yelek('#1f4e8c', '#c22f25', '#3a2a24'), el: 'kilic' }),
     emin: () => yuzlu(H_('emin'), { kol: '#1f4e8c', govde: GIYSI.kaftan('#1f4e8c'), el: 'kagit' }),
+    ulak: () =>
+      yuzlu(
+        { deri: '#d59a6c', sac: '#2b1526', biyik: 1, kulah: '#c9302a' },
+        { kol: '#1f5a52', govde: GIYSI.yelek('#1f5a52', '#e0a92e', '#8e1d16'), el: 'mektup' },
+      ),
+    katip: () =>
+      g_().kisi({
+        ten: '#e0ae82',
+        kol: '#7d4a88',
+        govde: GIYSI.kaftan('#7d4a88', '#f3ead8', '#e0a92e'),
+        b: { biyik: '#3a2420', kas: '#3a2420', cizgi: 1 },
+        bas: KAVUK('#1f4e8c'),
+        el: EL.kitap(),
+      }),
+    // Saray mollası: kaşı uzamış dervişin kendisi
+    mollam: () =>
+      g_().kisi({
+        kol: '#1f5a52',
+        govde: GIYSI.kaftan('#1f5a52', '#fdf6e8', '#e0a92e'),
+        b: { sakal: '#4a3428', kas: '#2b1526' },
+        bas: KAVUK('#c9302a', 1),
+      }),
     kocakari: () =>
       yuzlu(H_('kocakari'), { kol: '#6b4630', govde: GIYSI.yelek('#6b4630', '#7a2018', '#4a5560'), el: 'kepce' }),
     coban: () =>
@@ -779,7 +807,8 @@ seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_k
     sonAn = an + '~' + evre + '~' + s.adim;
     const W = sag(),
       anl = kartta ? kimler(k) : [],
-      dostlar = o.dus || (kartta && (k?.zn || k?.ack)) ? [] : s.dost.map(d => ['d:' + d.id, DOSTTAN[d.id] || d.id]),
+      dostlar =
+        o.dus || (kartta && (k?.zn || k?.ack || k?.sry)) ? [] : s.dost.map(d => ['d:' + d.id, DOSTTAN[d.id] || d.id]),
       ist = new Map();
     if (kartta && s.kart === 'son' && dostlar.length) anl.length = 0;
     const ton = k?.kim && ne === 'kart' ? s.iz[k.kim]?.ton : '',

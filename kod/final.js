@@ -223,7 +223,7 @@
       ],
     ],
     defter: [
-      'Çaldıran’a giderken kimleri yazdın?',
+      'Baban Çaldıran’a giderken kimleri yazdı?',
       () => [
         h('s', 'Çaldıran’a gidilirken kimler yazıldı?'),
         h('p', 'Fitne çıkaracak olanlar.'),
@@ -302,10 +302,12 @@
       sira = ['toprak', 'vergi', 'defter', 'aclik', 'ogul'];
     if (B.yara) sira.splice(1, 0, 'yara');
     // Hesap Günü'nde ne yapıldıysa ilk soru odur
-    delete HESAP.gun;
-    if (B.gun) {
-      HESAP.gun = [B.gun[0], () => B.gun[1].map(([k, t]) => h(k, t))];
-      sira.unshift('gun');
+    // Kanuni’nin mektubuna verilen cevap da sorulardan biri olur
+    for (const a of ['mektup', 'gun']) {
+      delete HESAP[a];
+      if (!B[a]) continue;
+      HESAP[a] = [B[a][0], () => B[a][1].map(([k, t]) => h(k, t))];
+      sira.unshift(a);
     }
     const dargin = B.bey > B.ortak;
     return [

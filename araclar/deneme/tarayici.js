@@ -93,6 +93,7 @@ async function kartlar(c, u, w) {
             diz: [0, 3, 9, 17, 22, 33],
             gv: { al: {}, bit: [], dus: 0 },
             zn: kr.zn ? { kom: 1, eg: 1 } : null,
+            sry: kr.sry ? { b: 0 } : null,
             ruya: kr.dus ? { n: 0, kap: [] } : null,
             zrl: 1,
           },

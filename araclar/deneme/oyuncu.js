@@ -140,6 +140,9 @@ function oyna(
     if (e.gv?.[0] === 'al') v += 1;
     if (e.rut) v += 1.5;
     if (e.fz) v += e.fz * 0.15;
+    // Saraya gitmek ve imzalamak yolu bitirebilir: arada bir meraktan gider, imzayı ancak yanlışla atar
+    if (e.sr === 'yol') v += R() < 0.3 ? 3 : -3;
+    if (e.sr === 'imza') v -= 50;
     return v;
   };
   const enIyi = (L, f) => {
@@ -619,7 +622,7 @@ function oyna(
   K.gkf = Object.keys(S.gk).filter(i => /^(ac_|as_|dy_|dm_|hz_)/.test(i));
   K.hatg = S.hatg;
   K.son = S.f === 'son' ? S.son : K.takildi ? 'takildi' : 'sure';
-  K.kazandi = S.f === 'son' && !['zindan', 'aclik'].includes(S.son);
+  K.kazandi = S.f === 'son' && !['zindan', 'aclik', 'molla'].includes(S.son);
   K.adim = S.adim;
   K.gez = S.gez.length;
   K.ana = S.gv.bit.filter(i => GOREV[i]?.ana).length;

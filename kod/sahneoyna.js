@@ -23,8 +23,10 @@
       'zindan',
       'ocak',
       'matbah',
+      'saray',
+      'saray_oda',
     ]),
-    KAPALI = new Set(['matbah', 'kadi', 'magara', 'r_kulhan', 'zindan', 'ocak']),
+    KAPALI = new Set(['matbah', 'kadi', 'magara', 'r_kulhan', 'zindan', 'ocak', 'saray', 'saray_oda']),
     GOLGE = new Set(['zindan', 'magara', 'r_kulhan', 'r_ates']);
   let W = 0,
     H = 0,
@@ -696,7 +698,7 @@
   };
   // ——— SAHNEYE EKLENEN HAREKET ——— parçası kesilmemiş resimlerde yıldız, pencere, su, başak, buhar ve kuş çizilerek oynar
   // HAM: canlı resmi olmayan sahneler. F: çizilen ocak ateşi [tür, kaynak x y en boy, yeri x y]
-  const HAM = { zindan: [], ocak: [['F', 0, 0, 165, 124, 658, 247]] };
+  const HAM = { zindan: [], saray: [], saray_oda: [], ocak: [['F', 0, 0, 165, 124, 658, 247]] };
   const isima = (x, y, R, r1, r2, o) => {
     const q = g.createRadialGradient(x, y, 0, x, y, R);
     q.addColorStop(0, r1);

@@ -82,7 +82,7 @@ function cizim(odak) {
                     : KARELER[S.kon][2] === 'magara'
                       ? 'magara'
                       : DIYAR().sahne[S.kon] || KARELER[S.kon][1],
-    yp = yeni || dus || (kartta && (kk?.zn || kk?.ack)) ? '' : S.yapi[S.kon] || '',
+    yp = yeni || dus || (kartta && (kk?.zn || kk?.ack || kk?.sry)) ? '' : S.yapi[S.kon] || '',
     gor = kartta ? kk?.pir : null;
   {
     const z = $('zem');
@@ -166,7 +166,15 @@ function cizim(odak) {
         .join('')
     : '<li>Henüz yola çıkılmadı.</li>';
   const o = $('olay'),
-    yer = S.ruya ? 'Heyhat Sahrası' : S.zn ? (S.zn.ac ? 'Ocak başı' : 'Kale') : KARELER[S.kon][0].replace('- ', '');
+    yer = S.ruya
+      ? 'Heyhat Sahrası'
+      : S.zn
+        ? S.zn.ac
+          ? 'Ocak başı'
+          : 'Kale'
+        : S.sry && kk?.sry
+          ? 'Topkapı'
+          : KARELER[S.kon][0].replace('- ', '');
   let H = '';
   const not = S.not ? `<p><b>${esc(S.not)}</b></p>` : '';
   if (yeni)
@@ -406,14 +414,14 @@ function cizim(odak) {
             .join(', ') +
           '.'
         : ''
-    }${S.dost.length ? ' Son güne kadar yanında: ' + S.dost.map(d => DOST_[d.id].kisa).join(', ') + '.' : ''}</p>${
+    }${S.dost.length && S.son !== 'molla' ? ' Son güne kadar yanında: ' + S.dost.map(d => DOST_[d.id].kisa).join(', ') + '.' : ''}</p>${
       ['g', 't', 'o'].some(y => S.rut[y])
         ? `<p>Rütbelerin: ${['g', 't', 'o']
             .filter(y => S.rut[y])
             .map(y => `${RUTBE[y].ad} ${ROMA[S.rut[y]]}, ${RUTBE[y].b[S.rut[y] - 1][0]}`)
             .join('. ')}.</p>`
         : ''
-    }<p><b>${esc(S.ad)}</b> yolu Hâl ${S.h}, Kınanma ${S.k} ve ${S.y} yoldaşla bitirdi.</p><div class="devriye"><h3>Başka bir donda doğ</h3><p class="gah">“${GAH[(S.adim + S.kon) % GAH.length]}”<small>Kaygusuz Abdal, Budalanâme</small></p><p>${S.don ? `Bu ${S.don + 1}. donundu. ` : ''}Yapıların, ortak yerlerin, makamın ve ağacın kalır, gerisini bırakırsın. Yol bir derece sarplaşır.</p><div class="donlar">${donlar()
+    }<p><b>${esc(S.ad)}</b> yolu Hâl ${S.h}, Kınanma ${S.k} ve ${S.son === 'molla' ? 'yoldaşsız' : S.y + ' yoldaşla'} bitirdi.</p><div class="devriye"><h3>Başka bir donda doğ</h3><p class="gah">“${GAH[(S.adim + S.kon) % GAH.length]}”<small>Kaygusuz Abdal, Budalanâme</small></p><p>${S.don ? `Bu ${S.don + 1}. donundu. ` : ''}Yapıların, ortak yerlerin, makamın ve ağacın kalır, gerisini bırakırsın. Yol bir derece sarplaşır.</p><div class="donlar">${donlar()
       .map(
         t =>
           `<button data-a="don" data-t="${t}">${kilikBas(t)}<b>${TIP[t][0]}</b><small>Gâh ${DON_SOZ[t]}</small></button>`,
@@ -434,7 +442,7 @@ function cizim(odak) {
   if (S.f === 'son') HIKAYEOYNA.kart(o, S.tip, S.tk);
   {
     // Ocak başında odun çıtırdar; kışın ve gece dışında, açık yolda kır sesi gelir
-    const ic = ['kadi', 'pazar', 'magara', 'ruya', 'zindan', 'ocak'].includes(yr),
+    const ic = ['kadi', 'pazar', 'magara', 'ruya', 'zindan', 'ocak', 'saray', 'saray_oda'].includes(yr),
       ocak = !yeni && !dus && ['tekke', 'ocak'].includes(yr),
       kir =
         !yeni &&
