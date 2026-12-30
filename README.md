@@ -12,7 +12,7 @@ Tarayıcıda açılır, kurulum istemez. Telefonda kendiliğinden telefon sürü
 
 - Yedi derviş, her birinin kendi gücü
 - On diyar: Tokat, Sivas, Dersim, Kırşehir, Ankara, Seyitgazi, Elmalı, Maraş, Antakya, Konya
-- Üç yüzden fazla olay, on beş ayrı son
+- Üç yüzden fazla olay, on altı ayrı son
 - Yedi dervişin her birine özel hikâyeler, düşler ve kendi yetenek ağacı
 - Üç zorluk: Tarikat, Marifet, Hakikat
 - Açtıkça yeşeren bir hayat ağacı
