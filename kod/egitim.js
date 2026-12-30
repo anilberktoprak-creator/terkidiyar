@@ -310,7 +310,7 @@
           y: () => s().f !== 'soylenti' && !OYUN.egit.mesgul(),
         },
         {
-          t: 'Şüphe 10 olursa kaleye götürürler. Tarikat’ta ilk seferinde bir çıkış yolu ararsın, Marifet’te yalnız ilk iki yıl, Hakikat’te kapı bir daha açılmaz. Onun için sırtını hep ortak yere daya.',
+          t: 'Şüphe 10 olursa kaleye götürürler. Tarikat’ta ilk seferinde bir çıkış yolu ararsın, Marifet’te yalnız ilk dört yıl, Hakikat’te kapı bir daha açılmaz. Onun için sırtını hep ortak yere daya.',
           r: 'muzik_zindan',
         },
       ],
