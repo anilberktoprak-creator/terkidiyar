@@ -224,7 +224,7 @@
     ['sr_mektup:0', 'Tuğralı mektup, affedilmiş olarak geri dönmüştür. Affın hangi kaleme yazılacağı sorulmuştur.'],
     [
       'sr_mektup:1',
-      'Bir dervişin devlete şart koştuğu görülmüştür. Şart gizlidir, bütün kadılara okunmak üzere gönderilmiştir.',
+      'Bir köyün adı üstüne mürekkep dökülmüştür. Öteki köylerin hokkaya yaklaştırılmaması emrolunmuştur.',
     ],
     [
       'sr_mektup:1x',

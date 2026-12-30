@@ -1,6 +1,6 @@
 // SARAY: Kanuni’nin mektubu. Adın saraya varınca, 1521 ya da sonrasında, ömürde bir kez gelir.
 // Üç cevap: geri yolla, şart koş, saraya git. Saraya giden üç kart görür, sonunda ya imzalar ya pencereden kaçar.
-// S.mek = {n: cevap, b: diyar}, S.sry = {b: kaçıncı oda, son: 'imza' | 'kac'}. İkisi de eski kayıtta yoktur, yok sayılır
+// S.mek = {n: cevap (şart tutunca 'yarim'), b: diyar}, S.sry = {b: kaçıncı oda, son: 'imza' | 'kac'}. İkisi de eski kayıtta yoktur, yok sayılır
 {
   const M = window.MENAKIB.cumleler;
   const NOT =
@@ -32,8 +32,8 @@
         [
           'Şart koş: “Önce köylerin defterini kapat”',
           ['dil', 6],
-          { ort: 1, sr: 'sart' },
-          'Saraydan cevap gelmedi, ama bir köyün bacı o yıl unutuldu.',
+          { ort: 1, sr: 'yarim' },
+          'Ulak yolda yine yetişti. Padişah tek bir köyü defterden silmiş, altına yazmış: “Gerisi için önce gel, biat et.” Kâğıdı geri verdin: “Ben bütün köyler dedim.” Yol devam ediyor.',
           { s: 3, sr: 'sart' },
           'Ulak şartını yolda bir de hancıya söylemiş, hancı kadıya. Cevap saraydan değil, kadıdan geldi.',
         ],
@@ -113,7 +113,8 @@
   ONCEKI_SON.molla = 'Saraya girdi derler. İmzasını her defterde gördük, kendisini göremedik.';
   Object.assign(M, {
     'sr_mektup:0': 'Padişah onu affetmek istemiş, o padişahı çoktan affetmiş. Ulak bu cevabı ezberden okurmuş.',
-    'sr_mektup:1': 'Padişaha şart koşmuş: “Önce defteri kapat.” O yıl bir köyün bacını unutmuşlar, köy hatırlatmamış.',
+    'sr_mektup:1':
+      'Padişaha şart koşmuş: “Önce defteri kapat.” Padişah bir köyü silmiş, “gerisi için gel” demiş. “Ben bütün köyler dedim” deyip yürümüş.',
     'sr_mektup:1x': 'Padişaha şart koşmuş: “Önce defteri kapat.” Defter kapanmamış, ama şartı bütün hanlar öğrenmiş.',
     'sr_mektup:2': 'Bir gün padişahın mektubuna uyup saraya gitmiş. Burayı anlatan râvi sesini alçaltır.',
     'sr_biat:1': 'Tövbe kâğıdının boş satırına “eteğin tadı” yazmış. Kâğıt mühürlü, hâlâ saklarlarmış.',
@@ -139,6 +140,15 @@
         ['s', 'Bir şartım vardı. Bütün Anadolu cevabını bekliyor.'],
         ['p', 'Defteri kapatmak kolay mı sanırsın?'],
         ['s', 'Kolay. Şöyle.'],
+        ['d', 'Derviş eğildi, defteri kapattı. Çıkan ses küçüktü. Kâtip parmağını içinde unutmuştu, bağırmadı.'],
+      ],
+    ],
+    yarim: [
+      'Şartımın gerisi ne oldu?',
+      [
+        ['s', 'Önce defteri kapat demiştim. Sen bir köyü sildin.'],
+        ['p', 'Gerisi için gel dedim. Geldin.'],
+        ['s', 'Geldim. Biat için değil, gerisi için.'],
         ['d', 'Derviş eğildi, defteri kapattı. Çıkan ses küçüktü. Kâtip parmağını içinde unutmuştu, bağırmadı.'],
       ],
     ],
