@@ -4,6 +4,7 @@
   const K = 'terkidiyar1', // süren oyunun kaydı, oyun.js'teki K ile aynı
     SAG = 'terkidiyar_saglam', // sorunsuz çizilmiş son iki adım: [önceki, son]
     KENAR = 'terkidiyar_bozuk', // kenara konan oyun, silinmez
+    OKUNMAYAN = 'terkidiyar_okunmayan', // okunamayan kaydın ham metni
     DEVAM = 'terkidiyar_hatadan';
   const oku = k => {
       try {
@@ -169,6 +170,37 @@
       );
     }, 900);
   }
+  // KAYIT OKUNMUYOR: süren oyunun kaydı bozulmuş. Oyun onu yok sayıp yeni kayıtla üstüne yazmadan önce oyuncu bilsin.
+  // Son sağlam adım duruyorsa oradan sürdürür. Bozuk metin de saklanır, belki kurtarılır
+  function okunmayan() {
+    let ham = null;
+    try {
+      ham = localStorage.getItem(K);
+    } catch (e) {}
+    if (!ham || ham === 'null' || oku(K)?.f || kutu || !window.GIRIS) return;
+    yaz(OKUNMAYAN, ham);
+    const d = [durak[1], durak[0]].map(d => {
+        try {
+          return JSON.parse(d.s);
+        } catch (e) {
+          return null;
+        }
+      }),
+      s = d.find(s => window.OYUN.uygunMu(s)),
+      g = s && document.createElement('i');
+    if (g) g.textContent = s.ad;
+    pencere(
+      `<h2 id="h-bas">Son kaydın okunamıyor</h2><p id="h-soz">Süren yolculuğun kaydı bozulmuş. ${s ? 'Ama son sağlam adımın duruyor, oradan sürdürebilirsin.' : 'Son sağlam adımı da bulamadık. Kayıt gözlerinde ya da indirdiğin bir dosyada kaydın varsa ana menüde “Kaydı yükle” ile açabilirsin.'}</p><div class="h-tus">${s ? `<button class="bas" data-h="sagdon">Son sağlam adımdan sürdür<small>${g.innerHTML}, ${s.d}. devir</small></button>` : ''}<button class="${s ? '' : 'bas'}" data-h="kapat">Ana menüye geç${s ? '<small>Yeni oyuna başlarsan bu adım silinir</small>' : ''}</button></div>${s ? '<p class="h-alt" role="status"></p>' : ''}`,
+      {
+        sagdon() {
+          yaz(K, JSON.stringify(s));
+          if (oku(K)?.f) return yenile(1);
+          kutu.querySelector('.h-alt').textContent = 'Kayıt yazılamadı. Tarayıcıda yer açıp bir daha dene.';
+        },
+      },
+    );
+  }
+  addEventListener('load', okunmayan);
   function oldu(e, m) {
     m = String(m || e?.message || e).slice(0, 300);
     L.unshift({ m, s: String(e?.stack || '').slice(0, 900), t: Math.round(performance.now() / 1000) });
