@@ -1046,7 +1046,10 @@
       if (o.mv) sonMv = o.mv;
       if (mv !== o.mv || b.dus !== o.dus) {
         mv = o.mv;
-        if (eskiMv && mv && eskiMv !== mv && b.bol === o.bol && !o.yeni && !b.yeni) mevsimGec(mv);
+        if (eskiMv && mv && eskiMv !== mv && b.bol === o.bol && !o.yeni && !b.yeni) {
+          mevsimGec(mv);
+          setTimeout(() => window.SES?.efekt('mevsim' + mv), 250);
+        }
         if (mv) eskiMv = mv;
         ek(mv);
         if (mv) resim(o.bol);

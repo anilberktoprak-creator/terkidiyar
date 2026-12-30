@@ -16,6 +16,8 @@
     if (S.ruya) return 'Heyhat';
     if (S.f === 'semah') return 'Halka zikri';
     if (S.zn) return 'Taş oda';
+    if (S.sry) return 'Divan önünde';
+    if (S.kart === 'dugun' && (S.f === 'kart' || S.f === 'sonuc')) return 'Teber düğünü';
     const k = S.f === 'kart' ? OYUN.bilgi(S.kart) : null;
     if (!k || k.dost || k.dus) return '';
     return /^(teftis|hf_)/.test(S.kart) || KIM_.includes(k.kim) || (S.s >= 8 && !k.pir) ? 'Kapıda biri var' : '';
@@ -84,7 +86,7 @@
     } else if (simdi) {
       if (g === simdi) bos = 0;
       else bos ||= t;
-      const sure = simdi === 'Kapıda biri var' ? 22000 : 9000;
+      const sure = { 'Kapıda biri var': 22000, 'Teber düğünü': 25000 }[simdi] || 9000;
       if (bos && t - bos > 4000 && t - bas > sure) {
         if (simdi === 'Kapıda biri var') sonG = t;
         const ayni = eski === bul(simdi);

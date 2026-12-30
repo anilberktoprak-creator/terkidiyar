@@ -1858,6 +1858,52 @@
         h.stop(t + 3.3);
         o.stop(t + 3.3);
       }
+      // zindanda damla: tiz bir “tıp”, arkasından taş duvarın iki yankısı
+      if (a === 'damla')
+        for (const [b, k] of [
+          [0, 0.16],
+          [0.19, 0.05],
+          [0.41, 0.022],
+        ]) {
+          const o = c.createOscillator(),
+            v = c.createGain(),
+            f = 760 + Math.random() * 160;
+          o.frequency.setValueAtTime(f, t + b);
+          o.frequency.exponentialRampToValueAtTime(f * 2.1, t + b + 0.055);
+          v.gain.setValueAtTime(0, t + b);
+          v.gain.linearRampToValueAtTime(k, t + b + 0.004);
+          v.gain.exponentialRampToValueAtTime(0.0005, t + b + 0.17);
+          o.connect(v).connect(efk);
+          o.start(t + b);
+          o.stop(t + b + 0.2);
+        }
+      // mevsim dönüşü: bir rüzgâr geçer, bağlama üç ses söyler. Kışın iner, baharda çıkar, güzde yarım kalır
+      if (/^mevsim[123]$/.test(a)) {
+        const m = +a[6],
+          h = c.createBufferSource(),
+          f = c.createBiquadFilter(),
+          v = c.createGain(),
+          tepe = [0, 620, 1500, 2300][m];
+        h.buffer = hisir(c);
+        h.loop = true;
+        f.type = 'bandpass';
+        f.Q.value = m === 1 ? 2.2 : 0.8;
+        f.frequency.setValueAtTime(tepe * 0.5, t);
+        f.frequency.linearRampToValueAtTime(tepe, t + 0.9);
+        f.frequency.linearRampToValueAtTime(tepe * 0.45, t + 2.5);
+        v.gain.setValueAtTime(0, t);
+        v.gain.linearRampToValueAtTime(m === 1 ? 0.34 : 0.17, t + 0.8);
+        v.gain.linearRampToValueAtTime(0, t + 2.5);
+        h.connect(f).connect(v).connect(efk);
+        h.start(t, Math.random() * 3);
+        h.stop(t + 2.6);
+        [
+          [4, 2, 0],
+          [4, 5, 7],
+          [5, 4, 2],
+        ][m - 1].forEach((d, i) => cal(c, efk, frek(d), t + 0.35 + i * 0.3, 0.3));
+        if (m === 1) can(c, efk, t + 1.35, 1560, 0.035);
+      }
       if (a === 'zar') for (let i = 0; i < 6; i++) bendir(c, efk, t + i * 0.07 * (1 + i * 0.12), 0, 0.5 - i * 0.06);
       if (a === 'adim') bendir(c, efk, t, 0, 0.28);
       if (a === 'tikir' || a === 'tikir2') bendir(c, efk, t, 0, a === 'tikir' ? 0.16 : 0.09);
