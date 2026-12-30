@@ -118,8 +118,9 @@ function cizim(odak) {
         );
     }
   }
-  kilikGiy(S.tip, yeni ? [] : S.tk);
-  nisanTak(yeni ? { g: 0, t: 0, o: 0 } : S.rut, yeni ? null : S.tk);
+  const rutbe = yeni ? { g: 0, t: 0, o: 0 } : S.rut;
+  kilikGiy(S.tip, yeni ? [] : S.tk, rutbe, yeni ? null : S.tk);
+  nisanTak(rutbe);
   $('hayvan').style.display = gor ? 'none' : '';
   KADRO.ciz({
     S,

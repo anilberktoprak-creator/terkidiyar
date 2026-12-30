@@ -84,7 +84,7 @@
       } else if (tip === 'dervis') {
         const T = o.tip || B.tip,
           tk = o.tip ? [] : B.tk;
-        q.innerHTML = dervisSvg(T, { arka: nisanCiz({ g: 0, t: 0, o: 0 }, tk), kolsuz: 1, tk });
+        q.innerHTML = dervisSvg(T, { nisan: [{ g: 0, t: 0, o: 0 }, tk], kolsuz: 1, tk });
         const kl = window.GIYIM?.kol(T, tk);
         this.k = KUKLA.dervis(q, T, kl ? { kol: kl } : {});
       } else {

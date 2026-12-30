@@ -335,6 +335,9 @@ const BACAKLAR = (ay, ek = [], ad = 'bacak') => {
 // bağdaş kuranın ayağında yün çorap
 const CORAP = (c = '#efe6d2', n = '#b5352a') =>
   `<path d="M112 388q-30 16-48 2 6-18 34-16zM188 388q30 16 48 2-6-18-34-16z" fill="${c}" ${cz(2.6)}/><path d="M86 377l-6 15M94 377l-5 16M214 377l6 15M206 377l5 16" stroke="${n}" stroke-width="3"/>`;
+// Sapı kavrayan parmaklar: avuç sapın arkasında, parmak uçları önünde. x: sapın ortası, y: avucun ortası
+const PARMAK = (x, y, t = 'currentColor') =>
+  `<g fill="${t}" ${cz(2.2)}>${[-9, -1, 7].map((d, i) => `<rect x="${x - 12}" y="${y + d}" width="${[17, 18, 16][i]}" height="8.500" rx="4.200"/>`).join('')}</g>`;
 // ——— BÜTÜN VÜCUT ———
 function govdeCiz(k, o = {}) {
   const t = o.ten || k.ten,
@@ -352,7 +355,7 @@ ${DAG([
 ${k.govde()}${o.on || ''}
 ${
   o.arkaKol ??
-  `<g class="arkol">${cizgiUz('M104 188Q70 236 74 300L66 322', kr, 20)}${
+  `<g class="arkol${o.direk ? ' dolu' : ''}">${cizgiUz('M104 188Q70 236 74 300L66 322', kr, 20)}${
     kr === t
       ? DAG([
           [80, 232, 18],
@@ -362,27 +365,32 @@ ${
       : ''
   }<path d="M58 312q-6 22 8 26 16 0 16-20-6-14-24-6z" fill="${t}" ${cz(2.6)}/></g>`
 }
+${o.direk ? `<g class="direkon">${o.direk}${PARMAK(66, 321, t)}</g>` : ''}
 ${o.kup === 0 ? '' : `<g class="kesk"${o.keskul ? ' data-es="İşlemeli keşkül"' : ''}>${o.keskul || `<path d="M196 330l14 46" ${cz(3)} fill="none"/><path d="M184 372q24-10 58 2-2 38-30 38t-28-40z" fill="#5a2f18" ${cz()}/><path d="M184 372q28 12 58 2" fill="none" stroke="#e0a92e" stroke-width="5"/><path d="M190 370q22-36 46 2" fill="none" stroke="#8b98a3" stroke-width="3.500" stroke-dasharray="6 4"/>`}</g>`}`;
 }
 const NEFIR = `<g transform="translate(153 121)"><path d="M0-6Q46 6 78-30 96-54 128-66l16 40Q112-22 92 6 54 34 0 8z" fill="#f6eddc" ${cz()}/><path d="M124-68q22 14 22 46" stroke="${INK}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M124-68q22 14 22 46" stroke="#d0442b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M40 0l5 14M54-6l9 13M70-20l12 12" stroke="#b9a99a" stroke-width="3" fill="none"/><path d="M8-4l1 11" stroke="#e0a92e" stroke-width="6"/></g>`;
+const KAYIS = 'M-8 12Q6 22 22 9';
 const kolNefir = (c, t) =>
-  `<g id="kol">${NEFIR}${cizgiUz('M198 188Q246 214 238 168L222 136', c, 20)}<path d="M208 122q18-12 28 4 2 18-16 22-18-6-12-26z" fill="${t}" ${cz(2.6)}/><path d="M212 130l14-4M214 138l14-2" stroke="${koyu(t, 0.4)}" stroke-width="2"/>${
+  `<g id="kol">${NEFIR}${cizgiUz('M198 188Q270 184 212 131', c, 20)}<g transform="translate(-17 -9)"><path d="M208 122q18-12 28 4 2 18-16 22-18-6-12-26z" fill="${t}" ${cz(2.6)}/><path d="M212 130l14-4M214 138l14-2" stroke="${koyu(t, 0.4)}" stroke-width="2"/></g>${
     c === t
       ? DAG([
-          [232, 196, 16],
-          [222, 200, 16],
+          [238, 172, 14],
+          [230, 180, 14],
         ])
       : ''
   }</g>`;
 // haritada yürüyen: boru elinde, aşağıda; üflerken kalkar
 const kolYuru = (c, t) =>
-  `<g class="kol-in"><g transform="translate(212 316) rotate(100) translate(-222 -136)">${NEFIR}</g>${cizgiUz('M198 188Q228 246 212 316', c, 20)}<path transform="translate(212 316)" d="M-11 4q-5-20 10-22 16 0 13 20-10 12-23 2z" fill="${t}" ${cz(2.6)}/></g>`;
+  `<g class="kol-in"><g transform="translate(212 316) rotate(100) translate(-204 -127)">${NEFIR}</g>${cizgiUz('M198 188Q228 246 212 316', c, 20)}<path transform="translate(212 316)" d="M-11 4q-5-20 10-22 16 0 13 20-10 12-23 2z" fill="${t}" ${cz(2.6)}/></g>`;
+// nisan: [rütbe, takılılar] verilirse sancak, hâle ve sırık da çizilir
 // tk: takılı eşyalar. Verilmezse derviş kendi kılığıyla çizilir (açılış ekranı). direk: sırık başka katmanda çizilmediyse
 function dervisSvg(tip, o = {}) {
   const L = o.tk || [],
     k = GIYIM.kilik(tip, L),
-    kr = k.kolRenk || k.ten;
-  return `<g class="govde2"><g class="sirik">${o.arka || (L.length && GIYIM.direkVar(L) && !o.direksiz ? GIYIM.direk(L) : '')}</g>${GIYIM.arka(L)}${govdeCiz(k, { on: GIYIM.on(tip, L), keskul: GIYIM.keskul(L), zil: k.kiz ? [GIYIM.zil(L, 130, 566), GIYIM.zil(L, 176, 566)] : [0, 0, GIYIM.zil(L, 127, 566), GIYIM.zil(L, 180, 566)] })}<g class="bas2">${basCiz(KIL_BAS(k))}${k.bas}</g>${k.boyun}${o.kolsuz ? '' : o.yuru ? kolYuru(kr, k.ten) + kolNefir(kr, k.ten).replace('id="kol"', 'class="kol-bo"') : kolNefir(kr, k.ten)}</g>`;
+    kr = k.kolRenk || k.ten,
+    N = o.nisan,
+    direk = N ? direkCiz(...N) : L.length && GIYIM.direkVar(L) ? GIYIM.direk(L) : '';
+  return `<g class="govde2"><g class="sirik">${N && !o.nisansiz ? nisanCiz(N[0]) : ''}</g>${GIYIM.arka(L)}${govdeCiz(k, { direk, on: GIYIM.on(tip, L), keskul: GIYIM.keskul(L), zil: k.kiz ? [GIYIM.zil(L, 130, 566), GIYIM.zil(L, 176, 566)] : [0, 0, GIYIM.zil(L, 127, 566), GIYIM.zil(L, 180, 566)] })}<g class="bas2">${basCiz(KIL_BAS(k))}${k.bas}</g>${k.boyun}${o.kolsuz ? '' : o.yuru ? kolYuru(kr, k.ten) + kolNefir(kr, k.ten).replace('id="kol"', 'class="kol-bo"') : kolNefir(kr, k.ten)}</g>`;
 }
 // ——— SIRT ——— semah dönüşünde arkadan görünüş. Çizim önden bakar gibidir, dönerken kukla onu aynalar.
 // SIRTI: {g: kılığın arkası, b: başlığın arkası}. Yazılmayan başlık iki yandan da aynıdır
@@ -439,40 +447,45 @@ function dervisSirt(tip, L = []) {
     bas: `<path d="M111 88q-13-6-11 7 2 14 14 13M189 88q13-6 11 7-2 14-14 13" fill="${t}" ${cz(2.6)}/><path d="M132 156V126Q112 112 112 76 110 20 150 18 190 20 188 76 188 112 168 126V156z" fill="${t}"/><path d="M112 78Q110 20 150 18 190 20 188 78 187 92 182 102 176 98 170 108 160 104 150 110 140 104 130 108 124 98 118 102 113 92 112 78z" fill="${koyu(t, 0.2)}"/><path d="M132 156V126Q112 112 112 76 110 20 150 18 190 20 188 76 188 112 168 126V156" fill="none" ${cz()}/><ellipse cx="138" cy="36" rx="13" ry="7" fill="#fff" opacity=".2" transform="rotate(-24 138 36)"/><path d="M143 118q-2 12 0 24M157 118q2 12 0 24" fill="none" stroke="${kd}" stroke-width="2.200" stroke-linecap="round"/>${k.harf ? '<path d="M142 76q8-10 14 0 0 8-14 10" fill="none" stroke="#0e4b52" stroke-width="3.200" stroke-linecap="round"/>' : ''}${S.kupe ? '' : KP}${E.bas(S.b ? S.b(k) : k.bas)}${S.kupe ? KP : ''}`,
   };
 }
-// Rütbeler sırığa, hâleye ve kuşağa işlenir
-function nisanCiz(r, tk) {
+// Rütbeler sırığa, hâleye ve kuşağa işlenir. nisanCiz gövdenin arkasında kalanlar, direkCiz elde tutulan sırık
+const SAP = d => `<path d="${d}" stroke="${INK}" stroke-width="13"/><path d="${d}" stroke="#7a4a30" stroke-width="8"/>`;
+function direkCiz(r, tk) {
+  if (r.g) return SAP('M66 604V196') + (tk ? GIYIM.direk(tk, 1) : '');
+  return tk
+    ? GIYIM.direk(tk)
+    : `<path d="M66 604V150" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M66 604V150" stroke="#7a4a30" stroke-width="7" stroke-linecap="round"/><path d="M62 176q-44-6-58 26 28 18 58 6zM70 182q22 0 28 14-12 14-28 8z" fill="#c9d2d8" ${cz()}/>`;
+}
+function nisanCiz(r) {
   const M = n => MADEN[n];
   return (
     (r.t
       ? `<g transform="translate(150 74)">${Array.from({ length: 8 + r.t * 4 }, (_, i) => `<path transform="rotate(${(i * 360) / (8 + r.t * 4)}) translate(0 ${-92 - r.t * 4})" d="M-8 8Q-11-10 0-${18 + r.t * 4} 11-10 8 8z" fill="${M(r.t)}" ${cz(1.8)}/>`).join('')}<circle r="${88 + r.t * 4}" fill="none" stroke="${M(r.t)}" stroke-width="${3 + r.t}"/></g>`
       : '') +
     (r.g
-      ? `<g transform="translate(66 604)"><path d="M0 0V-${470 + r.g * 20}" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M0 0V-${470 + r.g * 20}" stroke="#7a4a30" stroke-width="8" stroke-linecap="round"/><g transform="translate(0 -${466 + r.g * 20})"><path d="M0 4q-${30 + r.g * 9}-12-${54 + r.g * 12} 2q14 18 0 ${32 + r.g * 9}q${24 + r.g * 6}-12 ${54 + r.g * 12} 0z" fill="#c9302a" stroke="${M(r.g)}" stroke-width="5"/><circle cy="-8" r="10" fill="${M(r.g)}" ${cz(2.4)}/></g></g>${tk ? GIYIM.direk(tk, 1) : ''}`
-      : tk
-        ? `<g>${GIYIM.direk(tk)}</g>`
-        : `<g><path d="M66 604V150" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M66 604V150" stroke="#7a4a30" stroke-width="7" stroke-linecap="round"/><path d="M62 176q-44-6-58 26 28 18 58 6zM70 182q22 0 28 14-12 14-28 8z" fill="#c9d2d8" ${cz()}/></g>`) +
+      ? `<g transform="translate(66 604)"><path d="M0 0V-${470 + r.g * 20}" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M0 0V-${470 + r.g * 20}" stroke="#7a4a30" stroke-width="8" stroke-linecap="round"/><g transform="translate(0 -${466 + r.g * 20})"><path d="M0 4q-${30 + r.g * 9}-12-${54 + r.g * 12} 2q14 18 0 ${32 + r.g * 9}q${24 + r.g * 6}-12 ${54 + r.g * 12} 0z" fill="#c9302a" stroke="${M(r.g)}" stroke-width="5"/><circle cy="-8" r="10" fill="${M(r.g)}" ${cz(2.4)}/></g></g>`
+      : '') +
     (r.o
       ? `<g transform="translate(262 604)"><path d="M-${34 + r.o * 5}-${26 + r.o * 3}h${68 + r.o * 10}q0 ${26 + r.o * 3}-${34 + r.o * 5} ${26 + r.o * 3}t-${34 + r.o * 5}-${26 + r.o * 3}z" fill="#3a2420" stroke="${M(r.o)}" stroke-width="5"/>${Array.from({ length: r.o }, (_, i) => `<circle cx="${(i - (r.o - 1) / 2) * 18}" cy="-${12 + r.o}" r="5" fill="${M(r.o)}"/>`).join('')}<path d="M-14-${36 + r.o * 3}q-8-12 0-24M12-${36 + r.o * 3}q-8-12 0-24" stroke="#fdf6e8" stroke-width="5" fill="none" stroke-linecap="round"/></g>`
       : '')
   );
 }
 let giyili = '';
-function kilikGiy(tip, tk = []) {
-  const z = tip + '|' + tk;
+function kilikGiy(tip, tk = [], r = { g: 0 }, ntk = null) {
+  const z = tip + '|' + tk + '|' + r.g + '|' + (ntk ? 1 : 0);
   if (giyili === z) return;
   const ilk = !giyili.startsWith(tip + '|');
   giyili = z;
   const e = document.getElementById('dervisic');
-  e.innerHTML = dervisSvg(tip, { kolsuz: 1, tk, direksiz: 1 });
+  e.innerHTML = dervisSvg(tip, { kolsuz: 1, tk, nisansiz: 1, nisan: [r, ntk] });
   KUKLA.giydir(e, tip, { kol: GIYIM.kol(tip, tk), tk });
   return !ilk;
 }
-function nisanTak(r, tk) {
+function nisanTak(r) {
   const e = document.getElementById('nisan'),
-    z = r.g + '-' + r.t + '-' + r.o + '|' + tk;
+    z = r.g + '-' + r.t + '-' + r.o;
   if (e.dataset.z === z) return;
   e.dataset.z = z;
-  e.innerHTML = nisanCiz(r, tk);
+  e.innerHTML = nisanCiz(r);
 }
 const bust = (ic, o = {}) =>
   `<svg class="${o.s || 'kbas'}" viewBox="${o.v || '50 -52 200 250'}" aria-hidden="true">${ic}</svg>`;
