@@ -480,7 +480,7 @@
         CALAR.kapat();
         return true;
       }
-      const ustte = [INTRO, SOZLUK_, HIMMET, BASARIM, MENAKIB, FASIL].some(k => k.acikMi());
+      const ustte = [HATA, INTRO, SOZLUK_, HIMMET, BASARIM, MENAKIB, FASIL].some(k => k.acikMi());
       if (!ustte && ek === 'ana' && !$('giris').hidden && !$('giris').classList.contains('kapan')) return false;
       (document.activeElement || document.body).dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
@@ -502,7 +502,16 @@
   });
   uygula();
   ac();
-  window.GIRIS = { ac };
+  window.GIRIS = {
+    ac,
+    // kod/hata.js çağırır: kayıt yazılamıyorsa oyuncu dosyayı uyarının içinden indirir
+    async indir() {
+      await indir();
+      const n = dosyaNot;
+      dosyaNot = '';
+      return n;
+    },
+  };
   if (window.HATA?.donus() && suren()) kapat();
   else if (!INTRO.gorulmus()) hikaye();
 }

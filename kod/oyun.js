@@ -246,7 +246,10 @@
     try {
       localStorage.setItem(K, JSON.stringify(S));
       if (S.f === 'son') localStorage.setItem(ONCEKI, JSON.stringify(iziYaz()));
-    } catch (e) {}
+      window.HATA?.kayitOldu(1);
+    } catch (e) {
+      window.HATA?.kayitOldu(0);
+    }
     window.BASARIM?.bak(S);
   };
   const rut = (y, n) => S.rut[y] >= n;

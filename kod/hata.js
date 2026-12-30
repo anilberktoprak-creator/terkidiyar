@@ -83,49 +83,91 @@
     }
     b.textContent = ok ? 'Kopyalandı' : 'Kopyalanamadı';
   }
-  function ac(kapanir, m) {
-    if (kutu) return;
-    const s = oku(K),
-      suren = s && s.f && s.f !== 'yeni' && s.f !== 'son',
-      g = suren && geri(),
-      odak = document.activeElement;
-    kutu = document.createElement('div');
-    kutu.id = 'hata';
-    kutu.innerHTML = `<section role="alertdialog" aria-modal="true" aria-labelledby="h-bas" aria-describedby="h-soz"><h2 id="h-bas">Yolda bir taşa takıldık</h2><p id="h-soz">Oyunun içinde bir şey kırıldı. Kabahat sende değil. ${suren ? 'Yolculuğun kayıtlı, kaldığın yerden sürdürebilirsin.' : 'Oyunu yeniden açmak çoğu zaman düzeltir.'}</p><div class="h-tus"><button class="bas" data-h="devam">${suren ? 'Kaldığım yerden sürdür' : 'Yeniden aç'}</button>${g ? '<button data-h="geri">Bir adım geriden sürdür<small>Aynı yerde yine takılırsan</small></button>' : suren && !acildi() ? '<button data-h="kenar">Bu yolculuğu kenara koy, ana menüyü aç<small>Kayıt gözlerindeki oyunlara dokunulmaz</small></button>' : ''}${kapanir ? '<button data-h="kapat">Kapat, oyuna dön</button>' : ''}</div><p class="h-alt">Bize haber vermek istersen: <button data-h="kopya">Hatanın metnini kopyala</button></p></section>`;
-    kutu.addEventListener('click', ev => {
-      ev.stopPropagation();
-      const b = ev.target.closest('button'),
-        h = b?.dataset.h;
-      if (h === 'devam') yenile(suren);
-      else if (h === 'geri') {
-        yaz(K, g.s);
-        yenile(1);
-      } else if (h === 'kenar') {
-        yaz(KENAR, localStorage.getItem(K));
-        localStorage.removeItem(K);
-        yenile(0);
-      } else if (h === 'kopya') kopyala(b);
-      else if (h === 'kapat') {
-        gecti.add(m);
-        kutu.remove();
-        kutu = null;
-        odak?.focus?.({ preventScroll: true });
-      }
-    });
-    // Oyunun kendi tuşları pencerenin arkasında çalışmasın, Tab pencerede dönsün
-    kutu.addEventListener('keydown', ev => {
-      ev.stopPropagation();
+  // Oyunun kendi tuşları pencerenin arkasında çalışmasın, Tab pencerede dönsün. Bu dosya ilk açıldığı için tuşu ilk o görür
+  addEventListener(
+    'keydown',
+    ev => {
+      if (!kutu) return;
+      ev.stopImmediatePropagation();
+      if (ev.key === 'Escape') return kutu.querySelector('[data-h=kapat]')?.click();
       if (ev.key !== 'Tab') return;
       const B = [...kutu.querySelectorAll('button')],
         i = B.indexOf(document.activeElement);
       ev.preventDefault();
       B[(i + (ev.shiftKey ? B.length - 1 : 1)) % B.length].focus();
+    },
+    true,
+  );
+  // Pencerenin kendisi. is: {düğmenin data-h adı: basınca ne olur}
+  function pencere(ic, is) {
+    const odak = document.activeElement;
+    kutu = document.createElement('div');
+    kutu.id = 'hata';
+    kutu.innerHTML = `<section role="alertdialog" aria-modal="true" aria-labelledby="h-bas" aria-describedby="h-soz">${ic}</section>`;
+    kutu.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const b = ev.target.closest('button'),
+        h = b?.dataset.h;
+      if (!h) return;
+      is[h]?.(b);
+      if (h === 'kapat') {
+        kutu.remove();
+        kutu = null;
+        odak?.focus?.({ preventScroll: true });
+      }
     });
     const koy = () => {
       document.body.append(kutu);
       kutu.querySelector('.bas').focus({ preventScroll: true });
     };
     document.body ? koy() : addEventListener('DOMContentLoaded', koy);
+  }
+  function ac(kapanir, m) {
+    if (kutu) return;
+    const s = oku(K),
+      suren = s && s.f && s.f !== 'yeni' && s.f !== 'son',
+      g = suren && geri();
+    pencere(
+      `<h2 id="h-bas">Yolda bir taşa takıldık</h2><p id="h-soz">Oyunun içinde bir şey kırıldı. Kabahat sende değil. ${suren ? (yazilmadi ? 'Son adımların kaydedilememişti, son kayıttan sürdürebilirsin.' : 'Yolculuğun kayıtlı, kaldığın yerden sürdürebilirsin.') : 'Oyunu yeniden açmak çoğu zaman düzeltir.'}</p><div class="h-tus"><button class="bas" data-h="devam">${suren ? 'Kaldığım yerden sürdür' : 'Yeniden aç'}</button>${g ? '<button data-h="geri">Bir adım geriden sürdür<small>Aynı yerde yine takılırsan</small></button>' : suren && !acildi() ? '<button data-h="kenar">Bu yolculuğu kenara koy, ana menüyü aç<small>Kayıt gözlerindeki oyunlara dokunulmaz</small></button>' : ''}${kapanir ? '<button data-h="kapat">Kapat, oyuna dön</button>' : ''}</div><p class="h-alt">Bize haber vermek istersen: <button data-h="kopya">Hatanın metnini kopyala</button></p>`,
+      {
+        devam: () => yenile(suren),
+        geri() {
+          yaz(K, g.s);
+          yenile(1);
+        },
+        kenar() {
+          yaz(KENAR, localStorage.getItem(K));
+          localStorage.removeItem(K);
+          yenile(0);
+        },
+        kopya: kopyala,
+        kapat: () => gecti.add(m),
+      },
+    );
+  }
+  // KAYIT YAZILAMADI: tarayıcının yeri dolmuş ya da izni kapalı. Oyun sürer, oyuncu bilsin ve kaydını dosyaya alabilsin.
+  // Bir kez söylenir; kayıt düzelip yeniden bozulursa bir daha
+  let yazilmadi = 0;
+  function kayitOldu(ok) {
+    if (ok) return void (yazilmadi = 0);
+    if (yazilmadi++) return;
+    setTimeout(() => {
+      if (kutu || !yazilmadi || !window.GIRIS) return void (yazilmadi = 0);
+      const nerede = window.UYGULAMA ? 'Telefon' : 'Tarayıcı';
+      pencere(
+        `<h2 id="h-bas">Kaydın yazılamıyor</h2><p id="h-soz">${nerede} oyunu kaydetmeye izin vermiyor. Yeri dolmuş ya da izni kapalı olabilir. Oynamayı sürdürebilirsin, ama oyunu kapatırsan son adımların kaybolur. Kapatmadan önce kaydını dosyaya indir.</p><div class="h-tus"><button class="bas" data-h="indir">Kaydı dosyaya indir</button><button data-h="kapat">Kapat, oyuna dön</button></div><p class="h-alt" role="status">Dosyayı sonra da indirebilirsin: ana menüde “Kaydet”, orada “Dosya olarak indir”.</p>`,
+        {
+          async indir(b) {
+            const k = kutu;
+            if (b.dataset.is) return; // disabled olursa odak kaçar, Esc çalışmaz
+            b.dataset.is = 1;
+            const n = await GIRIS.indir();
+            delete b.dataset.is;
+            if (n) k.querySelector('.h-alt').textContent = n;
+          },
+        },
+      );
+    }, 900);
   }
   function oldu(e, m) {
     m = String(m || e?.message || e).slice(0, 300);
@@ -154,6 +196,7 @@
   });
   window.HATA = {
     saglam,
+    kayitOldu,
     metin,
     acikMi: () => !!kutu,
     // giris.js sorar: sayfa hatadan sonra mı yenilendi
