@@ -131,8 +131,11 @@ function yukle(kok, { degistir } = {}) {
   const PK = path.join(kok, 'araclar/paketle.js'),
     uyari = [];
   // Dosya sırası: yeni düzende araclar/paketle.js listesinden, eski düzende (hepsi kökte) index.html'den
-  const L = fs.existsSync(PK)
-    ? require(path.resolve(PK)).KOD.map(f => 'kod/' + f + '.js')
+  const P = fs.existsSync(PK) ? require(path.resolve(PK)) : null;
+  // oyun.js, kod/oyun/ içindeki parçalardan birleşir: paketle.js'in oku'su birleşmiş hâlini verir
+  const oku = P?.oku || (f => fs.readFileSync(path.join(kok, f), 'utf8'));
+  const L = P
+    ? P.KOD.map(f => 'kod/' + f + '.js')
     : [...fs.readFileSync(path.join(kok, 'index.html'), 'utf8').matchAll(/<script[^>]*\bsrc="([^"]+\.js)"/g)].map(
         m => m[1],
       );
@@ -145,7 +148,7 @@ function yukle(kok, { degistir } = {}) {
         .join('\\s*'),
     );
   for (const f of L) {
-    let k = fs.readFileSync(path.join(kok, f), 'utf8');
+    let k = oku(f);
     if (/(^|\/)oyun\.js$/.test(f)) {
       const koy = (a, b) => {
         if (!yer(a).test(k)) throw Error('oyun.js değişmiş, yama yeri yok: ' + a);

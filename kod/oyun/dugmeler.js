@@ -1,0 +1,136 @@
+// DUGMELER: öteki düğmeler ve klavye
+$('olay').addEventListener('input', ev => {
+  if (ev.target.id === 'ad') S.ad = ev.target.value;
+  if (ev.target.id === 'hepac') S.hep = +ev.target.checked;
+  if (ev.target.name === 'zrl') {
+    S.zrl = +ev.target.value;
+    ev.target.closest('.kapisec').nextElementSibling.innerHTML = zorNe();
+    ev.target
+      .closest('.kapisec')
+      .nextElementSibling.scrollIntoView({ block: 'nearest', behavior: AZ ? 'auto' : 'smooth' });
+    ses('kart');
+  }
+  if (ev.target.name === 'tip') {
+    S.tip = ev.target.value;
+    $('tipne').innerHTML = tipNe();
+    kilikGiy(S.tip);
+    ses('kart');
+  }
+  kayit();
+});
+$('defterim').addEventListener('click', defterTik);
+$('mevsim').addEventListener('click', mevsimAc);
+$('hava').addEventListener('click', mevsimAc);
+$('mevbil').addEventListener('click', mevsimAc);
+$('agdugme').addEventListener('click', () => agacAc());
+$('agac').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (ev.target.id === 'agac' || b?.dataset.kapa) {
+    $('agac').hidden = true;
+    return;
+  }
+  if (b?.dataset.agsek) return agSekme(b.dataset.agsek);
+  if (b?.dataset.dalac) return dalAc(b.dataset.dalac);
+  if (b?.dataset.dal) {
+    agSec = b.dataset.dal;
+    ses('tik');
+    agacCiz();
+  }
+});
+addEventListener(
+  'keydown',
+  ev => {
+    if (!$('agac').hidden && ev.key === 'Escape') {
+      ev.stopImmediatePropagation();
+      $('agac').hidden = true;
+    }
+  },
+  true,
+);
+$('andugme').addEventListener('click', () => {
+  if (!yuruyor) anadoluAc();
+});
+$('anadolu').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (ev.target.id === 'anadolu' || b?.dataset.kapa) return anadoluKapa();
+  if (b?.dataset.git) return bolGec(b.dataset.git);
+  if (b?.dataset.an) {
+    anSec = b.dataset.an;
+    ses('tik');
+    anadoluCiz();
+    $('anadolu').querySelector('.anyer.secili')?.focus();
+  }
+});
+addEventListener(
+  'keydown',
+  ev => {
+    if (!$('anadolu').hidden && ev.key === 'Escape') {
+      ev.stopImmediatePropagation();
+      anadoluKapa();
+    }
+  },
+  true,
+);
+$('gvdugme').addEventListener('click', () => {
+  if (S.f !== 'yeni') defterAc(dAcik ? '' : 'gorev');
+});
+$('gorevs').addEventListener('click', () => defterAc('gorev'));
+$('topdugme').addEventListener('click', () => {
+  if (S.f !== 'yeni') defterAc(dAcik === 'top' ? '' : 'top');
+});
+addEventListener(
+  'keydown',
+  ev => {
+    if (dAcik && ev.key === 'Escape') {
+      ev.stopImmediatePropagation();
+      if (!HEYBE.vazgec()) defterAc('');
+    }
+  },
+  true,
+);
+$('dus3').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (b) kapiSec(b.dataset.kap);
+});
+$('olcu').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  acik = acik === b.dataset.o ? '' : b.dataset.o;
+  olcuCiz(false);
+  $('olcu').querySelector(`[data-o=${b.dataset.o}]`).focus();
+});
+// Geniş ekranda künye sağda üçüncü sütun, dar panelde tahtanın altında
+$('panel').addEventListener('click', ev => {
+  if (ev.target.closest('[data-o]')) {
+    if (rutAcik || yaraAcik || bolukAcik) {
+      rutAcik = yaraAcik = bolukAcik = '';
+      kunyeCiz(false);
+    }
+  } else if (acik && ev.target.closest('[data-bl],[data-yr],[data-r]')) {
+    acik = '';
+    olcuCiz(false);
+  }
+  const a = ev.target.closest('[data-pac]');
+  if (a) {
+    panelAcik = !panelAcik;
+    $('panel').classList.toggle('acik', panelAcik);
+    a.setAttribute('aria-expanded', panelAcik);
+  }
+  const b = ev.target.closest('[data-bl]')?.dataset.bl;
+  if (b) {
+    bolukAcik = bolukAcik === b ? '' : b;
+    kunyeCiz(false);
+    $('kunye').querySelector(`[data-bl="${b}"]`)?.focus({ preventScroll: true });
+  }
+});
+// açılan bilgi, dışarı basınca kapanır
+addEventListener('pointerdown', ev => {
+  if (ev.target.closest('#panel,#bilgi,#egitim') || (!acik && !rutAcik && !yaraAcik && !bolukAcik) || S.f === 'yeni')
+    return;
+  acik = rutAcik = yaraAcik = bolukAcik = '';
+  document.querySelectorAll('#panel .pop').forEach(e => e.remove());
+  document.querySelectorAll('#panel [aria-pressed=true]').forEach(e => (e.ariaPressed = 'false'));
+  document.querySelectorAll('#kunye [aria-expanded=true]').forEach(e => {
+    if (!e.dataset.pac) e.ariaExpanded = 'false';
+  });
+});

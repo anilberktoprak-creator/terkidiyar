@@ -17,10 +17,18 @@ const KOD = `hata telefon uygulama
   hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay tamekran calar giris avlu sonsahne anlar muzik hiz`.split(
   /\s+/,
 );
+// OYUNUN KURALLARI: kod/oyun/ içindeki parçalar bu sırayla tek bir { } içinde birleşir, 'oyun' adıyla pakete girer.
+// Hepsi aynı durumu (S) paylaşır, bu yüzden bir parçadaki ad ötekilerde de görünür. Yeni parçayı buraya ekle
+const OYUN =
+  `temel guc etki kart_cek bolge yoldas yara_emin zar_saat diyar_gec agac hikaye yuru secim deyis_zar gorev_pazar
+  ruya_don konak semah ipucu_yazi masa cizim tiklama onizleme bilgi dugmeler baglanti`.split(/\s+/);
 // Sonra gelen öncekinin üstüne yazar. mobil.css yalnız telefonda iner, bu yüzden ayrı durur
 const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil calar hata'.split(' ');
 
-const oku = y => fs.readFileSync(path.join(KOK, y), 'utf8');
+const oku = y =>
+  y === 'kod/oyun.js'
+    ? `{\n${OYUN.map(f => oku(`kod/oyun/${f}.js`)).join('')}}\n`
+    : fs.readFileSync(path.join(KOK, y), 'utf8');
 const imza = t => crypto.createHash('sha256').update(t).digest('hex').slice(0, 10);
 
 function kur() {
@@ -31,10 +39,12 @@ function kur() {
   // Listede olmayan dosya unutulmuş demektir
   for (const [kl, L, ek] of [
     ['kod', KOD, '.js'],
+    ['kod/oyun', OYUN, '.js'],
     ['stiller', [...STIL, 'mobil'], '.css'],
   ])
     for (const f of fs.readdirSync(path.join(KOK, kl)))
-      if (!L.includes(f.replace(ek, ''))) hata.push(`${kl}/${f} paket listesinde yok (araclar/paketle.js)`);
+      if (f.endsWith(ek) && !L.includes(f.replace(ek, '')))
+        hata.push(`${kl}/${f} paket listesinde yok (araclar/paketle.js)`);
   // Tam adıyla yazılan resim, ses ve yazı dosyaları yerinde mi. Adı kodda parça parça kurulanlar burada görünmez
   for (const [kl, L, ek] of [
     ['kod', KOD, '.js'],
@@ -78,4 +88,4 @@ if (require.main === module) {
   if (hata.length) process.exit(1);
   console.log(denetle ? 'Paket güncel' : 'Paket hazır');
 }
-module.exports = { KOD, STIL };
+module.exports = { KOD, STIL, OYUN, oku };
