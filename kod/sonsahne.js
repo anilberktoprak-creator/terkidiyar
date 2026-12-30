@@ -330,7 +330,7 @@
     const k = window.GIYIM?.kilik(B.tip, B.tk || []) || KILIK[B.tip],
       t = k.ten;
     return koy(
-      `<g transform="translate(${x} ${y}) scale(${b * yon} ${b}) translate(-150 -404)">${oturanSvg({ bas: basCiz(KIL_BAS(k)) + k.bas, ust: `<path d="M98 178q52-20 104 0 14 66 0 150H100q-16-84-2-150z" fill="${k.kolRenk || t}" ${cz()}/>` + (!k.sirt && (B.tip === 'meczup' || B.tip === 'nefirci') ? POST() : ''), kol: k.kolRenk || t, bacak: B.tip === 'meczup' ? t : '#8f5530', ten: t })}${k.boyun || TAVK()}</g>`,
+      `<g transform="translate(${x} ${y}) scale(${b * yon} ${b}) translate(-150 -404)">${oturanSvg({ bas: basCiz(KIL_BAS(k)) + k.bas, ust: `<path d="M98 178q52-20 104 0 14 66 0 150H100q-16-84-2-150z" fill="${k.kolRenk || t}" ${cz()}/>` + (!k.sirt && (B.tip === 'meczup' || B.tip === 'nefirci') ? POST() : ''), kol: k.kolRenk || t, bacak: B.tip === 'meczup' ? t : '#8f5530', ten: t, corap: k.ay ? CORAP('#fdf6e8', '#1f4e8c') : '' })}${k.boyun || TAVK()}</g>`,
     );
   };
   const CERAG_ = (x, y, s = 1) =>

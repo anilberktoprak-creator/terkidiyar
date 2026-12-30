@@ -210,6 +210,7 @@ const KILIK = {
   },
   hurufi: {
     ten: '#dba67a',
+    ay: 'mest #2f8f9a',
     zemin: '#7fb5b5',
     harf: 1,
     govde: () =>
@@ -239,6 +240,7 @@ const KILIK = {
   },
   baci: {
     ten: '#e3b48c',
+    ay: 'nakis #b5352a #fdf6e8 #1f4e8c',
     zemin: '#dc93a4',
     kiz: 1,
     kolRenk: '#1f4e8c',
@@ -264,9 +266,10 @@ const DAG = L =>
 // ayak bileğindeki halka yalnız kalenderî dervişlerde olur; öbür insanlar halka: 0 ile çizilir, ayakkabı giyer
 const HALKA = d =>
   `<path d="${d}" stroke="${INK}" stroke-width="12" fill="none"/><path d="${d}" stroke="#e0a92e" stroke-width="7" fill="none"/>`;
-// ——— AYAKKABI ——— kalenderî derviş yalınayak gezer, öbür herkes giyinik basar. ay: 'tür renk paça nakış'
+// ——— AYAKKABI ——— kalenderî derviş yalınayak gezer (yedi dervişten yalnız Hurufi ile Bacı giyer), öbür herkes giyinik basar. ay: 'tür renk paça nakış'
 // carik: ham deri, bağları dolağın üstünden çapraz çıkar. yemeni: alçak deri pabuç, içinde çorap. nakis: nakışlı yün çorapla yemeni
 // cizme: dize kadar deri. mest: yumuşak konçlu mest, üstüne pabuç. bez: ayağa sarılı çaput. potin: bugünün ayakkabısı
+// yalin: çıplak ayak, renk tenidir; yalnız yazısı öyle diyen kişide
 // Çizim sol ayak içindir, sağ ayak onun aynasıdır. Taban y=604
 const AYAKKABI = (ay = 'yemeni') => {
   const [tur, r_, p_, n_] = ay.split(' '),
@@ -313,6 +316,8 @@ const AYAKKABI = (ay = 'yemeni') => {
         paca +
         `<path d="M112 530Q114 560 108 578 98 584 92 592 88 602 98 604H147Q152 590 146 568L144 528Q128 536 112 530z" fill="${r}" ${cz()}/><path d="M112 544q18 8 33-3M112 558q18 9 34-3M109 574q22 10 38-3M96 592q26-8 52-2" fill="none" stroke="${k}" stroke-width="2.600" stroke-linecap="round"/><path d="M113 538l-15 7 9 4-7 8 14-5" fill="${r}" ${cz(2.2)}/>`
       );
+    case 'yalin':
+      return `<path d="M112 400Q104 470 116 540L108 582q-16 18-2 20h44q6-8-6-18l-2-44q10-70 8-136z" fill="${r}" ${cz()}/><path d="M122 470q6 8 16 2M126 500q0 30 2 50M118 592q8 4 20 2" fill="none" stroke="${k}" stroke-width="2.400" stroke-linecap="round"/>`;
     case 'potin':
       return (
         paca +
@@ -322,9 +327,10 @@ const AYAKKABI = (ay = 'yemeni') => {
   }
   return paca + kat + pabuc;
 };
-const BACAKLAR = ay => {
+// ek: [sol, sağ] ayak bileğine takılanlar. ad: uzun etekte yalnız ayak oynar
+const BACAKLAR = (ay, ek = [], ad = 'bacak') => {
   const a = AYAKKABI(ay);
-  return `<g class="bacak b"><g transform="translate(306 0) scale(-1 1)">${a}</g></g><g class="bacak a">${a}</g>`;
+  return `<g class="${ad} b"><g transform="translate(306 0) scale(-1 1)">${a}</g>${ek[1] || ''}</g><g class="${ad} a">${a}${ek[0] || ''}</g>`;
 };
 // bağdaş kuranın ayağında yün çorap
 const CORAP = (c = '#efe6d2', n = '#b5352a') =>
@@ -336,7 +342,7 @@ function govdeCiz(k, o = {}) {
     kr = k.kolRenk || t;
   return `
 <ellipse cx="152" cy="606" rx="92" ry="11" fill="#3a2a20" opacity=".28"/>
-${k.kiz || o.uzunEtek ? `<g class="ayak a"><path d="M118 556q-14 34 0 44h36l-2-44z" fill="${t}" ${cz()}/>${o.zil?.[0] || ''}</g><g class="ayak b"><path d="M152 556v44h36q12-10-2-44z" fill="${t}" ${cz()}/>${o.zil?.[1] || ''}</g>` : o.halka === 0 ? BACAKLAR(o.ay) : `<g class="bacak b"><path d="M152 404q0 66 12 136l-2 44q-8 14 0 18h44q14-4-4-20l-8-42q8-70-2-140z" fill="${t}" ${cz()}/><path d="M170 470q8 6 16-2M180 500q2 30 0 50M172 592q10 4 22 0" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/>${HALKA('M160 564q20 8 40-2')}${o.zil?.[3] || ''}</g><g class="bacak a"><path d="M112 400Q104 470 116 540L108 582q-16 18-2 20h44q6-8-6-18l-2-44q10-70 8-136z" fill="${t}" ${cz()}/><path d="M122 470q6 8 16 2M126 500q0 30 2 50M118 592q8 4 20 2" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/>${HALKA('M108 562q18 10 38 2')}${o.zil?.[2] || ''}</g>`}
+${k.ay ? BACAKLAR(k.ay, k.kiz ? o.zil : [HALKA('M108 556q18 10 38 2') + (o.zil?.[2] || ''), HALKA('M160 558q20 8 38-2') + (o.zil?.[3] || '')], k.kiz ? 'ayak' : 'bacak') : k.kiz || o.uzunEtek ? `<g class="ayak a"><path d="M118 556q-14 34 0 44h36l-2-44z" fill="${t}" ${cz()}/>${o.zil?.[0] || ''}</g><g class="ayak b"><path d="M152 556v44h36q12-10-2-44z" fill="${t}" ${cz()}/>${o.zil?.[1] || ''}</g>` : o.halka === 0 ? BACAKLAR(o.ay) : `<g class="bacak b"><path d="M152 404q0 66 12 136l-2 44q-8 14 0 18h44q14-4-4-20l-8-42q8-70-2-140z" fill="${t}" ${cz()}/><path d="M170 470q8 6 16-2M180 500q2 30 0 50M172 592q10 4 22 0" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/>${HALKA('M160 564q20 8 40-2')}${o.zil?.[3] || ''}</g><g class="bacak a"><path d="M112 400Q104 470 116 540L108 582q-16 18-2 20h44q6-8-6-18l-2-44q10-70 8-136z" fill="${t}" ${cz()}/><path d="M122 470q6 8 16 2M126 500q0 30 2 50M118 592q8 4 20 2" fill="none" stroke="${g}" stroke-width="2.400" stroke-linecap="round"/>${HALKA('M108 562q18 10 38 2')}${o.zil?.[2] || ''}</g>`}
 <path d="M98 178q52-20 104 0 14 66-4 150H102q-18-84-4-150z" fill="${t}" ${cz()}/><path d="M132 122v44q18 14 36 0v-44z" fill="${t}" ${cz()}/><path d="M134 134q16 14 32 0v14q-16 10-32 0z" fill="${g}" opacity=".4"/>
 <g fill="none" stroke="${g}" stroke-width="2.600" stroke-linecap="round"><path d="M112 190q18 6 32 0M156 190q16 6 32 0M112 226q18 20 36 4M152 230q20 16 36-4M150 236v70M122 262q14 6 24 2M178 262q-14 6-24 2M126 284q12 5 20 1M174 284q-12 5-20 1"/></g><circle cx="126" cy="222" r="2.600" fill="${g}"/><circle cx="174" cy="222" r="2.600" fill="${g}"/>
 ${DAG([

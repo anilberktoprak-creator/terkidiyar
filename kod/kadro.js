@@ -358,6 +358,17 @@
         { deri: '#c98a5e', sakal: '#2b1526', bas: '#8f5530' },
         { ay: 'cizme #5f3a24', kol: '#5f3a24', govde: GIYSI.yelek('#5f3a24', '#8b98a3', '#3d4a5a'), el: 'kilic' },
       ),
+    // konağından atılan ağa ve kaçan gelin: ikisinin de yazısında ayağı çıplak
+    agayalin: () =>
+      yuzlu(
+        { deri: '#e0ae82', sakal: '#4a3428', tac: '#e0a92e' },
+        { ay: 'yalin #e0ae82', kol: '#8e1d16', govde: GIYSI.kaftan('#8e1d16', '#f3ead8') },
+      ),
+    gelin: () =>
+      yuzlu(
+        { deri: '#e6b48c', sac: '#5a3420', yazma: '#c9302a' },
+        { ay: 'yalin #e6b48c', kol: '#c9463a', govde: GIYSI.yelek('#c9463a', '#8e1d16', '#dc93a4') },
+      ),
     // atı alınan ulak: yaya kalmış, ayakları bezle sarılı
     atsiz: () =>
       yuzlu(
@@ -512,7 +523,16 @@
         el: 'dut',
       }),
   };
-  const BOYU = { mevcan: 0.94, cocuk: 0.64, kiz: 0.86, genc: 0.94, ermenikiz: 0.88, avsarnine: 0.95, cocuk2: 0.58 },
+  const BOYU = {
+      mevcan: 0.94,
+      cocuk: 0.64,
+      kiz: 0.86,
+      genc: 0.94,
+      gelin: 0.86,
+      ermenikiz: 0.88,
+      avsarnine: 0.95,
+      cocuk2: 0.58,
+    },
     HAYV = { geyik: 0.86, 'köpek': 0.84, 'ayı': 0.92, kurt: 0.9 };
   const ciziv = t => (T[t] ? T[t]() : window.AVLU.KIM[t === 'cocuk2' ? 'cocuk' : t].c());
 
@@ -526,7 +546,7 @@ y_bakir:demirci y_yazma:kadin,tuccar y_kopru:usta y_ana:koylu y_orman:oduncu y_t
 sv_oba:seyh sv_kis:kadin sv_pasa:bey,koylu sv_balik:ihtiyar sv_defter:kadin,komsu sv_kopru:ihtiyar sv_medrese:molla,genc kr_teber:ihtiyar,koylu kr_davul:bey,koylu kr_ahi:usta,cocuk kr_kuyu:molla kr_asik:koylu kr_comlek:usta an_sof:kadin,komsu an_lonca:bey,usta an_roman:demirci an_bayram:ihtiyar an_hisar:asker an_karasar:genc sg_mahya:seyh,nefirci sg_yetim:abdal,koylu sg_hashas:kadin sg_yunus:koylu sg_ulak:asker
 dr_cem:seyh,kiz dr_asiret:koylu,coban dr_vank:kesis dr_bey:bey dr_goze:coban dr_yaban:oduncu dr_gecit:kadin,koylu el_tahtaci:oduncu el_kadin:oduncukadin el_gemi:molla el_duden:kayikci el_elma:tuccar el_batik:kayikci e_hayran:seyh,abdal e_harf:hurufi e_baskin:abdal e_uyku:- e_pir:seyh,abdal e_koylu:koylu e_atli:seyh e_sofu:molla
 s_mec1:kadin s_mec2:abdal s_gaz1:sipahi s_gaz2:cocuk,cocuk2 s_hur1:bey s_hur2:molla s_sai1:bey s_sai2:oduncu s_nef1:- s_nef2:- s_bac1:tuccar s_bac2:kadin,komsu s_ayi1:koylu s_ayi2:bey esik_g1:ihtiyar,koylu esik_g2:coban esik_g3:sipahi,koylu esik_g4:nefirci,sipahi esik_t1:koylu esik_t2:abdal,seyh esik_t3:molla esik_t4:abdal esik_o1:cocuk esik_o2:kocakari esik_o3:koylu,kadin esik_o4:tahsildar
-rg_cocuk:cocuk,cocuk2 rg_ana:kadin rg_dilekce:koylu,kadin rg_basi:ihtiyar rg_hain:sipahi rt_kavga:abdal,nefirci rt_adakci:bey,kadin rt_kopya:nefirci rt_vakif:bey rt_ayna:koylu ro_kasik:kadin,koylu ro_tembel:koylu ro_teklif:bezirgan ro_kacak:bey,cocuk ro_buyuk:genc,ihtiyar kv_gt:sipahi,abdal kv_go:sipahi,koylu kv_to:cocuk
+rg_cocuk:cocuk,cocuk2 rg_ana:kadin rg_dilekce:koylu,kadin rg_basi:ihtiyar rg_hain:sipahi rt_kavga:abdal,nefirci rt_adakci:bey,kadin rt_kopya:nefirci rt_vakif:bey rt_ayna:koylu ro_kasik:kadin,koylu ro_tembel:koylu ro_teklif:bezirgan ro_kacak:agayalin,cocuk ro_buyuk:genc,ihtiyar kv_gt:sipahi,abdal kv_go:sipahi,koylu kv_to:cocuk
 d_seyh:seyh d_torba:seyh d_agac:- d_pazar:- d_sayvan:seyh d_geyik:- d_nemrud:- d_behlul:- d_sehir:- d_hesap:molla d_balik:- d_dukkan:- d_col:- d_uyan:- d_har1:harabi d_har2:harabi d_har3:harabi mk_tipi:- mk_ocak:kadin,cocuk mk_hizir:koylu mk_kurt:cocuk,cocuk2 mb_hidrellez:kadin,kiz mb_sel:koylu mb_goc:nine,tahsildar mb_leylek:koylu mg_osur:tahsildar,koylu mg_yaprak:molla mg_cebelu:sipahi,kadin mg_bag:ihtiyar,bey
 hf_iz:hafiye hf_kilik:meczup hf_kagit:hafiye hf_yevmiye:hafiye eg_sofra:nine eg_kahya:kahya magara:sipahi,koylu magara3:cocuk tekeli:+ devir1:nefirci,hurufi devir2:seyh,abdal son:abdal,nefirci nusayri:ihtiyar w_mal:- sivas_var:coban sv_han:ihtiyar sv_kapi:koylu sv_banaz:cocuk kirsehir_var:abdal,seyh kr_kadincik:kadin,komsu kr_delik:ihtiyar,cocuk kr_malya:koylu ankara_var:- an_cubuk:coban an_ayas:koylu an_ahi:ihtiyar
 seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_kutahya:asker dersim_var:oduncukadin dr_duvar:ihtiyar dr_firin:koylu dr_duzgun:ihtiyar elmali_var:- el_yanar:kadin el_kaya:coban el_yalinli:nine maras_var:avsarkadin,barakkadin mr_uyur:ihtiyar,köpek mr_duluk:coban mr_tas:cocuk,cocuk2 mr_agit:avsarnine,avsarkadin mr_sinir:avsar mr_kopek:köpek,barak mr_uzun:barak,tahsildar mr_ali:tuccar,asker mr_ors:demirci,sipahi mr_firat:kayikci mr_garkin:cocuk antakya_var:kayikci at_hizir:nuskadin,cocuk at_sutun:coban at_tunel:kayikci at_defne:oduncu at_cakil:kiz,nine at_ihtiyar:nus at_dolap:usta,ihtiyar at_tamga:tahsildar,ermeni at_corba:ermenikadin,ermeni at_dut:ermenikiz,tahsildar at_yilan:kayikci at_belen:koylu,genc konya_var:tuccar kn_sems:kadin,mevlevi kn_turbe:mevlevi kn_obruk:ihtiyar kn_ak:kesis,neyzen kn_post:seyh kn_kapi:mevlevi,mevcan kn_tahta:mevcan kn_cekic:usta,cocuk kn_divane:divane,abdal kn_ates:nine kn_su:kadin,kahya kn_gok:cocuk,cocuk2 kn_sille:kadin,tuccar`.split(

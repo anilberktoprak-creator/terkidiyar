@@ -32,7 +32,7 @@
     'tahrir:1':
       'Öküzü ölmüş bir kadının vergisini keşkülünden ödemiş. Kadın adını sormuş, söylememiş. Biz de kadından öğrendik.',
     'cuma:2':
-      'Cuma çıkışı kırk çift pabucu tek tek çevirmiş. Kırk birinci çift kendininmiş, yalınayak olduğunu orada hatırlamış.',
+      'Cuma çıkışı kırk çift pabucu tek tek çevirmiş. Kırk birinciyi ararken kendi ayağına bakmış, onu da çevirip geldiği yoldan geri gitmiş.',
     'kahin:1': 'Adı ermişe çıkınca dama çıkıp horoz gibi ötmüş. Kapıdaki kuyruk dağılmış, derviş rahat etmiş.',
     'hamam:1': 'Hamamda kadının kavuğunu tellağın başına koymuş. Tellak üç dava görmüş, üçü de adil bitmiş.',
     'cellat:0': 'Kimsenin yanına oturmadığı bir cellatla aynı tastan çorba içmiş.',
