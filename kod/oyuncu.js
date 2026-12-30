@@ -1,5 +1,51 @@
 // OYUNCU: hikâye ve final sahnelerindeki insanlarla hayvanlar. Oyunun kendi çizimleri (insan.js, giyim.js, hayvan.js)
 // bir kere tuvale basılır, sonra eklem eklem oynatılır. Duruşlar ve jestler kukla.js'in aynısıdır.
+// KANUNİ, otuzuna varmadan. 1520’de gören elçi: uzun, ince, yüzü zayıf ve kemikli, sakalı belli belirsiz.
+// İlk resimlerinde burnu kemerli, bıyığı ince, çenesi çıkık, kavuğu iri, yakası geniştir. Final portresi de bunu kullanır
+window.KANUNI = (() => {
+  const ten = '#e6bf9b',
+    kaftan = '#1f7a45',
+    k = koyu(ten, 0.34),
+    kil = '#3a2820',
+    benek = (x, y) =>
+      `<g transform="translate(${x} ${y})" fill="#e0a92e"><circle cx="-7" r="5"/><circle cx="7" r="5"/><circle cy="-11" r="5"/><path d="M-15 11q7-6 15 0t15 0" fill="none" stroke="#e0a92e" stroke-width="3.500" stroke-linecap="round"/></g>`;
+  return {
+    ten,
+    kaftan,
+    benek,
+    // ters: divanda ayna çevrilerek durur, burnu baktığı yana dönsün diye
+    yuz: ters => `
+<path d="M119 86q-13-7-12 7 2 15 15 14M181 86q13-7 12 7-2 15-15 14" fill="${ten}" ${cz(2.6)}/>
+<path d="M118 72Q117 20 150 18 183 20 182 72 182 100 172 122 165 146 150 148 135 146 128 122 118 100 118 72z" fill="${ten}" ${cz(3)}/>
+<path d="M179 62q4 38-14 68 21-18 18-58z" fill="${k}" opacity=".3"/>
+<g fill="none" stroke="${k}" stroke-width="1.900" stroke-linecap="round" opacity=".85"><path d="M124 101q7 5 8 15M176 101q-7 5-8 15M144 141q6-4 12 0"/></g>
+<g fill="none" stroke="${kil}" stroke-width="1.500" stroke-linecap="round" opacity=".5"><path d="M127 116l2 5M130 123l2 5M134 130l3 5M139 136l3 4M173 116l-2 5M170 123l-2 5M166 130l-3 5M161 136l-3 4M147 134v4M153 134v4"/></g>
+<g class="goz"><path d="M123 84q9-9 20-1-9 8-20 1zM160 83q10-8 19 1-10 7-19-1z" fill="#fffaf0" ${cz(2.2)}/><circle cx="134" cy="83" r="4.200"/><circle cx="169" cy="83" r="4.200"/></g>
+<path d="M120 72q12-9 25 0M158 72q12-9 23 1" fill="none" stroke="${kil}" stroke-width="4" stroke-linecap="round"/>
+<path d="${ters ? 'M146 77c0 4 3 5 7 8 5 5 5 11 8 19 1 5-3 7-7 4-4 4-8 3-11-1' : 'M154 77c0 4-3 5-7 8-5 5-5 11-8 19-1 5 3 7 7 4 4 4 8 3 11-1'}" fill="none" ${cz(2.6)}/>
+<path d="M150 116q-9-4-23 8 13-1 23-4 10 3 23 4-14-12-23-8z" fill="${kil}" ${cz(1.2)}/>
+<path d="M142 125q8 4 16 0-8-3-16 0z" fill="#b5594a" ${cz(1.4)}/>`,
+    kavuk: () => `
+<path d="M132-58q2-30 18-34 16 4 18 34z" fill="#b5352a" ${cz(2.6)}/><path d="M150-90v30M141-84q-3 12-3 24M159-84q3 12 3 24" stroke="#7a1c16" stroke-width="2.200" fill="none"/>
+<path d="M110 62Q66 44 74 0 84-62 150-64 216-62 226 0 234 44 190 62 150 40 110 62z" fill="#fdf9ee" ${cz()}/>
+<g fill="none" stroke="#c9b99a" stroke-width="3.600" stroke-linecap="round"><path d="M80 16Q128-34 206-34M78 34Q130-14 222-10M92 50Q140 8 226 14M112 52Q160 24 220 36M92-26Q120-46 160-56M82-4Q90 22 104 42"/></g>
+<path d="M150 4Q136-30 146-74q3-14 12-20-2 14 2 24 4 34-10 74zM150 4Q160-28 176-54q6-10 14-12-4 9-5 18-8 32-35 52z" fill="#2a1f1c" ${cz(1.6)}/>
+<path d="M150 22l-13-15 13-19 13 19z" fill="#e0a92e" ${cz(2.4)}/><circle cx="150" cy="6" r="6" fill="#c22f25" ${cz(1.8)}/>`,
+    // geniş samur yaka, uzun boynu açıkta bırakır
+    yaka: (y = 0) => `<g transform="translate(0 ${y})">
+<path d="M133 140v36l17 30 17-30v-36z" fill="${ten}" ${cz(2.6)}/><path d="M134 146q16 15 32 0v9q-16 13-32 0z" fill="${k}" opacity=".4"/><path d="M150 166q-6 6-1 12M141 160q0 12 6 24M160 160q0 12-6 24" fill="none" stroke="${k}" stroke-width="2.200" stroke-linecap="round"/>
+<path d="M133 157Q92 164 82 188q8 50 60 80l8-64-17-28zM167 157q41 7 51 31-8 50-60 80l-8-64 17-28z" fill="#5f3a24" ${cz()}/><g stroke="#3a2015" stroke-width="2.800" stroke-linecap="round" fill="none"><path d="M112 172l-5 10M98 186l-3 11M118 190l-4 11M104 208l-1 11M126 208l-3 11M120 230l0 10M136 226l-2 10M188 172l5 10M202 186l3 11M182 190l4 11M196 208l1 11M174 208l3 11M180 230l0 10M164 226l2 10"/></g></g>`,
+    govde: () =>
+      KAFTAN(kaftan, '#c9463a') +
+      benek(118, 300) +
+      benek(182, 300) +
+      benek(112, 372) +
+      benek(188, 372) +
+      benek(106, 440) +
+      benek(194, 440) +
+      window.KANUNI.yaka(),
+  };
+})();
 window.OYUNCU = (() => {
   const NS = 'http://www.w3.org/2000/svg',
     { sin, cos, abs, min, max, hypot, sqrt, atan2, PI } = Math,
@@ -34,13 +80,12 @@ window.OYUNCU = (() => {
     const KF = (c, ic, k_) => KAFTAN(c, ic, k_);
     T.padisah = () =>
       k({
-        ten: '#d9a47c',
-        kol: '#1f7a45',
-        govde:
-          KF('#1f7a45', '#c9463a') +
-          `<path d="M98 172q-14 60-18 140l26 6q0-80 18-150zM202 172q14 60 18 140l-26 6q0-80-18-150z" fill="#7a4a30" ${cz()}/><g stroke="#4a2a1a" stroke-width="3" stroke-linecap="round"><path d="M100 210l-6 12M96 250l-5 12M92 290l-4 12M200 210l6 12M204 250l5 12M208 290l4 12"/></g>`,
-        b: { sakal: '#2a1f1c', kas: '#2a1f1c' },
-        bas: `<path d="M92 58Q74-52 150-60q76 8 58 118-58-30-116 0z" fill="#fdf9ee" ${cz()}/><path d="M92 40q54-44 114-6M88 16q58-46 122-8M92-10q54-40 114-4M104-34q44-26 90 0" fill="none" stroke="#c9b99a" stroke-width="4"/><path d="M150-14q-22-40 0-92 22 52 0 92z" fill="#c22f25" ${cz(2.4)}/><circle cx="150" cy="-10" r="10" fill="#2f9aa8" stroke="#e0a92e" stroke-width="5"/>`,
+        ay: 'cizme #d9902e',
+        ten: KANUNI.ten,
+        kol: KANUNI.kaftan,
+        govde: KANUNI.govde(),
+        yuz: KANUNI.yuz(1),
+        bas: KANUNI.kavuk(),
       });
     T.vezir = () =>
       k({
