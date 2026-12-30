@@ -44,7 +44,7 @@ window.HEYBE_KUR = O => {
   function pencereCiz() {
     const H = O.S.e.filter(n => !tak(n)),
       var_ = H.some(yeri);
-    return `<div class="dfig"><svg viewBox="-26 -84 346 716"><g>${dervisSvg(O.S.tip, { arka: nisanCiz(O.S.rut, O.S.tk), kolsuz: 1, tk: O.S.tk })}</g></svg></div><div class="dyerler">${yuvalar()}</div><div class="dheybe"><h3>Heybende duranlar</h3><p class="dsoz" role="status">${soz || (var_ ? SOZ : O.S.e.length ? 'Takılacakların hepsi üstünde. Çıkarmak istediğini buraya sürükle.' : 'Pazar tezgâhından alırsın ya da bir görevin karşılığında gelir.')}</p>${var_ ? '<p class="dacik"><i class="uygun"></i>Yeri boş, takabilirsin <i class="dolu"></i>Yeri dolu</p>' : ''}<div class="dliste">${H.map(kart).join('')}</div></div>`;
+    return `<div class="dfig"><svg viewBox="-26 -84 346 716"><g>${dervisSvg(O.S.tip, { nisan: [O.S.rut, O.S.tk], kolsuz: 1, tk: O.S.tk })}</g></svg></div><div class="dyerler">${yuvalar()}</div><div class="dheybe"><h3>Heybende duranlar</h3><p class="dsoz" role="status">${soz || (var_ ? SOZ : O.S.e.length ? 'Takılacakların hepsi üstünde. Çıkarmak istediğini buraya sürükle.' : 'Pazar tezgâhından alırsın ya da bir görevin karşılığında gelir.')}</p>${var_ ? '<p class="dacik"><i class="uygun"></i>Yeri boş, takabilirsin <i class="dolu"></i>Yeri dolu</p>' : ''}<div class="dliste">${H.map(kart).join('')}</div></div>`;
   }
   function yenile() {
     const kay = () => pencere().querySelector('.dliste'),

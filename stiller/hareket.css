@@ -131,6 +131,7 @@ html.az #mevgec {
 }
 /* yürüyüş */
 .gezgin {
+  transform-origin: 50% 100%;
   position: absolute;
   left: 0;
   top: 0;
@@ -228,6 +229,14 @@ html.az #mevgec {
     transform: rotate(3.5deg) translateY(-13px);
   }
 }
+/* sancak ve hâle gövdeyle birlikte salınır */
+#dervis.yuruyen #nisan {
+  animation: salin 0.23s ease-in-out infinite alternate;
+}
+#dervis.yuruyen :is(#nisan, .govde2) {
+  transform-box: view-box;
+  transform-origin: 150px 604px;
+}
 .yuruyen .eteg {
   animation: etegle 0.46s ease-in-out infinite alternate;
 }
@@ -239,7 +248,8 @@ html.az #mevgec {
     transform: skewX(5deg);
   }
 }
-.yuruyen .arkol {
+/* sırık tutan kol sallanmaz, elden kopmasın */
+.yuruyen .arkol:not(.dolu) {
   animation: kolla 0.46s ease-in-out infinite alternate-reverse;
 }
 @keyframes kolla {
@@ -1040,7 +1050,7 @@ html:not(.az) .degis .pcer {
 }
 @media (max-width: 619px) {
   #gok {
-    top: 99% !important;
+    top: 95% !important;
   }
 }
 /* zar sahnesi: hep ekranın içinde */
@@ -1770,13 +1780,13 @@ main > #panel #kunye,
 @media (min-width: 1080px) {
   :root {
     --pan: 142px;
-    --en: min(1240px, calc((100vh - var(--ust) - var(--pan) - var(--alt) - 34px) * 1.6), calc(100vw - 54px - 610px));
+    --en: min(1240px, calc((100vh - var(--ust) - var(--pan) - var(--alt) - 46px) * 1.6), calc(100vw - 54px - 610px));
   }
   main,
   main:has(> #kunye:not([hidden])),
   main:has(#panel) {
     grid-template-columns: minmax(0, var(--en)) minmax(540px, min(760px, calc(100vw - 54px - var(--en)))) !important;
-    row-gap: 12px !important;
+    row-gap: 24px !important;
   }
   #panel {
     grid-column: 1/-1;

@@ -54,30 +54,37 @@
     sap = (d, w = 8) =>
       `<path d="${d}" stroke="${INK}" stroke-width="${w + 5}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#7a4a30" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
   // dikili: yere basan sırık ya da kucakta tutulan şey, tutan el jest yaparken onu sallamaz
-  const dik = s => `<g class="dikili">${s}</g>`,
+  // uzun: yerden baştan yukarı sırık. kavra: sapı saran el, parmaklar öne gelir. avucta: kabı alttan tutan el
+  const uzun = (s, x = 192) => `<g class="dikili uzun kavra">${s}${PARMAK(x, 287)}</g>`,
+    kavra = s => `<g class="kavra">${s}${PARMAK(186, 287)}</g>`,
+    avucta = (s, y) => `<g class="avucta" transform="translate(0 ${y})">${s}</g>`,
     EL = {
-      balta: () => sap('M186 330V200') + `<path d="M184 206q34-22 48 6-6 26-46 20z" fill="#c9d2d8" ${c2()}/>`,
-      cekic: () => sap('M186 320V232') + `<path d="M164 220h44v24h-44z" fill="#8b98a3" ${c2()}/>`,
-      asa: () => dik(sap('M192 596V150', 7)),
-      degnek: () => dik(sap('M194 596Q188 380 192 176q2-34-22-26', 7)),
-      kepce: () => sap('M186 330V214', 6) + `<path d="M164 196q22 26 44 0 0 30-22 30t-22-30z" fill="#a4683a" ${c2()}/>`,
+      balta: () => kavra(sap('M186 330V200') + `<path d="M184 206q34-22 48 6-6 26-46 20z" fill="#c9d2d8" ${c2()}/>`),
+      cekic: () => kavra(sap('M186 320V232') + `<path d="M164 220h44v24h-44z" fill="#8b98a3" ${c2()}/>`),
+      asa: () => uzun(sap('M192 596V150', 7)),
+      degnek: () => uzun(sap('M194 596Q188 380 192 176q2-34-22-26', 7), 191),
+      kepce: () =>
+        kavra(sap('M186 330V214', 6) + `<path d="M164 196q22 26 44 0 0 30-22 30t-22-30z" fill="#a4683a" ${c2()}/>`),
       testi: () =>
         `<path d="M170 296q-20 40 0 62h34q20-22 0-62z" fill="#c9634a" ${c2()}/><path d="M176 280h22v18h-22z" fill="#b5532f" ${c2()}/>`,
       fener: () =>
         `<path d="M186 290v16" ${c2()} /><path d="M170 306h32l6 40h-44z" fill="#ffd76a" ${c2()}/><path d="M166 306h40l-20-14z" fill="#5a3420" ${c2()}/><circle cx="186" cy="328" r="26" fill="#ffc45a" opacity=".35"/>`,
       kilic: () =>
         `<path d="M190 296l64 108q-2 14-14 10L178 304z" fill="#dfe7ec" ${c2()}/><path d="M172 304l28-16" stroke="#e0a92e" stroke-width="9" stroke-linecap="round"/>`,
-      mizrak: () => dik(sap('M192 596V60', 6) + `<path d="M192 14l14 46h-28z" fill="#c9d2d8" ${c2()}/>`),
+      mizrak: () => uzun(sap('M192 596V60', 6) + `<path d="M192 14l14 46h-28z" fill="#c9d2d8" ${c2()}/>`),
       kagit: () =>
         `<path d="M166 266h42v52h-42z" fill="#f3ead8" ${c2()} transform="rotate(-8 186 290)"/><path d="M174 280l24-3M175 290l24-3M176 300l16-2" stroke="${INK}" stroke-width="2"/>`,
       // Kanuni’nin mektubu: açılmış tomar, tuğra, kızıl mühür
       mektup: () =>
         `<g transform="rotate(-6 186 290)"><path d="M150 214h76v104h-76z" fill="#fdf6e8" ${c2()}/><path d="M144 206q44-12 88 0v14q-44-12-88 0zM144 314q44-12 88 0v14q-44-12-88 0z" fill="#e0a92e" ${c2(2.2)}/><path d="M168 250q-12-20 6-22 14 2 8 20M176 248v-24M186 248v-26M196 248v-22M164 250q26 10 46-4 10-12-6-12-12 4-4 14" fill="none" stroke="#8a5a12" stroke-width="3" stroke-linecap="round"/><path d="M162 268h50M162 278h50M162 288h34" stroke="${INK}" stroke-width="2.2"/><circle cx="208" cy="302" r="10" fill="#c9302a" ${c2(2.2)}/></g>`,
       tepsi: () =>
-        `<g class="dikili"><ellipse cx="196" cy="280" rx="46" ry="12" fill="#c98a4a" ${c2()}/><path d="M162 276q34-44 68 0z" fill="#fdf6e8" ${c2()}/></g>`,
+        avucta(
+          `<g class="dikili"><ellipse cx="196" cy="280" rx="46" ry="12" fill="#c98a4a" ${c2()}/><path d="M162 276q34-44 68 0z" fill="#fdf6e8" ${c2()}/></g>`,
+          -14,
+        ),
       cocuk: () =>
         `<g class="dikili"><path d="M160 262q-8 44 26 50 38-6 26-50z" fill="#fdf6e8" ${c2()}/><circle cx="188" cy="258" r="17" fill="#e0ae82" ${c2()}/><path d="M182 260q6 5 12 0" ${c2(2)} fill="none"/></g>`,
-      kurek: () => dik(sap('M190 510V120', 7) + `<path d="M176 504h28l6 92h-40z" fill="#a4683a" ${c2()}/>`),
+      kurek: () => uzun(sap('M190 510V120', 7) + `<path d="M176 504h28l6 92h-40z" fill="#a4683a" ${c2()}/>`, 191),
       odun: () =>
         `<g class="dikili" transform="translate(186 296) rotate(-12)"><path d="M-44-12h88v14h-88zM-38 2h84v14h-84zM-46-26h82v14h-82z" fill="#8f5530" ${c2()}/><path d="M-6-28v46" stroke="#e0a92e" stroke-width="5"/></g>`,
       cuval: () =>
@@ -87,9 +94,15 @@
       saz: () =>
         `<g class="dikili" transform="rotate(-34 186 290)"><path d="M182 296V92" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M182 296V92" stroke="#7a4526" stroke-width="8" stroke-linecap="round"/><path d="M170 96h24M172 110h20M173 124h18" stroke="#f0bd3a" stroke-width="5" stroke-linecap="round"/><path d="M182 272q-46 16-42 66 6 44 42 44t42-44q4-50-42-66z" fill="#c98a4a" ${c2(3)}/><path d="M154 330q28-14 56 0" stroke="#8f5530" stroke-width="3" fill="none"/><circle cx="182" cy="318" r="7" fill="#3a2420"/><path d="M177 366V100M182 366V98M187 366V100" stroke="#fff3d0" stroke-width="1.600"/><path d="M186 268q18 8 10 26" stroke="#c22f25" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
       buhur: () =>
-        `<path d="M168 304h36q-2 26-18 26t-18-26z" fill="#c98a4a" ${c2()}/><path d="M178 330h16l6 12h-28z" fill="#a4683a" ${c2()}/><g class="buhur" fill="none" stroke="#f3ead8" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M180 296q-12-18 2-34t-2-32"/><path d="M194 296q12-16-2-30t4-28"/></g>`,
+        avucta(
+          `<path d="M168 304h36q-2 26-18 26t-18-26z" fill="#c98a4a" ${c2()}/><path d="M178 330h16l6 12h-28z" fill="#a4683a" ${c2()}/><g class="buhur" fill="none" stroke="#f3ead8" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M180 296q-12-18 2-34t-2-32"/><path d="M194 296q12-16-2-30t4-28"/></g>`,
+          -48,
+        ),
       dut: () =>
-        `<g class="dikili"><path d="M160 300h54l-7 30h-40z" fill="#c98a4a" ${c2()}/><path d="M160 300q4-26 22-20 8-18 22-2 16 2 10 22z" fill="#5f9a4c" ${c2()}/><path d="M172 292l8-8M192 292l6-12" stroke="#2f5a34" stroke-width="2.400"/></g>`,
+        avucta(
+          `<g class="dikili"><path d="M160 300h54l-7 30h-40z" fill="#c98a4a" ${c2()}/><path d="M160 300q4-26 22-20 8-18 22-2 16 2 10 22z" fill="#5f9a4c" ${c2()}/><path d="M172 292l8-8M192 292l6-12" stroke="#2f5a34" stroke-width="2.400"/></g>`,
+          -38,
+        ),
       ney: () =>
         `<g class="dikili" transform="rotate(52 186 290)"><path d="M186 330V130" stroke="${INK}" stroke-width="13"/><path d="M186 328V132" stroke="#e0b562" stroke-width="8"/><path d="M182 160h8M182 196h8M182 232h8M182 268h8M182 304h8" stroke="#a4683a" stroke-width="3"/><path d="M180 122h12v14h-12z" fill="#3a2a30" ${c2(2)}/></g>`,
       tesbih: () =>
@@ -1322,6 +1335,7 @@ seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_k
     ciziv,
     yuzlu,
     EL,
+    uzun,
     Hayvan,
     hayvanCiz,
     Oyuncu,

@@ -113,9 +113,9 @@
     bak: [[0, { kas: 1, bas: 3, eg: 2 }], [1.6]],
     yaz: [[0, { on: [212, 262, -1, 0], bak2: 1, bas: 5, salla: 1 }], [2.4]],
     nefir: [
-      [0, { on: [222, 136, -1, 0], nef: 1 }],
-      [0.45, { on: [224, 128, -1, 0], nef: 1, eg: -2.5, bas: -3, kas: 0.8, kis: 0.6 }],
-      [1.9, { on: [222, 136, -1, 0], nef: 1 }],
+      [0, { on: [204, 128, 1, 0], nef: 1 }],
+      [0.45, { on: [206, 121, 1, 0], nef: 1, eg: -2.5, bas: -3, kas: 0.8, kis: 0.6 }],
+      [1.9, { on: [204, 128, 1, 0], nef: 1 }],
       [2.2],
     ],
     keskul: [[0, { on: [284, 236, 0.8, 0], kes: 1, eg: 3, bas: 3, kas: 0.7 }], [2.2]],
@@ -206,8 +206,25 @@
         if (!o.yan) o.yan = sr;
       }
       this.sabit = !!this.E?.querySelector('.dikili');
+      // sapı kavrayan ya da kabı alttan tutan elde eşya öne gelir; yere basan sırık yüzü örtmesin diye açıkta tutulur
+      this.onde = !!this.E?.querySelector('.kavra,.avucta');
+      this.uzun = !!this.E?.querySelector('.uzun');
+      // dervişin elindeki sırık: kolun önündedir, elden bırakılınca gövdenin arkasında dik durur
+      this.DO = o.asa ? G.querySelector('.direkon') : null;
+      if (this.DO) {
+        this.DOY = document.createComment('');
+        this.DO.before(this.DOY);
+        this.DP = document.createElementNS(NS, 'g');
+        G.before(this.DP);
+      }
       this.dur = {
-        on: this.E ? [188, 290, -1, 0] : o.asa || o.nefir ? [206, 304, -1, 0] : [210, 314, -1, 0],
+        on: this.uzun
+          ? [216, 292, -1, 0]
+          : this.E
+            ? [188, 290, -1, 0]
+            : o.asa || o.nefir
+              ? [206, 304, -1, 0]
+              : [210, 314, -1, 0],
         ar: o.asa ? [66, 318, 1, 0] : [70, 314, 1, 0],
       };
       const ic = this.B.innerHTML;
@@ -250,7 +267,10 @@
       if (o.nefir) {
         this.N = document.createElementNS(NS, 'g');
         this.N.innerHTML = NEFIR;
-        this.K.append(this.N);
+        // boruyu kuşağa bağlayan kayış, boru ele alınınca görünmez
+        this.NB = document.createElementNS(NS, 'g');
+        this.NB.innerHTML = cizgiUz(KAYIS, '#8f5530', 5);
+        this.K.append(this.N, this.NB);
       }
       this.ks = G.querySelector('.kesk');
       if (this.ks) {
@@ -265,6 +285,7 @@
       this.ON = kolc();
       if (this.E) this.K.append(this.E);
       this.K.append(this.ON.g);
+      if (this.onde) this.K.append(this.E);
       this.d = { ...DUR, on: [...this.dur.on], ar: [...this.dur.ar] };
       this.v = {};
       this.temel = {};
@@ -339,7 +360,12 @@
         this.SB.innerHTML = s.bas;
         B.append(this.SB);
         this.onu = [...G.children].filter(
-          e => e !== B && e !== this.SG && e !== this.K && e !== this.KA && !e.matches('.bacak,.ayak,.arkol,.kesk'),
+          e =>
+            e !== B &&
+            e !== this.SG &&
+            e !== this.K &&
+            e !== this.KA &&
+            !e.matches('.bacak,.ayak,.arkol,.direkon,.kesk'),
         );
         this.yuzu = [...B.children].filter(e => e !== this.SB);
       }
@@ -355,7 +381,7 @@
         this.ksa = sag;
         sag ? this.KA.append(this.ks) : this.ksy.after(this.ks);
       }
-      if (this.N) sag ? this.KA.append(this.N) : this.K.insertBefore(this.N, this.KE || null);
+      if (this.N) for (const e of [this.N, this.NB]) sag ? this.KA.append(e) : this.K.insertBefore(e, this.KE || null);
       if (this.gk) this.K.insertBefore(this.gk.g, this.gk === this.AR ? this.K.firstChild : null);
       this.gk = K;
       if (K) this.KA.append(K.g);
@@ -384,7 +410,9 @@
       }
       const h = { ...DUR, ...this.dur, ...this.temel, ...this.poz };
       // sırığı ya da kucağındakini tutan el yerinden oynamaz, sözü öteki el anlatır
-      if (this.sabit && (this.poz.on || this.temel.on)) {
+      // elinde eşya olan yüzüne onunla dokunmaz: yüze giden jesti boş el yapar
+      const yuze = this.E && this.poz.on && !h.nef && h.on[0] < 232 && h.on[1] < 160;
+      if ((this.sabit || yuze) && (this.poz.on || this.temel.on)) {
         if (!(this.poz.ar || this.temel.ar)) h.ar = [300 - h.on[0], h.on[1], -h.on[2], h.on[3]];
         h.on = this.dur.on;
       }
@@ -498,11 +526,12 @@
           (ot ? ` translate(0 ${n(OTUR * ot)})` : '') +
           (D ? ` translate(150 0) scale(${n(ge * yn)} 1) translate(-150 0)` : ''),
       );
-      if (this.o.yan)
-        B(
-          this.o.yan,
-          bs > 0.01 ? `rotate(${n(eg * (1 - bs))} 150 604) translate(${n(tt * (1 - bs))} ${n(yk * (1 - bs))})` : gv,
-        );
+      for (const e of [this.o.yan, this.DP])
+        if (e)
+          B(
+            e,
+            bs > 0.01 ? `rotate(${n(eg * (1 - bs))} 150 604) translate(${n(tt * (1 - bs))} ${n(yk * (1 - bs))})` : gv,
+          );
       if (ot || this.ot) this.cok(ot);
       if (D && this.ET) {
         const et = `translate(150 322) skewX(${n(9 * S(this.fi * 2) * this.sm)}) scale(${n(1 + 0.3 * this.sm)} ${n(1 - 0.07 * this.sm)}) translate(-150 -322)`;
@@ -547,6 +576,10 @@
         this.ser = ser;
         this.AR.g.style.display = ser ? '' : 'none';
         if (this.AK) this.AK.style.display = ser ? 'none' : '';
+        if (this.DO) {
+          ser ? this.DP.append(this.DO) : this.DOY.after(this.DO);
+          this.DO.lastElementChild.style.display = ser ? 'none' : '';
+        }
       }
       // sırığı ya da kucağı bırakmayan kişide sallanan el öteki eldir
       const s1 = this.sabit ? 0 : ss,
@@ -566,9 +599,11 @@
       if (this.N) {
         const u = kis(m.nef),
           w = kis(m.nef * 5),
-          x = cx(206) + (H[0] - cx(206)) * w,
-          y = 304 + (H[1] - 304) * w;
-        B(this.N, `translate(${n(x)} ${n(y)}) rotate(${n(96 * (1 - u))}) translate(-222 -136)`);
+          x = cx(198) + (H[0] - cx(198)) * w,
+          y = 308 + (H[1] - 308) * w;
+        this.NB.style.display = w > 0.02 ? 'none' : '';
+        B(this.NB, `translate(${n(cx(198))} 308)`);
+        B(this.N, `translate(${n(x)} ${n(y)}) rotate(${n(96 * (1 - u))}) translate(-204 -127)`);
       }
       if (this.KE) {
         const w = kis(m.kes),
@@ -604,7 +639,7 @@
         if (f) B(f, o ? `translate(${(-a * 26 * o).toFixed(1)} ${(-OTUR * o).toFixed(1)})` : '');
       }
       this.et_ ??= [...G.children]
-        .filter(e => !e.matches('.bacak,.ayak,.bas2,.arkol,.kesk') && e !== this.K && e !== this.KA)
+        .filter(e => !e.matches('.bacak,.ayak,.bas2,.arkol,.direkon,.kesk') && e !== this.K && e !== this.KA)
         .map(e => {
           const b = e.getBBox();
           return [e, b.y, b.y + b.height];
@@ -923,7 +958,7 @@
     },
     baskin() {
       D.oyna([
-        [0, { on: [222, 136, -1, 0], nef: 1, kas: -0.7 }],
+        [0, { on: [204, 128, 1, 0], nef: 1, kas: -0.7 }],
         [1.6, { on: [244, 104, 1, 0], zip: 1, kas: -0.9, eg: 3 }],
         [3.2],
       ]);

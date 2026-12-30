@@ -61,19 +61,19 @@ window.OYUNCU = (() => {
       E = KADRO.EL,
       k = o => AVLU.parca.kisi(o),
       sap = (d, w = 8) => cizgiUz(d, '#7a4a30', w),
-      dikili = s => `<g class="dikili">${s}</g>`;
+      uzun = KADRO.uzun;
     E.dirgen = () =>
-      dikili(
+      uzun(
         sap('M192 596V120', 6) +
           `<path d="M168 66v34q0 22 24 22t24-22V66M192 122V60" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M168 66v34q0 22 24 22t24-22V66M192 122V60" fill="none" stroke="#a9b6bf" stroke-width="7" stroke-linecap="round"/>`,
       );
-    E.kargi = () => dikili(sap('M192 596V-64', 7) + `<path d="M192-124l18 60h-36z" fill="#dfe6ea" ${cz(4)}/>`);
+    E.kargi = () => uzun(sap('M192 596V-64', 7) + `<path d="M192-124l18 60h-36z" fill="#dfe6ea" ${cz(4)}/>`);
     E.saz = () =>
       `<g class="dikili" transform="rotate(-62 186 288)"><path d="M182 288h9v-180h-9z" fill="#7a4a30" ${cz(2.6)}/><path d="M180 108l-6-34h25l-6 34z" fill="#5a3420" ${cz(2.6)}/><path d="M186 262q44 22 34 74-10 38-34 38t-34-38q-10-52 34-74z" fill="#c98a4a" ${cz()}/><circle cx="186" cy="326" r="8" fill="#5a3420"/><path d="M184 112v240M189 112v240" stroke="#f3ead8" stroke-width="1.600"/></g>`;
     E.berat = () =>
       `<path d="M164 262h48v60h-48z" fill="#f3ead8" ${cz(2.6)}/><path d="M172 276h32M172 288h32M172 300h20" stroke="${INK}" stroke-width="2.400"/><path d="M198 306q12-18 12-52" fill="none" ${cz(3)}/><path d="M210 254q-12-18 2-44 14 24-2 44z" fill="#fdf6e8" ${cz(2.4)}/>`;
     E.canak = () =>
-      `<path d="M158 270q28 12 56 0 0 32-28 34t-28-34z" fill="#c9634a" ${cz()}/><path d="M158 270q28 12 56 0" fill="none" stroke="#f0c58a" stroke-width="4"/>`;
+      `<g class="avucta" transform="translate(0 -20)"><path d="M158 270q28 12 56 0 0 32-28 34t-28-34z" fill="#c9634a" ${cz()}/><path d="M158 270q28 12 56 0" fill="none" stroke="#f0c58a" stroke-width="4"/></g>`;
     const sarik = (t, c = '#fdf6e8', o = 1) =>
       `<g transform="translate(150 50) scale(${o}) translate(-150 -50)"><path d="M118 22Q122-34 150-40q28 6 32 62z" fill="${t}" ${cz()}/><path d="M94 60Q86 6 150 0q64 6 56 60-56-22-112 0z" fill="${c}" ${cz()}/><path d="M100 44q42-36 100-26M108 20q42-14 92 22" fill="none" stroke="#b9a99a" stroke-width="2.600"/></g>`;
     const tac = `<path d="M138-22v-30q12-10 24 0v30z" fill="#c22f25" ${cz()}/><path d="M102 58Q98-12 150-22q52 10 48 80-48-20-96 0z" fill="#c22f25" ${cz()}/><path d="M97 56q53-26 106 0v18q-53-22-106 0z" fill="#fdf6e8" ${cz()}/><path d="M150-18v56M128-10q-10 26-10 54M172-10q10 26 10 54" stroke="#8e1d16" stroke-width="2.600" fill="none"/>`;
@@ -286,8 +286,8 @@ window.OYUNCU = (() => {
           ? dervisSvg(tip, {
               kolsuz: 1,
               tk: sec.tk || [],
-              direksiz: 1,
-              arka: sec.asasiz ? ' ' : nisanCiz({ g: 0, t: 0, o: 0 }, sec.tk || []),
+              asasiz: sec.asasiz,
+              nisan: sec.asasiz ? 0 : [{ g: 0, t: 0, o: 0 }, sec.tk || []],
             })
           : KADRO.ciziv(tip);
         const s = (v.sab = new Sablon(
@@ -309,6 +309,7 @@ window.OYUNCU = (() => {
           if (s.K.contains(y)) {
             if (s.E?.contains(y)) L.push(['esya', y]);
             else if (s.N?.contains(y)) L.push(['nefir', y]);
+            else if (s.NB?.contains(y)) continue;
             else if (s.KE?.firstChild.contains(y)) L.push(['keskul', y]);
             continue;
           }
@@ -448,7 +449,8 @@ window.OYUNCU = (() => {
   };
 
   const EL_ = new Path2D(KUKLA.ELCIZ),
-    YUM = new Path2D(KUKLA.YUMRUK);
+    YUM = new Path2D(KUKLA.YUMRUK),
+    KAYIS_ = new Path2D(KAYIS);
   // ——— KİŞİ ——— x,y: ayak yeri. b: boy. yon: 1 sağa, -1 sola bakar
 
   const TABAN = Object.create(KUKLA.Kukla.prototype);
@@ -497,9 +499,9 @@ window.OYUNCU = (() => {
         k.o = { asa: v.asa, nefir: v.der };
         k.dur = o.oturan
           ? k.E
-            ? { on: [196, 300, -1, 0], ar: [116, 338, -1, 0] }
+            ? { on: [v.sab.uzun ? 216 : 196, 300, -1, 0], ar: [116, 338, -1, 0] }
             : k.dur
-          : { on: k.E ? [188, 290, -1, 0] : v.der ? [206, 304, -1, 0] : [210, 314, -1, 0], ar: [70, 314, 1, 0] };
+          : { on: k.E ? [...v.sab.dur.on] : v.der ? [206, 304, -1, 0] : [210, 314, -1, 0], ar: [70, 314, 1, 0] };
         if (o.eller) Object.assign(k.dur, o.eller);
         k.d.on = [...k.dur.on];
         k.d.ar = [...k.dur.ar];
@@ -719,11 +721,25 @@ window.OYUNCU = (() => {
       const u = kis(m.nef),
         z = kis(m.nef * 5);
       c.save();
-      c.translate(206 + (H[0] - 206) * z, 304 + (H[1] - 304) * z);
+      c.translate(198 + (H[0] - 198) * z, 308 + (H[1] - 308) * z);
       c.rotate((96 * (1 - u) * PI) / 180);
-      c.translate(-222, -136);
+      c.translate(-204, -127);
       par(c, v, 'nefir');
       c.restore();
+      if (z <= 0.02) {
+        c.save();
+        c.translate(198, 308);
+        c.lineCap = 'round';
+        for (const [r, w] of [
+          [ink, 11],
+          [karis('#8f5530', bo), 5],
+        ]) {
+          c.strokeStyle = r;
+          c.lineWidth = w;
+          c.stroke(KAYIS_);
+        }
+        c.restore();
+      }
     }
     if (v.p.keskul && w > 0.02) {
       c.save();
@@ -732,6 +748,8 @@ window.OYUNCU = (() => {
       par(c, v, 'keskul');
       c.restore();
     }
+    // sapı kavrayan ya da kabı alttan tutan elde eşya öne gelir
+    if (v.sab?.onde && this.E) ON.ciz();
     if (this.E) {
       c.save();
       c.translate(H[0] - 186, H[1] - 288);
@@ -747,7 +765,7 @@ window.OYUNCU = (() => {
     }
     // sahnenin kendi çizdiği eşya: avucun yerine asılır
     this.asili?.(c, H[0], H[1], t);
-    ON.ciz();
+    if (!v.sab?.onde || !this.E) ON.ciz();
     c.restore();
   };
   // ——— HAYVAN ——— başı, kuyruğu, kulağı, dizleri oynar

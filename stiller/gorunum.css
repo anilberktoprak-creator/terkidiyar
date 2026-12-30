@@ -265,7 +265,8 @@ main > div:first-child {
   bottom: 28%;
   width: 112%;
   aspect-ratio: auto;
-  transform: translateX(-50%);
+  transform: translate(-50%, var(--ti, 0)) scale(var(--tb, 1));
+  transform-origin: 50% 100%;
   z-index: 5;
   pointer-events: none;
   animation: kon2 0.22s ease-out;

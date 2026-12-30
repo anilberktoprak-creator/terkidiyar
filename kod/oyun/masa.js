@@ -22,6 +22,7 @@ function tasKoy(n) {
       tasGiyim = '' + S.tk;
     }
   });
+  HAREKET.tasBoy();
 }
 const BEY = SG.BEY,
   ORTAK = SG.ORTAK;
