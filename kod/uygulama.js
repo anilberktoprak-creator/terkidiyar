@@ -1,6 +1,7 @@
 // UYGULAMA: oyun Android uygulamasının içinde açıldıysa telefonla konuşan köprü. Tarayıcıda hiçbir şey yapmaz.
 // Karşı tarafı: android/java/com/zebercet/celalname/OyunActivity.java
 if (window.CELAL_APP) {
+  window.SURUM = window.SURUMAPK; // apk'nın numarası exe'den ileride olabilir
   let bekleyen = null;
   window.UYGULAMA = {
     yanMi: () => screen.orientation.type.startsWith('landscape'),

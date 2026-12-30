@@ -246,7 +246,10 @@
     try {
       localStorage.setItem(K, JSON.stringify(S));
       if (S.f === 'son') localStorage.setItem(ONCEKI, JSON.stringify(iziYaz()));
-    } catch (e) {}
+      window.HATA?.kayitOldu(1);
+    } catch (e) {
+      window.HATA?.kayitOldu(0);
+    }
     window.BASARIM?.bak(S);
   };
   const rut = (y, n) => S.rut[y] >= n;
@@ -531,7 +534,9 @@
       S[a] = Math.max(0, Math.min(m, o + v));
       return S[a] - o;
     },
-    isaret = f => (f > 0 ? '+' : '−') + Math.abs(f);
+    isaret = f => (f > 0 ? '+' : '−') + Math.abs(f),
+    // Olan bitenin cümlesi; hiçbir şey değişmediyse boş döner, ortada yalnız nokta kalmasın
+    sonucYaz = c => (c.length ? c.map(x => x[0]).join(', ') + '.' : '');
   // Gelecek Şüphe'yi savan güçler. Hem uygula hem yazılar buradan okur; hiçbir şeyi değiştirmez
   function supOn(v) {
     const not = [];
@@ -733,8 +738,8 @@
         S.rut[v]++;
         const q = RUTBE[v];
         c.push([`${q.ad} ${ROMA[S.rut[v]]}: ${q.b[S.rut[v] - 1][0]}`, 0]);
-        if (v === 't' && rut('t', 2)) S.nf = Math.min(S.nf, 2);
-        if (v === 'o') for (const m in S.mz) S.mz[m] = Math.min(S.mz[m], 6);
+        if (v === 't' && rut('t', 2)) S.nf = Math.min(S.nf, NFM());
+        if (v === 'o') for (const m in S.mz) S.mz[m] = Math.min(S.mz[m], MALM());
       } else if (a === 'ret') {
         const y = v,
           q = RUTBE[y],
@@ -1060,7 +1065,8 @@
   const tefAdim = (n = S.adim + (prova ? 1 : 0)) => {
     if (!acildi('tef') || havaT() === 'sis') return 0;
     const b = S.s >= 6 ? 2 : 1;
-    if (perde('sabir') && n % 2) return 0;
+    // Kırşehir'de Teftiş zaten iki yürüyüşte bir dolar; sabır kıssası orada bunu dörtte bire indirir
+    if (perde('sabir') && n % (kural('kirsehir') ? 4 : 2)) return 0;
     return kural('kirsehir') ? (n % 2 ? 0 : b) : kural('seyitgazi') ? b + 1 : b;
   };
   const sitma = h => (kural('elmali') && S.d === 2 && KARELER[h % 24][1] === 'su' ? 1 : 0);
@@ -1495,7 +1501,7 @@
       }
     }
     if (tuttu) window.MENAKIB?.yaz('iz:' + w);
-    S.not = `${tuttu ? T[ne] : T.kac}${yarim ? ' Söyleyenin dili biraz sürçtü.' : ''}${soz} ${c.map(x => x[0]).join(', ')}.`;
+    S.not = `${tuttu ? T[ne] : T.kac}${yarim ? ' Söyleyenin dili biraz sürçtü.' : ''}${soz} ${sonucYaz(c)}`.trim();
     S.gun.unshift(`${adi(S.kon)}: ${T.ad.toLocaleLowerCase('tr')} ${tuttu ? 'tuttu' : 'tutmadı'}`);
     kayit();
     const an = S.adim;
@@ -1569,7 +1575,8 @@
       yaraAl({ kim: 'subasi' }, 'cesaret', c);
     }
     if (ok) window.MENAKIB?.yaz('byr:' + ne);
-    S.not = `${ok ? q.tuttu : q.kac} Zarlar ${a} ve ${b}, ${HUY[q.huy]} ${g}. Toplam ${top}, gereken ${d}.${top < d && ok ? ' Ama zarlar çift, ebced tuttu.' : ''} ${c.map(x => x[0]).join(', ')}.`;
+    S.not =
+      `${ok ? q.tuttu : q.kac} Zarlar ${a} ve ${b}, ${HUY[q.huy]} ${g}. Toplam ${top}, gereken ${d}.${top < d && ok ? ' Ama zarlar çift, ebced tuttu.' : ''} ${sonucYaz(c)}`.trim();
     S.gun.unshift(`${yer}: bayrağın hesabı ${ok ? 'soruldu' : 'sorulamadı'}`);
     kayit();
     const an = S.adim;
@@ -1674,7 +1681,7 @@
       if (OZ('nefirci', 't')) {
         const L = uygula({ s: -3, h: 1, ort: 1 }).map(x => ['Sur: ' + x[0], x[1]]);
         if (c) c.push(...L);
-        else S.not = ((S.not || '') + ' Sur üflendi. ' + L.map(x => x[0].slice(5)).join(', ') + '.').trim();
+        else S.not = ((S.not || '') + ' Sur üflendi. ' + sonucYaz(L.map(x => [x[0].slice(5)]))).trim();
       }
     }
     if (S.tef >= TEFM() && tak('Sahte berat')) {
@@ -1853,6 +1860,8 @@
       nef: 0,
       kart: '',
       f: 'zar',
+      yedi: {},
+      hed: {},
       yil: S.yil + 1,
     });
     if (S.pir) S.pir.d = 0;
@@ -1875,6 +1884,20 @@
       ses('kart');
     });
   }
+  // Yeni diyara ilk varış: hesap da haritadaki yazı da buradan. Yeni diyarın Şüphe tabanı yüksekse Şüphe oraya doğru en çok VARIS_SUP çıkar
+  const VARIS_SUP = 2;
+  const ilkVaris = B => ({
+    r: Math.min(10, S.r + 2 + 3 * Y('seferB')),
+    s: Math.max(Math.min(supTaban(B), S.s + VARIS_SUP), S.s - 1 - 2 * Y('seferB')),
+  });
+  const varisYaz = B => {
+    const v = ilkVaris(B),
+      L = [
+        ['Rızık', v.r - S.r],
+        ['Şüphe', v.s - S.s],
+      ].filter(q => q[1]);
+    return L.length ? 'İlk varışta ' + L.map(q => q[0] + ' ' + isaret(q[1])).join(', ') + '.' : '';
+  };
   function bolGec(id) {
     if (!gecitte() || !diyarAcik(id) || id === S.bol) return;
     const ilk = !S.gez.includes(id),
@@ -1908,8 +1931,8 @@
       bekle: null,
       yil: S.yil + 1,
       gecAd: S.adim,
-      r: ilk ? Math.min(10, S.r + 2 + 3 * Y('seferB')) : Y('seferB') ? S.r : Math.max(1, S.r - 2),
-      ...(ilk ? { s: Math.max(supTaban(B), S.s - 1 - 2 * Y('seferB')) } : {}),
+      r: Y('seferB') ? S.r : Math.max(1, S.r - 2),
+      ...(ilk ? ilkVaris(B) : {}),
     });
     if (S.pir) S.pir.d = 0;
     delete S.iz.kadi;
@@ -2487,6 +2510,7 @@
     kapiVakti();
     gordum(S.kart);
     saatler();
+    S.r = Math.max(0, S.r);
     S.f = 'kart';
     bitti();
     kayit();
@@ -3717,7 +3741,7 @@
     S.yapi[S.kon] = id;
     const c = uygula(y.kur);
     S.yapt.push('insa');
-    S.not = `${adi(S.kon)} konağında ${y.ad.toLocaleLowerCase('tr')} kuruldu. ${y.t} ${c.map(x => x[0]).join(', ')}.`;
+    S.not = `${adi(S.kon)} konağında ${y.ad.toLocaleLowerCase('tr')} kuruldu. ${y.t} ${sonucYaz(c)}`.trim();
     S.gun.unshift(adi(S.kon) + ': ' + y.ad + ' kuruldu');
     HATIRA.say('cati');
     window.MENAKIB?.yaz('yp:' + id);
@@ -3751,7 +3775,7 @@
     o.className = '';
     void o.offsetWidth;
     KUKLA.is(a === 'oz' ? OZIS[S.tip][3] : { dam: 'topla', siskar: 'karis' }[a] || a);
-    const yaz = () => c.map(x => x[0]).join(', ') + '.';
+    const yaz = () => sonucYaz(c);
     if (a === 'esrar') {
       S.mz.C--;
       if (['pazar', 'kasaba'].includes(KARELER[S.kon][1]) && !Y('sema4')) uygula({ s: 1 });
@@ -3847,11 +3871,11 @@
     }
     if (a === 'topla') {
       c = uygula(q[2]);
-      S.not = 'Heyben ağırlaştı. ' + (yaz() === '.' ? 'Yerin kalmamış.' : yaz());
+      S.not = 'Heyben ağırlaştı. ' + (yaz() || 'Yerin kalmamış.');
     }
     if (a === 'oz') {
       c = uygula(q[2]);
-      S.not = (rast(OZIS[S.tip][2]) + ' ' + (yaz() === '.' ? '' : yaz())).trim();
+      S.not = (rast(OZIS[S.tip][2]) + ' ' + yaz()).trim();
       if (OZIS[S.tip][3] === 'nefir') {
         ses('nefir');
         borula();
@@ -3859,17 +3883,12 @@
     }
     if (a === 'ortak') {
       c = uygula(q[2]);
-      S.not =
-        `${adi(S.kon)} artık kimsenin değil, herkesin. ` +
-        c
-          .filter(x => !/ortak$/.test(x[0]))
-          .map(x => x[0])
-          .join(', ') +
-        '.';
+      S.not = `${adi(S.kon)} artık kimsenin değil, herkesin. ` + sonucYaz(c.filter(x => !/ortak$/.test(x[0])));
     }
     if (a === 'karis') HATIRA.say('halk');
+    S.not = (S.not || '').trim();
     if (S.nyn) {
-      S.not += ' ' + S.nyn;
+      S.not = (S.not + ' ' + S.nyn.trim()).trim();
       S.nyn = '';
     }
     isSonu();
@@ -3914,7 +3933,10 @@
     ],
     SEMSON = 4,
     semHedef = () => 4 + 3 * S.sem.n - (yarali('ses') ? 2 : 0) - Y('sema1'),
-    semDolu = () => S.h + S.sem.h >= 10;
+    semDolu = () => S.h + S.sem.h >= 10,
+    semYari = () => Y('semaA') || kural('konya'),
+    // Düşünce ne olur: hem olan hem ekranda yazan hem önizleme buradan okur
+    semDusus = () => (semYari() ? { k: 1, h: Math.ceil(S.sem.h / 2) } : { k: 1, s: 1 });
   function dondur(n) {
     if (AZ) return;
     BUYUK.ac({ sure: (0.56 - 0.1 * n) * (3 + 2 * n) * 1000 + 350, ad: 'Semah, ' + n + '. dönüş' });
@@ -3983,10 +4005,11 @@
   function semahDus(z) {
     const m = S.sem;
     S.f = 'zar';
-    const yari = Y('semaA') || kural('konya'),
-      c = uygula(yari ? { k: 1, h: Math.ceil(m.h / 2) } : { k: 1, s: 1 }),
+    const yari = semYari(),
+      c = uygula(semDusus()),
       kala = ['pazar', 'kasaba', 'koy'].includes(KARELER[S.kon][1]);
-    S.not = `${rast(SEMDUS)} ${kala ? 'Çarşıdan biri “esrik bu” dedi, öteki gidip anlattı.' : 'Yoldan geçen biri gördü, gördüğünü de büyüttü.'} ${z} ${yari ? (Y('semaA') ? 'Çark seni yarı yolda tuttu, Hâl kazancının yarısı kaldı' : 'Bu şehir düşeni de dönmüş sayar, Hâl kazancının yarısı kaldı') : 'Hâl kazancın gitti'}. ${c.map(x => x[0]).join(', ')}.`;
+    S.not =
+      `${rast(SEMDUS)} ${kala ? 'Çarşıdan biri “esrik bu” dedi, öteki gidip anlattı.' : 'Yoldan geçen biri gördü, gördüğünü de büyüttü.'} ${z} ${yari ? (Y('semaA') ? 'Çark seni yarı yolda tuttu, Hâl kazancının yarısı kaldı' : 'Bu şehir düşeni de dönmüş sayar, Hâl kazancının yarısı kaldı') : 'Hâl kazancın gitti'}. ${sonucYaz(c)}`.trim();
     S.gun.unshift(adi(S.kon) + ': semahta düştün');
     ses('olmadi');
     isSonu();
@@ -4301,7 +4324,7 @@
     },
     perdeSatir = () =>
       S.hzy?.d === devirK()
-        ? `<p class="havas perdes">${FASIL.perdeSimge(S.hzy.t)}<span><b>${PERDE[S.hzy.t][0]} dilden dile.</b> ${PERDE[S.hzy.t][1]} Bu devir boyunca.</span></p>`
+        ? `<p class="havas perdes">${FASIL.perdeSimge(S.hzy.t)}<span><b>${PERDE[S.hzy.t][0]} dilden dile.</b> ${S.hzy.t === 'sabir' && kural('kirsehir') ? 'Teftiş dört yürüyüşte yalnız bir dolar.' : PERDE[S.hzy.t][1]} Bu devir boyunca.</span></p>`
         : '',
     yaraIpucu = L =>
       L.some(q => q[0].startsWith('sar_') && !q[3])
@@ -4851,7 +4874,7 @@
       const m = S.sem,
         son = m.n >= SEMSON,
         dl = semDolu();
-      H = `<p class="yer">${yer}${GN}</p><h2>Semah</h2><div class="semd" role="img" aria-label="${m.n}. dönüş, en çok ${SEMSON}">${[1, 2, 3, 4].map(i => `<i class="${i <= m.n ? 'v' : ''}"></i>`).join('')}</div><p><b>${SEMSOZ[m.n]}</b></p>${m.z ? `<p class="zr">${m.z}</p>` : ''}<p>Durursan <b>Hâl +${m.h}</b> senin. ${son ? 'Bundan ötesi yok.' : dl ? 'Hâlin dolmak üzere, fazlası taşar.' : 'Bir daha dönersen Hâl 1 artar. Düşersen kazancın gider, <b>Kınanma +1, Şüphe +1</b>.'}${m.n < 3 && S.yara?.length ? ' Üçüncü dönüşten sonra yaranı bedelsiz sararsın. Sarmazsan yolda bazı gözler bu izi tanır.' : ''}${m.n < 4 && semYol() ? ' Dördüncüde seyredenlerden biri ardına düşer.' : ''}</p><div class="uc isler semb"><button data-sm="dur">Dur<small>Hâl +${m.h}</small></button>${asil && !egIzin.includes('ritim') ? '' : `<button data-sm="ritim" class="ritb" ${son || dl ? 'disabled' : ''}>Ritimle dön<small>${son || dl ? 'Yeter' : 'Bendire uy, vuruşta bas'}</small></button>`}<button data-sm="don" ${son || dl ? 'disabled' : ''}>${asil ? 'Bir daha dön' : 'Zarla dön'}<small>${son || dl ? 'Yeter' : `Ayakta kalma %${sans('cezbe', semHedef())}, Cezbe zarı`}</small></button></div>`;
+      H = `<p class="yer">${yer}${GN}</p><h2>Semah</h2><div class="semd" role="img" aria-label="${m.n}. dönüş, en çok ${SEMSON}">${[1, 2, 3, 4].map(i => `<i class="${i <= m.n ? 'v' : ''}"></i>`).join('')}</div><p><b>${SEMSOZ[m.n]}</b></p>${m.z ? `<p class="zr">${m.z}</p>` : ''}<p>Durursan <b>Hâl +${m.h}</b> senin. ${son ? 'Bundan ötesi yok.' : dl ? 'Hâlin dolmak üzere, fazlası taşar.' : 'Bir daha dönersen Hâl 1 artar. Düşersen ' + (semYari() ? 'kazancın yarıya iner, <b>Kınanma +1</b>.' : 'kazancın gider, <b>Kınanma +1, Şüphe +1</b>.')}${m.n < 3 && S.yara?.length ? ' Üçüncü dönüşten sonra yaranı bedelsiz sararsın. Sarmazsan yolda bazı gözler bu izi tanır.' : ''}${m.n < 4 && semYol() ? ' Dördüncüde seyredenlerden biri ardına düşer.' : ''}</p><div class="uc isler semb"><button data-sm="dur">Dur<small>Hâl +${m.h}</small></button>${asil && !egIzin.includes('ritim') ? '' : `<button data-sm="ritim" class="ritb" ${son || dl ? 'disabled' : ''}>Ritimle dön<small>${son || dl ? 'Yeter' : 'Bendire uy, vuruşta bas'}</small></button>`}<button data-sm="don" ${son || dl ? 'disabled' : ''}>${asil ? 'Bir daha dön' : 'Zarla dön'}<small>${son || dl ? 'Yeter' : `Ayakta kalma %${sans('cezbe', semHedef())}, Cezbe zarı`}</small></button></div>`;
     }
     if (S.f === 'soylenti') {
       const w = S.siz || sizKim(),
@@ -5271,6 +5294,7 @@
           S.r = Math.min(10, S.r - yolRizik() - (gz ? 0 : sitma(h) + kurak(h) - gocer(h)) + v);
           S.h -= solar();
           S.tef = Math.min(TEFM(), S.tef + tefAdim());
+          if (v && Y('sofraA') && S.tef > 0) S.tef--;
           if (S.nef) {
             S.nf--;
             if (OZ('nefirci', 'b')) S.h = Math.min(10, S.h + 1);
@@ -5302,7 +5326,7 @@
     if (d.sm)
       return d.sm === 'dur'
         ? [dene(() => uygula({ h: S.sem.h }))]
-        : [dene(() => uygula({ h: S.sem.h + 1 })), dene(() => uygula({ k: 1, s: 1 }))];
+        : [dene(() => uygula({ h: S.sem.h + 1 })), dene(() => uygula(semDusus()))];
     if (d.byr) {
       const q = HESAPGUNU.BAYRAK.yol[d.byr],
         r = q.pay ? { r: -q.pay } : {};
@@ -5615,8 +5639,7 @@
             .join(' ya da ') +
           ' bitir.',
       );
-    else if (!bu)
-      G('gec', 'Yolu açık.', S.gez.includes(id) ? 'Dönüş 2 Rızık götürür.' : 'İlk varışta Rızık +2, Şüphe −1.', '»');
+    else if (!bu) G('gec', 'Yolu açık.', S.gez.includes(id) ? 'Dönüş 2 Rızık götürür.' : varisYaz(B), '»');
     return `<header><i style="--r:#f3dfb0">${mini({ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy, maras: IK.yol, antakya: IK.su, konya: IK.ziyaret }[id])}</i><div><h3>${B.ad}</h3><small>${bu ? 'Şimdi buradasın.' : S.gez.includes(id) ? 'Daha önce geldin.' : 'Hiç gitmedin.'}</small></div></header><p>${B.tan}</p><ul>${L.join('')}</ul>`;
   }
   document.body.insertAdjacentHTML('beforeend', '<aside id="bilgi" role="tooltip" hidden></aside>');
@@ -5803,7 +5826,7 @@
   const parla = ev => {
     const h = ev.target.closest?.('[data-h]')?.dataset.h;
     document.querySelectorAll('.kare.parla').forEach(k => k.classList.remove('parla'));
-    if (h) document.querySelectorAll('.kare')[h].classList.add('agyan');
+    if (h) document.querySelectorAll('.kare')[h].classList.add('parla');
   };
   $('olay').addEventListener('pointerover', parla);
   $('olay').addEventListener('focusin', parla);

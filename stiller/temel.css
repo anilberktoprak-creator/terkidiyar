@@ -43,7 +43,6 @@ input {
   color: inherit;
 }
 button {
-  cursor: pointer;
   min-height: 44px;
   border: 0;
   border-radius: 4px;
@@ -386,6 +385,7 @@ main > div {
   container-type: inline-size;
   width: 100%;
   max-width: max(300px, min(640px, calc(100vh - 110px)));
+  max-width: max(300px, min(640px, calc(100dvh - 110px)));
   margin: auto;
 }
 #tahta {
@@ -792,7 +792,6 @@ details {
   font-size: 17px;
 }
 summary {
-  cursor: pointer;
   font-weight: 700;
   min-height: 32px;
 }
@@ -825,7 +824,6 @@ summary {
   border: 2px solid var(--murekkep);
   border-radius: 4px;
   padding: 9px 12px;
-  cursor: pointer;
   background: #fff;
 }
 .huylar label:has(:checked) {
@@ -2219,6 +2217,7 @@ header {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   width: min(1080px, 100%);
   height: min(720px, calc(100vh - 32px));
+  height: min(720px, calc(100dvh - 32px));
   background: #7a2a1f;
   border-radius: 14px;
   padding: 14px;

@@ -71,7 +71,7 @@ function ac() {
   w.on('before-input-event', (e, t) => {
     if (t.type !== 'keyDown' || t.isAutoRepeat || !(t.key === 'F11' || (t.alt && t.key === 'Enter'))) return;
     e.preventDefault();
-    w.executeJavaScript("document.getElementById('tamdugme').click()", true).catch(() => {});
+    w.executeJavaScript("document.getElementById('tamdugme')?.click()", true).catch(() => {});
   });
   w.session.setPermissionRequestHandler((_, izin, cevap) => cevap(izin === 'fullscreen'));
   w.on('render-process-gone', (_, d) => {

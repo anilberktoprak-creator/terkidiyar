@@ -2071,3 +2071,51 @@ main > .ortaperde {
     min-height: 44px;
   }
 }
+/* Müzik penceresi: 360 genişlikte karışık çalma düğmesi ekranın dışına taşmasın */
+@media (max-width: 385px) {
+  #muzik .mz-simdi {
+    grid-template-columns: 68px minmax(0, 1fr) !important;
+    gap: 10px !important;
+    padding-inline: 8px !important;
+  }
+  #muzik .mz-tus {
+    gap: 6px !important;
+  }
+}
+@media (max-width: 345px) {
+  #muzik .mz-simdi {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #muzik .mz-res {
+    display: none;
+  }
+}
+/* Küçük yan telefonda çalar başlığın üstüne binmesin */
+@media (orientation: landscape) and (max-width: 700px) {
+  #giris > #calar .c-ad span {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  #giris > #calar .c-ad span {
+    display: none;
+  }
+}
+/* Dar yan telefonda ölçü adları yandakinin resmine değmesin */
+@media (orientation: landscape) and (max-width: 760px) {
+  #panel .kumeler:has(.k-ben button:nth-child(4)) .kume button > span:not(.c) {
+    font-size: 13px !important;
+  }
+}
+@media (orientation: landscape) and (max-width: 690px) {
+  #panel .kumeler:has(.k-ben button:nth-child(4)) .kume button > span:not(.c) {
+    font-size: 12px !important;
+  }
+  #panel .kumeler:has(.k-ben button:nth-child(4)) .kume button svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  #panel .kumeler:has(.k-ben button:nth-child(4)) .kume button {
+    gap: 0 2px !important;
+  }
+}

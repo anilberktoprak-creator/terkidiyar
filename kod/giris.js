@@ -275,7 +275,9 @@
   function yeniSurum() {
     if (!(window.CELAL_APP || location.protocol === 'celalname:') || Date.now() - bakilan < 36e5) return;
     bakilan = Date.now();
-    fetch('https://zebercet60.github.io/celalname/windows/surum.json', { cache: 'no-store' })
+    fetch(`https://zebercet60.github.io/celalname/${window.CELAL_APP ? 'android' : 'windows'}/surum.json`, {
+      cache: 'no-store',
+    })
       .then(r => r.json())
       .then(({ ad }) => {
         if (!/^\d+\.\d+\.\d+$/.test(ad) || !yeniMi(ad, window.SURUM)) return;
@@ -305,7 +307,7 @@
     if (ek === 'kaydet' || ek === 'yukle')
       h = `<h2>${ek === 'kaydet' ? 'Nereye kaydedilsin?' : 'Kaydı yükle'}</h2>${GOZ.map(n => {
         const k = oku(K(n));
-        return `<button data-n="${n}" ${!k && ek === 'yukle' ? 'disabled' : ''}>${eminlik === 'g' + n ? 'Üzerine yazılsın mı? Bir daha bas' : k ? ozet(k) : n + '. kayıt boş'}</button>`;
+        return `<button data-n="${n}" ${!k && ek === 'yukle' ? 'disabled' : ''}>${eminlik === 'g' + n ? (ek === 'yukle' ? 'Süren oyunun yerine bu açılsın mı? Bir daha bas' : 'Üzerine yazılsın mı? Bir daha bas') : k ? ozet(k) : n + '. kayıt boş'}</button>`;
       }).join(
         '',
       )}${ek === 'kaydet' ? '<button data-m="indir">Dosya olarak indir<small>Başka bir cihazda sürdürmek ya da saklamak için</small></button>' : gelen ? `<button class="bas" data-m="dosyaac">${v && gelen.oyun ? 'Süren oyunun yerine bunu aç' : 'Bunu aç'}<small>${gelen.oyun ? ozet({ ...gelen.oyun, zaman: gelen.zaman }) : 'Kayıtlar, çerağlar ve menakıbnameler'}</small></button>` : '<button data-m="dosya">Dosyadan aç<small>Başka bir cihazda indirdiğin kayıt</small></button><input id="a-dosya" type="file" accept=".json,application/json" hidden>' + (v ? '' : '<button data-m="indir">Dosya olarak indir<small>Kayıtlar, çerağlar ve menakıbnameler</small></button>')}${dosyaNot ? `<p class="alt" role="status">${dosyaNot}</p>` : ''}<button data-m="ana">Geri</button>`;
@@ -373,7 +375,11 @@
     if (m !== 'cikis') SES.bas();
     if (n) {
       const k = oku(K(n));
-      if (ek === 'yukle') {
+      if (ek === 'yukle' && suren() && eminlik !== 'g' + n) {
+        eminlik = 'g' + n;
+        ciz();
+        $('liste').querySelector(`[data-n="${n}"]`).focus();
+      } else if (ek === 'yukle') {
         OYUN.yukle(k);
         kapat();
         OYUN.hatirlat();
@@ -470,11 +476,11 @@
   // Uygulamada telefonun geri tuşu Esc gibi çalışır; ana menüde false döner ve uygulama arkaya geçer
   if (window.UYGULAMA)
     UYGULAMA.geri = () => {
-      if (C.classList.contains('acik')) {
-        C.classList.remove('acik');
+      if (window.CALAR?.acikMi()) {
+        CALAR.kapat();
         return true;
       }
-      const ustte = [INTRO, SOZLUK_, HIMMET, BASARIM, MENAKIB, FASIL].some(k => k.acikMi());
+      const ustte = [HATA, INTRO, SOZLUK_, HIMMET, BASARIM, MENAKIB, FASIL].some(k => k.acikMi());
       if (!ustte && ek === 'ana' && !$('giris').hidden && !$('giris').classList.contains('kapan')) return false;
       (document.activeElement || document.body).dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
@@ -496,7 +502,16 @@
   });
   uygula();
   ac();
-  window.GIRIS = { ac };
+  window.GIRIS = {
+    ac,
+    // kod/hata.js çağırır: kayıt yazılamıyorsa oyuncu dosyayı uyarının içinden indirir
+    async indir() {
+      await indir();
+      const n = dosyaNot;
+      dosyaNot = '';
+      return n;
+    },
+  };
   if (window.HATA?.donus() && suren()) kapat();
   else if (!INTRO.gorulmus()) hikaye();
 }

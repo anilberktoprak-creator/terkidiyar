@@ -2495,13 +2495,13 @@
     g(
       'mr_yurt',
       'Bir karış yurt',
-      20,
+      10,
       { deri: '#c98a5e', baslik: 'barakkadin', kim: 'barakkadin' },
-      'Barak kadını avucunda bir tutam toprak tutuyor. “Horasan’dan,” diyor. “Dedem bir yere serpecekti, her durduğumuz yerden kaldırdılar. Fırat’a götür, suyu tadına baksın. Kabul ederse Nizip’te bir asma dibine göm. Bizi kaldırırlar, toprağı kaldıramazlar.”',
+      'Demirciler çarşısında bir Barak kadını, avucunda bir tutam toprak tutuyor. “Horasan’dan,” diyor. “Dedem bir yere serpecekti, her durduğumuz yerden kaldırdılar. Aksu’ya ya da Fırat’a götür, su tadına baksın. Kabul ederse Antep’te ya da Nizip’te bir asma dibine göm. Bizi kaldırırlar, toprağı kaldıramazlar.”',
       ['Toprağı mendiline bağla', '“Dökülürse?” dedin. “Döküldüğü yer yurttur,” dedi.'],
       [
-        ['Toprağı Fırat’a göster', { yer: 22 }],
-        ['Nizip’te bir asma dibine göm', { yer: 19 }],
+        ['Toprağı akan suya göster: Aksu köprüsü ya da Fırat iskelesi', { yer: [15, 22] }],
+        ['Bir asma dibine göm: Antep kalesi ya da Nizip bağları', { yer: [17, 19] }],
         ['Barak obasına haber ver', { yer: 20 }],
       ],
       'Kadın seni uzaktan gördü, mendiline baktı, boş. Obanın hepsi çadırların önünde. Bir bağcı da gelmiş, asmasının dibinde yabancı toprak bulmuş, kime kızacağını arıyor.',
