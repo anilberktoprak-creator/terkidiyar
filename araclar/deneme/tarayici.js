@@ -186,7 +186,13 @@ async function rastgele(c, u, w) {
         if (document.body.classList.contains('gecilir')) return (document.querySelector('main').click(), { su });
         for (const q of ['[role=dialog]', '.fspen', '#an', '#ritim', '#deyis']) {
           const L = v(q + ' button');
-          if (L.length) return (rs(L).click(), { su });
+          if (!L.length) continue;
+          const b = rs(L),
+            tema = b.dataset.tema !== undefined && b.dataset.tema !== (window.TEMA || '');
+          // Tema seçilince sayfa baştan açılır: eski sayfa işaretlenir, yenisi beklenir
+          if (tema) window.eskiSayfa = 1;
+          b.click();
+          return { su, tema };
         }
         const L = v('#olay button');
         if (!L.length || OYUN.egit.mesgul()) return { su, bos: 1 };
@@ -197,6 +203,7 @@ async function rastgele(c, u, w) {
         return { su, oldu: 1 };
       });
       su = r.su;
+      if (r.tema) await p.waitForFunction(() => !window.eskiSayfa && window.GIRIS && window.OYUN);
       if (r.hata) hata('oyun sırasında hata penceresi açıldı', su);
       if (process.env.IZ && (r.son || r.hata)) console.log(w, g, su);
       if (r.son || r.hata) break;
