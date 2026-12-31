@@ -1543,5 +1543,6 @@
       if (q?.h !== k.id) return 'Bir zamanlar';
       return `${BOLGE[q.b]?.ad || ''}, ${q.y}. ${q.ne ? 'O gün: ' + q.ne.replace(/[“”]/g, '') : 'Kaledeki o geceler'}`;
     },
+    hepsi: () => KARTLAR.hatira || [],
   };
 }

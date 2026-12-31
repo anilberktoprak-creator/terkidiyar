@@ -1,6 +1,7 @@
 // ETKI: Şüphe, uygula (bir seçimin bütün sonuçlarını işler), oyunun bitişi
 // DEVLETİN GÖZÜ: her diyarın bir Şüphe tabanı var, zorluğu kadar
-const supTaban = (B = DIYAR()) => Math.max(rut('g', 3) ? 2 : 0, Math.min(3, zorN(B))) + adTaban();
+const supTaban = (B = DIYAR()) =>
+  Math.max(rut('g', 3) ? 2 : 0, Math.min(3, zorN(B))) + adTaban() + (MIRAS.cileVar(S, 'teftis') ? 1 : 0);
 const kirp = (a, v, m) => {
     const o = S[a];
     S[a] = Math.max(0, Math.min(m, o + v));
@@ -19,14 +20,26 @@ function supOn(v) {
     v = Math.max(0, v - 2);
     not.push('Kalkanın Şüpheyi savdı');
   }
+  if (v && kok2('gazi') && S.dost.length >= 2 && kez('kalkan', 1)) {
+    kalkan = 1;
+    v = Math.max(0, v - 1);
+    not.push('Sancak gölgesi Şüpheyi hafifletti');
+  }
   if (v && OZ('meczup', 'b') && S.k >= 6 && !--v) not.push('Deliye kimse bakmadı');
   return { v, not, kalkan };
 }
-function supSon(v) {
+function supSon(v, say) {
   if (v < 2) return v;
+  const is = v >= 3 && !tak('Çoban kepeneği') && MIRAS.yamaVar(S, 'golge') && kez('golge', 1);
+  if (is && say) kezSay('golge');
   const az =
-    (rut('t', 3) ? 1 : 0) + (yarali('lal') ? 1 : 0) + (S.tip === 'gazi' ? 1 : 0) + (tak('Çoban kepeneği') ? 1 : 0);
+    (rut('t', 3) ? 1 : 0) +
+    (yarali('lal') ? 1 : 0) +
+    (S.tip === 'gazi' ? 1 : 0) +
+    (tak('Çoban kepeneği') ? 1 : 0) +
+    (is ? 1 : 0);
   v = Math.max(1, v - az);
+  if (tak('Sırlı çan') && KARELER[S.kon]?.[1] === 'kasaba') v++;
   return v + (v > 1 && agirS() ? 1 : 0);
 }
 function uygula(e) {
@@ -254,7 +267,7 @@ function uygula(e) {
       const o = S[a];
       S[a] =
         a === 's'
-          ? Math.max(Math.min(o, supTaban()), Math.min(HEPSI[S.kart]?.sr ? 9 : 10, o + supSon(v))) // saraydan gelen tek başına zindana atmaz
+          ? Math.max(Math.min(o, supTaban()), Math.min(HEPSI[S.kart]?.sr ? 9 : 10, o + supSon(v, !prova))) // saraydan gelen tek başına zindana atmaz
           : Math.max(0, Math.min(a === 'g' || a === 't' || a === 'o' ? 199 : 10, o + v));
       const f = S[a] - o;
       if (a === 'k' && f > 0 && Y('sathB') && S.h < 10 && kez('melamet', 3)) {
@@ -309,7 +322,7 @@ function bitti() {
     S.gun.unshift('Ölümden döndün');
   }
   if (S.s >= 10) {
-    if (!asil && !prova && HATIRA.yakala()) return 2;
+    if (!asil && !prova && !MIRAS.cileVar(S, 'tekdon') && HATIRA.yakala()) return 2;
     S.f = 'son';
     S.son = 'zindan';
     return 1;

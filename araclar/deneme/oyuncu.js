@@ -611,6 +611,12 @@ function oyna(
       tikla({ sm: 'dur' });
       continue;
     }
+    if (S.f === 'isle') {
+      const y = Object.values(G.MIRAS.YAMALAR).find(q => Object.entries(q.bedel).every(([a, v]) => S.mz[a] >= v));
+      if (y && S.isles && R() < 0.5) tikla({ yama: y.id });
+      else tikla({ a: 'insayok' });
+      continue;
+    }
     K.takildi = S.f;
     break;
   }

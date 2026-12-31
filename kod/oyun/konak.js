@@ -3,7 +3,8 @@
 const sifaVar = () =>
   S.sifa === S.adim || OZ('baci', 'b') || !!S.yapi[S.kon] || !S.kon || ['ziyaret', 'tekke'].includes(KARELER[S.kon][1]);
 const HAYRAT = 6,
-  ayiEk = () => (S.p === 'ayı' && ['pazar', 'kasaba', 'koy'].includes(KARELER[S.kon][1]) ? 1 + Y('sema3') : 0),
+  ayiEk = () =>
+    kok2('ayici') ? 0 : S.p === 'ayı' && ['pazar', 'kasaba', 'koy'].includes(KARELER[S.kon][1]) ? 1 + Y('sema3') : 0,
   dilenEk = () =>
     OZ('baci', 1) +
     (dostum('saban') ? 1 : 0) +
@@ -12,11 +13,15 @@ const HAYRAT = 6,
     (el('roman') ? 1 : 0) +
     perde('sofra') +
     (S.d === 3 ? 1 : 0) +
-    (S.nasip === 'kesk' && KARELER[S.kon][1] === 'koy' ? 1 : 0);
+    (S.nasip === 'kesk' && KARELER[S.kon][1] === 'koy' ? 1 : 0) +
+    (MIRAS.yamaVar(S, 'tuz') ? 1 : 0) -
+    (tak('Tuz çanağı') ? 1 : 0);
 function isler() {
   const t = toplaNe(),
     m = Y('sofra2') ? 0 : Math.max(0, 2 - tak('Köyün mayası') - rut('o', 1)),
     bos = SATILIR.includes(S.kon) && !S.mulk[S.kon],
+    gizliNefir = kok2('nefirci') && (havaT() === 'sis' || vakit() === 'gece'),
+    semRizik = (Y('sema1') ? 0 : 1) + (tak('Kırık kopuz') ? 1 : 0),
     L = [
       [
         'nefir',
@@ -24,19 +29,21 @@ function isler() {
         {
           ...(perde('tas') ? {} : { k: 1 }),
           ...(kok('nefirci') ? { n: 1 } : {}),
-          ...(el('abdal') || S.tip === 'nefirci' ? {} : { s: kural('ankara') ? 2 : 1 }),
-          is: (S.d === 2 ? 2 : 1) + perde('tas'),
+          ...(el('abdal') || S.tip === 'nefirci' || gizliNefir ? {} : { s: kural('ankara') ? 2 : 1 }),
+          is: Math.max(1, (S.d === 2 ? 2 : 1) + perde('tas') - (kok2('nefirci') && !gizliNefir ? 1 : 0)),
           ...(S.tip === 'nefirci' || tak('Boynuzlu külah')
             ? { h: (S.tip === 'nefirci') + tak('Boynuzlu külah') + OZ('nefirci', 1) }
             : {}),
-          ...(OZ('nefirci', 2) ? { tf: -1, ...(S.kon ? { G: 1 } : {}) } : {}),
+          ...(OZ('nefirci', 2) || gizliNefir
+            ? { tf: -(OZ('nefirci', 2) + gizliNefir), ...(OZ('nefirci', 2) && S.kon ? { G: 1 } : {}) }
+            : {}),
         },
       ],
       [
         'sema',
         'Semah dön',
-        { h: kural('seyitgazi') ? 2 : 1, ...(Y('sema1') ? {} : { r: -1 }) },
-        !Y('sema1') && S.r < 2,
+        { h: kural('seyitgazi') ? 2 : 1, ...(semRizik ? { r: -semRizik } : {}) },
+        semRizik > 0 && S.r <= semRizik,
       ],
       ['dilen', 'Dilen', null],
     ];
@@ -83,6 +90,13 @@ function isler() {
   }
   if (KARELER[S.kon][1] === 'pazar' && tezgah().length)
     L.push(['tezgah', 'Tezgâha bak', null, S.alis === devirK() + S.bol]);
+  if (
+    !asil &&
+    acildi('esya') &&
+    (S.kon === 0 || KARELER[S.kon][1] === 'ziyaret' || ['ocak', 'zaviye'].includes(S.yapi[S.kon])) &&
+    S.tk.some(n => !S.yama?.[n])
+  )
+    L.push(['isle', 'Eşya işle', null]);
   if (uykuVar()) L.push(['uyu', 'Uykuya yat', null]);
   for (const y of S.yara || [])
     if (sifaVar())
@@ -123,6 +137,7 @@ function isler() {
     hayrat: 'mal',
     dam: 'mal',
     siskar: 'mulk',
+    isle: 'esya',
   };
   return L.filter(q => !ISKAPI[q[0]] || acildi(ISKAPI[q[0]])).map(q => [
     ...q.slice(0, 3),
@@ -140,6 +155,21 @@ const bedeli = y => {
     return b;
   },
   karsila = y => Object.entries(bedeli(y)).every(([a, v]) => S.mz[a] >= v);
+function isleUygula(esya, yid) {
+  const y = MIRAS.YAMALAR[yid];
+  if (!y || !S.tk.includes(esya) || S.yama?.[esya]) return;
+  if (!Object.entries(y.bedel).every(([a, v]) => S.mz[a] >= v)) return;
+  for (const [a, v] of Object.entries(y.bedel)) S.mz[a] -= v;
+  S.yama = { ...(S.yama || {}), [esya]: yid };
+  const c = y.hemen ? uygula(y.hemen) : [];
+  S.yapt.push('isle');
+  S.not =
+    `${esya} üstüne ${y.ad.toLocaleLowerCase('tr')} vuruldu: ${y.arti} (${y.yuk}). ${c.length ? sonucYaz(c) : ''}`.trim();
+  S.gun.unshift(`${esya}: ${y.ad}`);
+  S.f = 'zar';
+  ses('tuttu');
+  isSonu();
+}
 function insa(id) {
   const y = YAPI[id];
   if (!karsila(y) || dolu(id) || S.yapi[S.kon]) return;
@@ -164,8 +194,9 @@ function eylem(a) {
   let c;
   const o = $('orta');
   if (a === 'deyis') return deyisAc();
-  if (a === 'insa' || a === 'tezgah' || a === 'siz' || a === 'bayrak') {
+  if (a === 'insa' || a === 'tezgah' || a === 'siz' || a === 'bayrak' || a === 'isle') {
     if (a === 'siz') S.siz = sizKim();
+    if (a === 'isle') S.isles = S.tk.find(n => !S.yama?.[n]) || '';
     S.f = a === 'siz' ? 'soylenti' : a;
     kayit();
     gecis(() => ciz(1));

@@ -26,8 +26,16 @@ window.HEYBE_KUR = O => {
     yeni = '';
 
   // ÇİZİM: her yuva kendi satırında, adı yanında
+  const yamaEtiket = n => {
+    const y = window.MIRAS?.YAMALAR?.[O.S.yama?.[n]];
+    return y ? `<em class="yama-rozet" title="${y.arti}, ${y.yuk}">${y.ad}</em>` : '';
+  };
+  const yamaAcik = n => {
+    const y = window.MIRAS?.YAMALAR?.[O.S.yama?.[n]];
+    return y ? ` · ${y.arti}, ${y.yuk}` : '';
+  };
   const yuva = (y, n) =>
-    `<div class="dyer" data-yer="${y}" ${n ? `data-ust="${n}"` : ''}><small>${YERLER[y][0]}</small>${n ? `<button data-cik="${n}" class="${n === yeni ? 'yeni' : ''}" title="Çıkarmak için bas ya da heybeye sürükle">${esyaCiz(n)}<span><b>${n}</b>${ESYALAR[n][1]}</span></button>` : '<i class="bos">boş</i>'}</div>`;
+    `<div class="dyer" data-yer="${y}" ${n ? `data-ust="${n}"` : ''}><small>${YERLER[y][0]}</small>${n ? `<button data-cik="${n}" class="${n === yeni ? 'yeni' : ''}" title="Çıkarmak için bas ya da heybeye sürükle">${esyaCiz(n)}<span><b>${n}${yamaEtiket(n)}</b>${ESYALAR[n][1]}${yamaAcik(n)}</span></button>` : '<i class="bos">boş</i>'}</div>`;
   const yuvalar = () =>
     Object.keys(YERLER)
       .map(y => {
@@ -38,8 +46,8 @@ window.HEYBE_KUR = O => {
   function kart(n) {
     const e = ESYALAR[n] || [],
       y = yeri(n),
-      d = y && dolu(y);
-    return `<button data-tak="${n}" class="${!y ? 'takilmaz' : d ? 'dolu' : 'uygun'}" ${y ? '' : 'disabled'}>${esyaCiz(n)}<span><b>${n}</b><em>${y ? `${buyuk(KIME[y])} takılır${d ? ', yeri dolu' : ''}` : 'Takılmaz, heybede durur'}</em>${e[1] || ''}<small>${e[2] || ''}</small></span></button>`;
+      d = y && (dolu(y) || O.S.tk.length >= (window.MIRAS?.maxTak(O.S) || 99));
+    return `<button data-tak="${n}" class="${!y ? 'takilmaz' : d ? 'dolu' : 'uygun'}" ${y ? '' : 'disabled'}>${esyaCiz(n)}<span><b>${n}${yamaEtiket(n)}</b><em>${y ? `${buyuk(KIME[y])} takılır${d ? ', yeri dolu' : ''}` : 'Takılmaz, heybede durur'}</em>${e[1] || ''}${yamaAcik(n)}<small>${e[2] || ''}</small></span></button>`;
   }
   function pencereCiz() {
     const H = O.S.e.filter(n => !tak(n)),
@@ -78,9 +86,12 @@ window.HEYBE_KUR = O => {
     return false;
   }
   function koy(n, eski) {
-    const y = yeri(n);
+    const y = yeri(n),
+      sinir = window.MIRAS?.maxTak(O.S) || 99;
     if (!y || tak(n) || !O.S.e.includes(n)) return;
     if (eski) O.S.tk = O.S.tk.map(q => (q === eski ? n : q));
+    else if (O.S.tk.length >= sinir)
+      return soyle(`Yalınayak çilesindesin: en fazla ${sinir} eşya takabilirsin. Önce birini çıkar.`);
     else if (dolu(y)) return;
     else O.S.tk.push(n);
     ses('kart');

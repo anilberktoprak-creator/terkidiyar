@@ -182,6 +182,16 @@ function sonuclan(k, c, e, t, bedel, zarli) {
     const d = dostum(m[0]);
     if (d) d.b = Math.max(0, Math.min(6, d.b + m[1]));
   }
+  if (zarli && S.sonuc.ok === false && tak('Ters ayna'))
+    L.push(...uygula({ fz: 2, k: 1 }).map(x => ['Ters ayna: ' + x[0], x[1]]));
+  if (zarli && S.sonuc.ok && S.sonuc.h === 'dil' && kok2('hurufi') && S.tef > 0 && kez('nokta', 2)) {
+    kezSay('nokta');
+    L.push(...uygula({ tf: -1 }).map(x => ['Nokta sırrı: ' + x[0], 0]));
+  }
+  if (S.sonuc.m?.some(m => m[1] > 0) && tak('Tuz çanağı') && kez('tuzcan', 2)) {
+    kezSay('tuzcan');
+    L.push(...uygula({ r: 1 }).map(x => ['Tuz çanağı: ' + x[0], 0]));
+  }
   if (
     S.kon &&
     !('G' in e) &&
@@ -236,13 +246,13 @@ function sonuclan(k, c, e, t, bedel, zarli) {
     S.zar = [];
     if (S.k >= 6) L.push(...uygula({ h: 1 }).map(x => ['Kınanmadan ' + x[0], 0]));
     L.push(
-      ...uygula({ r: 2 + (tak('Şaban’ın kesesi') ? 2 : 0) + (S.nasip === 'azik' ? 2 : 0) }).map(x => [
-        'Zaviye sofrası, ' + x[0],
-        0,
-      ]),
+      ...uygula({
+        r: (MIRAS.cileVar(S, 'kitlik') ? 1 : 2) + (tak('Şaban’ın kesesi') ? 2 : 0) + (S.nasip === 'azik' ? 2 : 0),
+      }).map(x => ['Zaviye sofrası, ' + x[0], 0]),
       ...uygula({ n: 1, C: 1 }),
       ...devirRutbe(),
     );
+    if (MIRAS.cileVar(S, 'gurbet')) L.push(...uygula({ s: 1 }).map(x => ['Gurbet çilesi: ' + x[0], 1]));
     const yeniT = acKapi('mulk'),
       m = mezat((kural('dersim') ? 1 : 2) + (yeniT ? GECIKEN : 0));
     if (yeniT) L.push(...uygula({ r: 1 }).map(x => ['Kış bitti, kiler açıldı, ' + x[0], 0]));

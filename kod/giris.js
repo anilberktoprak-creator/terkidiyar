@@ -20,6 +20,7 @@
   window.ORTULU = () =>
     window.SONSAHNE?.acikMi() ||
     window.MENAKIB?.acikMi() ||
+    window.MIRAS?.acikMi() ||
     window.FASIL?.acikMi() ||
     ['agac', 'anadolu', 'sozluk'].some(i => !$(i).hidden);
   const A = { muzik: 0.6, efekt: 0.6, buyuk: false, ...oku('terkidiyar_ayar') };
@@ -171,6 +172,7 @@
         makam: oku('terkidiyar_makam'),
         gorulen: oku('terkidiyar_gorulen'),
         raf: MENAKIB.raf(),
+        miras: window.MIRAS?.disa?.(),
       });
     dosyaNot = '';
     try {
@@ -239,6 +241,7 @@
       yaz('terkidiyar_gorulen', g);
     }
     MENAKIB.birles(q.raf);
+    window.MIRAS?.birles?.(q.miras);
     SOZLUK_.birles(q.sozluk);
     TARIHNOT.birles(q.notlar);
     // Kayıt gözleri: aynısı varsa geçilir, yoksa ilk boş göze girer. Dolu gözün üstüne yazılmaz
@@ -311,7 +314,10 @@
     if (ek === 'dogrudan')
       h = `${dedeSoz('Dur hele can. Bu oyunda zar atmaktan çok iş var: semah, deyiş, düş, yoldaşlar, yapılar, Yol ağacı… Doğrudan girersen bazılarını hiç fark etmeden geçersin. Önce benimle bir ısın.')}<button class="bas" data-m="egitim">Önce eğitime gir</button><button data-m="yenikesin">Yine de doğrudan başla</button><button data-m="ana">Geri</button>`;
     if (ek === 'ana')
-      h = `${ilk ? dedeSoz('Hoş geldin can. İlk kez geliyorsan önce eğitime buyur. Oyunun nesi var nesi yok, orada elinden geçer.') + '<button class="bas g-egitim" data-m="egitim">Eğitim<small>Buradan başla</small></button>' : ''}${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v || ilk ? '' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}${ilk ? '' : '<button data-m="egitim">Eğitim</button>'}<button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="tema">Temalar</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length ? `<button data-m="raf">Menakıbname rafı</button>` : ''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
+      h = `${ilk ? dedeSoz('Hoş geldin can. İlk kez geliyorsan önce eğitime buyur. Oyunun nesi var nesi yok, orada elinden geçer.') + '<button class="bas g-egitim" data-m="egitim">Eğitim<small>Buradan başla</small></button>' : ''}${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v || ilk ? '' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}${ilk ? '' : '<button data-m="egitim">Eğitim</button>'}<button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="tema">Temalar</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button><button data-m="kulliyat">Yol Külliyatı ${(() => {
+        const [g, t] = window.MIRAS?.ozetSayi?.() || [0, 0];
+        return `${g}/${t}`;
+      })()}</button>${MENAKIB.raf().length ? `<button data-m="raf">Menakıbname rafı</button>` : ''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
     if (ek === 'kaydet' || ek === 'yukle')
       h = `<h2>${ek === 'kaydet' ? 'Nereye kaydedilsin?' : 'Kaydı yükle'}</h2>${GOZ.map(n => {
         const k = oku(K(n));
@@ -487,7 +493,14 @@
         $('liste').querySelector('[data-m=raf]')?.focus({ preventScroll: true });
       });
     } else if (m === 'basarim') BASARIM.ac(() => git('ana'));
-    else if (m === 'egitim') {
+    else if (m === 'kulliyat') {
+      $('giris').inert = true;
+      MIRAS.ac(() => {
+        $('giris').inert = false;
+        git('ana');
+        $('liste').querySelector('[data-m=kulliyat]')?.focus({ preventScroll: true });
+      });
+    } else if (m === 'egitim') {
       eminlik = '';
       kapat();
       EGITIM.basla(ac);
@@ -541,7 +554,15 @@
     ac();
   });
   addEventListener('keydown', ev => {
-    if (INTRO.acikMi() || SOZLUK_.acikMi() || HIMMET.acikMi() || BASARIM.acikMi() || MENAKIB.acikMi() || FASIL.acikMi())
+    if (
+      INTRO.acikMi() ||
+      SOZLUK_.acikMi() ||
+      HIMMET.acikMi() ||
+      BASARIM.acikMi() ||
+      MENAKIB.acikMi() ||
+      MIRAS.acikMi() ||
+      FASIL.acikMi()
+    )
       return;
     if (ev.key === 'Escape') {
       if ($('giris').hidden || $('giris').classList.contains('kapan')) ac();
@@ -557,7 +578,7 @@
         CALAR.kapat();
         return true;
       }
-      const ustte = [HATA, INTRO, SOZLUK_, HIMMET, BASARIM, MENAKIB, FASIL].some(k => k.acikMi());
+      const ustte = [HATA, INTRO, SOZLUK_, HIMMET, BASARIM, MENAKIB, MIRAS, FASIL].some(k => k.acikMi());
       if (!ustte && ek === 'ana' && !$('giris').hidden && !$('giris').classList.contains('kapan')) return false;
       (document.activeElement || document.body).dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),

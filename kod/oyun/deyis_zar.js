@@ -132,7 +132,10 @@ function deyisAc() {
       const yer = KARELER[S.kon][2] === 'kadi' ? 'kadi' : KARELER[S.kon][1],
         c = uygula(DEYIS.etki(L, yer));
       if (OZ('sair', 2)) c.push(...uygula({ fz: 3, r: 1 }));
-      S.diz = S.diz.filter(i => !L.includes(i));
+      if (tak('Kırık kopuz')) c.push(...uygula({ h: 1 }).map(x => ['Kırık kopuz: ' + x[0], 0]));
+      if (kok2('sair')) c.push(...uygula({ r: -1 }).map(x => ['Yanık tel: ' + x[0], 1]));
+      const harc = kok2('sair') ? L.slice(0, 2) : L;
+      S.diz = S.diz.filter(i => !harc.includes(i));
       S.dey = [d.join(' / '), ...(S.dey || [])].slice(0, 12);
       S.gun.unshift(`${adi(S.kon)}: “${d[0]}…” deyişini söyledin`);
       S.not = `${DEYIS.uyak(L) ? 'Uyak tuttu, dinleyen bir daha istedi.' : rast(['Söyledin, sustular, sonra biri mırıldanmaya başladı.', 'Sen bitirdin, onlar bitirmedi. Dize artık onların.', 'Bir çocuk ezberledi bile, yanlış ama güzel.'])} ${c.map(x => x[0]).join(', ') || 'Kimseye bir şey olmadı, olsun'}.`;

@@ -84,7 +84,7 @@ function izBirak(k, L, p) {
   izKoy(k.b, L);
 }
 function izKoy(b, L) {
-  const n = 3 + 2 * Y('sefer4');
+  const n = 3 + 2 * Y('sefer4') + (tak('Sırlı çan') ? 1 : 0);
   S.izad = S.adim;
   S.izci = { k: S.kon, n, b, yer: adi(S.kon) };
   L.push([`Bir iz bıraktın, hafiye peşinde: ${n} yürüyüş`, 1]);

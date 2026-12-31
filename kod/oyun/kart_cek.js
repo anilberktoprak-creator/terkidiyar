@@ -10,6 +10,7 @@ function cek(tur) {
       (k.yer || !k.bol || k.bol === S.bol) &&
       (!k.l || k.l.includes(S.d)) &&
       (!k.tip || k.tip === S.tip) &&
+      (!k.sir || MIRAS.cerag() >= k.sir) &&
       (!k.yol || (rut(...k.yol) && !S.gk[k.id]));
   const L = (
     tur === 'sinif' || tur === 'rutbe' || tur === 'esrar' || tur === 'mulk'
