@@ -43,8 +43,8 @@
       'Nefirci',
       'Boynuzun sesi üç dağdan duyulur. Susunca için daralır.',
       { cezbe: 2, cesaret: 2, dil: 1 },
-      { is: 2 },
-      'İsyan 2 dolu başlar. Nefir üflemesi Şüphe çekmez',
+      { is: 2, h: 1, A: 1 },
+      'İsyan 2, Hâl 1, Adak 1 fazla başlar. Nefir üflemesi Şüphe çekmez, durakta gönül kazandırır',
     ],
     baci: [
       'Rum bacısı',
@@ -178,6 +178,8 @@
     cile: [], // seçili çile/yemin kimlikleri
     emanet: null, // Tekke Emaneti: {id, esya, yama, ad, tip, yil}
     emg: 0, // emanet yankısı yolda görüldü mü
+    emBirak: '', // son ekranında emanete bırakılan eşya
+    deyG: 0, // kendi deyişinin yankısı yolda görüldü mü
     yama: {}, // işlenmiş eşya yamaları: {esyaAdi: yamaId}
     kok2: 0, // 8 çerağla açılan alternatif derviş kökü seçili mi
   };

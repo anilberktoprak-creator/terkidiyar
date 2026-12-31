@@ -42,7 +42,14 @@ function semahRitim() {
     an = S.adim + S.kon;
   RITIM.oyna({
     tur: S.sem.n + 1,
-    pay: Math.max(-0.02, guc('cezbe') * 0.009 + (yarali('ses') ? 0.03 : 0) + (Y('sema1') ? 0.015 : 0)),
+    pay: Math.max(
+      -0.02,
+      guc('cezbe') * 0.009 +
+        (yarali('ses') ? 0.03 : 0) +
+        (Y('sema1') ? 0.015 : 0) -
+        (MIRAS.yamaVar(S, 'tuz') ? 0.015 : 0) +
+        (kok2('ayici') && S.p ? 0.015 : 0),
+    ),
     af: vecd ? 2 : 1,
     bit(ok, v, t) {
       if (S.f !== 'semah' || S.adim + S.kon !== an) return BUYUK.kapat();

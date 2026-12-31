@@ -467,7 +467,7 @@ if (window.TEL) {
       ipGoster('Bir seçeneğe basılı tutarsan ne getirip ne götüreceği yukarıda görünür.');
   };
   $('olay').addEventListener('click', ev => {
-    const d = $('olay').querySelector(':scope>details[open]');
+    const d = $('olay').querySelector(':scope>details[data-not][open]');
     if (d && !ev.target.closest('summary')) d.open = false;
   });
   // iki parmakla harita büyür, küçülür

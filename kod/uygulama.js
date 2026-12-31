@@ -4,15 +4,17 @@ if (window.CELAL_APP) {
   window.SURUM = window.SURUMAPK; // apk'nın numarası exe'den ileride olabilir
   let bekleyen = null;
   window.UYGULAMA = {
-    yanMi: () => screen.orientation.type.startsWith('landscape'),
+    yanMi: () => !!screen.orientation?.type?.startsWith('landscape'),
     yon: y => CELAL_APP.yon(y),
     kapat: () => CELAL_APP.kapat(),
     // 'tamam', 'vazgec' ya da 'hata' döner
-    kaydet: (ad, yazi) =>
-      new Promise(r => {
+    kaydet: (ad, yazi) => {
+      if (bekleyen) return Promise.resolve('vazgec');
+      return new Promise(r => {
         bekleyen = r;
         CELAL_APP.kaydet(ad, yazi);
-      }),
+      });
+    },
     kaydetSonuc: s => {
       bekleyen?.(s);
       bekleyen = null;

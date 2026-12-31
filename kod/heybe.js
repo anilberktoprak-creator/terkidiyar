@@ -46,8 +46,11 @@ window.HEYBE_KUR = O => {
   function kart(n) {
     const e = ESYALAR[n] || [],
       y = yeri(n),
-      d = y && (dolu(y) || O.S.tk.length >= (window.MIRAS?.maxTak(O.S) || 99));
-    return `<button data-tak="${n}" class="${!y ? 'takilmaz' : d ? 'dolu' : 'uygun'}" ${y ? '' : 'disabled'}>${esyaCiz(n)}<span><b>${n}${yamaEtiket(n)}</b><em>${y ? `${buyuk(KIME[y])} takılır${d ? ', yeri dolu' : ''}` : 'Takılmaz, heybede durur'}</em>${e[1] || ''}${yamaAcik(n)}<small>${e[2] || ''}</small></span></button>`;
+      sinir = window.MIRAS?.maxTak(O.S) || 99,
+      sinirda = y && O.S.tk.length >= sinir,
+      yerKapali = y && dolu(y),
+      d = yerKapali || sinirda;
+    return `<button data-tak="${n}" class="${!y ? 'takilmaz' : d ? 'dolu' : 'uygun'}" ${y ? '' : 'disabled'}>${esyaCiz(n)}<span><b>${n}${yamaEtiket(n)}</b><em>${y ? `${buyuk(KIME[y])} takılır${yerKapali ? ', yeri dolu' : sinirda ? `, çile sınırı (${sinir}/${sinir})` : ''}` : 'Takılmaz, heybede durur'}</em>${e[1] || ''}${yamaAcik(n)}<small>${e[2] || ''}</small></span></button>`;
   }
   function pencereCiz() {
     const H = O.S.e.filter(n => !tak(n)),
@@ -138,7 +141,9 @@ window.HEYBE_KUR = O => {
   function hedefNe(x, y) {
     const e = document.elementFromPoint(x, y),
       n = T.n,
-      yr = yeri(n);
+      yr = yeri(n),
+      sinir = window.MIRAS?.maxTak(O.S) || 99,
+      sinirda = O.S.tk.length >= sinir;
     if (!e || !pencere().contains(e)) return ['', ''];
     if (T.takili) return e.closest('.dheybe') ? ['cikar', 'Heybeye indir', '', e.closest('.dheybe')] : ['', ''];
     const h = e.closest('.dyer');
@@ -147,12 +152,16 @@ window.HEYBE_KUR = O => {
         ? ['yanlis', `${buyuk(KIME[h.dataset.yer])} olmaz`, h.dataset.yer]
         : h.dataset.ust
           ? ['koy', 'Yer değiştir', h.dataset.ust, h]
-          : ['koy', `${buyuk(KIME[yr])} tak`, '', h];
+          : sinirda
+            ? ['sinir', `En fazla ${sinir} eşya (Yalınayak)`]
+            : ['koy', `${buyuk(KIME[yr])} tak`, '', h];
     const f = e.closest('.dfig');
     if (f) {
       const U = ustundeki(yr);
       return !dolu(yr)
-        ? ['koy', `${buyuk(KIME[yr])} tak`, '', f]
+        ? sinirda
+          ? ['sinir', `En fazla ${sinir} eşya (Yalınayak)`]
+          : ['koy', `${buyuk(KIME[yr])} tak`, '', f]
         : U.length === 1
           ? ['koy', 'Yer değiştir', U[0], f]
           : ['dolu', 'Yeri dolu'];
@@ -287,6 +296,8 @@ window.HEYBE_KUR = O => {
     if (q[0] === 'koy') koy(n, q[2]);
     else if (q[0] === 'cikar') cikar(n);
     else if (q[0] === 'dolu') yerYok(n);
+    else if (q[0] === 'sinir')
+      soyle(`Yalınayak çilesindesin: en fazla ${window.MIRAS?.maxTak(O.S) || 3} eşya takabilirsin. Önce birini çıkar.`);
     else if (q[0] === 'yanlis') soyle(`${n} ${KIME[yeri(n)]} takılır, ${KIME[q[2]]} değil.`);
   }
   const o = pencere();

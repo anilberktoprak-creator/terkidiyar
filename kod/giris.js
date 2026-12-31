@@ -22,8 +22,14 @@
     window.MENAKIB?.acikMi() ||
     window.MIRAS?.acikMi() ||
     window.FASIL?.acikMi() ||
-    ['agac', 'anadolu', 'sozluk'].some(i => !$(i).hidden);
-  const A = { muzik: 0.6, efekt: 0.6, buyuk: false, ...oku('terkidiyar_ayar') };
+    ['agac', 'anadolu', 'sozluk', 'defterim', 'msay'].some(i => $(i) && !$(i).hidden);
+  const A = {
+    muzik: 0.6,
+    efekt: 0.6,
+    buyuk: false,
+    canli: !matchMedia?.('(prefers-reduced-motion: reduce)')?.matches,
+    ...oku('terkidiyar_ayar'),
+  };
   delete A.hareket;
   // rüzgâr: çizgiler ve savrulan yapraklar
   function ruzgar(cv, adet, cizgiSay, acikMi) {
@@ -184,20 +190,14 @@
         if (ek === 'kaydet' || ek === 'yukle') ciz();
         return;
       }
-      const D = window.claude?.use
-        ? await Promise.race([claude.use('downloads'), new Promise(r => setTimeout(r, 4000, null))])
-        : null;
-      if (D) await D.save({ filename: ad, data: yazi });
-      else {
-        const u = URL.createObjectURL(new Blob([yazi], { type: 'application/json' })),
-          a = document.createElement('a');
-        a.href = u;
-        a.download = ad;
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(u), 20000);
-      }
+      const u = URL.createObjectURL(new Blob([yazi], { type: 'application/json' })),
+        a = document.createElement('a');
+      a.href = u;
+      a.download = ad;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 20000);
       dosyaNot = 'Dosya hazırlandı. Geri yüklemek için “Kaydı yükle” içinden “Dosyadan aç” de, bu dosyayı seç.';
     } catch (e) {
       dosyaNot = 'Dosya indirilemedi. Bir daha dene.';
@@ -567,8 +567,10 @@
     if (ev.key === 'Escape') {
       if ($('giris').hidden || $('giris').classList.contains('kapan')) ac();
       else if (ek === 'ilktema') ilkDevam();
-      else if (ek !== 'ana') git('ana');
-      else if (suren()) kapat();
+      else if (ek !== 'ana') {
+        if (ek === 'cikis') SES.bas();
+        git('ana');
+      } else if (suren()) kapat();
     }
   });
   // Uygulamada telefonun geri tuşu Esc gibi çalışır; ana menüde false döner ve uygulama arkaya geçer

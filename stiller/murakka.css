@@ -308,3 +308,32 @@ html.t-murakka #olay > .yeninot > summary::after {
     0 0 0 2px #b8791a,
     0 0 14px 6px #f0a020d9;
 }
+/* 2.1.0 miras / külliyat murakka cilası */
+html.t-murakka .kl-sek button {
+  border: 1.5px solid #5b402844;
+}
+html.t-murakka .kl-sek button[aria-selected="true"] {
+  border-color: #c99a3c;
+  background: #e8c97a;
+  color: #2c1d13;
+}
+html.t-murakka .kl-kapat,
+html.t-murakka .ag-kok2 button,
+html.t-murakka .mn-emanet button {
+  border: 1.5px solid #5b4028;
+}
+html.t-murakka .kl-kart.acik {
+  background: #fdf6e4;
+  border-color: #c99a3c;
+}
+html.t-murakka .kl-kart.sil,
+html.t-murakka .kl-esik article.kl-kap {
+  background: #e9dabe;
+  border: 1.5px dashed #5b402855;
+}
+html.t-murakka .cile-sec:has(input:checked),
+html.t-murakka .isle-esya button.secili,
+html.t-murakka .emanet-liste label:has(input:checked) {
+  background: #f4e2b4;
+  border: 2px solid #a63a2b;
+}

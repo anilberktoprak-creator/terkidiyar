@@ -82,6 +82,7 @@
       soz: 'Demir kızarır, söz sertleşir.',
       huy: { cesaret: 1, dil: -1 },
       r: '#b5352a',
+      ik: `<circle cx="24" cy="24" r="18" fill="#b5352a" ${cK}/><path d="M24 10q9 10 6 19-2 6-6 6t-6-6q-3-9 6-19z" fill="#f3cf6a" ${cK}/><path d="M24 19q4 5 2.5 10-1 3-2.5 3t-2.5-3Q20 24 24 19z" fill="#fff6d6"/>`,
     },
     sir: {
       id: 'sir',
@@ -92,6 +93,7 @@
       soz: 'İçeri dönersin, yumruk hafifler.',
       huy: { cezbe: 1, cesaret: -1 },
       r: '#6a4b9e',
+      ik: `<circle cx="24" cy="24" r="18" fill="#6a4b9e" ${cK}/><path d="M11 24q13-11 26 0-13 11-26 0z" fill="#f6e6c8" ${cK}/><circle cx="24" cy="24" r="5" fill="#1f4e8c" ${cK}/><circle cx="24" cy="24" r="2" fill="#f3cf6a"/>`,
     },
     harf: {
       id: 'harf',
@@ -102,6 +104,7 @@
       soz: 'Harf keskinleşir, vecd soğur.',
       huy: { dil: 1, cezbe: -1 },
       r: '#1f4e8c',
+      ik: `<circle cx="24" cy="24" r="18" fill="#1f4e8c" ${cK}/><path d="M25 12v20q0 6-6 6-4 0-5-3" fill="none" stroke="#f6e6c8" stroke-width="3.6" stroke-linecap="round"/><circle cx="17" cy="18" r="2.6" fill="#f3cf6a"/>`,
     },
     tuz: {
       id: 'tuz',
@@ -112,6 +115,7 @@
       soz: 'Kazan büyür, ayak yere ağır basar.',
       huy: {},
       r: '#1f7a45',
+      ik: `<circle cx="24" cy="24" r="18" fill="#1f7a45" ${cK}/><path d="M12 24h24q-2 11-12 11T12 24z" fill="#f3dfb0" ${cK}/><path d="M18 19q2-5 0-8M24 18q2-5 0-8M30 19q2-5 0-8" fill="none" stroke="#f6e6c8" stroke-width="2.2" stroke-linecap="round"/>`,
     },
     golge: {
       id: 'golge',
@@ -123,6 +127,7 @@
       huy: { cesaret: -1 },
       hemen: { h: -2 },
       r: '#4a3d42',
+      ik: `<circle cx="24" cy="24" r="18" fill="#4a3d42" ${cK}/><path d="M27 12a12 12 0 1 0 7 21 10 10 0 1 1-7-21z" fill="#e9dfc8" ${cK}/>`,
     },
   };
 
@@ -245,7 +250,7 @@
     ],
     nefirci: [
       'Kısık boynuz',
-      'Siste ya da gece nefir üflemek Teftiş −1 verir, Şüphe çekmez; gündüz nefir İsyan’ı 1 az artırır',
+      'Siste ya da gece nefir üflemek Teftiş −1 ve Hâl +1 verir; gündüz nefir İsyan getirmez',
       'Gece üflenen boruyu yalnız uyanıklar duyar.',
       'kok',
       500,
@@ -375,14 +380,56 @@
   if (typeof KARTLAR !== 'undefined')
     for (const q of SIR_KART) if (!KARTLAR[q.tur].some(x => x.id === q.k.id)) KARTLAR[q.tur].push(q.k);
 
+  // Yaşayan hafıza karşılaşmaları: Kendi Deyişinin Yankısı ve Tekke Emaneti’nin Hikâyesi
+  if (typeof OZEL !== 'undefined') {
+    OZEL.miras_deyis = {
+      id: 'miras_deyis',
+      ozl: 1,
+      b: 'Kendi sözün karşına çıktı',
+      x: 'Han kapısında genç bir âşık bağlamasını tıngırdatıyor. Kulak kesildin: söylediği senin eski deyişin — “{deyis}”. Bitirince kalabalık başını salladı; biri “Bunu {ad} söylemiş derler” dedi.',
+      n: 'Kurmacadır. Anadolu’da gezgin dervişlerin ve âşıkların deyişleri kendilerinden önce başka diyarlara ulaşırdı.',
+      c: [
+        [
+          'Yanına otur, bir dize daha ekle',
+          { G: 1, fz: 4, h: 1, s: 1 },
+          'Delikanlı seni tanıyınca eli titredi. Meydan susup dinledi; köşedeki kâtip de adını yeniden yazdı.',
+        ],
+        [
+          '“Benden duymadın” de, başını eğip geç',
+          { s: -1, k: 1, fz: 2 },
+          'Sözünün senden bağımsız yürüdüğünü gördün. Adın unutulursa sözün daha rahat gezer.',
+        ],
+      ],
+    };
+    OZEL.miras_emanet = {
+      id: 'miras_emanet',
+      ozl: 1,
+      b: 'Emaneti tanıyan biri',
+      x: 'Ocak başında yaşlı bir yolcu gözünü üstündeki {em_esya} eşyasından alamıyor. Yanına yanaşıp fısıldadı: “Bunu bir zamanlar {em_ad} taşırdı. {em_soz}”',
+      n: 'Kurmacadır. Eski dervişlerden kalan eşyalar tekkelerde elden ele geçer, taşıyana hem itibar hem dikkat getirirdi.',
+      c: [
+        [
+          '“Yolunu ben sürüyorum” de, emaneti göster',
+          { fz: 4, r: 1, G: 1, tf: 1 },
+          'İhtiyar başını eğip azığından bölüştü. Kapıdaki gözler de o gece adını deftere geçirdi.',
+        ],
+        [
+          '“Yalnız ödünç aldım” de, adı sakla',
+          { fz: 3, h: 1, s: -1 },
+          '“İyi edersin,” dedi ihtiyar. “Bazı adlar eşyadan ağırdır.”',
+        ],
+      ],
+    };
+  }
+
   // ——— KALICI DEPO (terkidiyar_miras) ———
-  const YOK = { emanet: [], cile: [], esya: [], hat: [], yama: [] };
+  const YOK = { emanet: [], cile: [], esya: [], hat: [], yama: [], ozdus: [] };
   let M = JSON.parse(JSON.stringify(YOK));
   try {
     const o = JSON.parse(localStorage.getItem(AD) || 'null');
     if (o && typeof o === 'object') {
       if (Array.isArray(o.emanet)) M.emanet = o.emanet.filter(x => x && typeof x.esya === 'string').slice(0, 7);
-      for (const k of ['cile', 'esya', 'hat', 'yama'])
+      for (const k of ['cile', 'esya', 'hat', 'yama', 'ozdus'])
         if (Array.isArray(o[k])) M[k] = o[k].filter(x => typeof x === 'string');
     }
   } catch (e) {}
@@ -433,6 +480,10 @@
     d |= ekle('esya', S.e || []);
     d |= ekle('hat', S.hatg || []);
     d |= ekle('yama', Object.values(S.yama || {}));
+    d |= ekle(
+      'ozdus',
+      (S.dusg || []).filter(i => /^r_/.test(i)),
+    );
     if (S.f === 'son' && IYI_SON(S.son) && Array.isArray(S.cile) && S.cile.length) {
       d |= ekle(
         'cile',
@@ -443,11 +494,11 @@
   }
 
   // Kayıt dosyası aktarımı
-  const disa = () => ({ emanet: M.emanet, cile: M.cile, esya: M.esya, hat: M.hat, yama: M.yama });
+  const disa = () => ({ emanet: M.emanet, cile: M.cile, esya: M.esya, hat: M.hat, yama: M.yama, ozdus: M.ozdus });
   function birles(v) {
     if (!v || typeof v !== 'object') return;
     let d = 0;
-    for (const k of ['cile', 'esya', 'hat', 'yama']) d |= ekle(k, v[k]);
+    for (const k of ['cile', 'esya', 'hat', 'yama', 'ozdus']) d |= ekle(k, v[k]);
     if (Array.isArray(v.emanet))
       for (const x of v.emanet)
         if (x?.esya && !M.emanet.some(q => q.id === x.id)) {
@@ -484,32 +535,43 @@
     ],
   ];
   const SON_IPUCU = {
-    isyan: 'Kılıç yolunun doruğunda, borular çalarken.',
-    tekke: 'Tekke yolunun doruğunda, kalabalık eşikte.',
-    ortak: 'Ortaklık yolunun doruğunda, bütün toprak paylaşıldığında.',
-    terk: 'İstanbul’a varıp uzatılan tahta sırt çevirince.',
-    taht: 'İstanbul’a varıp tahta oturunca.',
-    molla: 'Sarayın mektubuna imza atınca.',
+    fena: 'Hâl 8’e varıp kendi adını suya bırakınca.',
+    kilic: 'Kılıç yolunu doldurup borunu alarak dağa çıkınca.',
+    zaviye: 'Tekke yolunu doldurup taşlığa bir zaviye açınca.',
+    sir: 'Hubyar’la karşılaşıp 5 yoldaşla sırrı ocağa emanet edince.',
+    bektasi: 'Üç devrin sonunda Bektaşi dergâhına sığınınca.',
     zindan: 'Şüphe on olup kaleden çıkış kalmayınca.',
     aclik: 'Heybe boşalıp kaldıran kalmayınca.',
-    fena: 'Hâl ve makamın sınırında kendi adını suya bırakınca.',
-    yol: 'Üç devir bitip hiçbir kapıya kapanmadan yürüyünce.',
-    riza: 'Yoldaşlarla gönül birliği kurup bir köyde durunca.',
-    bizim: 'Ortaklık büyüyüp beylere yer kalmayınca.',
+    riza: 'Ortaklık 12 ve 3 ortak kareyle dağın görünmeyen yüzüne yürüyünce.',
+    beka: 'Hâl 8 ve Ortaklık 8 ile silindiğin yerden halka dönünce.',
+    huruc: 'Kılıç yolunda IV. rütbeye varıp boruyu bütün ova için üfleyince.',
+    asitane: 'Tekke yolunda IV. rütbeye varıp kırk kapılı dergâhta kalınca.',
+    bizim: 'Ortaklık yolunda IV. rütbeye varıp ovayı ovaya bırakınca.',
+    molla: 'Sarayın mektubuna imza atıp kavuk giyince.',
+    yedi: 'Yedi diyarın ana işini bitirip dumanları birleştirince.',
+    terk: 'Yedi diyarın ana işini bitirip İstanbul’da uzatılan tahta sırt çevirince.',
+    taht: 'Yedi diyarın ana işini bitirip İstanbul’da tahta oturunca.',
   };
+  const dusListe = () =>
+    typeof KARTLAR !== 'undefined'
+      ? [
+          ...(KARTLAR.ruya || []),
+          ...(KARTLAR.vahdet || []),
+          ...(KARTLAR.ruya2 || []).filter(k => !/^d_uyan/.test(k.id)),
+          ...(KARTLAR.ozruya || []),
+        ]
+      : [];
 
   function ozetSayi() {
     const B = window.BASARIM?.hafiza?.() || { dus: [], pir: [], son: [] },
       esTop = typeof ESYALAR !== 'undefined' ? Object.keys(ESYALAR).length : 47,
-      snTop = typeof SONLAR !== 'undefined' ? Object.keys(SONLAR).length : 12,
-      dsTop =
-        typeof KARTLAR !== 'undefined'
-          ? (KARTLAR.ruya?.length || 0) + (KARTLAR.vahdet?.length || 0) + (KARTLAR.ruya2?.length || 0)
-          : 20,
-      prTop = typeof PIR !== 'undefined' ? PIR.length : 16,
-      htTop = typeof HATIRA !== 'undefined' && HATIRA.hepsi ? HATIRA.hepsi().length : 30;
-    const gor =
-      M.esya.length + (B.son?.length || 0) + (B.dus?.length || 0) + (B.pir?.length || 0) + M.hat.length + M.cile.length;
+      snTop = typeof SONLAR !== 'undefined' ? Object.keys(SONLAR).length : 16,
+      dsL = dusListe(),
+      dsTop = dsL.length || 66,
+      dsGor = dsL.filter(k => (B.dus || []).includes(k.id) || M.ozdus.includes(k.id)).length,
+      prTop = typeof PIR !== 'undefined' ? PIR.length : 22,
+      htTop = typeof HATIRA !== 'undefined' && HATIRA.hepsi ? HATIRA.hepsi().length : 37;
+    const gor = M.esya.length + (B.son?.length || 0) + dsGor + (B.pir?.length || 0) + M.hat.length + M.cile.length;
     const top = esTop + snTop + dsTop + prTop + htTop + CILELER.length;
     return [gor, top];
   }
@@ -538,6 +600,7 @@
       else if (d.ksek) {
         sek = d.ksek;
         ciz();
+        kok.querySelector(`[data-ksek="${sek}"]`)?.focus?.({ preventScroll: true });
       } else if (d.emsil) {
         M.emanet = M.emanet.filter(x => x.id !== d.emsil);
         yaz();
@@ -547,7 +610,16 @@
     addEventListener(
       'keydown',
       ev => {
-        if (!acik || ev.key !== 'Escape') return;
+        if (!acik) return;
+        if (ev.key === 'Tab') {
+          const L = [...kok.querySelectorAll('button,[tabindex="0"]')];
+          if (!L.length) return;
+          const i = L.indexOf(document.activeElement);
+          ev.preventDefault();
+          L[(i + (ev.shiftKey ? -1 : 1) + L.length) % L.length].focus();
+          return;
+        }
+        if (ev.key !== 'Escape') return;
         ev.preventDefault();
         ev.stopImmediatePropagation();
         kapat();
@@ -564,17 +636,15 @@
       [gor, top] = ozetSayi();
     const esListe = typeof ESYALAR !== 'undefined' ? Object.entries(ESYALAR) : [],
       snListe = typeof SONLAR !== 'undefined' ? Object.entries(SONLAR) : [],
-      dsListe =
-        typeof KARTLAR !== 'undefined'
-          ? [...(KARTLAR.ruya || []), ...(KARTLAR.vahdet || []), ...(KARTLAR.ruya2 || [])]
-          : [],
+      dsListe = dusListe(),
+      dsGor = dsListe.filter(k => (B.dus || []).includes(k.id) || M.ozdus.includes(k.id)).length,
       prListe = typeof PIR !== 'undefined' ? PIR : [],
       htListe = typeof HATIRA !== 'undefined' && HATIRA.hepsi ? HATIRA.hepsi() : [];
     const sekmeler = [
       ['sir', `Sır & Çile (${M.cile.length}/${CILELER.length})`],
       ['esya', `Eşyalar (${M.esya.length}/${esListe.length})`],
       ['son', `Sonlar (${(B.son || []).length}/${snListe.length})`],
-      ['dus', `Düşler (${(B.dus || []).length}/${dsListe.length})`],
+      ['dus', `Düşler (${dsGor}/${dsListe.length})`],
       ['pir', `Pirler (${(B.pir || []).length}/${prListe.length})`],
       ['hat', `Hatıralar (${M.hat.length}/${htListe.length})`],
     ];
@@ -628,10 +698,22 @@
         })
         .join('')}</div>`;
     } else if (sek === 'dus') {
+      const TIPAD = {
+        meczup: 'Meczup',
+        gazi: 'Gazi',
+        hurufi: 'Hurufi',
+        sair: 'Işık şairi',
+        nefirci: 'Nefirci',
+        baci: 'Rum bacısı',
+        ayici: 'Ayı oynatan',
+      };
       ic = `<div class="kl-grid">${dsListe
         .map(k => {
-          const ok = (B.dus || []).includes(k.id);
-          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"><svg viewBox="0 0 64 64" aria-hidden="true">${(typeof DUS_IK !== 'undefined' && DUS_IK[k.id]) || ''}</svg><div><b>${ok ? esc(k.kapi || k.b) : 'Görülmeyen düş'}</b><span>${ok ? esc(k.b) : 'Heyhat Sahrası’nda bir kapının ardında.'}</span></div></article>`;
+          const ok = (B.dus || []).includes(k.id) || M.ozdus.includes(k.id),
+            ip = k.tip
+              ? `${TIPAD[k.tip] || 'Özel derviş'} olarak uykuya yatınca görünür.`
+              : 'Heyhat Sahrası’nda bir kapının ardında.';
+          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"><svg viewBox="0 0 64 64" aria-hidden="true">${(typeof DUS_IK !== 'undefined' && DUS_IK[k.id]) || ''}</svg><div><b>${ok ? esc(k.kapi || k.b) : 'Görülmeyen düş'}</b><span>${ok ? esc(k.b) : ip}</span></div></article>`;
         })
         .join('')}</div>`;
     } else if (sek === 'pir') {

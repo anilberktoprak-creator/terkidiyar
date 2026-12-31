@@ -242,3 +242,32 @@ html.t-tasbaski #olay > .yeninot > summary::after {
     0 0 0 2px #b8791a,
     0 0 14px 6px #f0a020d9;
 }
+/* 2.1.0 miras / külliyat taşbaskı cilası */
+html.t-tasbaski .kl-sek button {
+  border: 1.5px solid #18151255;
+}
+html.t-tasbaski .kl-sek button[aria-selected="true"] {
+  border-color: var(--mur);
+  background: #d8be84;
+  color: var(--mur);
+}
+html.t-tasbaski .kl-kapat,
+html.t-tasbaski .ag-kok2 button,
+html.t-tasbaski .mn-emanet button {
+  border: 1.5px solid var(--mur);
+}
+html.t-tasbaski .kl-kart.acik {
+  background: #fbf3de;
+  border-color: var(--mur);
+}
+html.t-tasbaski .kl-kart.sil,
+html.t-tasbaski .kl-esik article.kl-kap {
+  background: #e2d3b1;
+  border: 1.5px dashed #18151266;
+}
+html.t-tasbaski .cile-sec:has(input:checked),
+html.t-tasbaski .isle-esya button.secili,
+html.t-tasbaski .emanet-liste label:has(input:checked) {
+  background: #ebd8a6;
+  border: 2px solid var(--al);
+}

@@ -912,7 +912,7 @@
     if (AZ || kapali() || !IRI[m]) return;
     document.getElementById('mevgec')?.remove();
     const e = document.createElement('div'),
-      n = innerWidth < 700 ? 9 : 15,
+      n = EN() < 700 ? 9 : 15,
       [r1, r2, s] = IRI[m],
       kar = m === 1;
     e.id = 'mevgec';
@@ -923,9 +923,9 @@
     ).join('');
     document.body.append(e);
     [...e.children].forEach((v, i) => {
-      const x = ((i + 0.5) / n) * innerWidth * 1.25 - innerWidth * 0.25,
+      const x = ((i + 0.5) / n) * EN() * 1.25 - EN() * 0.25,
         b = rn(0.6, 1.5) * (kar ? 0.8 : 1),
-        git = innerWidth * rn(0.12, 0.34),
+        git = EN() * rn(0.12, 0.34),
         don = rn(-300, 300),
         sal = rn(30, 70),
         K = [0, 0.25, 0.5, 0.75, 1].map(u => ({

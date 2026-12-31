@@ -197,6 +197,7 @@ function uygula(e) {
     } else if (a === 'at') {
       S.e = S.e.filter(q => q !== v);
       S.tk = S.tk.filter(q => q !== v);
+      if (S.yama) delete S.yama[v];
       takDuz();
       c.push([v + ' gitti', 1]);
     } else if (a === 'yak') {

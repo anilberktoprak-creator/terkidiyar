@@ -97,6 +97,7 @@ function donDeg(tip) {
   S.cile = [...(e.cile || [])];
   S.kok2 = e.kok2 || 0;
   if (S.zrl === 2 || MIRAS.cileVar(S, 'tekdon')) S.post = 0;
+  if (MIRAS.cileVar(S, 'kitlik')) S.r = Math.max(1, S.r - 2);
   S.ac = { ...e.ac };
   S.acq = [...(e.acq || [])];
   for (const k of SINIFKAPI[tip] || []) S.ac[k] = 1;

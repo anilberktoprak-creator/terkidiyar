@@ -25,6 +25,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -72,6 +74,17 @@ public class OyunActivity extends Activity {
           }
         });
     setContentView(kap);
+    if (Build.VERSION.SDK_INT >= 33) {
+      getOnBackInvokedDispatcher()
+          .registerOnBackInvokedCallback(
+              OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+              new OnBackInvokedCallback() {
+                @Override
+                public void onBackInvoked() {
+                  geriBas();
+                }
+              });
+    }
     webKur();
     tamEkran();
   }
@@ -172,9 +185,7 @@ public class OyunActivity extends Activity {
   }
 
   /** Geri tuşu önce oyunda açık olanı kapatır; ana menüde uygulama arkaya geçer. */
-  @Override
-  @SuppressWarnings("deprecation")
-  public void onBackPressed() {
+  private void geriBas() {
     if (web == null) {
       finish();
       return;
@@ -187,6 +198,12 @@ public class OyunActivity extends Activity {
             if (!"true".equals(r)) moveTaskToBack(true);
           }
         });
+  }
+
+  @Override
+  @SuppressWarnings("deprecation")
+  public void onBackPressed() {
+    geriBas();
   }
 
   private void js(String kod) {

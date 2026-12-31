@@ -140,8 +140,14 @@ function yolaCik() {
   const emUygula = () => {
     const em = S.emanet;
     if (!em || !ESYALAR[em.esya]?.[0]) return;
-    if (!S.e.includes(em.esya)) S.e.push(em.esya);
+    const vardi = S.e.includes(em.esya);
+    if (!vardi) S.e.push(em.esya);
     if (em.yama && MIRAS.YAMALAR[em.yama]) S.yama = { ...(S.yama || {}), [em.esya]: em.yama };
+    if (vardi && !em.yama) {
+      S.mz.A = Math.min(MALM(), S.mz.A + 2);
+      S.gun.unshift(`Tekke emaneti: ${em.esya} zaten elindeydi, yerine 2 Adak ayrıldı.`);
+      return;
+    }
     takVarsa(em.esya);
     S.s = Math.min(9, S.s + 1);
     S.r = Math.max(1, S.r - 1);

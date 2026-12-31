@@ -1450,7 +1450,7 @@
         hat.connect(k).connect(PARCALAR[parca].dosya ? kuru : muz);
       }
       sonraki = c.currentTime + (hemen ? 0.25 : 1.6);
-      if (PARCALAR[parca].dosya) dosyaCal(PARCALAR[parca], hat, sonraki);
+      if (PARCALAR[parca].dosya && A.muzik > 0) dosyaCal(PARCALAR[parca], hat, sonraki);
     }
     if (!PARCALAR[parca].yer) oyunP = parca;
     haber();
@@ -1517,6 +1517,7 @@
     f.Q.value = 0.9;
     g.gain.value = 0.05;
     ruz = c.createGain();
+    ruz.gain.value = 0;
     h.connect(f).connect(g).connect(ruz).connect(efk);
     h.start();
     for (const [hz, m, p] of [
@@ -1549,11 +1550,14 @@
     }, 300);
   }
   function ayarla(a) {
+    const onceMuz = A.muzik;
     Object.assign(A, a);
     if (!c) return;
     muz.gain.setTargetAtTime(A.muzik * 1.35 * KIS, c.currentTime, 0.1);
     kuru.gain.setTargetAtTime(A.muzik * DOSYAG * KIS, c.currentTime, 0.1);
     efk.gain.setTargetAtTime(A.efekt * 1.1, c.currentTime, 0.1);
+    if (onceMuz === 0 && A.muzik > 0 && !dur && !sus && PARCALAR[parca].dosya && !kaynak)
+      dosyaCal(PARCALAR[parca], hat, c.currentTime + 0.2);
   }
   let sus = 0,
     kilitAcildi = 0,
@@ -1602,8 +1606,8 @@
         // sonu başına eriyerek bağlanır; dosyanın iki ucundaki boşluk atılır
         const sr = b.sampleRate,
           p = Math.round(0.1 * sr),
-          n = 2 * sr,
-          N = b.length - p;
+          N = b.length - p,
+          n = Math.max(1, Math.min(2 * sr, Math.floor((N - p) / 2)));
         for (let k = 0; k < b.numberOfChannels; k++) {
           const y = b.getChannelData(k);
           for (let i = 0; i < n; i++) {
@@ -1704,6 +1708,7 @@
         } catch (e) {}
       kur();
       if (c && c.state !== 'running') {
+        if (c.state === 'interrupted') kilitAcildi = 0;
         c.resume().catch(() => {});
         try {
           const q = c.createBufferSource();
@@ -1725,7 +1730,7 @@
     },
     sustur() {
       sus = 1;
-      c?.suspend();
+      c?.suspend?.().catch?.(() => {});
     },
     durum: () => c?.state,
     parcalar: PARCALAR.map(p => ({ ad: p.ad, ne: p.ne, yer: p.yer, bol: p.bol, resim: p.resim })),
@@ -2037,7 +2042,11 @@
   };
   document.addEventListener('visibilitychange', () => {
     if (!c || sus) return;
-    document.hidden ? c.suspend() : c.resume().catch(() => {});
+    if (document.hidden) c.suspend?.().catch?.(() => {});
+    else {
+      if (c.state === 'interrupted') kilitAcildi = 0;
+      c.resume().catch(() => {});
+    }
   });
   for (const ev of ['touchend', 'click', 'keydown'])
     document.addEventListener(
