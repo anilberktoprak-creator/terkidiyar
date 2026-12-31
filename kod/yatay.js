@@ -96,6 +96,7 @@ if (window.TEL) {
         hal() === 'yatay' &&
         INTRO.gorulmus() &&
         !INTRO.acikMi() &&
+        !document.querySelector('.ilktema') &&
         !document.getElementById('giris').hidden
       )
         oner.hidden = false;

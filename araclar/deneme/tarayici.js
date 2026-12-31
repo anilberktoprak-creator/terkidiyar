@@ -45,7 +45,7 @@ async function kartlar(c, u, w) {
     c,
     [
       tema => {
-        localStorage.terkidiyar_intro = '2';
+        localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
         localStorage.terkidiyar_ayar = JSON.stringify({ canli: false, tema });
       },
       TEMA,
@@ -158,7 +158,7 @@ async function rastgele(c, u, w) {
       c,
       [
         ([k, canli, tema]) => {
-          localStorage.terkidiyar_intro = '2';
+          localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
           localStorage.terkidiyar1 ??= k;
           localStorage.terkidiyar_ayar = JSON.stringify({ canli, tema });
         },
@@ -225,7 +225,7 @@ async function bozuk(b, u) {
     p = await c.newPage();
   await p.route(/\.mp3/, r => r.abort());
   await p.addInitScript(k => {
-    localStorage.terkidiyar_intro = '2';
+    localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
     localStorage.terkidiyar1 ??= k;
   }, ESKI[7]);
   await p.goto(u);
@@ -269,7 +269,7 @@ async function geri(b, u) {
     p = await c.newPage();
   await p.route(/\.mp3/, r => r.abort());
   await p.addInitScript(() => {
-    localStorage.terkidiyar_intro = '2';
+    localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
     window.CELAL_APP = { yon() {}, kapat() {}, kaydet() {} };
   });
   await p.goto(u);
@@ -307,7 +307,7 @@ async function kayitsiz(b, u) {
     p = await c.newPage();
   await p.route(/\.mp3/, r => r.abort());
   await p.addInitScript(k => {
-    localStorage.terkidiyar_intro = '2';
+    localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
     localStorage.terkidiyar1 ??= k;
     const asil = Storage.prototype.setItem;
     Storage.prototype.setItem = function (...a) {
@@ -354,7 +354,7 @@ async function okunmayan(b, u, ne) {
       return !!(await p.$('#hata'));
     };
   await p.route(/\.mp3/, r => r.abort());
-  await p.addInitScript(() => (localStorage.terkidiyar_intro = '2'));
+  await p.addInitScript(() => (localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2'));
   await p.goto(u);
   if (await ac()) kotu('ilk gelişte uyarı çıktı');
   await p.evaluate(k => (localStorage.terkidiyar1 = k), ESKI[7]);
@@ -408,13 +408,50 @@ async function ilkAcilis(b, u) {
   await c.close();
 }
 
+// Eski oyuncu: süren oyunu ve kaydı var, tema hiç sorulmamış. Bir kez görür, hikâye başlamaz, oyunu yerinde durur
+async function eskiOyuncu(b, u) {
+  const c = await b.newContext({ viewport: { width: 1366, height: 768 } }),
+    p = await c.newPage(),
+    kotu = m => hata(m, 'eski oyuncu'),
+    hal = () => p.evaluate(() => JSON.stringify([OYUN.durum().ad, OYUN.durum().adim, OYUN.durum().d]));
+  await p.route(/\.mp3/, r => r.abort());
+  await p.goto(u);
+  await p.evaluate(k => {
+    localStorage.clear();
+    localStorage.terkidiyar_intro = '2';
+    localStorage.terkidiyar1 = localStorage.terkidiyar_kayit1 = k;
+  }, ESKI[7]);
+  await p.reload();
+  await p.waitForFunction(() => window.GIRIS);
+  const once = await hal();
+  if (!(await p.$('.ilktema'))) kotu('tema seçimi gelmedi');
+  else {
+    await Promise.all([p.waitForNavigation(), p.click('[data-tema=murakka]')]);
+    await p.waitForFunction(() => window.GIRIS);
+    if (!(await p.$('.ilktema [data-tema=murakka].secili'))) kotu('seçilen tema açılmadı');
+    if (process.env.RESIM) await p.screenshot({ path: `${process.env.RESIM}.eski.png` });
+    await p.click('[data-m=ilkdevam]');
+    if (await p.evaluate(() => INTRO.acikMi())) kotu('hikâye baştan başladı');
+    if (!(await p.$('[data-m=devam]'))) kotu('süren oyun görünmüyor');
+    if ((await hal()) !== once) kotu('süren oyun değişti');
+    if (!(await p.evaluate(() => localStorage.terkidiyar_kayit1))) kotu('kayıt silindi');
+    await p.reload();
+    await p.waitForFunction(() => window.GIRIS);
+    if (await p.$('.ilktema')) kotu('tema ikinci kez soruldu');
+    await p.click('[data-m=devam]');
+    await p.waitForTimeout(1500);
+    if (!(await p.evaluate(() => document.getElementById('giris').hidden))) kotu('oyun sürmedi');
+  }
+  await c.close();
+}
+
 (async () => {
   const s = await require('./sunucu').ac(KOK),
     b = await pw.chromium.launch(process.env.KANAL ? { channel: process.env.KANAL } : {}),
     yeni = () => b.newContext({ viewport: { width: 1366, height: 768 } });
   const is = ad => NE === 'hepsi' || NE === ad;
   if (is('hata')) {
-    await Promise.all([bozuk(b, s.u), geri(b, s.u), kayitsiz(b, s.u), ilkAcilis(b, s.u)]);
+    await Promise.all([bozuk(b, s.u), geri(b, s.u), kayitsiz(b, s.u), ilkAcilis(b, s.u), eskiOyuncu(b, s.u)]);
     await Promise.all(['var', 'yok'].map(ne => okunmayan(b, s.u, ne)));
   }
   if (is('kart')) await Promise.all([...Array(P)].map(async (_, w) => kartlar(await yeni(), s.u, w)));

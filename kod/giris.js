@@ -317,7 +317,7 @@
     if (ek === 'ayar')
       h = `<h2>Ayarlar</h2><label class="satir">Müzik<input id="a-muzik" type="range" min="0" max="1" step=".05" value="${A.muzik}"></label><label class="satir">Rüzgâr ve efektler<input id="a-efekt" type="range" min="0" max="1" step=".05" value="${A.efekt}"></label><label class="satir">Büyük yazı<input id="a-buyuk" type="checkbox" ${A.buyuk ? 'checked' : ''}></label><label class="satir">Hareketler<input id="a-canli" type="checkbox" ${AZ ? '' : 'checked'}></label><p class="alt">Sürüm ${window.SURUM}</p>${v ? `<button data-m="kapi">Yolun kapısı: ${OYUN.zorAd()}</button>` : ''}<button data-m="ana">Geri</button>`;
     if (ek === 'tema' || ek === 'ilktema')
-      h = `${ek === 'tema' ? '<h2>Temalar</h2><p class="alt">Oyunun görünüşünü seç. Kurallar ve kayıtların değişmez.</p>' : '<div class="g-dede ilkacik"><p><b role="heading" aria-level="2">Temanı seç</b>Bu oyunu farklı temalarda oynayabilirsin, hangisini istersen onu seç. Fikrin değişirse sonradan ana ekrandaki Temalar bölümünden değiştirebilirsin.</p></div>'}${TEMALAR.map(
+      h = `${ek === 'tema' ? '<h2>Temalar</h2><p class="alt">Oyunun görünüşünü seç. Kurallar ve kayıtların değişmez.</p>' : '<div class="g-dede ilkacik"><p><b role="heading" aria-level="2">Temanı seç</b>Bu oyunu farklı temalarda oynayabilirsin, hangisini istersen onu seç. ' + (INTRO.gorulmus() ? 'Oyunun ve kayıtların olduğu gibi duruyor. ' : '') + 'Fikrin değişirse sonradan ana ekrandaki Temalar bölümünden değiştirebilirsin.</p></div>'}${TEMALAR.map(
         t => {
           const s = t.id === (window.TEMA || '');
           return `<button class="temakart${s ? ' secili' : ''}" data-tema="${t.id}" aria-pressed="${s}"><img src="${t.r}" alt="" width="1000" height="460"><b>${t.ad}</b><small>${s ? 'Şimdi bu açık. ' : ''}${t.ne}</small></button>`;
@@ -374,7 +374,8 @@
       } catch (e) {}
     location.reload();
   }
-  // İLK AÇILIŞ: önce tema seçilir, sonra hikâye başlar. Seçim bir kez sorulur
+  // İLK AÇILIŞ: önce tema seçilir, sonra hikâye başlar. Seçim bir kez sorulur. Oyunu daha önce oynamış olana da
+  // bir kez çıkar, o hikâyeyi görmüştür, ana ekrana döner
   const temaSoruldu = () => {
     try {
       return !!localStorage.getItem('terkidiyar_temasoruldu');
@@ -387,7 +388,7 @@
       localStorage.setItem('terkidiyar_temasoruldu', '1');
     } catch (e) {}
     git('ana');
-    hikaye();
+    if (!INTRO.gorulmus()) hikaye();
   }
   let perde = 0;
   const kapat = () => {
@@ -576,5 +577,6 @@
     },
   };
   if (window.HATA?.donus() && suren()) kapat();
-  else if (!INTRO.gorulmus()) temaSoruldu() ? hikaye() : git('ilktema');
+  else if (!temaSoruldu()) git('ilktema');
+  else if (!INTRO.gorulmus()) hikaye();
 }

@@ -25,7 +25,7 @@ async function oyna(b, u, no) {
   p.on('pageerror', e => hata(son, e.message));
   await p.route(/\.mp3/, r => r.abort());
   await p.addInitScript(() => {
-    localStorage.terkidiyar_intro = '2';
+    localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
     localStorage.terkidiyar_yatay = '1';
   });
   await p.goto(u);
