@@ -84,6 +84,14 @@ if (window.TEL) {
         localStorage.setItem('terkidiyar_yatay', '0');
       } catch {}
   });
+  addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape' || oner.hidden || ev.defaultPrevented) return;
+    ev.preventDefault();
+    oner.hidden = true;
+    try {
+      localStorage.setItem('terkidiyar_yatay', '0');
+    } catch {}
+  });
   let gordu = 1;
   try {
     gordu = localStorage.getItem('terkidiyar_yatay');

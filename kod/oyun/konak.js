@@ -29,14 +29,13 @@ function isler() {
         {
           ...(perde('tas') ? {} : { k: 1 }),
           ...(kok('nefirci') ? { n: 1 } : {}),
-          ...(el('abdal') || S.tip === 'nefirci' || gizliNefir ? {} : { s: kural('ankara') ? 2 : 1 }),
-          is: Math.max(1, (S.d === 2 ? 2 : 1) + perde('tas') - (kok2('nefirci') && !gizliNefir ? 1 : 0)),
+          ...(el('abdal') || S.tip === 'nefirci' ? {} : { s: kural('ankara') ? 2 : 1 }),
+          ...(kok2('nefirci') && !gizliNefir ? {} : { is: (S.d === 2 ? 2 : 1) + perde('tas') }),
           ...(S.tip === 'nefirci' || tak('Boynuzlu külah')
-            ? { h: (S.tip === 'nefirci') + tak('Boynuzlu külah') + OZ('nefirci', 1) }
+            ? { h: (S.tip === 'nefirci') + tak('Boynuzlu külah') + OZ('nefirci', 1) + (gizliNefir ? 1 : 0) }
             : {}),
-          ...(OZ('nefirci', 2) || gizliNefir
-            ? { tf: -(OZ('nefirci', 2) + gizliNefir), ...(OZ('nefirci', 2) && S.kon ? { G: 1 } : {}) }
-            : {}),
+          ...(S.tip === 'nefirci' && S.kon ? { G: 1 + OZ('nefirci', 2) } : {}),
+          ...(OZ('nefirci', 2) || gizliNefir ? { tf: -(OZ('nefirci', 2) + gizliNefir) } : {}),
         },
       ],
       [

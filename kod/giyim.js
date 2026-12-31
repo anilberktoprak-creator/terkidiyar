@@ -161,6 +161,9 @@
     'Toprak mendili': `<path d="M-17 2q-3-22 10-27h14q13 5 10 27z" fill="#8a5a34" ${cz(2.6)}/><path d="M-15-14q15 8 30 0l3 16h-36z" fill="${KEM}" ${cz(2.4)}/><path d="M0-25q-16-14-15-3 4 8 15 3 11 5 15-3 1-11-15 3z" fill="#2f7f96" ${cz(2.4)}/><path d="M-9-5h18" stroke="#a83a5b" stroke-width="4"/>`,
     'Yol lokması': `<path d="M-16 2l-1-22q17-9 34 0l-1 22z" fill="#fdf6e8" ${cz(2.6)}/><path d="M-12-22Q-10-38 0-38t12 16q-12-6-24 0z" fill="#c98a4a" ${cz(2.4)}/><path d="M-5-32l4 5M3-33l4 5" stroke="#8a5226" stroke-width="2.400"/><path d="M-15-10q15-7 30 0" stroke="#c9463a" stroke-width="4" fill="none"/>`,
     'Harâbî’nin kâğıdı': `<path d="M-15 2v-36h19l8 8V2z" fill="#f6ecd2" ${cz(2.6)}/><path d="M4-34v8h8" fill="none" ${cz(2)}/><path d="M-10-20h14M-10-12h16" stroke="#1f3f73" stroke-width="2.800"/><path d="M8 0L15-44l6 1L13 0z" fill="#1f3f73" ${cz(2)}/>`,
+    'Ters ayna': `<path d="M-5 2v-12h10V2z" fill="#8a5a34" ${cz(2.4)}/><ellipse cx="0" cy="-24" rx="14" ry="17" fill="#c9932e" ${cz(2.6)}/><ellipse cx="0" cy="-24" rx="9.5" ry="12" fill="#cfe2ec" ${cz(2.2)}/><path d="M-5-31l10 14M5-31l-10 14" stroke="#1f4e8c" stroke-width="2.200"/>`,
+    'Eski mühür': `<path d="M-4 2v-14h8V2z" fill="#8a5a34" ${cz(2.2)}/><circle cx="0" cy="-24" r="14" fill="#b5352a" ${cz(2.6)}/><circle cx="0" cy="-24" r="9" fill="#f0bd3a" ${cz(2.2)}/><path d="M-5-24h10M0-29v10" stroke="${INK}" stroke-width="2.400"/>`,
+    'Kül hokkası': `<path d="M-12 2l2-24h20l2 24z" fill="#4f4950" ${cz(2.6)}/><path d="M-10-28h20v7h-20z" fill="#c9932e" ${cz(2.4)}/><path d="M-6-10q6-6 12 0t-12 6" fill="none" stroke="#ffd27a" stroke-width="2.600"/>`,
   };
 
   // ——— BEL ———
@@ -184,6 +187,8 @@
       `<g transform="translate(106 ${b === 'kaftan' ? 330 : 322}) rotate(24)">${cift('M0-46V78', '#e0b562', 9)}<path d="M-5-22h10M-5 4h10M-5 30h10M-5 56h10" stroke="#a4683a" stroke-width="3"/><path d="M-6-56H6v12H-6z" fill="#3a2a30" ${cz(2.2)}/><g fill="${INK}"><circle cy="16" r="2"/><circle cy="24" r="2"/><circle cy="38" r="2"/><circle cy="46" r="2"/></g></g>`,
     'Yılan kamçı': () =>
       `<g transform="translate(-7 13)">${cift('M116 324q-22 14-8 32 18 14 22-4-2-18-20-10-18 14-6 38 10 12 4 26', '#6fa05a', 7)}<path d="M112 322q-4-14 8-17 13 0 12 11-6 10-20 6z" fill="#6fa05a" ${cz(2.6)}/><circle cx="123" cy="311" r="2.200" fill="${INK}"/><path d="M132 313l9-2M132 314l8 4" stroke="#c22f25" stroke-width="2.400"/></g>`,
+    'Tuz çanağı': () =>
+      `<g transform="translate(106 336)"><path d="M0-10l-8 18M12-8l6 16" ${cz(2.6)} fill="none"/><path d="M-18 8h38q-3 22-19 22T-18 8z" fill="#e9e2d8" ${cz(2.6)}/><path d="M-12 8q6-9 13-6t13 6z" fill="#fffaf0" ${cz(2.2)}/><path d="M-10 17h22" stroke="#9aa6b0" stroke-width="2.600"/></g>`,
   };
 
   // ——— EL ———
@@ -221,11 +226,16 @@
     if (v('Teber davulu')) y['Teber davulu'] = v('Usta çekici') ? 'yan' : 'sag';
     if (v('Tahtacı baltası')) y['Tahtacı baltası'] = v('Usta çekici') || v('Teber davulu') ? 'direk' : 'sag';
     if (v('Müttekâ')) y['Müttekâ'] = v('Teber') ? 'sag' : 'direk';
+    if (v('Kırık kopuz')) y['Kırık kopuz'] = v('Usta çekici') || v('Teber davulu') ? 'yan' : 'sag';
     return y;
   }
 
   const ZIL = (x, y) =>
     `<g data-es="Ayının zili"><path d="M${x - 19} ${y - 4}q19 9 38-2" ${cz(11)} fill="none"/><path d="M${x - 19} ${y - 4}q19 9 38-2" stroke="#b5352a" stroke-width="6" fill="none"/>${[-13, 0, 13].map((d, i) => `<path d="M${x + d - 7} ${y + 13 + (i === 1 ? 3 : 0)}q0-14 7-14t7 14z" fill="${ALT}" ${cz(2)}/><circle cx="${x + d}" cy="${y + 15 + (i === 1 ? 3 : 0)}" r="2.600" fill="#8a5a1a" ${cz(1.4)}/>`).join('')}</g>`;
+  const SIRLICAN = (x, y) =>
+    `<g data-es="Sırlı çan"><path d="M${x - 18} ${y - 3}q18 8 36-2" ${cz(10)} fill="none"/><path d="M${x - 18} ${y - 3}q18 8 36-2" stroke="#3a7a78" stroke-width="5.5" fill="none"/><path d="M${x - 10} ${y + 14}q0-15 10-15t10 15l2 3H${x - 12}z" fill="#3a7a78" ${cz(2.2)}/><path d="M${x - 8} ${y + 8}h16" stroke="${ALT}" stroke-width="3"/><circle cx="${x}" cy="${y + 19}" r="3.400" fill="${ALT}" ${cz(1.6)}/></g>`;
+  const KOPUZ = (x, y, r) =>
+    `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-20 12q0-20 20-22t20 22q0 18-20 18t-20-18z" fill="#b87a3a" ${cz(2.6)}/><path d="M-5-10V-96h10v86z" fill="#d9a464" ${cz(2.4)}/><path d="M-3 22V-92M2 22V-92" stroke="#f6e6c8" stroke-width="1.800"/><path d="M6 12q8-12 10-22" fill="none" stroke="#f6e6c8" stroke-width="1.600"/><circle cx="0" cy="8" r="5" fill="#6b3b2a"/></g>`;
 
   const sinif = {};
   for (const [y, o] of Object.entries({
@@ -234,7 +244,7 @@
     sirt: SIRT,
     koyun: KOYUN,
     bel: BEL,
-    ayak: { 'Ayının zili': 1 },
+    ayak: { 'Ayının zili': 1, 'Sırlı çan': 1 },
     el: {
       'Teber': 1,
       'Çerağ': 1,
@@ -244,6 +254,7 @@
       'Teber davulu': 1,
       'Tahtacı baltası': 1,
       'Müttekâ': 1,
+      'Kırık kopuz': 1,
     },
   }))
     for (const n in o) sinif[n] = y;
@@ -260,6 +271,7 @@
     'Müttekâ': () => sokulu(MUT),
     'Teber davulu': () =>
       `<path d="M192 178l64 34" ${cz(9)} fill="none"/><path d="M192 178l64 34" stroke="#6b3b2a" stroke-width="5" fill="none"/>${DAVUL(274, 236)}`,
+    'Kırık kopuz': () => KOPUZ(224, 304, 34),
   };
   const direge = {
     'Teber': () => TEBER_,
@@ -270,6 +282,7 @@
     'Çerağ': () => FENER,
     'Teber davulu': () =>
       `<path d="M64 214L38 236" ${cz(8)} fill="none"/><path d="M64 214L38 236" stroke="#6b3b2a" stroke-width="4" fill="none"/>${DAVUL(28, 262)}`,
+    'Kırık kopuz': () => KOPUZ(32, 294, -26),
   };
   const ELDE = (L, yer, F) => {
     const e = hep(L, 'el'),
@@ -350,7 +363,7 @@
       };
     },
     keskul: L => (L.includes('İşlemeli keşkül') ? KESKUL : ''),
-    zil: (L, x, y) => (L.includes('Ayının zili') ? ZIL(x, y) : ''),
+    zil: (L, x, y) => (L.includes('Ayının zili') ? ZIL(x, y) : '') + (L.includes('Sırlı çan') ? SIRLICAN(x, y) : ''),
     // sol eldeki sırık. rutbe: sancak zaten çizildiyse sırığı bir daha çizme
     direk(L, sancak) {
       const u = ELDE(L, 'direk', direge);

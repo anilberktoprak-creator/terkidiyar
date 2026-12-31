@@ -924,15 +924,15 @@ main .yaprak {
   margin-top: auto !important;
   order: 9;
 }
-/* kaynak notu: köşedeki küçük i */
-#olay > details {
+/* kaynak notu: köşedeki küçük i (yalnız Tarih notu; yeni oyundaki .cile-kutu buna girmez) */
+#olay > details[data-not] {
   position: absolute;
   top: 6px;
   right: 6px;
   margin: 0 !important;
   z-index: 6;
 }
-#olay > details > summary {
+#olay > details[data-not] > summary {
   list-style: none;
   width: 44px;
   height: 44px;
@@ -941,10 +941,10 @@ main .yaprak {
   display: grid;
   place-items: center;
 }
-#olay > details > summary::-webkit-details-marker {
+#olay > details[data-not] > summary::-webkit-details-marker {
   display: none;
 }
-#olay > details > summary::before {
+#olay > details[data-not] > summary::before {
   content: "i";
   width: 26px;
   height: 26px;
@@ -956,7 +956,7 @@ main .yaprak {
     serif;
   text-align: center;
 }
-#olay > details[open] > :not(summary) {
+#olay > details[data-not][open] > :not(summary) {
   position: fixed;
   left: 12px;
   right: 12px;
@@ -974,8 +974,8 @@ main .yaprak {
   max-height: 60vh;
   overflow: auto;
 }
-#olay:has(> details) h2,
-#olay:has(> details) .yer {
+#olay:has(> details[data-not]) h2,
+#olay:has(> details[data-not]) .yer {
   padding-right: 42px;
 }
 /* uzun kartta önce resim incelir, yazı küçülmez */

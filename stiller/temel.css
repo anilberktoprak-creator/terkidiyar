@@ -2644,9 +2644,9 @@ header {
   }
 }
 .duman path {
-  animation: duman 2.4s ease-in-out infinite alternate;
+  animation: dumanic 2.4s ease-in-out infinite alternate;
 }
-@keyframes duman {
+@keyframes dumanic {
   to {
     transform: translate(10px, -14px);
     opacity: 0.4;

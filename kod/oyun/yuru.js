@@ -108,14 +108,27 @@ function yuru(n) {
       uygula({ k: 1 });
       S.not = ((S.not || '') + ' Eski mühür kapı açtı ama göz çekti: Kınanma +1.').trim();
     }
-    if (S.emanet && !S.emg && S.adim >= 4 && ['koy', 'kasaba', 'pazar', 'tekke'].includes(KARELER[S.kon][1])) {
+    if (
+      !asil &&
+      S.emanet &&
+      !S.emg &&
+      S.adim >= 4 &&
+      S.e.includes(S.emanet.esya) &&
+      ['koy', 'kasaba', 'pazar', 'tekke'].includes(KARELER[S.kon][1])
+    ) {
       S.emg = 1;
-      feyz(3);
-      kirp('tef', 1, TEFM());
-      S.not = (
-        (S.not || '') +
-        ` Handaki ihtiyar üstündeki ${S.emanet.esya} eşyasını tanıdı: “Bunu geçen yıl ${S.emanet.ad} taşırdı.” Feyz +3, Teftiş +1.`
-      ).trim();
+      if (!S.sira.includes('miras_emanet')) S.sira.unshift('miras_emanet');
+    }
+    if (
+      !asil &&
+      S.dey?.length &&
+      !S.deyG &&
+      S.adim >= 8 &&
+      ['koy', 'kasaba', 'pazar'].includes(KARELER[S.kon][1]) &&
+      Math.random() < 0.28
+    ) {
+      S.deyG = 1;
+      if (!S.sira.includes('miras_deyis')) S.sira.push('miras_deyis');
     }
     if (yayla(S.kon) && (S.yayl ??= {})[S.kon] !== S.yil) {
       S.yayl[S.kon] = S.yil;

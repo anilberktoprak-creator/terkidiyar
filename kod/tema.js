@@ -248,7 +248,7 @@
       return l < 95 ? h : '#' + v.map(x => hx((x * 92) / l)).join('');
     };
     const hepsi = n => {
-      if (n.nodeType !== 1 || n.closest?.('[data-ham]')) return;
+      if (n.nodeType !== 1 || !n.isConnected || n.closest?.('[data-ham]')) return;
       const tara = !document.documentElement.classList.contains('hafif');
       isle(n, tara);
       htm(n);

@@ -16,17 +16,24 @@ $('olay').addEventListener('input', ev => {
     kilikGiy(S.tip);
     ses('kart');
   }
+  const cileOzet = el => {
+    const s = el.closest('.cile-kutu')?.querySelector('summary small');
+    if (s)
+      s.textContent =
+        (S.cile?.length ? `${S.cile.length} çile seçili` : 'İsteğe bağlı ustalık mühürleri') +
+        (S.emanet ? ` · Emanet: ${S.emanet.esya}` : '');
+  };
   if (ev.target.name === 'cile') {
     const id = ev.target.value;
     S.cile = (S.cile || []).filter(x => x !== id);
     if (ev.target.checked) S.cile.push(id);
-    const s = ev.target.closest('.cile-kutu')?.querySelector('summary small');
-    if (s) s.textContent = S.cile.length ? `${S.cile.length} çile seçili` : 'İsteğe bağlı ustalık mühürleri';
+    cileOzet(ev.target);
     ses('tik');
   }
   if (ev.target.name === 'emanet') {
     const id = ev.target.value;
     S.emanet = id ? MIRAS.emanetler().find(x => x.id === id) || null : null;
+    cileOzet(ev.target);
     ses('tik');
   }
   kayit();

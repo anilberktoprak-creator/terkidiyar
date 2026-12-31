@@ -16,7 +16,7 @@
       { length: 8 },
       (_, i) => `<path transform="rotate(${i * 45})" d="M-8-14Q-13-32 0-40 13-32 8-14z"/>`,
     ).join('') +
-    '</g><circle r="9" fill="#e0a92e" stroke="#2a1a18" stroke-width="2.6"/><g class="rthalka"></g></svg>';
+    '</g><circle r="9" fill="#e0a92e" stroke="#2a1a18" stroke-width="2.6"/><g class="rthalka" data-ham="1"></g></svg>';
   let suren = null;
   function don(ms, duser) {
     const d = document.getElementById('dervis');
@@ -152,7 +152,7 @@
       if (tam) window.CANLI?.kivilcim(d.left + d.width / 2, d.top + d.height * 0.4, 9, 190);
     }
     const tus = ev => {
-        if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.key === 'Tab') return;
+        if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.key === 'Tab' || ev.key === 'Escape') return;
         ev.preventDefault();
         ev.stopPropagation();
         if (!ev.repeat) bas();

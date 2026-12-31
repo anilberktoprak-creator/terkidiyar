@@ -87,6 +87,11 @@
     ['catal', 2, { g: 2, D: 2 }],
     ['hubyar', 2, { h: 3 }],
     ['bast_sair', 0, { n: 1, A: 1 }],
+    // 2.1.1 denge: 630 oyunda hemen hiç seçilmeyen zayıf seçenekler
+    ['hamam', 1, { k: 3, G: 2, o: 1, s: 0, fz: 3 }],
+    ['el_gemi', 0, { o: 2, g: 2, tf: -1, s: 0 }],
+    ['an_sof', 1, { o: 3, G: 1, tp: 'ahi', is: 1, A: 1 }],
+    ['s_sai3', 2, { A: 4, r: 1, h: -1 }],
   ];
   const bul = {};
   Object.values(KARTLAR)

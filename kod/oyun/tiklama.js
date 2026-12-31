@@ -26,6 +26,7 @@ $('olay').addEventListener('click', ev => {
     ciz();
   } else if (d.yama) isleUygula(S.isles, d.yama);
   else if (d.emsec) {
+    if (S.emBirak) return;
     const esya = d.emsec;
     if (
       MIRAS.emanetBirak({
@@ -38,6 +39,7 @@ $('olay').addEventListener('click', ev => {
       })
     ) {
       S.emBirak = esya;
+      kayit();
       ses('tuttu');
       ciz();
     }
@@ -55,6 +57,7 @@ $('olay').addEventListener('click', ev => {
   } else if (d.a === 'yuru') at();
   else if (d.a === 'insayok') {
     S.f = 'zar';
+    kayit();
     gecis(() => ciz(1));
   } else if (d.y) yuru(+d.y);
   else if (d.a === 'nef' || d.a === 'nefyok') {

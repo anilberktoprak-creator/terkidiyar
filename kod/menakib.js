@@ -383,6 +383,7 @@
       ad,
       tip: s.tip,
       tk: s.tk || [],
+      e: (s.e || []).filter(n => typeof ESYALAR !== 'undefined' && ESYALAR[n]?.[0]),
       yama: s.yama || {},
       cile: s.cile || [],
       son: s.son,
@@ -468,8 +469,14 @@ ${
 }
 <section><h3>Son bâb<small>${esc(k.sonad)}</small></h3><p>${k.bitis.filter(Boolean).map(esc).join('</p><p>')}</p></section>
 <p class="mn-hatime">Tamam oldu. Eksiği yazandan, fazlası yoldan.</p>${
-      !['zindan', 'aclik', 'molla'].includes(k.son) && Array.isArray(k.tk) && k.tk.length && window.MIRAS
-        ? `<div class="mn-emanet"><b>Tekke emaneti:</b> Bu dervişin taşıdığı bir eşyayı sonraki yolculuğuna emanet olarak ayırabilirsin.<br>${k.tk
+      !['zindan', 'aclik', 'molla'].includes(k.son) &&
+      ((Array.isArray(k.e) && k.e.length) || (Array.isArray(k.tk) && k.tk.length)) &&
+      window.MIRAS
+        ? `<div class="mn-emanet"><b>Tekke emaneti:</b> Bu dervişin taşıdığı tek bir eşyayı sonraki yolculuğuna emanet olarak ayırabilirsin.<br>${(k
+            .e?.length
+            ? k.e
+            : k.tk
+          )
             .map(
               n =>
                 `<button data-mn="emanet" data-es="${esc(n)}" data-ad="${esc(k.ad)}" data-tp="${esc(k.tip)}" data-yl="${k.y1 || 1519}" data-sn="${esc(k.sonad || '')}" data-ym="${esc(k.yama?.[n] || '')}">${esc(n)}${k.yama?.[n] && MIRAS.YAMALAR[k.yama[n]] ? ` (${MIRAS.YAMALAR[k.yama[n]].ad})` : ''}</button>`,
@@ -521,7 +528,9 @@ ${
         q.scrollIntoView({ block: 'nearest', behavior: window.AZ ? 'auto' : 'smooth' });
       }
     } else if (d === 'emanet') {
-      const b = ev.target.closest('button');
+      const b = ev.target.closest('button'),
+        kutu = b.closest('.mn-emanet');
+      if (kutu?.dataset.secildi) return;
       if (
         window.MIRAS?.emanetBirak({
           esya: b.dataset.es,
@@ -532,9 +541,12 @@ ${
           sonad: b.dataset.sn,
         })
       ) {
+        if (kutu) {
+          kutu.dataset.secildi = '1';
+          kutu.querySelectorAll('button').forEach(q => (q.disabled = true));
+        }
         window.SES?.efekt('tuttu');
         b.textContent = b.dataset.es + ' · Emanete ayrıldı';
-        b.disabled = true;
       }
     } else if (d === 'raf') {
       rafCiz();
