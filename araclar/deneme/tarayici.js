@@ -386,13 +386,35 @@ async function okunmayan(b, u, ne) {
   await c.close();
 }
 
+// Oyunu ilk açan önce temaları görür: seçince ekran o görünüşle gelir, “devam” hikâyeyi başlatır, bir daha sorulmaz
+async function ilkAcilis(b, u) {
+  const c = await b.newContext({ viewport: { width: 1366, height: 768 } }),
+    p = await c.newPage(),
+    kotu = m => hata(m, 'ilk açılış');
+  await p.route(/\.mp3/, r => r.abort());
+  await p.goto(u);
+  await p.waitForFunction(() => window.GIRIS);
+  if (!(await p.$('.ilktema'))) kotu('tema seçimi gelmedi');
+  else {
+    await Promise.all([p.waitForNavigation(), p.click('[data-tema=kilim]')]);
+    await p.waitForFunction(() => window.GIRIS);
+    if (!(await p.$('.ilktema [data-tema=kilim].secili'))) kotu('seçilen tema açılmadı');
+    await p.click('[data-m=ilkdevam]');
+    if (!(await p.evaluate(() => INTRO.acikMi()))) kotu('hikâye başlamadı');
+    await p.reload();
+    await p.waitForFunction(() => window.GIRIS);
+    if ((await p.$('.ilktema')) || !(await p.evaluate(() => INTRO.acikMi()))) kotu('tema ikinci kez soruldu');
+  }
+  await c.close();
+}
+
 (async () => {
   const s = await require('./sunucu').ac(KOK),
     b = await pw.chromium.launch(process.env.KANAL ? { channel: process.env.KANAL } : {}),
     yeni = () => b.newContext({ viewport: { width: 1366, height: 768 } });
   const is = ad => NE === 'hepsi' || NE === ad;
   if (is('hata')) {
-    await Promise.all([bozuk(b, s.u), geri(b, s.u), kayitsiz(b, s.u)]);
+    await Promise.all([bozuk(b, s.u), geri(b, s.u), kayitsiz(b, s.u), ilkAcilis(b, s.u)]);
     await Promise.all(['var', 'yok'].map(ne => okunmayan(b, s.u, ne)));
   }
   if (is('kart')) await Promise.all([...Array(P)].map(async (_, w) => kartlar(await yeni(), s.u, w)));

@@ -3745,3 +3745,24 @@ html.hafif #dervis:not(.yuruyen) :is(.eteg, .kesk) {
     margin-right: -130px;
   }
 }
+
+/* İlk açılıştaki tema seçimi: sürüm yazısı düğmenin üstüne gelmesin, alçak pencerede amblem yer açsın */
+#giris:has(.ilktema) #g-surum {
+  display: none;
+}
+#giris .liste .ilkacik {
+  padding: 11px 18px 12px !important;
+}
+#giris .ilkacik b {
+  font-size: 1.35em;
+}
+@media (min-width: 900px) {
+  html:not(.tel) #giris .liste .ilkacik {
+    margin-right: 0;
+  }
+}
+@media (max-height: 720px) {
+  html:not(.tel) #giris .on:has(.ilktema) .kunyelogo {
+    display: none;
+  }
+}
