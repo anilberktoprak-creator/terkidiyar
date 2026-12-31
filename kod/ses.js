@@ -1904,6 +1904,41 @@
         ][m - 1].forEach((d, i) => cal(c, efk, frek(d), t + 0.35 + i * 0.3, 0.3));
         if (m === 1) can(c, efk, t + 1.35, 1560, 0.035);
       }
+      // kabağın suyu: kısa, yukarı kayan yumuşak fokurtular
+      if (a === 'fokur')
+        for (let i = 0; i < 11; i++) {
+          const b = i * 0.085 + Math.random() * 0.04,
+            o = c.createOscillator(),
+            v = c.createGain(),
+            f = 150 + Math.random() * 150;
+          o.frequency.setValueAtTime(f, t + b);
+          o.frequency.exponentialRampToValueAtTime(f * 1.9, t + b + 0.06);
+          v.gain.setValueAtTime(0, t + b);
+          v.gain.linearRampToValueAtTime(0.1 + Math.random() * 0.07, t + b + 0.01);
+          v.gain.exponentialRampToValueAtTime(0.0005, t + b + 0.085);
+          o.connect(v).connect(efk);
+          o.start(t + b);
+          o.stop(t + b + 0.1);
+        }
+      // duman üfleyen soluk; yuf: kabağın deliği açılınca kamış da öter
+      if (a === 'ufle' || a === 'yuf') {
+        const h = c.createBufferSource(),
+          f = c.createBiquadFilter(),
+          v = c.createGain(),
+          sn = a === 'yuf' ? 0.7 : 1.2;
+        h.buffer = hisir(c);
+        f.type = 'bandpass';
+        f.Q.value = 0.8;
+        f.frequency.setValueAtTime(a === 'yuf' ? 1500 : 900, t);
+        f.frequency.exponentialRampToValueAtTime(420, t + sn);
+        v.gain.setValueAtTime(0, t);
+        v.gain.linearRampToValueAtTime(a === 'yuf' ? 0.22 : 0.12, t + 0.12);
+        v.gain.exponentialRampToValueAtTime(0.001, t + sn);
+        h.connect(f).connect(v).connect(efk);
+        h.start(t, Math.random() * 3);
+        h.stop(t + sn + 0.05);
+        if (a === 'yuf') nefir(c, efk, t + 0.04, frek(4), 0.6, 0.05);
+      }
       if (a === 'zar') for (let i = 0; i < 6; i++) bendir(c, efk, t + i * 0.07 * (1 + i * 0.12), 0, 0.5 - i * 0.06);
       if (a === 'adim') bendir(c, efk, t, 0, 0.28);
       if (a === 'tikir' || a === 'tikir2') bendir(c, efk, t, 0, a === 'tikir' ? 0.16 : 0.09);

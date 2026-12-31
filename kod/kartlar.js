@@ -805,7 +805,7 @@ const OZEL = {
     id: 'devir2',
     b: 'Esrar meclisi',
     x: 'Bahar. Dışarıda isyan, içeride halka. Cür’adan elden ele geçiyor. Pir diyor ki: “Bunun adı niye esrar, bilir misin? Sırlar demektir.”',
-    n: 'Esrar, abdal şiirinde hem madde hem sırların çoğuludur; “hayran” da bu hâlin adıdır. Hayretî’nin mısraı: “Cür‘a-dânı getür abdâl yine hayrân olalum.”',
+    n: 'Esrar, abdal şiirinde hem madde hem sırların çoğuludur; “hayran” da bu hâlin adıdır. Hayretî’nin mısraı: “Cür‘a-dânı getür abdâl yine hayrân olalum.” Sahnede elden ele dolaşan kabak, su kabağına kamış takılarak yapılan basit bir nargiledir. Ocakçılı, sıralı, sonunda tatlı dağıtılan meclis daha sonraki yüzyılların anlatılarından alındı; 1519 için böyle ayrıntılı bir tarif yok.',
     c: [
       [
         'Halkaya katıl, semaha kalk',

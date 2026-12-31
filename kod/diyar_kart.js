@@ -824,7 +824,7 @@
         ],
         ['Sesine cevap ver', { h: 2, n: 1 }, 'Sabaha kadar anlaştınız. İlk defa biri seni sözünü kesmeden dinledi.'],
       ],
-      'abdal',
+      'abdal,seyh',
     );
     dus(
       'Mekik gibi gidip gelen bir ses',

@@ -1271,7 +1271,7 @@
         ],
       ],
       {
-        n: 'Kaynaklarda Rum abdallarının esrar kullandığı, cür’adan taşıdığı anlatılır. “Hayran” hem bu hâlin hem şaşkınlığın adıdır. Oyunda esrar, sırların çoğulu olarak da okunur.',
+        n: 'Kaynaklarda Rum abdallarının esrar kullandığı, cür’adan taşıdığı anlatılır. “Hayran” hem bu hâlin hem şaşkınlığın adıdır. Oyunda esrar, sırların çoğulu olarak da okunur. Sahnede elden ele dolaşan kabak, su kabağına kamış takılarak yapılan basit bir nargiledir. Ocakçılı, sıralı, sonunda tatlı dağıtılan meclis daha sonraki yüzyılların anlatılarından alındı; 1519 için böyle ayrıntılı bir tarif yok.',
       },
     ),
     kt(

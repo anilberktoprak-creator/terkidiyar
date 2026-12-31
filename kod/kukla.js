@@ -31,7 +31,7 @@
     KAS = ['M116 72q14-11', 'M118 73q13', 'M120 72q12'];
   const ELCIZ = 'M-12 6q-4-24 6-30 4 12 6 14l6-22q8 2 4 24 12-8 14 0-4 22-16 28-16 2-20-14z',
     YUMRUK = 'M-11 4q-5-20 10-22 16 0 13 20-10 12-23 2z';
-  // sem: semah dönüşü, yere: çöküp oturma, agz: hayvan gibi bağırma, bos: asayı bırakan sol el
+  // sem: semah dönüşü, yere: çöküp oturma, agz: hayvan gibi bağırma, bos: asayı bırakan sol el, ufle: duman üfleyen ağız, kizar: esrardan kızarmış, yarı kapalı göz
   // on: ön el [x, y, dirsek yönü, avuç açık mı], ar: arka el. bak: dönüş, bak2: aşağı, bas: baş eğimi, bdy: çöküş, eg: gövde eğimi, omz: omuz, kas: kaş, kis: göz kısma
   const DUR = {
     bak: 0,
@@ -53,6 +53,8 @@
     yere: 0,
     agz: 0,
     bos: 0,
+    ufle: 0,
+    kizar: 0,
   };
   const JEST = {
     sor: [[0, { on: [268, 212, 0.8, 1], eg: 3, bas: 3, kas: 1 }], [2.2]],
@@ -311,6 +313,89 @@
       this.bos = saat + ge + 6 + Math.random() * 8;
       return this;
     }
+    // elindekini yanına bırakır: meclise otururken iki eli de boş kalır (kabak.js)
+    elBos(v) {
+      if (!this.E || !!this.ebos === v) return this;
+      this.ebos = v;
+      this.E.style.display = v ? 'none' : '';
+      this.sabit = !v && !!this.E.querySelector('.dikili');
+      return this;
+    }
+    // bağdaş: bacaklar ve uzun etek gizlenir, yerine kavuşmuş bacaklar gelir (insan.js oturanSvg ile aynı çizim)
+    bagdas(v) {
+      const G = this.G;
+      if (!!this.bg === v) return this;
+      this.bg = v;
+      this.d.yere = this.d.bos = +v;
+      if (this.ot) this.cok(0);
+      if (!v) {
+        this.BG.remove();
+        for (const [e, d, c] of this.bgE) {
+          e.style.display = d;
+          c ? e.setAttribute('clip-path', c) : e.removeAttribute('clip-path');
+        }
+        return this;
+      }
+      let renk = '',
+        en = 0;
+      this.bgE = [];
+      const sakla = e => {
+        this.bgE.push([e, e.style.display, e.getAttribute('clip-path')]);
+        return e;
+      };
+      for (const e of G.children) {
+        if (e === this.K || e === this.KA || e.matches('.bas2,.arkol,.direkon,.kesk')) continue;
+        if (e.matches('.bacak,.ayak')) {
+          sakla(e).style.display = 'none';
+          continue;
+        }
+        const b = e.getBBox();
+        if (b.y + b.height < 420) continue;
+        for (const q of e.localName === 'g' ? e.querySelectorAll('path') : [e]) {
+          const f = q.getAttribute('fill') || '',
+            w = q.getBBox();
+          if (f[0] === '#' && w.width * w.height > en) {
+            en = w.width * w.height;
+            renk = f;
+          }
+        }
+        if (b.y > 296) sakla(e).style.display = 'none';
+        else sakla(e).setAttribute('clip-path', 'url(#kabkes)');
+      }
+      const c = renk || '#8f5530',
+        ciplak = !!G.querySelector('.bacak path[d^="M112 400Q104"]');
+      this.BG = document.createElementNS(NS, 'g');
+      this.BG.setAttribute('transform', 'translate(150 0) scale(.84 1) translate(-150 0)');
+      this.BG.innerHTML = `<path d="M84 300Q10 330 22 378q40 34 128 14 88 20 128-14 12-48-62-78z" fill="${c}" ${cz()}/><path d="M60 372q60-34 150 6M240 372q-50-30-104-8" fill="none" stroke="${koyu(c, 0.4)}" stroke-width="3.500"/>${ciplak ? CORAP(this.ten, 'none') : CORAP()}`;
+      this.KA.after(this.BG);
+      return this;
+    }
+    // kızarmış göz: akın üstüne kırmızı, bebeğin üstüne yarı inmiş kapak gelir
+    kizart(v) {
+      if (!this.Z || (v < 0.02 && !this.GK)) return;
+      if (!this.GK) {
+        const yap = ic => {
+          const g = document.createElementNS(NS, 'g');
+          g.innerHTML = ic;
+          return g;
+        };
+        const ak = this.Z.querySelector('path');
+        this.GK = yap(
+          `<path class="gk" d="${ak.getAttribute('d')}" fill="#d63a30"/><path class="gk" d="M121 85q5-1 7-3M142 84q-3-2-5-1M160 83q3 0 5 2M180 85q-3-1-5-3" fill="none" stroke="#9c1f1a" stroke-width="1.3"/>`,
+        );
+        ak.after(this.GK);
+        this.KP_ = yap(
+          `<path class="gk" d="M118 84Q130 67 144.500 83 131 78.500 118 84zM157.500 83Q172 67 183 84 171 78.500 157.500 83z" fill="${this.ten}" ${cz(2.4)}/><path class="gk" d="M122 91q9 4 17 0M163 91q9 4 16 0" fill="none" stroke="#b0382e" stroke-width="2.400" stroke-linecap="round" opacity=".7"/>`,
+        );
+        this.Z.append(this.KP_);
+      }
+      const y = v < 0.02 ? 'none' : '';
+      this.GK.style.display = this.KP_.style.display = y;
+      this.GK.style.opacity = (0.88 * kis(v)).toFixed(2);
+      this.KP_.style.opacity = kis(v * 2.5).toFixed(2);
+      // kapak yukarıdan iner
+      this.KP_.firstChild.setAttribute('transform', `translate(0 ${((1 - kis(v * 1.2)) * -4).toFixed(1)})`);
+    }
     birak() {
       this.sira = [];
       this.poz = {};
@@ -408,10 +493,11 @@
         if (!Object.keys(this.poz).length && !this.adg)
           this.oyna(ras(this.o.asa ? ['rahat', 'gokbak', 'rahat', 'dusun'] : ['rahat', 'gokbak']));
       }
-      const h = { ...DUR, ...this.dur, ...this.temel, ...this.poz };
+      // oturak: meclisteki oturuş. ust: kabak elindeyken her jestin önüne geçen duruş
+      const h = { ...DUR, ...this.dur, ...this.temel, ...this.oturak, ...this.poz, ...this.ust };
       // sırığı ya da kucağındakini tutan el yerinden oynamaz, sözü öteki el anlatır
       // elinde eşya olan yüzüne onunla dokunmaz: yüze giden jesti boş el yapar
-      const yuze = this.E && this.poz.on && !h.nef && h.on[0] < 232 && h.on[1] < 160;
+      const yuze = this.E && !this.ebos && this.poz.on && !h.nef && h.on[0] < 232 && h.on[1] < 160;
       if ((this.sabit || yuze) && (this.poz.on || this.temel.on)) {
         if (!(this.poz.ar || this.temel.ar)) h.ar = [300 - h.on[0], h.on[1], -h.on[2], h.on[3]];
         h.on = this.dur.on;
@@ -523,7 +609,7 @@
       B(
         q,
         gv +
-          (ot ? ` translate(0 ${n(OTUR * ot)})` : '') +
+          (ot ? ` translate(0 ${n((this.bg ? 200 : OTUR) * ot)})` : '') +
           (D ? ` translate(150 0) scale(${n(ge * yn)} 1) translate(-150 0)` : ''),
       );
       for (const e of [this.o.yan, this.DP])
@@ -532,7 +618,7 @@
             e,
             bs > 0.01 ? `rotate(${n(eg * (1 - bs))} 150 604) translate(${n(tt * (1 - bs))} ${n(yk * (1 - bs))})` : gv,
           );
-      if (ot || this.ot) this.cok(ot);
+      if ((ot || this.ot) && !this.bg) this.cok(ot);
       if (D && this.ET) {
         const et = `translate(150 322) skewX(${n(9 * S(this.fi * 2) * this.sm)}) scale(${n(1 + 0.3 * this.sm)} ${n(1 - 0.07 * this.sm)}) translate(-150 -322)`;
         B(this.ET, et);
@@ -564,7 +650,17 @@
       });
       const kon = this.soz > saat && t ? Math.abs(S(t * 13 + p)) * (0.35 + 0.65 * Math.abs(S(t * 4.3))) * 6 : 0,
         hv = m.agz > 0.05 ? m.agz * (5 + 8 * Math.abs(S(t * 6))) : 0,
-        a = Math.max(kon, g * 4.5, hv);
+        a = Math.max(kon, g * 4.5, hv, m.ufle * 5);
+      {
+        // ağzın gövde ölçüsündeki yeri: kamışın ucu ve duman buraya gelir (kabak.js)
+        const r = ((m.bas + b * 2 + 0.9 * S(t * 0.8 + p)) * PI) / 180,
+          x = yan * 8,
+          y = this.ay + m.bak2 * 3 - 146;
+        this.Ag = [
+          150 + b * 5 + x * Math.cos(r) - y * S(r),
+          146 + m.bdy + ne * 1.2 - m.omz * 0.3 + x * S(r) + y * Math.cos(r),
+        ];
+      }
       this.a.setAttribute('cx', n(150 + yan * 8));
       this.a.setAttribute('cy', n(this.ay + m.bak2 * 3));
       this.a.setAttribute('rx', a > 0.6 ? n(6 + g * 4 + hv * 0.55) : 0);
@@ -593,6 +689,8 @@
       if (D && this.ks) B(this.ks, `translate(${n(cx(213) - 213)} 0)`);
       if (ser) this.kolCiz(this.AR, ax, om, ah, uz(ax, om, ah));
       const H = this.kolCiz(this.ON, ox, om, oh, uz(ox, om, oh));
+      this.kizart(m.kizar);
+      this.H = H;
       const sk = this.o.kese ? kis(m.salla) : 0;
       if (this.E)
         B(this.E, `translate(${n(H[0] - 186 + 10 * sk)} ${n(H[1] - 288 + 20 * sk)}) rotate(${n(s1 * 9)} 186 288)`);

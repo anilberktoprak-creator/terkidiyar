@@ -457,7 +457,12 @@ function cizim(odak) {
   }
   HAREKET.sahne({
     odak,
-    buyuk: S.f === 'kart' && /^(isyan|teftis)/.test(S.kart) ? { sure: 2600, ad: HEPSI[S.kart].b, ofke: true } : null,
+    buyuk:
+      S.f === 'kart' && /^(isyan|teftis)/.test(S.kart)
+        ? { sure: 2600, ad: HEPSI[S.kart].b, ofke: true }
+        : S.f === 'kart' && !dus && KABAK.tur(HEPSI[S.kart], S, S.f) === 'meclis'
+          ? { sure: 8000, ad: HEPSI[S.kart].b } // kabak uyanır, dervişe geçer, derviş üfler
+          : null,
     yeni,
     dus,
     bol: S.bol,
