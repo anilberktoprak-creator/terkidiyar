@@ -372,8 +372,12 @@
       temaNot = 'Tarayıcı seçimini saklamaya izin vermedi, görünüş değişmedi.';
       return ciz();
     }
-    // ilk açılışın ekranı yenilenince kendiliğinden gelir; Temalar sayfasına dönüş için iz bırakılır
-    if (!ilk)
+    // ilk açılışta tema seçilince işaret koyulur, sayfa yeni temayla yenilenip doğrudan hikâyeyi açar
+    if (ilk)
+      try {
+        localStorage.setItem('terkidiyar_temasoruldu', '1');
+      } catch (e) {}
+    else
       try {
         sessionStorage.setItem('terkidiyar_temadon', '1');
       } catch (e) {}

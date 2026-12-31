@@ -157,7 +157,7 @@
   };
 
   const KU = new Set(),
-    OTUR = 138;
+    OTUR = 200;
   let saat = 0,
     son = 0,
     kay = -999;
@@ -321,20 +321,25 @@
       this.sabit = !v && !!this.E.querySelector('.dikili');
       return this;
     }
-    // bağdaş: bacaklar ve uzun etek gizlenir, yerine kavuşmuş bacaklar gelir (insan.js oturanSvg ile aynı çizim)
-    bagdas(v) {
+    // bağdaş görselini kur/kaldır (hem kabak meclisinde hem normal yere oturmada kullanılır)
+    bagdasKur(v) {
       const G = this.G;
-      if (!!this.bg === v) return this;
-      this.bg = v;
-      this.d.yere = this.d.bos = +v;
-      if (this.ot) this.cok(0);
+      if (!!this.BG === v) return;
       if (!v) {
         this.BG.remove();
-        for (const [e, d, c] of this.bgE) {
+        this.BG = null;
+        for (const [e, d, c] of this.bgE || []) {
           e.style.display = d;
           c ? e.setAttribute('clip-path', c) : e.removeAttribute('clip-path');
         }
-        return this;
+        this.bgE = [];
+        return;
+      }
+      const sv = this.kok.ownerSVGElement;
+      if (sv && !sv.querySelector('#kabkes')) {
+        const df = document.createElementNS(NS, 'defs');
+        df.innerHTML = '<clipPath id="kabkes"><rect x="-60" y="-160" width="420" height="498"/></clipPath>';
+        sv.prepend(df);
       }
       let renk = '',
         en = 0;
@@ -368,6 +373,14 @@
       this.BG.setAttribute('transform', 'translate(150 0) scale(.84 1) translate(-150 0)');
       this.BG.innerHTML = `<path d="M84 300Q10 330 22 378q40 34 128 14 88 20 128-14 12-48-62-78z" fill="${c}" ${cz()}/><path d="M60 372q60-34 150 6M240 372q-50-30-104-8" fill="none" stroke="${koyu(c, 0.4)}" stroke-width="3.500"/>${ciplak ? CORAP(this.ten, 'none') : CORAP()}`;
       this.KA.after(this.BG);
+    }
+    // bağdaş: bacaklar ve uzun etek gizlenir, yerine kavuşmuş bacaklar gelir (insan.js oturanSvg ile aynı çizim)
+    bagdas(v) {
+      if (!!this.bg === v) return this;
+      this.bg = v;
+      this.d.yere = this.d.bos = +v;
+      if (this.ot) this.cok(0);
+      this.bagdasKur(v);
       return this;
     }
     // kızarmış göz: akın üstüne kırmızı, bebeğin üstüne yarı inmiş kapak gelir
@@ -715,29 +728,40 @@
           );
       }
     }
-    // yere oturma: bacaklar bize doğru uzanıp kısalır, uzun etek toplanır, gövde iner
+    // yere oturma: inişte bacaklar ayakları yerde tutarak kısalır, oturunca düzgün bağdaşa geçer
     cok(o) {
       this.ot = o;
       this.elde();
       const G = this.G,
         B = (e, v) => (v ? e.setAttribute('transform', v) : e.removeAttribute('transform'));
-      for (const [k, x, a] of [
-        ['a', 130, 1],
-        ['b', 172, -1],
+      const bag = o >= 0.65;
+      if (bag !== !!this.otBg) {
+        this.otBg = bag;
+        if (bag) {
+          for (const k of ['a', 'b']) {
+            const b = G.querySelector('.bacak.' + k),
+              f = G.querySelector('.ayak.' + k);
+            if (b) B(b, '');
+            if (f) B(f, '');
+          }
+          for (const [e] of this.et_ || []) B(e, '');
+          this.bagdasKur(true);
+        } else this.bagdasKur(false);
+      }
+      if (this.otBg) return;
+      for (const [k, x] of [
+        ['a', 130],
+        ['b', 172],
       ]) {
         const b = G.querySelector('.bacak.' + k),
           f = G.querySelector('.ayak.' + k);
-        if (b)
-          B(
-            b,
-            o
-              ? `translate(${x} 404) rotate(${(a * 30 * o).toFixed(1)}) scale(${(1 + 0.12 * o).toFixed(3)} ${(1 - 0.66 * o).toFixed(3)}) translate(${-x} -404)`
-              : '',
-          );
-        if (f) B(f, o ? `translate(${(-a * 26 * o).toFixed(1)} ${(-OTUR * o).toFixed(1)})` : '');
+        if (b) B(b, o ? `translate(${x} 404) scale(1 ${Math.max(0.2, 1 - o).toFixed(3)}) translate(${-x} -404)` : '');
+        if (f) B(f, o ? `translate(0 ${(-OTUR * o).toFixed(1)})` : '');
       }
       this.et_ ??= [...G.children]
-        .filter(e => !e.matches('.bacak,.ayak,.bas2,.arkol,.direkon,.kesk') && e !== this.K && e !== this.KA)
+        .filter(
+          e => !e.matches('.bacak,.ayak,.bas2,.arkol,.direkon,.kesk') && e !== this.K && e !== this.KA && e !== this.BG,
+        )
         .map(e => {
           const b = e.getBBox();
           return [e, b.y, b.y + b.height];
@@ -749,7 +773,7 @@
           o
             ? u > 430
               ? `translate(0 ${(-(a - 604 + OTUR) * o).toFixed(1)})`
-              : `translate(0 ${u}) scale(1 ${(1 - (1 - (604 - OTUR - u) / (a - u)) * o).toFixed(3)}) translate(0 ${-u})`
+              : `translate(0 ${u}) scale(1 ${Math.max(0.25, 1 - (1 - (604 - OTUR - u) / (a - u)) * o).toFixed(3)}) translate(0 ${-u})`
             : '',
         );
     }
