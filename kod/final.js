@@ -73,7 +73,7 @@
       d = document.createElement('div');
     resim = r;
     d.className = 'is' + (e && !AZ ? ' yeni' : '');
-    d.innerHTML = `<div class="itab ${{ cem: 1, taht: 1, tahtbos: 1 }[r] ? 'dip' : ''}"><svg class="fr" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="gorseller/arka_${r}.webp" width="1600" height="900" preserveAspectRatio="none"/></svg></div>`;
+    d.innerHTML = `<div class="itab ${{ cem: 1, taht: 1, tahtbos: 1 }[r] ? 'dip' : ''}"><svg class="fr" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="${RESIM('arka_' + r)}" width="1600" height="900" preserveAspectRatio="none"/></svg></div>`;
     sahne.append(d);
     oyna = window.HIKAYEOYNA?.tak(d.firstChild, r, { x: ODAK[r] || 800, tip: kisi ? B.tip : 0 });
     kadraj(ODAK[r] || 800, 1);

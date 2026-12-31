@@ -1,5 +1,6 @@
 // EKRAN DENEMESİ: oyunu gerçek tarayıcıda açar.
 // 1) her kartı açar, her seçeneğe basar  2) eski kayıtlardan rastgele oynar  3) bilerek hata çıkarır, hata penceresi geliyor mu bakar; geri tuşunu dener
+// TEMA=tasbaski ile aynı denemeler o temada yapılır
 // npm run dene:ekran -- [hepsi | kart 1/3 | rastgele 40 | hata]. Parçalar ayrı ayrı çalışabilir. Tarayıcı: playwright ya da playwright-core kurulu olmalı
 const path = require('path'),
   KOK = path.join(__dirname, '../..'),
@@ -14,6 +15,7 @@ const [NE = 'hepsi', EK = ''] = process.argv.slice(2),
   [PAY, KAC] = NE === 'kart' && EK ? EK.split('/').map(Number) : [1, 1],
   SN = +(NE === 'rastgele' && EK) || 40,
   P = 4,
+  TEMA = process.env.TEMA || '',
   HATA = {},
   T = { kart: 0, secim: 0, oyun: 0, adim: 0 };
 const hata = (m, y) => (HATA[m.slice(0, 260)] ??= []).push(y);
@@ -42,10 +44,11 @@ async function kartlar(c, u, w) {
   const p = await sayfa(
     c,
     [
-      () => {
+      tema => {
         localStorage.terkidiyar_intro = '2';
-        localStorage.terkidiyar_ayar = JSON.stringify({ canli: false });
+        localStorage.terkidiyar_ayar = JSON.stringify({ canli: false, tema });
       },
+      TEMA,
     ],
     () => su,
   );
@@ -154,13 +157,13 @@ async function rastgele(c, u, w) {
     const p = await sayfa(
       c,
       [
-        ([k, canli]) => {
+        ([k, canli, tema]) => {
           localStorage.terkidiyar_intro = '2';
           localStorage.terkidiyar1 ??= k;
-          localStorage.terkidiyar_ayar = JSON.stringify({ canli });
+          localStorage.terkidiyar_ayar = JSON.stringify({ canli, tema });
         },
         // yarısı hareketler kapalı oynar, daha çok adım atar
-        [ESKI[(w * 9 + g * 5) % ESKI.length], w % 2 === 0],
+        [ESKI[(w * 9 + g * 5) % ESKI.length], w % 2 === 0, TEMA],
       ],
       () => su,
     );

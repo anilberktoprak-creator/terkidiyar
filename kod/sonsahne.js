@@ -43,7 +43,7 @@
   function zemin(r, sn = 1.4, ek = '') {
     const e = el(
       'g',
-      `<image href="gorseller/${r}.webp" ${canliMi(r) ? 'x="-178" width="1957"' : 'width="1600"'} height="900" preserveAspectRatio="none"/>${window.RESIMCAN?.ciz(r) || ''}${ek}`,
+      `<image href="${RESIM(r)}" ${canliMi(r) ? 'x="-178" width="1957"' : 'width="1600"'} height="900" preserveAspectRatio="none"/>${window.RESIMCAN?.ciz(r) || ''}${ek}`,
     );
     ARKA.append(e);
     if (ARKA.children.length > 1 && !AZ) {

@@ -95,7 +95,7 @@ function cizim(odak) {
         setTimeout(() => e.remove(), 950);
       }
       z.dataset.y = yr;
-      z.style.backgroundImage = `url(gorseller/sahne_${yr}.webp)`;
+      z.style.backgroundImage = `url(${RESIM('sahne_' + yr)})`;
     }
     window.SAHNEOYNA?.vakit(vakit());
     window.SAHNEOYNA?.sec(yr, yeni || dus ? 0 : S.d);

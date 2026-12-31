@@ -288,6 +288,7 @@
   }
   let ek = 'ana',
     eminlik = '',
+    temaNot = '',
     surdu = 0; // sayfa açıldıktan sonra ilk “Devam et”te Muharrem Dede hatırlatır
   // OYUNU İLK AÇAN: ne eğitime girmiş ne oynamış. Eğitim öne çıkar, ötekiler kararır; doğrudan başlamak yine serbest
   const yeniGelen = () =>
@@ -303,7 +304,7 @@
     if (ek === 'dogrudan')
       h = `${dedeSoz('Dur hele can. Bu oyunda zar atmaktan çok iş var: semah, deyiş, düş, yoldaşlar, yapılar, hayat ağacı… Doğrudan girersen bazılarını hiç fark etmeden geçersin. Önce benimle bir ısın.')}<button class="bas" data-m="egitim">Önce eğitime gir</button><button data-m="yenikesin">Yine de doğrudan başla</button><button data-m="ana">Geri</button>`;
     if (ek === 'ana')
-      h = `${ilk ? dedeSoz('Hoş geldin can. İlk kez geliyorsan önce eğitime buyur. Oyunun nesi var nesi yok, orada elinden geçer.') + '<button class="bas g-egitim" data-m="egitim">Eğitim<small>Buradan başla</small></button>' : ''}${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v || ilk ? '' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}${ilk ? '' : '<button data-m="egitim">Eğitim</button>'}<button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length ? `<button data-m="raf">Menakıbname rafı</button>` : ''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
+      h = `${ilk ? dedeSoz('Hoş geldin can. İlk kez geliyorsan önce eğitime buyur. Oyunun nesi var nesi yok, orada elinden geçer.') + '<button class="bas g-egitim" data-m="egitim">Eğitim<small>Buradan başla</small></button>' : ''}${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v || ilk ? '' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}${ilk ? '' : '<button data-m="egitim">Eğitim</button>'}<button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="tema">Temalar</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length ? `<button data-m="raf">Menakıbname rafı</button>` : ''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
     if (ek === 'kaydet' || ek === 'yukle')
       h = `<h2>${ek === 'kaydet' ? 'Nereye kaydedilsin?' : 'Kaydı yükle'}</h2>${GOZ.map(n => {
         const k = oku(K(n));
@@ -313,6 +314,13 @@
       )}${ek === 'kaydet' ? '<button data-m="indir">Dosya olarak indir<small>Başka bir cihazda sürdürmek ya da saklamak için</small></button>' : gelen ? `<button class="bas" data-m="dosyaac">${v && gelen.oyun ? 'Süren oyunun yerine bunu aç' : 'Bunu aç'}<small>${gelen.oyun ? ozet({ ...gelen.oyun, zaman: gelen.zaman }) : 'Kayıtlar, çerağlar ve menakıbnameler'}</small></button>` : '<button data-m="dosya">Dosyadan aç<small>Başka bir cihazda indirdiğin kayıt</small></button><input id="a-dosya" type="file" accept=".json,application/json" hidden>' + (v ? '' : '<button data-m="indir">Dosya olarak indir<small>Kayıtlar, çerağlar ve menakıbnameler</small></button>')}${dosyaNot ? `<p class="alt" role="status">${dosyaNot}</p>` : ''}<button data-m="ana">Geri</button>`;
     if (ek === 'ayar')
       h = `<h2>Ayarlar</h2><label class="satir">Müzik<input id="a-muzik" type="range" min="0" max="1" step=".05" value="${A.muzik}"></label><label class="satir">Rüzgâr ve efektler<input id="a-efekt" type="range" min="0" max="1" step=".05" value="${A.efekt}"></label><label class="satir">Büyük yazı<input id="a-buyuk" type="checkbox" ${A.buyuk ? 'checked' : ''}></label><label class="satir">Hareketler<input id="a-canli" type="checkbox" ${AZ ? '' : 'checked'}></label><p class="alt">Sürüm ${window.SURUM}</p>${v ? `<button data-m="kapi">Yolun kapısı: ${OYUN.zorAd()}</button>` : ''}<button data-m="ana">Geri</button>`;
+    if (ek === 'tema')
+      h = `<h2>Temalar</h2><p class="alt">Oyunun görünüşünü seç. Kurallar ve kayıtların değişmez.</p>${TEMALAR.map(
+        t => {
+          const s = t.id === (window.TEMA || '');
+          return `<button class="temakart${s ? ' secili' : ''}" data-tema="${t.id}" aria-pressed="${s}"><img src="${t.r}" alt="" width="1000" height="460"><b>${t.ad}</b><small>${s ? 'Şimdi bu açık. ' : ''}${t.ne}</small></button>`;
+        },
+      ).join('')}${temaNot ? `<p class="alt" role="status">${temaNot}</p>` : ''}<button data-m="ana">Geri</button>`;
     if (ek === 'kapi')
       h = `<h2>Yolun kapısı</h2><div class="kapiayar">${OYUN.zorSec('kapi')}</div><button data-m="ayar">Geri</button>`;
     if (ek === 'cikis')
@@ -320,6 +328,7 @@
     L.classList.toggle('iki', ek === 'ana');
     L.classList.toggle('dogrudan', ek === 'dogrudan');
     L.classList.toggle('yukle', ek === 'yukle');
+    L.classList.toggle('temalar', ek === 'tema');
     L.innerHTML = h;
     yeniYer();
     if (ek === 'ana') yeniSurum();
@@ -331,6 +340,29 @@
     ciz();
     $('liste').querySelector('button:not(:disabled),input')?.focus({ preventScroll: true });
   };
+  // TEMA: oyun kaydedilir, seçim yazılır, sayfa yeni görünüşle baştan açılır
+  function temaDonus() {
+    try {
+      const v = sessionStorage.getItem('terkidiyar_temadon');
+      sessionStorage.removeItem('terkidiyar_temadon');
+      return !!v;
+    } catch (e) {
+      return false;
+    }
+  }
+  function temaSec(id) {
+    if (id === (window.TEMA || '')) return git('ana');
+    if (suren()) OYUN.kaydet();
+    A.tema = id;
+    if (!yaz('terkidiyar_ayar', A)) {
+      temaNot = 'Tarayıcı seçimini saklamaya izin vermedi, görünüş değişmedi.';
+      return ciz();
+    }
+    try {
+      sessionStorage.setItem('terkidiyar_temadon', '1');
+    } catch (e) {}
+    location.reload();
+  }
   let perde = 0;
   const kapat = () => {
     setTimeout(() => {
@@ -373,6 +405,7 @@
     const m = b.dataset.m,
       n = b.dataset.n;
     if (m !== 'cikis') SES.bas();
+    if (b.dataset.tema !== undefined) return temaSec(b.dataset.tema);
     if (n) {
       const k = oku(K(n));
       if (ek === 'yukle' && suren() && eminlik !== 'g' + n) {
@@ -502,6 +535,8 @@
   });
   uygula();
   ac();
+  // Tema değişince sayfa yenilenir; oyuncu yine Temalar sayfasına döner
+  if (temaDonus()) git('tema');
   window.GIRIS = {
     ac,
     // kod/hata.js çağırır: kayıt yazılamıyorsa oyuncu dosyayı uyarının içinden indirir

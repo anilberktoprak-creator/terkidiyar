@@ -9,7 +9,9 @@ const DOST_ = {
     sev: { g: 2, k: 0.3, s: 0.2, t: -0.8 },
     huy: 'cesaret',
     uslu: -3,
-    yuz: { deri: '#c98a5e', sac: '#2b1526', biyik: 1, bas: '#c22f25' },
+    yuz: window.TEMA
+      ? { deri: '#d9a47c', sac: '#8a8178', biyik: 1, baslik: 'durmus' }
+      : { deri: '#c98a5e', sac: '#2b1526', biyik: 1, bas: '#c22f25' },
     soz: {
       g: [
         '“Bu iş lafla olmaz. Ben o lafı yirmi yıl dinledim.”',

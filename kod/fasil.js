@@ -363,7 +363,7 @@
     const { w, sil } = pencere(
       'atisma',
       'Âşık atışması',
-      `<div class="as-sahne" style="background-image:linear-gradient(#0a0f1e00 55%,#0a0f1ecc),url(gorseller/sahne_${O.yr}.webp)"><h2>${kac(k.as)} ile atışma</h2><div class="as-puan" role="img"></div>${kisi(dervisSvg(O.tip, { tk: O.tk, kolsuz: 1 }), 'ben')}${kisi(KADRO.ciziv(k.kd), 'o')}<div class="as-soz ben" aria-live="polite" hidden></div><div class="as-soz o" aria-live="polite" hidden></div></div><div class="as-alt"></div>`,
+      `<div class="as-sahne" style="background-image:linear-gradient(#0a0f1e00 55%,#0a0f1ecc),url(${window.RESIM('sahne_' + O.yr)})"><h2>${kac(k.as)} ile atışma</h2><div class="as-puan" role="img"></div>${kisi(dervisSvg(O.tip, { tk: O.tk, kolsuz: 1 }), 'ben')}${kisi(KADRO.ciziv(k.kd), 'o')}<div class="as-soz ben" aria-live="polite" hidden></div><div class="as-soz o" aria-live="polite" hidden></div></div><div class="as-alt"></div>`,
     );
     const q = s => w.querySelector(s),
       alt = q('.as-alt'),

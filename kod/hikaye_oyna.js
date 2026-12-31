@@ -54,8 +54,8 @@ window.HIKAYEOYNA = (() => {
   const hazirla = ad =>
     V[ad]
       ? Promise.all([
-          al(`gorseller/arka_${ad}.webp`),
-          al(`gorseller/${YENI.has(ad) ? 'film' : 'parca'}_${ad}.webp`),
+          al(RESIM('arka_' + ad)),
+          al(RESIM((YENI.has(ad) ? 'film_' : 'parca_') + ad)),
           OYUNCU.hazirla((KISILER[ad]?.() || []).map(k => [k[1], secenek(k)])),
         ])
       : Promise.reject();

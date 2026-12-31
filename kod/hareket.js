@@ -80,7 +80,7 @@
     sofraT = 0,
     vakit = '',
     isikK = 0;
-  const CARK = 'gorseller/cark.webp';
+  const CARK = RESIM('cark');
   const hazirla = bol => {
     D = YERCANLI[bol] || YERCANLI.tokat;
     su = D.i.map(a => {
@@ -564,11 +564,9 @@
     sonMv = 1;
   // Elmalı’da ikinci devir yazdır, asıl resim odur
   function haritaYolu(b, m) {
-    return (
-      'gorseller/' +
+    return RESIM(
       (b === 'tokat' ? 'harita' : 'harita_' + b) +
-      (!m || (b === 'elmali' && m === 2) ? '' : ['', '_kis', '_bahar', '_guz'][m]) +
-      '.webp'
+        (!m || (b === 'elmali' && m === 2) ? '' : ['', '_kis', '_bahar', '_guz'][m]),
     );
   }
   window.HARITAYOLU = haritaYolu;

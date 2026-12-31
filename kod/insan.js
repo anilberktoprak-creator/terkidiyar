@@ -596,6 +596,11 @@ const ORGU = c =>
     )
     .join('');
 const BASLIK = {
+  // taşbaskıda subaşı ile Durmuş ayrılsın diye: birinde sarıklı börk ve sorguç, birinde eski keçe külah
+  subasi: () =>
+    `<path d="M114 22Q112-40 150-52 188-40 186 22z" fill="#b5352a" ${cz()}/><path d="M132-34q-6 24-4 48M168-34q6 24 4 48" fill="none" stroke="#7a2018" stroke-width="2.600"/><path d="M178-6q26-22 20-60 22 24 0 66z" fill="#fdf6e8" ${cz(2.4)}/><path d="M97 56Q86 16 120 6q34-12 66 2 28 12 17 48-52-24-106 0z" fill="#fdf6e8" ${cz()}/><path d="M100 42q42-32 92-26M106 24q44-20 90 14M132 5q40 6 66 38" fill="none" stroke="#b9a99a" stroke-width="2.600"/>`,
+  durmus: () =>
+    `<path d="M106 54Q102-2 138-22q18-8 26 4 30 22 30 72-44-18-88 0z" fill="#a08a68" ${cz()}/><path d="M124-4q14 8 34 2M118 16q26 10 60 0" fill="none" stroke="#6b5638" stroke-width="2.800"/><path d="M104 60q46-24 92 0l0-17q-46-22-92 0z" fill="#7a4f2e" ${cz()}/>`,
   avsar: () =>
     `<path d="M108 48Q112-26 146-40q42 8 48 88-44-20-86 0z" fill="#a9764a" ${cz()}/><path d="M124-4q24-12 54 0M118 18q32-14 68 0" fill="none" stroke="#7a4f2e" stroke-width="3"/><path d="M99 60q51-30 102 0l-2-26q-49-26-98 0z" fill="#3a2a30" ${cz()}/><path d="M104 46q46-24 92 0" fill="none" stroke="#d0442b" stroke-width="5" stroke-dasharray="9 6"/><path d="M196 44q18 8 14 40l-12-4q2-20-8-28z" fill="#3a2a30" ${cz(2.4)}/>`,
   avsarkadin: () =>

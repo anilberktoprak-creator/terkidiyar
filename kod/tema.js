@@ -1,0 +1,178 @@
+// TEMALAR: görünüş seçenekleri. Kurallara dokunmaz, yalnız resimleri, renkleri ve kutuları değiştirir.
+// Seçim ayarda durur (terkidiyar_ayar.tema), sayfa açılırken index.html okur ve temanın stilini indirir.
+// Temanın resimleri gorseller/ içinde kendi ön adıyla durur: taşbaskıda tb_harita.webp gibi
+{
+  const TEMA = window.TEMA || '',
+    ON = { tasbaski: 'tb_' }[TEMA] || '',
+    // eğitimdeki müzik kareleri temada kendi sahnesiyle gösterilir
+    ES = {
+      muzik_konya: 'sahne_kubbe',
+      muzik_zindan: 'sahne_zindan',
+      muzik_maras: 'sahne_oba',
+      muzik_menzil: 'sahne_makam',
+      muzik_sivas: 'sahne_dag',
+      muzik_agit: 'sahne_r_agac',
+      muzik_ankara: 'sahne_pazar',
+      muzik_antakya: 'sahne_dolap',
+      muzik_elmali: 'sahne_orman',
+      muzik_kirsehir: 'sahne_ziyaret',
+      muzik_seyitgazi: 'sahne_r_ates',
+    };
+  window.RESIM = ad => `gorseller/${ON}${(ON && ES[ad]) || ad}.webp`;
+  window.TEMALAR = [
+    {
+      id: '',
+      ad: 'Nakış',
+      ne: 'Oyunun ilk günkü görünüşü. Canlı renkler, süslü çerçeveler.',
+      r: 'gorseller/sahne_oba.webp',
+    },
+    {
+      id: 'tasbaski',
+      ad: 'Taşbaskı',
+      ne: 'Eski kitap resimleri gibi. Mürekkep çizgi, soluk renk, sade kutular.',
+      r: 'gorseller/tb_sahne_oba.webp',
+    },
+  ];
+  if (TEMA === 'tasbaski') {
+    // İNSANLAR, HAYVANLAR, SİMGELER: çizim kodu aynı kalır, sayfaya girerken renkleri solar ve sağ yanlarına tarama biner
+    const MUREKKEP = '#181512',
+      ON_ = {},
+      hx = n =>
+        Math.round(Math.max(0, Math.min(255, n)))
+          .toString(16)
+          .padStart(2, '0');
+    const renk = h => {
+      h = h.toLowerCase();
+      if (ON_[h]) return ON_[h];
+      let k = h.slice(1);
+      if (k.length < 5) k = [...k].map(c => c + c).join('');
+      const [r, g, b] = [0, 2, 4].map(i => parseInt(k.slice(i, i + 2), 16) / 255),
+        son = k.slice(6),
+        mx = Math.max(r, g, b),
+        mn = Math.min(r, g, b),
+        l = 0.3 * r + 0.59 * g + 0.11 * b,
+        c = mx - mn;
+      let a = 0,
+        q;
+      if (c) a = 60 * (mx === r ? ((g - b) / c + 6) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4);
+      // koyu renkler mürekkebe, kırmızı mühür kırmızısına, mor toprak rengine döner; ten ve sarı sıcak kalır
+      if (l < 0.17) q = MUREKKEP;
+      else if (c > 0.36 && (a < 14 || a > 345)) q = l > 0.52 ? '#cf8468' : l < 0.25 ? '#83301f' : '#b04330';
+      else {
+        const mor = a > 250 && a < 345,
+          sic = a >= 14 && a < 60,
+          d = mor ? 0.22 : sic ? 0.74 : a < 90 ? 0.6 : 0.5,
+          L = 0.09 + 0.86 * l,
+          K = [0.045, 0.012, -0.05]; // kâğıt sıcaklığı
+        q = '#' + [r, g, b].map((v, i) => hx(255 * (L + (v - l) * d + K[i] * (0.4 + l)))).join('');
+      }
+      return (ON_[h] = q + son);
+    };
+    const RENK = /#[0-9a-f]{8}\b|#[0-9a-f]{6}\b|#[0-9a-f]{3,4}\b/gi,
+      boya = t => t.replace(RENK, renk);
+    // TARAMA: şeklin sağına doğru sıklaşıp kalınlaşan çizgiler. Her şekil kendi eniyle ölçeklenir
+    let dur = '';
+    [0.5, 0.585, 0.66, 0.73, 0.79, 0.845, 0.895, 0.94, 0.98].forEach((x, i) => {
+      const k = 0.004 + i * 0.0022;
+      dur += `<stop offset="${(x - k).toFixed(4)}" stop-opacity="0"/><stop offset="${(x - k).toFixed(4)}" stop-opacity=".78"/><stop offset="${(x + k).toFixed(4)}" stop-opacity=".78"/><stop offset="${(x + k).toFixed(4)}" stop-opacity="0"/>`;
+    });
+    // tende yalnız sağ kıyıda birkaç ince çizgi: yüz okunur kalır
+    const ten = h => {
+      const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+      return r > 165 && g > 95 && g < 190 && b > 60 && b < 155 && r - g > 28 && r - g < 85 && g - b > 18 && g - b < 70;
+    };
+    const tDur = [0.84, 0.885, 0.925, 0.96]
+      .map(
+        x =>
+          `<stop offset="${x - 0.006}" stop-opacity="0"/><stop offset="${x - 0.006}" stop-opacity=".5"/><stop offset="${x + 0.006}" stop-opacity=".5"/><stop offset="${x + 0.006}" stop-opacity="0"/>`,
+      )
+      .join('');
+    const TANIM = `<linearGradient id="tbten" x1="0" y1="0" x2="1" y2=".22">${tDur.replace(/<stop/g, `<stop stop-color="${MUREKKEP}"`)}</linearGradient><linearGradient id="tbtara" x1="0" y1="0" x2="1" y2=".22">${dur.replace(/<stop/g, `<stop stop-color="${MUREKKEP}"`)}</linearGradient>`;
+    const uygun = (dolgu, cizgi, kal, ozel) =>
+      !ozel && kal >= 2 && dolgu && dolgu !== 'none' && dolgu[0] === '#' && cizgi && cizgi !== 'none';
+    // yazı hâlindeki çizim: resme çevrilen oyuncular (oyuncu.js) buradan geçer
+    const YOL = /<(path|ellipse|rect|circle)\b([^>]*?)\/>/g,
+      oz = (s, ad) => (s.match(new RegExp(`\\b${ad}="([^"]*)"`)) || [])[1];
+    const svg = t =>
+      boya(t)
+        .replace(/<(path|ellipse|rect|circle)\b([^>]*)><\/\1>/g, '<$1$2/>')
+        .replace(YOL, (h, ad, s) => {
+          const d = oz(s, 'fill');
+          if (!uygun(d, oz(s, 'stroke'), +oz(s, 'stroke-width') || 0, d === MUREKKEP || /\bopacity=/.test(s))) return h;
+          return (
+            h +
+            `<${ad}${s.replace(/\bfill="[^"]*"/, `fill="url(#${ten(d) ? 'tbten' : 'tbtara'})"`).replace(/\bstroke="[^"]*"/, 'stroke="none"')}/>`
+          );
+        });
+    window.TEMASVG = { svg: t => svg(t).replace(/(<svg\b[^>]*>)/, `$1<defs>${TANIM}</defs>`), boya, renk };
+    const RNK = ['fill', 'stroke', 'stop-color'];
+    const isle = (e, tara) => {
+      if (e.nodeType !== 1 || e._tb) return;
+      if (e.namespaceURI !== 'http://www.w3.org/2000/svg') return;
+      e._tb = 1;
+      for (const a of RNK) {
+        const v = e.getAttribute(a);
+        if (v && v[0] === '#') e.setAttribute(a, renk(v));
+      }
+      const st = e.getAttribute('style');
+      if (st && st.includes('#'))
+        e.setAttribute(
+          'style',
+          st.replace(/(fill|stroke)\s*:\s*(#[0-9a-f]+)/gi, (t, a, c) => a + ':' + renk(c)),
+        );
+      if (!tara || !/^(path|ellipse|rect|circle)$/.test(e.localName)) return;
+      const d = e.getAttribute('fill');
+      if (
+        uygun(
+          d,
+          e.getAttribute('stroke'),
+          +e.getAttribute('stroke-width') || 0,
+          d === MUREKKEP || e.id || e.hasAttribute('class') || e.hasAttribute('opacity') || e.hasAttribute('style'),
+        )
+      ) {
+        const k = e.cloneNode(false);
+        k.setAttribute('fill', ten(d) ? 'url(#tbten)' : 'url(#tbtara)');
+        k.setAttribute('stroke', 'none');
+        k.setAttribute('class', 'tbt');
+        k._tb = 1;
+        e.after(k);
+      }
+    };
+    // yazı içinde renk taşıyan kutular: zemin ve değişkenler solar, açık yazı mürekkebe döner
+    const htm = e => {
+      const s = e.getAttribute?.('style');
+      if (!s || e._tb || !s.includes('#') || e.closest('svg')) return;
+      e._tb = 1;
+      e.setAttribute(
+        'style',
+        s.replace(/([\w-]+)\s*:([^;]*)/g, (t, a, d) =>
+          a === 'color' ? `color:${koyult(d.trim())}` : a + ':' + boya(d),
+        ),
+      );
+    };
+    const koyult = d => {
+      if (d[0] !== '#') return d;
+      const h = renk(d.slice(0, 7)),
+        v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)),
+        l = 0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2];
+      return l < 95 ? h : '#' + v.map(x => hx((x * 92) / l)).join('');
+    };
+    const hepsi = n => {
+      if (n.nodeType !== 1 || n.closest?.('[data-ham]')) return;
+      const tara = !document.documentElement.classList.contains('hafif');
+      isle(n, tara);
+      htm(n);
+      for (const e of n.querySelectorAll('[style*="#"]')) htm(e);
+      for (const e of n.querySelectorAll?.('svg *') || []) isle(e, tara);
+      if (n.ownerSVGElement) for (const e of n.querySelectorAll('*')) isle(e, tara);
+    };
+    const T = document.createElement('div');
+    T.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${TANIM}</defs></svg>`;
+    document.body.append(T.firstChild);
+    hepsi(document.body);
+    for (const i of document.querySelectorAll('img[src*="amblem"]')) i.src = RESIM('amblem');
+    new MutationObserver(L => {
+      for (const m of L) for (const n of m.addedNodes) hepsi(n);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+}

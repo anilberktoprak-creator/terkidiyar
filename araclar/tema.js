@@ -1,0 +1,155 @@
+// TEMA ÇEVİRİCİ: oyunun bütün stillerini okur, renkleri bir temanın paletine çevirir. Böylece her pencere kendiliğinden temaya girer,
+// sonradan eklenen stiller de. Elle yazılan düzeltmeler stiller/tasbaski.css içindedir ve çevrilenin üstüne biner.
+// TAŞBASKI: kâğıt zemin, tek mürekkep, köşeli kutular; ışıltı ve gölge yok, kırmızı yalnız tehlike ve asıl iş için
+const postcss = require('postcss');
+const MUREKKEP = '#181512',
+  AL = '#b33524',
+  AK = '#f3ebd8',
+  DEGISKEN = {
+    '--murekkep': '#2a1a18',
+    '--kagit': '#f1e2c2',
+    '--koyu': '#12284a',
+    '--altin': '#e0a92e',
+    '--al': '#b5352a',
+    '--leylak': '#e6cfa0',
+    '--zemin': '#16345e',
+    '--su': '#2b93a0',
+  };
+const ayir = h => {
+  h = h.slice(1);
+  if (h.length < 5) h = [...h].map(c => c + c).join('');
+  return [0, 2, 4, 6].map(i => (i < h.length ? parseInt(h.slice(i, i + 2), 16) : 255));
+};
+const onalti = n =>
+  Math.round(Math.max(0, Math.min(255, n)))
+    .toString(16)
+    .padStart(2, '0');
+const yaz = (h, a) => h + (a < 0.995 ? onalti(a * 255) : '');
+// algıya uygun açıklık, doygunluk, renk açısı (OKLCH)
+function lch([r, g, b]) {
+  const [R, G, B] = [r, g, b].map(v => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)),
+    l = Math.cbrt(0.4122 * R + 0.5363 * G + 0.0815 * B),
+    m = Math.cbrt(0.2119 * R + 0.6807 * G + 0.1074 * B),
+    s = Math.cbrt(0.0883 * R + 0.2817 * G + 0.6299 * B),
+    A = 1.978 * l - 2.4286 * m + 0.4506 * s,
+    Z = 0.0259 * l + 0.7827 * m - 0.8087 * s;
+  return [0.2105 * l + 0.7936 * m - 0.0041 * s, Math.hypot(A, Z), ((Math.atan2(Z, A) * 180) / Math.PI + 360) % 360];
+}
+function rgb(L, C, H) {
+  const a = C * Math.cos((H * Math.PI) / 180),
+    b = C * Math.sin((H * Math.PI) / 180),
+    l = (L + 0.3963 * a + 0.2158 * b) ** 3,
+    m = (L - 0.1056 * a - 0.0639 * b) ** 3,
+    s = (L - 0.0895 * a - 1.2915 * b) ** 3;
+  return (
+    '#' +
+    [4.0767 * l - 3.3077 * m + 0.231 * s, -1.2684 * l + 2.6098 * m - 0.3413 * s, -0.0042 * l - 0.7034 * m + 1.7076 * s]
+      .map(v => onalti(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.max(0, v) ** (1 / 2.4) - 0.055)))
+      .join('')
+  );
+}
+const kirmizi = (L, C, H) => C > 0.1 && (H < 45 || H > 345) && L < 0.72,
+  altin = (L, C, H) => C > 0.08 && H > 55 && H < 105 && L > 0.6;
+function zemin(L, C, H, a) {
+  if (kirmizi(L, C, H)) return yaz(L < 0.33 ? '#8b2a1d' : AL, a);
+  if (L > 0.93 && a < 0.45) return yaz(MUREKKEP, a * 0.55);
+  if (L > 0.82) return yaz(altin(L, C, H) && C > 0.1 ? '#dcc078' : AK, a);
+  if (altin(L, C, H)) return yaz('#c4963d', a);
+  if (C < 0.03 && L < 0.35) return yaz(MUREKKEP, a);
+  if (L < 0.56) return yaz(L < 0.27 ? '#e8dec8' : L < 0.4 ? '#efe6d2' : '#d9ccae', a > 0.5 ? Math.min(1, a * 1.15) : a);
+  return yaz(rgb(L, C * 0.6, H), a);
+}
+function yazi(L, C, H, a, ustunde) {
+  if (ustunde) return yaz(L > 0.55 ? '#f6eeda' : MUREKKEP, a);
+  if (C > 0.09 && (H < 48 || H > 340) && L < 0.82) return yaz('#a32c1c', a);
+  if (C > 0.1 && !altin(L, C, H) && H > 105) return yaz(rgb(0.42, Math.min(C, 0.08), H), a);
+  return yaz(L > 0.45 && L < 0.62 ? '#4a3b2f' : MUREKKEP, a < 1 ? Math.max(a, 0.75) : 1);
+}
+function kenar(L, C, H, a) {
+  if (kirmizi(L, C, H) && L > 0.45) return yaz(AL, a);
+  return yaz(MUREKKEP, L > 0.9 && a < 0.6 ? a * 0.9 : a);
+}
+// çizim renkleri: tersine dönmez, yalnız solar
+function cizim(L, C, H, a) {
+  if (L < 0.27) return yaz(MUREKKEP, a);
+  if (kirmizi(L, C, H)) return yaz(L > 0.6 ? '#c56a4c' : L < 0.4 ? '#7f2a1d' : AL, a);
+  const mor = H > 285 && H < 345;
+  return yaz(rgb(0.27 + 0.68 * ((L - 0.2) / 0.8) ** 1.02, C * (mor ? 0.25 : H > 105 ? 0.52 : 0.72), H), a);
+}
+const RENK = /#[0-9a-f]{3,8}\b/gi,
+  VAR = /var\((--[a-z]+)\)/g;
+const cevir = (v, f, ...ek) =>
+  v
+    .replace(VAR, (t, n) => DEGISKEN[n] || t)
+    .replace(RENK, h => {
+      const [r, g, b, a] = ayir(h);
+      return f(...lch([r, g, b]), a / 255, ...ek);
+    });
+const TUR = p =>
+  /^(background|background-color|background-image)$/.test(p)
+    ? zemin
+    : /^(color|caret-color|text-decoration.*|-webkit-text-fill-color)$/.test(p)
+      ? yazi
+      : /^(border|outline)/.test(p) && !/radius|image|width|style|offset/.test(p)
+        ? kenar
+        : /^(fill|stroke|stop-color|accent-color)$/.test(p)
+          ? cizim
+          : null;
+function tasbaski(css) {
+  const kok = postcss.parse(css);
+  kok.walkAtRules(/^(font-face|import|charset)$/, q => q.remove());
+  kok.walkDecls(d => {
+    const p = d.prop,
+      eski = d.value,
+      kural = d.parent;
+    let v = eski;
+    if (p === 'box-shadow') v = /inset/.test(eski) && !/,/.test(eski) ? cevir(eski, kenar) : 'none';
+    else if (p === 'text-shadow') v = 'none';
+    else if (/^border.*radius$/.test(p)) {
+      if (!/%|999|50em/.test(eski) && +(eski.match(/[\d.]+(?=px)/g) || []).sort((a, b) => b - a)[0] > 2) v = '1px';
+    } else if (/^filter$/.test(p) && /drop-shadow/.test(eski)) v = 'none';
+    else if (p.startsWith('--') && RENK.test(eski)) {
+      RENK.lastIndex = 0;
+      v = cevir(eski, p === '--koyu' || p === '--zemin' ? zemin : p === '--kagit' || p === '--leylak' ? yazi : cizim);
+    } else {
+      const f = TUR(p);
+      if (f === yazi) {
+        // aynı kuralın zemini kırmızı ya da mürekkep kalıyorsa yazı açık kalır
+        const z = kural.nodes?.filter(n => n._z !== undefined || /^background/.test(n.prop || '')).pop(),
+          b = z && (z._z ?? cevir(z.value, zemin));
+        v = cevir(eski, yazi, !!b && /#(b33524|8b2a1d|181512)(?![0-9a-f])/i.test(b) && !/url/.test(b));
+      } else if (f) v = cevir(eski, f);
+      if (/^background/.test(p)) {
+        v = v.replace(/gorseller\/(?!desen|imlec)(\w+)/g, 'gorseller/tb_$1');
+      }
+    }
+    if (p !== d.prop) return;
+    d._z = /^background/.test(p) ? v : undefined;
+    d._yeni = v !== eski;
+    d.value = v;
+  });
+  // renk, köşe, gölge satırlarının hepsi kalır: değişmeyeni de yazmazsak sıralama bozulur, eski kural yenisini ezer
+  kok.walkAtRules(/keyframes$/, q => {
+    let boyali = 0;
+    q.walkDecls(d => void (boyali |= d._yeni));
+    if (boyali) q._tut = 1;
+    else q.remove();
+  });
+  kok.walkDecls(d => {
+    for (let a = d.parent; a && a.type !== 'root'; a = a.parent) if (a._tut) return;
+    if (!d._yeni && !TUR(d.prop) && !/shadow|radius|^filter$|^background/.test(d.prop)) d.remove();
+  });
+  // kırmızı ya da mürekkep zeminde kendi yazı rengi olmayan kutu açık yazı alır
+  kok.walkRules(k => {
+    if (k.nodes.some(n => n.prop === 'color') || /::|^\d|from|to$/.test(k.selector)) return;
+    const z = k.nodes.filter(n => n._z).pop();
+    if (z && /^#(b33524|8b2a1d|181512)$/i.test(z.value.trim())) k.append({ prop: 'color', value: '#f6eeda' });
+  });
+  kok.walkComments(c => c.remove());
+  for (let i = 0; i < 3; i++)
+    kok.walk(n => {
+      if ((n.type === 'rule' || n.type === 'atrule') && n.nodes && !n.nodes.length) n.remove();
+    });
+  return kok.toString();
+}
+module.exports = { tasbaski, cizim, lch, ayir };

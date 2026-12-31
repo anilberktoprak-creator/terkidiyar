@@ -3684,3 +3684,37 @@ html.hafif #dervis:not(.yuruyen) :is(.eteg, .kesk) {
     font-size: 15px;
   }
 }
+
+/* ---- Temalar sayfası: her görünüşün küçük resmi, adı ve bir satırlık sözü ---- */
+#giris .liste.temalar {
+  width: min(100%, 420px);
+}
+#giris .liste .temakart {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 2px 14px;
+  align-items: start;
+  padding: 8px;
+}
+#giris .liste .temakart img {
+  grid-row: 1 / 3;
+  width: 150px;
+  height: 86px;
+  object-fit: cover;
+  object-position: 70% 60%;
+  border-radius: 6px;
+}
+#giris .liste .temakart b {
+  font:
+    400 24px/1.1 Rakkas,
+    serif;
+}
+#giris .liste .temakart small {
+  font-size: 16px;
+  line-height: 1.25;
+}
+#giris .liste .temakart.secili {
+  outline: 3px solid var(--altin);
+  outline-offset: 1px;
+}
