@@ -383,6 +383,8 @@
       ad,
       tip: s.tip,
       tk: s.tk || [],
+      yama: s.yama || {},
+      cile: s.cile || [],
       son: s.son,
       sonad: (typeof SONLAR !== 'undefined' && SONLAR[s.son]?.[0]) || '',
       don: s.don || 0,
@@ -439,8 +441,17 @@
     odak = null;
   const yuz = (k, c = '') =>
     `<svg class="mn-yuz ${c}" viewBox="40 -40 260 330" aria-hidden="true">${dervisSvg(KIM[k.tip] ? k.tip : 'meczup', { tk: k.tk || [] }).replace(/ id="kol"/, '')}</svg>`;
+  const cileRozet = k =>
+    Array.isArray(k.cile) && k.cile.length && !['zindan', 'aclik', 'molla'].includes(k.son)
+      ? `<div class="mn-cile">${k.cile
+          .map(id => {
+            const q = window.MIRAS?.CILE_MAP?.[id];
+            return q ? `<span>${esc(q.muhur)}</span>` : '';
+          })
+          .join('')}</div>`
+      : '';
   const kitapCiz =
-    k => `<article class="mn-kitap"><div class="mn-bas">${yuz(k)}<div><small>Menâkıb-ı</small><h2>${esc(k.ad)}</h2><p>${esc(KIM[k.tip] || 'Derviş')}, ${k.y0 === k.y1 ? k.y0 : k.y0 + '–' + k.y1}${k.don ? `, ${k.don + 1}. donunda` : ''}. ${esc(k.sonad)}</p></div></div>
+    k => `<article class="mn-kitap"><div class="mn-bas">${yuz(k)}<div><small>Menâkıb-ı</small><h2>${esc(k.ad)}</h2><p>${esc(KIM[k.tip] || 'Derviş')}, ${k.y0 === k.y1 ? k.y0 : k.y0 + '–' + k.y1}${k.don ? `, ${k.don + 1}. donunda` : ''}. ${esc(k.sonad)}</p>${cileRozet(k)}</div></div>
 <p class="mn-ilk">Bu kitap, ${esc(k.ad)} adıyla bilinen bir dervişin yolunu anlatır. Yazan orada değilmiş, orada olanlardan dinlemiş, onlar da yarısını unutmuş. Kalan yarısı aşağıdadır.</p>
 ${
   k.bab.length
@@ -457,6 +468,15 @@ ${
 }
 <section><h3>Son bâb<small>${esc(k.sonad)}</small></h3><p>${k.bitis.filter(Boolean).map(esc).join('</p><p>')}</p></section>
 <p class="mn-hatime">Tamam oldu. Eksiği yazandan, fazlası yoldan.</p>${
+      !['zindan', 'aclik', 'molla'].includes(k.son) && Array.isArray(k.tk) && k.tk.length && window.MIRAS
+        ? `<div class="mn-emanet"><b>Tekke emaneti:</b> Bu dervişin taşıdığı bir eşyayı sonraki yolculuğuna emanet olarak ayırabilirsin.<br>${k.tk
+            .map(
+              n =>
+                `<button data-mn="emanet" data-es="${esc(n)}" data-ad="${esc(k.ad)}" data-tp="${esc(k.tip)}" data-yl="${k.y1 || 1519}" data-sn="${esc(k.sonad || '')}" data-ym="${esc(k.yama?.[n] || '')}">${esc(n)}${k.yama?.[n] && MIRAS.YAMALAR[k.yama[n]] ? ` (${MIRAS.YAMALAR[k.yama[n]].ad})` : ''}</button>`,
+            )
+            .join('')}</div>`
+        : ''
+    }${
       yazi(k.kadi) && k.kadi.length
         ? `<div class="mn-kadi"><button class="mn-muhur" data-mn="kadi" aria-expanded="false"><i aria-hidden="true"></i><span>Kadı’nın defterine bak</span></button><div class="mn-defter" hidden><h3>Sicil kaydı<small>${esc(k.ad)} nam şahıs</small></h3>${k.kadi.map(t => `<p>${esc(t)}</p>`).join('')}<p class="mn-imza">Gereği düşünülmüş, düşünen bulunamamıştır.</p></div></div>`
         : ''
@@ -464,7 +484,7 @@ ${
   const RENK = ['#8e1d16', '#16345e', '#1f5a52', '#7f3b73', '#8a4b1c', '#3d5a2a'];
   function rafCiz() {
     const L = raf();
-    kok.innerHTML = `<div class="mn-ust"><h2>Menakıbname rafı</h2><button class="mn-kapat" data-mn="kapat">Kapat</button></div><div class="mn-ic"><div class="mn-raf">${L.length ? L.map((k, i) => `<button data-mn="${i}" style="--r:${RENK[(String(k.ad).length + i) % RENK.length]}">${yuz(k, 'kucuk')}<span><small>Menâkıb-ı</small><b>${esc(k.ad)}</b><i>${esc(KIM[k.tip] || '')}, ${k.y1}. ${esc(k.sonad)}</i></span></button>`).join('') : '<p class="mn-bos">Raf boş. Bir yolu sonuna kadar yürüdüğünde, o dervişin menkıbesi buraya kalkar.</p>'}</div></div>`;
+    kok.innerHTML = `<div class="mn-ust"><h2>Menakıbname rafı</h2><button class="mn-kapat" data-mn="kapat">Kapat</button></div><div class="mn-ic"><div class="mn-raf">${L.length ? L.map((k, i) => `<button data-mn="${i}" style="--r:${RENK[(String(k.ad).length + i) % RENK.length]}">${yuz(k, 'kucuk')}<span><small>Menâkıb-ı</small><b>${esc(k.ad)}</b><i>${esc(KIM[k.tip] || '')}, ${k.y1}. ${esc(k.sonad)}${k.cile?.length && !['zindan', 'aclik', 'molla'].includes(k.son) ? ` · ${k.cile.length} mühür` : ''}</i></span></button>`).join('') : '<p class="mn-bos">Raf boş. Bir yolu sonuna kadar yürüdüğünde, o dervişin menkıbesi buraya kalkar.</p>'}</div></div>`;
   }
   function goster(k, geri) {
     kok.innerHTML = `<div class="mn-ust"><h2>Menakıbname</h2>${geri ? '<button data-mn="raf">Rafa dön</button>' : ''}<button class="mn-kapat" data-mn="kapat">Kapat</button></div><div class="mn-ic" tabindex="0">${kitapCiz(k)}</div>`;
@@ -499,6 +519,22 @@ ${
       if (!q.hidden) {
         window.SES?.efekt('kart');
         q.scrollIntoView({ block: 'nearest', behavior: window.AZ ? 'auto' : 'smooth' });
+      }
+    } else if (d === 'emanet') {
+      const b = ev.target.closest('button');
+      if (
+        window.MIRAS?.emanetBirak({
+          esya: b.dataset.es,
+          yama: b.dataset.ym,
+          ad: b.dataset.ad,
+          tip: b.dataset.tp,
+          yil: +b.dataset.yl,
+          sonad: b.dataset.sn,
+        })
+      ) {
+        window.SES?.efekt('tuttu');
+        b.textContent = b.dataset.es + ' · Emanete ayrıldı';
+        b.disabled = true;
       }
     } else if (d === 'raf') {
       rafCiz();

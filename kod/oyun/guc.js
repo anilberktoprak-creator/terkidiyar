@@ -4,7 +4,8 @@ const mkD = () => S.mk - (S.sm || 0),
   Y = id => S.yt.includes(id),
   OZ = (t, k) => S.tip === t && Y(t + '_' + k),
   devirK = () => S.yil + '-' + S.d,
-  kok = t => Y('kok') && S.tip === t,
+  kok = t => Y('kok') && S.tip === t && !S.kok2,
+  kok2 = t => Y('kok') && S.tip === t && !!S.kok2,
   fxUst = (m = S.mk) => 14 + 3 * m;
 function feyz(n, c) {
   if (!n) return;
@@ -27,7 +28,10 @@ function feyz(n, c) {
   if (mo < DUSMK && S.mk >= DUSMK) c?.push(['Uyku kapısı açıldı: Heyhat Sahrası', 0]);
   return y;
 }
-Object.defineProperty(AGAC, 'kok', { enumerable: true, get: () => KOK[S.tip] || KOK.meczup });
+Object.defineProperty(AGAC, 'kok', {
+  enumerable: true,
+  get: () => (S.kok2 ? window.MIRAS?.kok2(S.tip) : null) || KOK[S.tip] || KOK.meczup,
+});
 const sartVar = id => {
   const k = AGAC[id][7]?.[0];
   return (
@@ -54,7 +58,11 @@ const kez = (a, n) => (S.kez?.[a]?.[0] === devirK() ? S.kez[a][1] : 0) < n,
 const karda = i => S.d === 1 && !Y('sefer2') && (DIYAR().kar || []).includes(i),
   yayla = i => S.d === 2 && (DIYAR().kar || []).includes(i) && i !== DIYAR().gecit;
 // Rütbeye göre değişen sınırlar
-const TEFM = () => (rut('g', 2) ? 10 : 12) + (el('ocak') ? 3 : 0) + (Y('sefer4') ? 3 : 0),
+const TEFM = () =>
+    Math.max(
+      6,
+      (rut('g', 2) ? 10 : 12) + (el('ocak') ? 3 : 0) + (Y('sefer4') ? 3 : 0) - (MIRAS.cileVar(S, 'teftis') ? 2 : 0),
+    ),
   ISYM = () => (rut('g', 4) ? 6 : 8),
   NFM = () => (rut('t', 2) ? 2 : 3) + Y('sema2') + OZ('hurufi', 'b'),
   MALM = () => (rut('o', 1) ? 6 : 8) + (Y('sofra1') ? 3 : 0);
@@ -63,7 +71,7 @@ const tak = n => S.tk.includes(n),
   yerDolu = y => S.tk.filter(n => ESYALAR[n]?.[0] === y).length;
 function takVarsa(n) {
   const y = ESYALAR[n]?.[0];
-  if (y && !tak(n) && yerDolu(y) < YERLER[y][1]) {
+  if (y && !tak(n) && yerDolu(y) < YERLER[y][1] && S.tk.length < MIRAS.maxTak(S)) {
     S.tk.push(n);
     return 1;
   }
@@ -86,7 +94,17 @@ const NIN = ['ın', 'in', 'nin', 'ün', 'ün', 'in', 'nın', 'nin'];
 // HÂL GEÇİCİ, MAKAM KALICI: 9’dan sonra yürüyüşte 2, 6’dan sonra 1, altında iki yürüyüşte 1 solar; makamının tuttuğu tabanda durur
 const halTaban = () => Math.min(7, 2 + Math.floor(S.mk / 3)),
   solar = (n = S.adim + (prova ? 1 : 0)) =>
-    S.h <= halTaban() ? 0 : S.h >= 9 ? Math.min(2, S.h - halTaban()) : S.h >= 6 || n % 2 === 0 ? 1 : 0;
+    S.h <= halTaban()
+      ? 0
+      : MIRAS.cileVar(S, 'sukut') && S.h >= 6
+        ? n % 2 === 0
+          ? 1
+          : 0
+        : S.h >= 9
+          ? Math.min(2, S.h - halTaban())
+          : S.h >= 6 || n % 2 === 0
+            ? 1
+            : 0;
 // KALABALIK SOFRA: 7 yoldaşta iki yürüyüşte bir, 10’da her yürüyüşte 1 Rızık fazla gider
 const sofraYuk = (n = S.adim + (prova ? 1 : 0)) => (S.y >= 10 ? 1 : S.y >= 7 ? +(n % 2 === 1) : 0);
 const hamGuc = h => {
@@ -95,21 +113,27 @@ const hamGuc = h => {
   if (h === 'cezbe') g += el('isik');
   if (h === 'dil') g += el('avsar');
   for (const n of S.tk) g += ESYALAR[n]?.[4]?.[h] || 0;
+  g += MIRAS.yamaHuy(S, h);
   for (const y of S.yara || []) g += YARA[y][4][h] || 0;
   if (h === 'cezbe') {
     if (S.p) g += OZ('ayici', 3);
     if (tak('Geyik postu') && ['dag', 'ziyaret'].includes(KARELER[S.kon][1])) g += 1;
+    if (tak('Kül hokkası')) g += S.h <= 4 ? 2 : S.h >= 8 ? -1 : 0;
     if (S.p === 'geyik') g += 1 + Y('sema3');
     if (dostum('ayici')) g += 1;
     if (S.h >= 7) g += 1 + 2 * Y('semaB');
   }
   if (h === 'cesaret') {
     g += OZ('gazi', 1) + (OZ('gazi', 2) ? (S.yara || []).length : 0);
+    if (kok2('gazi')) g += S.dost.length >= 2 ? 1 : S.dost.length === 0 ? -1 : 0;
     if (S.p === 'köpek') g += 1 + Y('sema3');
     if (dostum('durmus')) g += 1;
     if (S.y >= 5) g += 1;
   }
-  if (h === 'dil') g += (dostum('mirza') ? 1 : 0) + Y('sath1') + OZ('hurufi', 1);
+  if (h === 'dil') {
+    g += (dostum('mirza') ? 1 : 0) + Y('sath1') + OZ('hurufi', 1);
+    if (kok2('hurufi') && S.s >= 7) g -= 1;
+  }
   return g;
 };
 // Muhatap seni hatırlar: dostsa iş kolaylaşır, düşmansa zorlaşır, aynı numara iki kere yutulmaz
@@ -153,7 +177,9 @@ const hedef = c =>
   (gonul() >= 3 ? 1 : 0) -
   (Y('sath2') && S.k >= 5 ? 1 : 0) -
   (Y('sath3') && S.kon && S.mulk[S.kon] === 'bey' ? 3 : 0) -
-  (kok('ayici') && S.p === 'ayı' && c[1][0] === 'cesaret' ? 2 : 0);
+  (kok('ayici') && S.p === 'ayı' && c[1][0] === 'cesaret' ? 2 : 0) +
+  (MIRAS.cileVar(S, 'sukut') && c[1][0] === 'dil' ? 1 : 0) +
+  (kok2('meczup') && ['kasaba', 'pazar'].includes(KARELER[S.kon][1]) ? 1 : 0);
 const cift = (a, b) => a === b && kok('hurufi'),
   PAY = () => (Y('sath5') ? 3 : 1) + (S.tip === 'hurufi'),
   kotuE = (c, e) => {

@@ -254,10 +254,11 @@ const tezBedel = n => {
       if (b[a] > 1) b[a]--;
       else if (Object.keys(b).length > 1) delete b[a];
     }
+  if (MIRAS.cileVar(S, 'kitlik')) b.A = (b.A || 0) + 1;
   return b;
 };
 const tezgah = () => {
-  const L = Object.keys(TEZGAH).filter(n => !S.e.includes(n)),
+  const L = Object.keys(TEZGAH).filter(n => !S.e.includes(n) && MIRAS.acikEsya(n)),
     h = S.d * 5 + S.kon + (S.don || 0) * 3;
   return L.map((n, i) => [(i * 7 + h * 3) % 11, n])
     .sort((a, b) => a[0] - b[0])

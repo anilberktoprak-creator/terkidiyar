@@ -16,6 +16,19 @@ $('olay').addEventListener('input', ev => {
     kilikGiy(S.tip);
     ses('kart');
   }
+  if (ev.target.name === 'cile') {
+    const id = ev.target.value;
+    S.cile = (S.cile || []).filter(x => x !== id);
+    if (ev.target.checked) S.cile.push(id);
+    const s = ev.target.closest('.cile-kutu')?.querySelector('summary small');
+    if (s) s.textContent = S.cile.length ? `${S.cile.length} çile seçili` : 'İsteğe bağlı ustalık mühürleri';
+    ses('tik');
+  }
+  if (ev.target.name === 'emanet') {
+    const id = ev.target.value;
+    S.emanet = id ? MIRAS.emanetler().find(x => x.id === id) || null : null;
+    ses('tik');
+  }
   kayit();
 });
 $('defterim').addEventListener('click', defterTik);
@@ -30,6 +43,7 @@ $('agac').addEventListener('click', ev => {
     return;
   }
   if (b?.dataset.agsek) return agSekme(b.dataset.agsek);
+  if (b?.dataset.kokdeg) return kokDeg();
   if (b?.dataset.dalac) return dalAc(b.dataset.dalac);
   if (b?.dataset.dal) {
     agSec = b.dataset.dal;

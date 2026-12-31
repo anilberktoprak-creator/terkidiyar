@@ -10,7 +10,7 @@ const KOK = path.join(__dirname, '..');
 // SIRA ÖNEMLİ: her dosya kendinden öncekilerin adlarını kullanabilir. Yeni dosyayı buraya ekle
 const KOD = `tema hata telefon uygulama
   kartlar kartlar2 yoldas olaylar rutbe ruya gorev siir_mevsim agac ozel_agac ozel_kart hatira menakib fasil yara izler hesap saray
-  egitim bolge bnok bolge_kart diyar_kart yeni_dus yeni_gorev
+  egitim bolge bnok bolge_kart diyar_kart yeni_dus yeni_gorev miras
   sahne kilik kukla kadro insan kabak hayvan yapibuyuk giyim ses canli resimcan sozluk tarihnot ayar simge yer_canli tema_yer buyuk ritim deyis hava hareket
   sahne_canli sahneoyna heybe
   oyun_veri oyun
@@ -23,7 +23,7 @@ const OYUN =
   `temel guc etki kart_cek bolge yoldas yara_emin zar_saat diyar_gec agac hikaye yuru secim deyis_zar gorev_pazar
   ruya_don konak semah ipucu_yazi masa cizim tiklama onizleme bilgi dugmeler baglanti`.split(/\s+/);
 // Sonra gelen öncekinin üstüne yazar. mobil.css yalnız telefonda iner, bu yüzden ayrı durur
-const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil calar hata'.split(' ');
+const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil calar hata miras'.split(' ');
 
 // TEMALAR: her biri yalnız seçilince iner. Renkleri araclar/tema.js çevirir, elle yazılanlar stiller/<ad>.css içinde
 const TEMA = ['tasbaski', 'kokboyasi', 'kilim', 'murakka'];

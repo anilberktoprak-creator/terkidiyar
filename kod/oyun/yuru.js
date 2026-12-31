@@ -26,6 +26,8 @@ function yuru(n) {
   S.h -= solar();
   S.tef += tefAdim();
   S.yolda = (S.yolda || 0) + 1;
+  if (MIRAS.cileVar(S, 'yalin')) feyz(1);
+  if (kok2('meczup') && S.k >= 6) feyz(1);
   if (S.d === 1 && !tay) for (let k = nere + yon; k !== hedef_; k += yon) if (karda(k)) S.kisg = 1;
   S.kon = hedef_;
   if (nefle && OZ('nefirci', 'b') && uygula({ h: 1 }).length) S.not = 'Nefesini üflemedin, içinde büyüdü: Hâl +1.';
@@ -56,7 +58,11 @@ function yuru(n) {
     else if (!asil && (ozSec() || HATIRA.sec() || FASIL.sec(q[1])));
     else {
       const y = KARTLAR.yoldas.filter(k => !S.tanis.includes(k.dost) && !(k.dost === 'ayici' && S.tip === 'ayici'));
-      if (y.length && S.dost.length < 3 && (!S.tanis.length || Math.random() < 0.24)) {
+      if (
+        y.length &&
+        S.dost.length < (MIRAS.cileVar(S, 'gurbet') ? 2 : 3) &&
+        (!S.tanis.length || Math.random() < 0.24)
+      ) {
         S.kart = rast(y).id;
         S.tanis.push(HEPSI[S.kart].dost);
       } else {
@@ -92,6 +98,24 @@ function yuru(n) {
         S.tef--;
         S.not += ' Kırk ağız aynı şeyi söyledi: Teftiş −1.';
       }
+      if (kok2('baci') && kez('kulocak', 2)) {
+        kezSay('kulocak');
+        uygula({ A: 1 });
+        S.not += ' Kül ocağından bir adak geldi: Adak +1.';
+      }
+    }
+    if (m === 'bey' && tak('Eski mühür')) {
+      uygula({ k: 1 });
+      S.not = ((S.not || '') + ' Eski mühür kapı açtı ama göz çekti: Kınanma +1.').trim();
+    }
+    if (S.emanet && !S.emg && S.adim >= 4 && ['koy', 'kasaba', 'pazar', 'tekke'].includes(KARELER[S.kon][1])) {
+      S.emg = 1;
+      feyz(3);
+      kirp('tef', 1, TEFM());
+      S.not = (
+        (S.not || '') +
+        ` Handaki ihtiyar üstündeki ${S.emanet.esya} eşyasını tanıdı: “Bunu geçen yıl ${S.emanet.ad} taşırdı.” Feyz +3, Teftiş +1.`
+      ).trim();
     }
     if (yayla(S.kon) && (S.yayl ??= {})[S.kon] !== S.yil) {
       S.yayl[S.kon] = S.yil;

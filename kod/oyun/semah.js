@@ -13,7 +13,13 @@ const SEMSOZ = [
     'Bir an çok hafiftin. Sonra bütün ağırlığın birden geri geldi. Düştün.',
   ],
   SEMSON = 4,
-  semHedef = () => 4 + 3 * S.sem.n - (yarali('ses') ? 2 : 0) - Y('sema1'),
+  semHedef = () =>
+    4 +
+    3 * S.sem.n -
+    (yarali('ses') ? 2 : 0) -
+    Y('sema1') +
+    (MIRAS.yamaVar(S, 'tuz') ? 1 : 0) -
+    (kok2('ayici') && S.p ? 1 : 0),
   semDolu = () => S.h + S.sem.h >= 10,
   semYari = () => Y('semaA') || kural('konya'),
   // Düşünce ne olur: hem olan hem ekranda yazan hem önizleme buradan okur

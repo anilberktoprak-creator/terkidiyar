@@ -134,11 +134,23 @@ function yolaCik() {
   }
   S.f = 'zar';
   S.zrmin = S.zrl;
-  if (S.zrl === 2) S.post = 0;
+  if (S.zrl === 2 || MIRAS.cileVar(S, 'tekdon')) S.post = 0;
+  if (MIRAS.cileVar(S, 'kitlik')) S.r = Math.max(1, S.r - 2);
   S.gv = { al: {}, bit: [], dus: 0 };
+  const emUygula = () => {
+    const em = S.emanet;
+    if (!em || !ESYALAR[em.esya]?.[0]) return;
+    if (!S.e.includes(em.esya)) S.e.push(em.esya);
+    if (em.yama && MIRAS.YAMALAR[em.yama]) S.yama = { ...(S.yama || {}), [em.esya]: em.yama };
+    takVarsa(em.esya);
+    S.s = Math.min(9, S.s + 1);
+    S.ac.esya = 1;
+    S.gun.unshift(`Tekke emaneti: ${em.ad}’ın ${em.esya} eşyası (Şüphe +1).`);
+  };
   if (S.hep) {
     mezat(3);
     uygula(TIP[S.tip][3]);
+    emUygula();
     return;
   }
   S.ac = {};
@@ -148,6 +160,7 @@ function yolaCik() {
   uygula(TIP[S.tip][3]);
   S.hep = 0;
   for (const k of SINIFKAPI[S.tip] || []) S.ac[k] = 1;
+  emUygula();
 }
 const yarali = id => !!S.yara?.includes(id);
 const havaT = () => ((!asil || egIzin.includes('hava')) && !S.ruya && S.hv?.n > 0 ? S.hv.t : ''),
@@ -245,5 +258,6 @@ const kayit = () => {
     window.HATA?.kayitOldu(0);
   }
   window.BASARIM?.bak(S);
+  window.MIRAS?.bak(S);
 };
 const rut = (y, n) => S.rut[y] >= n;

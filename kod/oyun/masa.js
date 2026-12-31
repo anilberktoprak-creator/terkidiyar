@@ -324,9 +324,18 @@ function kunyeCiz(yeni) {
     p.classList.toggle('halksiz', !halk);
     p.classList.toggle('acik', panelAcik || !!asil);
   }
-  o.innerHTML = `<div class="kim${degis ? ' degis' : ''}"><div class="pcer">${portreCiz(S.tip, pn, S.tk)}</div><div class="kimic"><h2>${esc(S.ad)}</h2><div class="kimt">${TIP[S.tip][0]}<i title="${PORTRE[pn][1]}">${PORTRE[pn][0]}</i></div><div class="ku">${acildi('agac') ? `<button class="mkb${S.hm ? ' var' : ''}" data-agac="1" title="Feyz ${S.fx}/${fxUst()}. Yol ağacını aç"><svg viewBox="-2 -2 36 36" aria-hidden="true">${AGACIK}</svg><span><b>${S.mk}. makam</b><i style="--w:${(S.fx / fxUst()) * 100}%"></i></span>${S.hm ? `<em>${S.hm}</em>` : ''}</button>` : ''}${
+  o.innerHTML = `<div class="kim${degis ? ' degis' : ''}"><div class="pcer">${portreCiz(S.tip, pn, S.tk)}</div><div class="kimic"><h2>${esc(S.ad)}</h2><div class="kimt">${TIP[S.tip][0]}<i title="${PORTRE[pn][1]}">${PORTRE[pn][0]}</i></div>${
+    S.cile?.length
+      ? `<div class="cile-serit">${S.cile
+          .map(id => {
+            const q = MIRAS.CILE_MAP[id];
+            return q ? `<i title="${q.yuk} ${q.tat}">${q.ad}</i>` : '';
+          })
+          .join('')}</div>`
+      : ''
+  }<div class="ku">${acildi('agac') ? `<button class="mkb${S.hm ? ' var' : ''}" data-agac="1" title="Feyz ${S.fx}/${fxUst()}. Yol ağacını aç"><svg viewBox="-2 -2 36 36" aria-hidden="true">${AGACIK}</svg><span><b>${S.mk}. makam</b><i style="--w:${(S.fx / fxUst()) * 100}%"></i></span>${S.hm ? `<em>${S.hm}</em>` : ''}</button>` : ''}${
     acildi('esya')
-      ? `<button class="esbtn" data-es="1" aria-label="Eşyalarını aç" title="${S.tk.map(n => n + ': ' + ESYALAR[n][1]).join('. ') || 'Henüz takılı eşyan yok'}">${S.tk
+      ? `<button class="esbtn" data-es="1" aria-label="Eşyalarını aç" title="${S.tk.map(n => n + (S.yama?.[n] ? ` (${MIRAS.YAMALAR[S.yama[n]]?.ad})` : '') + ': ' + ESYALAR[n][1]).join('. ') || 'Henüz takılı eşyan yok'}">${S.tk
           .slice(0, 4)
           .map(esyaCiz)
           .map(q => `<span>${q}</span>`)

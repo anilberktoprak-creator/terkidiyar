@@ -81,7 +81,15 @@ function agacCiz() {
     es = CIFT[agSec],
     asi = es && Y(es);
   $('ag-bil').innerHTML =
-    `<p class="agmk"><b>${S.mk}. makam</b><span class="fx"><i style="width:${(S.fx / fxUst()) * 100}%"></i></span>Feyz ${S.fx}/${fxUst()}, <b>${S.hm} Himmet</b><br>${(q => (q < PORTRE.length ? `Suretin ${SURET[q] + (S.sm || 0)}. makamda değişir` : 'Suretin çözüldü, bir ışık kaldı'))(suretUst(mkD()) + 1)}<br>${S.mk < DUSMK ? `Uyku kapısı ${DUSMK}. makamda açılır` : 'Uyku kapısı açık'}<br>${UNSOZ[un()] || `Adın ${zrl()[3] + (S.sm || 0)}. makamda duyulmaya başlar, zarlar zorlaşır`}</p><div class="agb" style="--t:${D[1]}"><i>${DALSIMGE(agSec)}</i><div><small>${D[0]}${es ? ', çatal' : meyve(agSec) ? ', dalın meyvesi' : agSec === 'kok' ? ', ' + TIP[S.tip][0] : ''}</small><h2>${a[0]}</h2></div></div><p class="agne">${a[1]}</p><p class="agsz">“${a[2]}”</p>${es && !asi && !Y(agSec) ? `<p class="agca">Çatalda iki tomurcuk var, yalnız biri açık durur. Öteki: <b>${AGAC[es][0]}</b>, ${AGAC[es][1].replace(/^[A-ZÇĞİÖŞÜ]/, x => x.toLocaleLowerCase('tr'))}.</p>` : ''}${agSec === 'kok' ? '<p class="agca">Kökteki güç dervişine göredir. Don değiştirirsen kök açık kalır, gücü yeni dervişinkine döner.</p>' : ''}${Y(agSec) ? '<p class="annot">Bu dal açık, gücü seninle.</p>' : eks.length || sr ? `<p class="annot kil">${eks.length ? 'Önce şunu aç: ' + eks.join(', ') + '. ' : ''}${sr ? sr + '.' : ''}</p>` : S.hm < bd ? `<p class="annot">${bd} Himmet ister. Kart oynadıkça Feyz birikir, her makam bir Himmet verir.</p>` : `${asi ? `<p class="agca">Şu an <b>${AGAC[es][0]}</b> açık. Aşılarsan o kurur, bu açılır.</p>` : ''}<button class="ana" data-dalac="${agSec}" ${yer ? '' : 'disabled'}>${asi ? 'Buraya aşıla' : agSec === 'kok' ? 'Kökü uyandır' : 'Bu dalı aç'}<small>${bd} Himmet, sende ${S.hm} var</small></button>`}<p class="agno">Feyz her olaydan gelir. Tutan zar, pir, mevsim olayı, rütbe ve biten iş daha çok verir. ${agOz() ? 'Kendi hikâyelerinin her bölümü de bir Himmet verir. Başka donda doğarsan bu ağaca verdiğin Himmet sana geri döner.' : 'Başka donda doğsan da bu ağaç seninle kalır. Himmet her dala yetmez, yolunu seç.'}</p>`;
+    `<p class="agmk"><b>${S.mk}. makam</b><span class="fx"><i style="width:${(S.fx / fxUst()) * 100}%"></i></span>Feyz ${S.fx}/${fxUst()}, <b>${S.hm} Himmet</b><br>${(q => (q < PORTRE.length ? `Suretin ${SURET[q] + (S.sm || 0)}. makamda değişir` : 'Suretin çözüldü, bir ışık kaldı'))(suretUst(mkD()) + 1)}<br>${S.mk < DUSMK ? `Uyku kapısı ${DUSMK}. makamda açılır` : 'Uyku kapısı açık'}<br>${UNSOZ[un()] || `Adın ${zrl()[3] + (S.sm || 0)}. makamda duyulmaya başlar, zarlar zorlaşır`}</p><div class="agb" style="--t:${D[1]}"><i>${DALSIMGE(agSec)}</i><div><small>${D[0]}${es ? ', çatal' : meyve(agSec) ? ', dalın meyvesi' : agSec === 'kok' ? ', ' + TIP[S.tip][0] : ''}</small><h2>${a[0]}</h2></div></div><p class="agne">${a[1]}</p><p class="agsz">“${a[2]}”</p>${es && !asi && !Y(agSec) ? `<p class="agca">Çatalda iki tomurcuk var, yalnız biri açık durur. Öteki: <b>${AGAC[es][0]}</b>, ${AGAC[es][1].replace(/^[A-ZÇĞİÖŞÜ]/, x => x.toLocaleLowerCase('tr'))}.</p>` : ''}${agSec === 'kok' ? '<p class="agca">Kökteki güç dervişine göredir. Don değiştirirsen kök açık kalır, gücü yeni dervişinkine döner.</p>' : ''}${
+      agSec === 'kok' && !asil && MIRAS.acikKok2()
+        ? (() => {
+            const oteki = S.kok2 ? KOK[S.tip] : MIRAS.kok2(S.tip),
+              ucret = Y('kok') ? 1 : 0;
+            return `<div class="ag-kok2"><b>İkinci kök açık (8 çerağ):</b> Öteki seçenek <b>${oteki[0]}</b> — ${oteki[1]}.<button data-kokdeg="1" ${!yer || (ucret && S.hm < ucret) ? 'disabled' : ''}>${S.kok2 ? 'Asıl köke dön' : 'İkinci köke geç'}: ${oteki[0]}${ucret ? ' (1 Himmet)' : ' (bedelsiz)'}</button></div>`;
+          })()
+        : ''
+    }${Y(agSec) ? '<p class="annot">Bu dal açık, gücü seninle.</p>' : eks.length || sr ? `<p class="annot kil">${eks.length ? 'Önce şunu aç: ' + eks.join(', ') + '. ' : ''}${sr ? sr + '.' : ''}</p>` : S.hm < bd ? `<p class="annot">${bd} Himmet ister. Kart oynadıkça Feyz birikir, her makam bir Himmet verir.</p>` : `${asi ? `<p class="agca">Şu an <b>${AGAC[es][0]}</b> açık. Aşılarsan o kurur, bu açılır.</p>` : ''}<button class="ana" data-dalac="${agSec}" ${yer ? '' : 'disabled'}>${asi ? 'Buraya aşıla' : agSec === 'kok' ? 'Kökü uyandır' : 'Bu dalı aç'}<small>${bd} Himmet, sende ${S.hm} var</small></button>`}<p class="agno">Feyz her olaydan gelir. Tutan zar, pir, mevsim olayı, rütbe ve biten iş daha çok verir. ${agOz() ? 'Kendi hikâyelerinin her bölümü de bir Himmet verir. Başka donda doğarsan bu ağaca verdiğin Himmet sana geri döner.' : 'Başka donda doğsan da bu ağaç seninle kalır. Himmet her dala yetmez, yolunu seç.'}</p>`;
 }
 // DAL AÇILIŞI: özsu kökten yürür, tomurcuk çatlar, çevresi yeşerir, yeni açılabilenler uyanır
 const AZbekle = ms => new Promise(r => setTimeout(r, ms));
@@ -211,6 +219,18 @@ function yaprakSac(H, d, D, n) {
       { duration: 1300 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'both' },
     ).onfinish = () => y.remove();
   }
+}
+function kokDeg() {
+  if (asil || !MIRAS.acikKok2() || S.f === 'son' || S.f === 'bedel' || agOynuyor) return;
+  const ucret = Y('kok') ? 1 : 0;
+  if (ucret && S.hm < ucret) return;
+  if (ucret) S.hm -= ucret;
+  S.kok2 = S.kok2 ? 0 : 1;
+  S.gun.unshift(`Kök değişti: ${AGAC.kok[0]}`);
+  kayit();
+  ses('pir');
+  ciz();
+  agacCiz();
 }
 function dalAc(id) {
   const es = CIFT[id],

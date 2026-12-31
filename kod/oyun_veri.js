@@ -175,6 +175,11 @@
     nus: -1, // Tokat’taki ihtiyara verilen cevap, Antakya’da hatırlanır
     hgun: null, // Hesap Günü: {n: yol ve seçim, b: diyar}
     bacs: [], // utandırılan bey yerleri, 'diyar:konak': burada bac istenmez
+    cile: [], // seçili çile/yemin kimlikleri
+    emanet: null, // Tekke Emaneti: {id, esya, yama, ad, tip, yil}
+    emg: 0, // emanet yankısı yolda görüldü mü
+    yama: {}, // işlenmiş eşya yamaları: {esyaAdi: yamaId}
+    kok2: 0, // 8 çerağla açılan alternatif derviş kökü seçili mi
   };
   // KAPILAR: her sistem ilk lazım olduğunda açılır, o an Muharrem Dede anlatır. S.hep: hepsi baştan açık
   const ACILIS = {

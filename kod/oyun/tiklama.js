@@ -20,7 +20,28 @@ $('olay').addEventListener('click', ev => {
   else if (d.siz) izSal(d.siz);
   else if (d.byr) bayrakSor(d.byr);
   else if (d.k) insa(d.k);
-  else if (d.al) tezgahAl(d.al);
+  else if (d.isles) {
+    S.isles = d.isles;
+    ses('tik');
+    ciz();
+  } else if (d.yama) isleUygula(S.isles, d.yama);
+  else if (d.emsec) {
+    const esya = d.emsec;
+    if (
+      MIRAS.emanetBirak({
+        esya,
+        yama: S.yama?.[esya] || '',
+        ad: S.ad,
+        tip: S.tip,
+        yil: S.yil,
+        sonad: SONLAR[S.son]?.[0] || '',
+      })
+    ) {
+      S.emBirak = esya;
+      ses('tuttu');
+      ciz();
+    }
+  } else if (d.al) tezgahAl(d.al);
   else if (d.gb) gorevAc(d.gb, d.g);
   else if (d.har) anadoluAc(acikDiyar().find(i => !S.gez.includes(i)) || acikDiyar()[0]);
   else if (d.a === 'basla') {

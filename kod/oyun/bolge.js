@@ -67,7 +67,12 @@ const bacsiz = i => S.mulk[i] === 'bey' && !!S.bacs?.includes(S.bol + ':' + i),
     if (S.bacs?.length) S.bacs = S.bacs.filter(k => k.split(':')[0] !== S.bol || S.mulk[k.split(':')[1]] === 'bey');
   };
 const bacNe = (i = S.kon) =>
-  rut('g', 2) || OZ('gazi', 4) || bacsiz(i) ? 0 : (say('bey') >= 6 ? 2 : 1) + (S.d === 3 ? 1 : 0);
+  rut('g', 2) || OZ('gazi', 4) || bacsiz(i)
+    ? 0
+    : Math.max(
+        0,
+        (say('bey') >= 6 ? 2 : 1) + (S.d === 3 ? 1 : 0) - (tak('Eski mühür') ? 1 : 0) + (kok2('baci') ? 1 : 0),
+      );
 // Bir diyarın bütün toprağı ortak olunca büyük sofra kurulur: orada bir daha mezat olmaz, emin eli boş döner
 const sofrada = () => !!S.sofra?.[S.bol],
   sofraBak = () => {

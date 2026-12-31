@@ -80,7 +80,7 @@ function yilDon() {
     yil: S.yil + 1,
   });
   if (S.pir) S.pir.d = 0;
-  const c = uygula({ s: 1, r: 1 }),
+  const c = uygula({ s: MIRAS.cileVar(S, 'gurbet') ? 2 : 1, r: 1 }),
     m = mezat(1);
   S.gun.unshift(`${S.yil}: ${DIYAR().ad} diyarında bir yıl daha`);
   S.hv = null;
