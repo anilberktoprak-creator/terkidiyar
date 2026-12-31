@@ -696,9 +696,10 @@ function pirSvg(a, o = {}) {
       { kup: 0, halka: a.cubbe ? 0 : 1, ay: a.ay || 'mest' },
     ) +
     `<g class="bas2">${bs}</g>` +
+    // halka koldan önce gelir: elden sonra çizilen her şey ele bağlanır (kukla.js)
+    (a.cubbe ? '' : TAVK(pirTaki(a))) +
     cizgiUz('M198 188Q236 240 214 282L186 292', a.cubbe || t, 20) +
     `<path d="M176 282q-14 6-8 18 14 8 24-4 0-16-16-14z" fill="${t}" ${cz(2.6)}/>` +
-    (a.cubbe ? '' : TAVK(pirTaki(a))) +
     '</g>'
   );
 }

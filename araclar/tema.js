@@ -4,7 +4,7 @@
 const postcss = require('postcss');
 const MUREKKEP = '#181512',
   AL = '#b33524',
-  AK = '#f3ebd8',
+  AK = '#efe0bc',
   DEGISKEN = {
     '--murekkep': '#2a1a18',
     '--kagit': '#f1e2c2',
@@ -56,11 +56,11 @@ function zemin(L, C, H, a) {
   if (L > 0.82) return yaz(altin(L, C, H) && C > 0.1 ? '#dcc078' : AK, a);
   if (altin(L, C, H)) return yaz('#c4963d', a);
   if (C < 0.03 && L < 0.35) return yaz(MUREKKEP, a);
-  if (L < 0.56) return yaz(L < 0.27 ? '#e8dec8' : L < 0.4 ? '#efe6d2' : '#d9ccae', a > 0.5 ? Math.min(1, a * 1.15) : a);
+  if (L < 0.56) return yaz(L < 0.27 ? '#e5d4ae' : L < 0.4 ? '#ebdcb7' : '#d6c397', a > 0.5 ? Math.min(1, a * 1.15) : a);
   return yaz(rgb(L, C * 0.6, H), a);
 }
 function yazi(L, C, H, a, ustunde) {
-  if (ustunde) return yaz(L > 0.55 ? '#f6eeda' : MUREKKEP, a);
+  if (ustunde) return yaz(L > 0.55 ? '#f7ebcd' : MUREKKEP, a);
   if (C > 0.09 && (H < 48 || H > 340) && L < 0.82) return yaz('#a32c1c', a);
   if (C > 0.1 && !altin(L, C, H) && H > 105) return yaz(rgb(0.42, Math.min(C, 0.08), H), a);
   return yaz(L > 0.45 && L < 0.62 ? '#4a3b2f' : MUREKKEP, a < 1 ? Math.max(a, 0.75) : 1);

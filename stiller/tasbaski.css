@@ -2,17 +2,17 @@
    Kırmızı yalnız tehlikede, Şüphe'de, seçili olanda ve asıl düğmede. Seçiciler hep html.t-tasbaski ile başlar */
 html.t-tasbaski {
   --mur: #181512;
-  --kag: #f3ebd8;
+  --kag: #efe0bc;
   --sepya: #4a3b2f;
   --kirmizi: #b33524;
   --kayrak: #415a6b;
   --safran: #c4963d;
-  background: #e8dec8 url(../gorseller/tb_duvar.webp) 0 0/300px;
+  background: #e5d4ae url(../gorseller/tb_duvar.webp) 0 0/300px;
 }
 /* Şüphe arttıkça sayfa kararmaz, kenardan mürekkep taraması ilerler */
 html.t-tasbaski body::before {
   background:
-    radial-gradient(ellipse at 50% 42%, #e8dec8 30%, #e8dec800 85%),
+    radial-gradient(ellipse at 50% 42%, #e5d4ae 30%, #e5d4ae00 85%),
     repeating-linear-gradient(58deg, #181512a0 0 1.4px, #18151200 1.4px 7px);
 }
 html.t-tasbaski #tahta .resim {
@@ -41,7 +41,7 @@ html.t-tasbaski #giris .temakart {
   outline: 1.5px solid var(--mur);
   outline-offset: 0;
   box-shadow:
-    0 0 0 4px #e8dec8,
+    0 0 0 4px #e5d4ae,
     0 0 0 5.5px var(--mur);
 }
 html.t-tasbaski #alt > details,
@@ -62,17 +62,17 @@ html.t-tasbaski .ankutu > .anust button {
 }
 html.t-tasbaski #giris .liste .temakart {
   box-shadow:
-    0 0 0 4px #e8dec8,
+    0 0 0 4px #e5d4ae,
     0 0 0 5.5px var(--mur) !important;
 }
 html.t-tasbaski #giris .liste button,
 html.t-tasbaski #giris .liste .satir {
-  background: #f3ebd8f5;
+  background: #efe0bcf5;
   border-color: #0000;
 }
 html.t-tasbaski #giris .liste button.bas {
   background: var(--kirmizi);
-  color: #f6eeda;
+  color: #f7ebcd;
 }
 html.t-tasbaski #giris .liste button:hover:not(:disabled, .bas, .temakart) {
   background: #dcc078;
@@ -82,7 +82,7 @@ html.t-tasbaski #giris .liste .temakart {
   color: var(--mur);
 }
 html.t-tasbaski #giris .on {
-  background: linear-gradient(90deg, #e8dec8 24%, #e8dec8c0 36%, #e8dec800 56%);
+  background: linear-gradient(90deg, #e5d4ae 24%, #e5d4aec0 36%, #e5d4ae00 56%);
 }
 html.t-tasbaski #giris .liste .temakart {
   margin: 6px;
@@ -100,11 +100,11 @@ html.t-tasbaski .rc-tam :is(.bulut, [class*="bulut"]) {
 /* dede portreleri: zemin kâğıt */
 html.t-tasbaski .g-dede i,
 html.t-tasbaski #orta {
-  background-color: #e8dec8;
+  background-color: #e5d4ae;
 }
 /* ÖLÇÜLER */
 html.t-tasbaski #olcu .kume {
-  background: #f3ebd8;
+  background: #efe0bc;
   border-top: 0;
 }
 html.t-tasbaski #olcu .kume > small {
@@ -115,32 +115,32 @@ html.t-tasbaski #olcu .k-devlet > small {
   color: #a32c1c;
 }
 html.t-tasbaski #olcu .k-devlet {
-  background: #ecd3c2;
+  background: #e8c9a8;
 }
 /* DURAKLAR */
 html.t-tasbaski .kare > span:not(.tas) {
-  background: #f3ebd8f2;
+  background: #efe0bcf2;
   color: var(--mur);
 }
 /* KIRK MAKAM: gece mürekkep taraması, nur kâğıt beyazı */
 html.t-tasbaski #makam {
-  background: repeating-linear-gradient(58deg, #18151228 0 1.3px, #18151200 1.3px 7px), #cfc4aa;
+  background: repeating-linear-gradient(58deg, #18151228 0 1.3px, #18151200 1.3px 7px), #ccbb93;
 }
 html.t-tasbaski #makam[data-k="1"] {
-  background: repeating-linear-gradient(58deg, #1815121c 0 1.3px, #18151200 1.3px 8px), #d9ceb4;
+  background: repeating-linear-gradient(58deg, #1815121c 0 1.3px, #18151200 1.3px 8px), #d6c59c;
 }
 html.t-tasbaski #makam[data-k="2"] {
-  background: repeating-linear-gradient(58deg, #18151210 0 1.3px, #18151200 1.3px 9px), #e8dec8;
+  background: repeating-linear-gradient(58deg, #18151210 0 1.3px, #18151200 1.3px 9px), #e5d4ae;
 }
 html.t-tasbaski #makam[data-k="3"] {
-  background: #f3ebd8;
+  background: #efe0bc;
 }
 html.t-tasbaski .b-isin {
   background: repeating-conic-gradient(#c4963d50 0 0.7deg, #c4963d00 0.7deg 5deg);
 }
 html.t-tasbaski #makam li,
 html.t-tasbaski #makam li:not(.var) .b-cerag {
-  background: #e8dec8;
+  background: #e5d4ae;
   color: var(--mur);
   box-shadow: 0 0 0 2px var(--mur);
 }
@@ -170,16 +170,16 @@ html.t-tasbaski .i-kutu {
 }
 html.t-tasbaski .i-kutu #i-ad {
   background: var(--mur);
-  color: #f6eeda;
+  color: #f7ebcd;
 }
 html.t-tasbaski .i-cubuk,
 html.t-tasbaski #i-geri {
-  color: #f6eeda;
+  color: #f7ebcd;
 }
 html.t-tasbaski .antop *,
 html.t-tasbaski .cip.kotu,
 html.t-tasbaski .kotu > :is(b, span) {
-  color: #f6eeda;
+  color: #f7ebcd;
 }
 /* odak çizgisi: tek mürekkep çerçeve */
 html.t-tasbaski :is(button, a, input, summary):focus-visible {
@@ -191,15 +191,15 @@ html.t-tasbaski #intro .i-kutu #i-ad {
 }
 html.t-tasbaski .duste #olay.kutu,
 html.t-tasbaski.duste #olay.kutu {
-  background: linear-gradient(#f0e0c8, #e6c7a4);
+  background: linear-gradient(#ecd6ae, #e6c7a4);
 }
 html.t-tasbaski .rtust * {
-  color: #f6eeda;
+  color: #f7ebcd;
 }
 html.t-tasbaski :is(#deyis, .dizek) em[style*="--kr"],
 html.t-tasbaski .antop,
 html.t-tasbaski .antop * {
-  color: #f6eeda !important;
+  color: #f7ebcd !important;
 }
 html.t-tasbaski #kunye .y i {
   background: linear-gradient(90deg, var(--kayrak) var(--w), #18151222 var(--w));
@@ -210,12 +210,12 @@ html.t-tasbaski #s-dizin button:not(.simdi) {
 }
 @media (max-width: 700px) {
   html.t-tasbaski #giris .on {
-    background: linear-gradient(#e8dec8f2 20%, #e8dec8b8 36%, #e8dec8b8 45%, #e8dec8 75%);
+    background: linear-gradient(#e5d4aef2 20%, #e5d4aeb8 36%, #e5d4aeb8 45%, #e5d4ae 75%);
   }
 }
 @media (max-width: 950px) and (max-height: 500px) {
   html.t-tasbaski #giris .on {
-    background: linear-gradient(90deg, #e8dec8 30%, #e8dec8c0 50%, #e8dec800 68%);
+    background: linear-gradient(90deg, #e5d4ae 30%, #e5d4aec0 50%, #e5d4ae00 68%);
   }
 }
 html.t-tasbaski .as-alt em[style*="--kr"] {

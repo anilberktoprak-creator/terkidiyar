@@ -143,4 +143,17 @@ ${kolu('M36 54Q10 70 8 102q0 14 11 16 13 0 15-12 1-18 16-34z', 'M18 90l-1 8M25 9
 <g fill="${A.b}" stroke="none" opacity=".8"><ellipse cx="53" cy="-6" rx="8" ry="6"/><ellipse cx="87" cy="-6" rx="8" ry="6"/></g>${goz(54, -5, 4.6)}${goz(86, -5, 4.6)}<path d="M44-15q8-5 15-1M96-15q-8-5-15-1" fill="none" stroke="${A.k}" stroke-width="4"/>
 </g></g>`;
   window.HAY = { geyik, 'köpek': kangal, kurt, 'ayı': ayi };
+  // Temada her şekil kendi konturunu ve boyasını taşır: doku, konturu olan şekle biner (tema.js)
+  if (window.TEMA)
+    for (const ad in HAY) {
+      const k = document.createElement('div');
+      k.innerHTML = `<svg>${HAY[ad]}</svg>`;
+      for (const e of k.querySelectorAll('path,circle,ellipse,rect'))
+        for (const n of ['fill', 'stroke', 'stroke-width'])
+          if (!e.hasAttribute(n)) {
+            const v = e.parentNode.closest(`[${n}]`)?.getAttribute(n);
+            if (v) e.setAttribute(n, v);
+          }
+      HAY[ad] = k.firstChild.innerHTML;
+    }
 }

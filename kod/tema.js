@@ -35,7 +35,7 @@
     {
       id: 'kokboyasi',
       ad: 'Kökboyası Perde',
-      ne: 'Gölge oyunu perdesi ve Tokat yazması gibi. Boyalı deri, iğne delikleri, damgalar.',
+      ne: 'Gölge oyunu perdesi ve Tokat yazması gibi. Boyalı deri, mum ışığı, damgalar.',
       r: 'gorseller/kp_sahne_oba.webp',
     },
     {
@@ -150,13 +150,12 @@
           `<stop offset="${x - 0.006}" stop-opacity="0"/><stop offset="${x - 0.006}" stop-opacity=".5"/><stop offset="${x + 0.006}" stop-opacity=".5"/><stop offset="${x + 0.006}" stop-opacity="0"/>`,
       )
       .join('');
-    // perdede tarama yerine: tende yumuşak ışık, kumaşta iğne deliği sıraları
-    // keçede kısa çapraz iplikler, perdede iğne deliği sıraları
+    // keçede kısa çapraz iplikler; perdede arkadan ışık alan boyalı deri: ortası sıcak, kenarı koyu
     const KUMAS = MURAKKA
       ? `<linearGradient id="tbtara" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#fff6dc" stop-opacity=".34"/><stop offset=".45" stop-color="#fff6dc" stop-opacity="0"/><stop offset=".6" stop-color="${MUREKKEP}" stop-opacity="0"/><stop offset="1" stop-color="${MUREKKEP}" stop-opacity=".26"/></linearGradient>`
       : KILIM
         ? `<pattern id="tbtara" width="12" height="12" patternUnits="userSpaceOnUse"><g stroke-width="1.5" stroke-linecap="round"><path d="M1.5 4.5l3-3M7.5 10.5l3-3" stroke="${MUREKKEP}" stroke-opacity=".3"/><path d="M7.5 1.5l3 3M1.5 7.5l3 3" stroke="#f4ead2" stroke-opacity=".42"/></g></pattern>`
-        : `<pattern id="tbtara" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><g fill="${MUREKKEP}" opacity=".3"><circle cx="3.2" cy="3.2" r="2"/><circle cx="9.7" cy="9.7" r="2"/></g><g fill="#fbeecb" opacity=".8"><circle cx="3.2" cy="3.2" r="1.15"/><circle cx="9.7" cy="9.7" r="1.15"/></g></pattern>`;
+        : `<linearGradient id="tbtara" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="${MUREKKEP}" stop-opacity=".2"/><stop offset=".2" stop-color="#ffdf9a" stop-opacity=".16"/><stop offset=".5" stop-color="#ffdf9a" stop-opacity=".22"/><stop offset=".72" stop-color="${MUREKKEP}" stop-opacity="0"/><stop offset="1" stop-color="${MUREKKEP}" stop-opacity=".34"/></linearGradient>`;
     const PTANIM = `<linearGradient id="tbten" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".2"/><stop offset=".55" stop-color="#ffe9b8" stop-opacity="0"/><stop offset=".78" stop-color="${MUREKKEP}" stop-opacity="0"/><stop offset=".8" stop-color="${MUREKKEP}" stop-opacity=".17"/></linearGradient>${KUMAS}`;
     const TANIM = PERDE
       ? PTANIM
@@ -177,6 +176,22 @@
             `<${ad}${s.replace(/\bfill="[^"]*"/, `fill="url(#${ten(d) ? 'tbten' : 'tbtara'})"`).replace(/\bstroke="[^"]*"/, 'stroke="none"')}/>`
           );
         });
+    // TUVAL: yaprak, kuş, kelebek, kar, kıvılcım, hikâyedeki kollar gibi tuvale çizilen her şey de temanın boyasından geçer
+    const tuval = v => (typeof v === 'string' && v[0] === '#' ? renk(v) : v),
+      TV = CanvasRenderingContext2D.prototype,
+      dur_ = CanvasGradient.prototype.addColorStop;
+    for (const a of ['fillStyle', 'strokeStyle', 'shadowColor']) {
+      const d = Object.getOwnPropertyDescriptor(TV, a);
+      Object.defineProperty(TV, a, {
+        ...d,
+        set(v) {
+          d.set.call(this, tuval(v));
+        },
+      });
+    }
+    CanvasGradient.prototype.addColorStop = function (x, v) {
+      dur_.call(this, x, tuval(v));
+    };
     window.TEMASVG = { svg: t => svg(t).replace(/(<svg\b[^>]*>)/, `$1<defs>${TANIM}</defs>`), boya, renk };
     const RNK = ['fill', 'stroke', 'stop-color'];
     const isle = (e, tara) => {
