@@ -575,7 +575,7 @@
   window.FINAL = {
     acikMi: () => acik,
     ozet: f => (f ? `<p>${[f.kapi, f.ceza, f.riza].filter(Boolean).join(' ')}</p>` : ''),
-    not: '<details><summary>Tarih notu</summary>Bu son bir “ya olsaydı”dır. Kalender Çelebi 1527’de Hacı Bektaş dergâhından yürüdü, ordusu dağıtıldı, aynı yıl öldürüldü. Tahrir defterleri, koyun, kovan, değirmen ve gelin resimleri gerçektir. Çaldıran seferinden önce Kızılbaşların deftere yazdırıldığını dönemin kaynakları anlatır, sayıları tarihçiler tartışır. Dörtlük, Hubyar semahında söylenen geleneksel deyiştendir.</details>',
+    not: 'Bu son bir “ya olsaydı”dır. Kalender Çelebi 1527’de Hacı Bektaş dergâhından yürüdü, ordusu dağıtıldı, aynı yıl öldürüldü. Tahrir defterleri, koyun, kovan, değirmen ve gelin resimleri gerçektir. Çaldıran seferinden önce Kızılbaşların deftere yazdırıldığını dönemin kaynakları anlatır, sayıları tarihçiler tartışır. Dörtlük, Hubyar semahında söylenen geleneksel deyiştendir.',
     ac(b, f) {
       B = b;
       bitince = f;

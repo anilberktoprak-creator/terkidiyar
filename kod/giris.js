@@ -162,6 +162,7 @@
         oyun: suren() ? S : null,
         gozler,
         sozluk: SOZLUK_.okunan(),
+        notlar: TARIHNOT.okunan(),
         makam: oku('terkidiyar_makam'),
         gorulen: oku('terkidiyar_gorulen'),
         raf: MENAKIB.raf(),
@@ -234,6 +235,7 @@
     }
     MENAKIB.birles(q.raf);
     SOZLUK_.birles(q.sozluk);
+    TARIHNOT.birles(q.notlar);
     // Kayıt gözleri: aynısı varsa geçilir, yoksa ilk boş göze girer. Dolu gözün üstüne yazılmaz
     let sigmayan = 0;
     for (const [n, k] of q.gozler) {

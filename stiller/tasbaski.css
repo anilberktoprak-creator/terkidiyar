@@ -235,3 +235,10 @@ html.t-tasbaski #sonsahne h2 {
 html.t-tasbaski #giris .liste button:focus-visible:not(.bas, :hover) {
   color: var(--mur);
 }
+/* açılmamış tarih notu: bu temada gölgeler silinir, ışık geri verilir */
+html.t-tasbaski #olay > .yeninot > summary::after {
+  background: #f2a81c4d;
+  box-shadow:
+    0 0 0 2px #b8791a,
+    0 0 14px 6px #f0a020d9;
+}
