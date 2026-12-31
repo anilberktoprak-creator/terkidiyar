@@ -85,7 +85,7 @@ const cevir = (v, f, ...ek) =>
       const [r, g, b, a] = ayir(h);
       return f(...lch([r, g, b]), a / 255, ...ek);
     });
-const TUR = p =>
+const TURLER = (p, { zemin, yazi, kenar, cizim }) =>
   /^(background|background-color|background-image)$/.test(p)
     ? zemin
     : /^(color|caret-color|text-decoration.*|-webkit-text-fill-color)$/.test(p)
@@ -95,7 +95,26 @@ const TUR = p =>
         : /^(fill|stroke|stop-color|accent-color)$/.test(p)
           ? cizim
           : null;
-function tasbaski(css) {
+// KÖKBOYASI PERDE: açıklık değişmez, yalnız boya değişir. Lacivert ceviz ağacına, altın safrana, mor kökboyaya döner
+function kokboyasi_(L, C, H, a) {
+  if (L < 0.2) return yaz('#1f130d', a);
+  if (L > 0.94) return yaz(rgb(L * 0.985, 0.03, 85), a);
+  if (C < 0.018) return yaz(L > 0.9 ? rgb(L * 0.985, 0.03, 85) : rgb(L, 0.02, 60), a);
+  if (H > 200 && H < 300) {
+    if (L < 0.52) return yaz(rgb(0.15 + L * 0.72, 0.048, 50), a);
+    return yaz(rgb(L * 0.96, C * 0.6, 238), a);
+  }
+  if (H >= 300 && H < 345) return yaz(rgb(L, C * 0.7, 32), a);
+  if (H >= 165) return yaz(H < 200 ? rgb(L * 0.88, C * 0.75, 235) : rgb(L, C * 0.92, 28), a);
+  if (H < 45) return yaz(rgb(L * 0.96, C * 0.92, 30), a);
+  if (H < 105) return yaz(L > 0.88 ? rgb(L * 0.99, C * 1.05, 84) : rgb(L * 0.95, C * 0.95, 74), a);
+  return yaz(rgb(L * 0.95, C * 0.8, 118), a);
+}
+const TASBASKI = { on: 'tb_', zemin, yazi, kenar, cizim, duz: 1, acik: /#(b33524|8b2a1d|181512)(?![0-9a-f])/i },
+  KOKBOYASI = { on: 'kp_', zemin: kokboyasi_, yazi: kokboyasi_, kenar: kokboyasi_, cizim: kokboyasi_ };
+function donustur(css, K) {
+  const { zemin, yazi, kenar, cizim } = K,
+    TUR = p => TURLER(p, K);
   const kok = postcss.parse(css);
   kok.walkAtRules(/^(font-face|import|charset)$/, q => q.remove());
   kok.walkDecls(d => {
@@ -103,10 +122,12 @@ function tasbaski(css) {
       eski = d.value,
       kural = d.parent;
     let v = eski;
-    if (p === 'box-shadow') v = /inset/.test(eski) && !/,/.test(eski) ? cevir(eski, kenar) : 'none';
+    if (!K.duz && /shadow$|^filter$/.test(p)) v = cevir(eski, kenar);
+    else if (p === 'box-shadow') v = /inset/.test(eski) && !/,/.test(eski) ? cevir(eski, kenar) : 'none';
     else if (p === 'text-shadow') v = 'none';
     else if (/^border.*radius$/.test(p)) {
-      if (!/%|999|50em/.test(eski) && +(eski.match(/[\d.]+(?=px)/g) || []).sort((a, b) => b - a)[0] > 2) v = '1px';
+      if (!/%|999|50em/.test(eski) && +(eski.match(/[\d.]+(?=px)/g) || []).sort((a, b) => b - a)[0] > 2)
+        v = K.duz ? '1px' : eski.replace(/(\d+)px/g, (t, n) => Math.min(+n, 5) + 'px');
     } else if (/^filter$/.test(p) && /drop-shadow/.test(eski)) v = 'none';
     else if (p.startsWith('--') && RENK.test(eski)) {
       RENK.lastIndex = 0;
@@ -117,10 +138,10 @@ function tasbaski(css) {
         // aynı kuralın zemini kırmızı ya da mürekkep kalıyorsa yazı açık kalır
         const z = kural.nodes?.filter(n => n._z !== undefined || /^background/.test(n.prop || '')).pop(),
           b = z && (z._z ?? cevir(z.value, zemin));
-        v = cevir(eski, yazi, !!b && /#(b33524|8b2a1d|181512)(?![0-9a-f])/i.test(b) && !/url/.test(b));
+        v = cevir(eski, yazi, !!b && K.acik?.test(b) && !/url/.test(b));
       } else if (f) v = cevir(eski, f);
       if (/^background/.test(p)) {
-        v = v.replace(/gorseller\/(?!desen|imlec)(\w+)/g, 'gorseller/tb_$1');
+        v = v.replace(/gorseller\/(?!desen|imlec)(\w+)/g, `gorseller/${K.on}$1`);
       }
     }
     if (p !== d.prop) return;
@@ -140,11 +161,12 @@ function tasbaski(css) {
     if (!d._yeni && !TUR(d.prop) && !/shadow|radius|^filter$|^background/.test(d.prop)) d.remove();
   });
   // kırmızı ya da mürekkep zeminde kendi yazı rengi olmayan kutu açık yazı alır
-  kok.walkRules(k => {
-    if (k.nodes.some(n => n.prop === 'color') || /::|^\d|from|to$/.test(k.selector)) return;
-    const z = k.nodes.filter(n => n._z).pop();
-    if (z && /^#(b33524|8b2a1d|181512)$/i.test(z.value.trim())) k.append({ prop: 'color', value: '#f6eeda' });
-  });
+  if (K.duz)
+    kok.walkRules(k => {
+      if (k.nodes.some(n => n.prop === 'color') || /::|^\d|from|to$/.test(k.selector)) return;
+      const z = k.nodes.filter(n => n._z).pop();
+      if (z && /^#(b33524|8b2a1d|181512)$/i.test(z.value.trim())) k.append({ prop: 'color', value: '#f6eeda' });
+    });
   kok.walkComments(c => c.remove());
   for (let i = 0; i < 3; i++)
     kok.walk(n => {
@@ -152,4 +174,4 @@ function tasbaski(css) {
     });
   return kok.toString();
 }
-module.exports = { tasbaski, cizim, lch, ayir };
+module.exports = { tasbaski: t => donustur(t, TASBASKI), kokboyasi: t => donustur(t, KOKBOYASI), cizim, lch, ayir };

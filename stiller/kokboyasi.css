@@ -1,0 +1,98 @@
+/* KÖKBOYASI PERDE: çevrilen stillerin üstüne binen el işi. Ceviz çerçeve, yazma bezi, kök kırmızısı.
+   Seçiciler hep html.t-kokboyasi ile başlar */
+html.t-kokboyasi {
+  --ceviz: #3b281e;
+  --kumas: #f4e7ca;
+  --kok: #a62c22;
+  --civit: #22405a;
+  --safran: #c78d2e;
+  background: #22405a url(../gorseller/kp_duvar.webp) 0 0/240px;
+}
+/* YAZMA BORDÜRÜ: haritanın kenarındaki damgalı şerit bütün büyük kutularda aynıdır */
+html.t-kokboyasi :is(.yaprak .kutu, .ankutu, .dkutu, .i-kutu, .kitap, #giris .g-dede, .eg-liste > div) {
+  border: 0 solid #0000;
+  border-image: url(../gorseller/kp_bordur.webp) 56 / 12px / 0 round;
+  border-radius: 0;
+  box-shadow: 0 10px 26px #1f130d77;
+}
+html.t-kokboyasi :is(#giris .g-dede, .eg-liste > div) {
+  border-image-width: 7px;
+}
+html.t-kokboyasi .kitap {
+  border-image-width: 13px;
+}
+/* üst şerit: perde kornişi. Desen yazının altına girmez */
+html.t-kokboyasi header {
+  background: linear-gradient(#2b1b13f5, #2b1b13e0 82%, #2b1b1300);
+}
+html.t-kokboyasi header > button {
+  background: #4a2f20;
+}
+html.t-kokboyasi #panel {
+  box-shadow:
+    0 0 0 2px #c78d2e,
+    0 0 0 5px #2b1b13,
+    0 8px 20px #1f130d66;
+}
+html.t-kokboyasi #olcu .k-halk > small {
+  color: #b9c98a;
+}
+html.t-kokboyasi #olcu .k-devlet > small {
+  color: #f0937c;
+}
+/* çivit düğmeler: ana ekran çivit, ceviz yalnız çerçevede */
+html.t-kokboyasi #giris .liste :is(button:not(.bas), .satir) {
+  background: #22405af2 !important;
+}
+html.t-kokboyasi #giris .on {
+  background: linear-gradient(90deg, #14283af2 18%, #14283a99 32%, #14283a00 52%) !important;
+}
+html.t-kokboyasi #giris .liste .temakart.secili {
+  outline: 3px solid #f0c565;
+  background: #7a2a1e !important;
+}
+html.t-kokboyasi .rc-tam :is(.bulut, [class*="bulut"]) {
+  opacity: 0.92;
+}
+html.t-kokboyasi #intro :is(.i-cubuk, #i-geri) {
+  text-shadow: 0 1px 4px #1f130d;
+}
+html.t-kokboyasi #giris .liste button:hover:not(:disabled, .bas) {
+  background: #a62c22 !important;
+}
+/* KIRK MAKAM: çivit geceden mum ışığına */
+html.t-kokboyasi #makam {
+  background: radial-gradient(120% 90% at 50% 0, #34586c, #17304a 78%);
+}
+html.t-kokboyasi #makam[data-k="1"] {
+  background: radial-gradient(120% 90% at 50% 0, #7a4a3c, #22304a 78%);
+}
+html.t-kokboyasi #makam[data-k="2"] {
+  background: radial-gradient(120% 90% at 50% 0, #b5702f, #5a2a1c 78%);
+}
+html.t-kokboyasi #makam[data-k="3"] {
+  background: radial-gradient(120% 90% at 50% 0, #f6dfa4, #c78d2e 78%);
+}
+html.t-kokboyasi #makam .b-ust {
+  background: #2b1b13;
+}
+html.t-kokboyasi #makam li:not(.var) {
+  background: #3b281e;
+}
+/* telefonda yer dar: kutunun yazısı kenara yakın durur, bordür yerine düz ceviz çizgi */
+html.tel.t-kokboyasi :is(.yaprak .kutu, .ankutu, .dkutu, .kitap) {
+  border-image: none !important;
+  box-shadow: 0 0 0 3px #5a2a1c !important;
+}
+html.tel.t-kokboyasi .yaprak .kutu {
+  box-shadow: inset 0 3px 0 #5a2a1c !important;
+}
+/* final sahnesinin adı açık resimde de okunsun */
+html.t-kokboyasi #sonsahne h2 {
+  width: max-content;
+  max-width: 90vw;
+  margin-inline: auto;
+  padding: 2px 26px 8px;
+  background: #2b1b13e6;
+  outline: 2px solid #c78d2e;
+}

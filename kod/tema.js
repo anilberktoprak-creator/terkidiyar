@@ -3,7 +3,7 @@
 // Temanın resimleri gorseller/ içinde kendi ön adıyla durur: taşbaskıda tb_harita.webp gibi
 {
   const TEMA = window.TEMA || '',
-    ON = { tasbaski: 'tb_' }[TEMA] || '',
+    ON = { tasbaski: 'tb_', kokboyasi: 'kp_' }[TEMA] || '',
     // eğitimdeki müzik kareleri temada kendi sahnesiyle gösterilir
     ES = {
       muzik_konya: 'sahne_kubbe',
@@ -32,15 +32,56 @@
       ne: 'Eski kitap resimleri gibi. Mürekkep çizgi, soluk renk, sade kutular.',
       r: 'gorseller/tb_sahne_oba.webp',
     },
+    {
+      id: 'kokboyasi',
+      ad: 'Kökboyası Perde',
+      ne: 'Gölge oyunu perdesi ve Tokat yazması gibi. Boyalı deri, iğne delikleri, damgalar.',
+      r: 'gorseller/kp_sahne_oba.webp',
+    },
   ];
-  if (TEMA === 'tasbaski') {
+  if (TEMA) {
+    const PERDE = TEMA === 'kokboyasi';
     // İNSANLAR, HAYVANLAR, SİMGELER: çizim kodu aynı kalır, sayfaya girerken renkleri solar ve sağ yanlarına tarama biner
-    const MUREKKEP = '#181512',
+    const MUREKKEP = PERDE ? '#2b1b13' : '#181512',
       ON_ = {},
       hx = n =>
         Math.round(Math.max(0, Math.min(255, n)))
           .toString(16)
           .padStart(2, '0');
+    // Kökboyası: renkler doygun kalır ama hepsi aynı boya kazanından çıkar: kök kırmızısı, safran, çivit, ceviz, zeytin
+    const KAZAN = [
+      [0, 6, 0.86],
+      [12, 11, 0.9],
+      [28, 28, 0.96],
+      [45, 38, 0.96],
+      [60, 46, 0.86],
+      [85, 68, 0.66],
+      [120, 84, 0.56],
+      [160, 110, 0.46],
+      [185, 200, 0.6],
+      [220, 208, 0.68],
+      [250, 216, 0.55],
+      [285, 340, 0.4],
+      [330, 356, 0.62],
+      [360, 366, 0.86],
+    ];
+    const boyaPerde = (r, g, b, a, c, l) => {
+      let i = 1;
+      while (KAZAN[i][0] < a) i++;
+      const [x0, y0, d0] = KAZAN[i - 1],
+        [x1, y1, d1] = KAZAN[i],
+        t = (a - x0) / (x1 - x0),
+        H = i > 11 && i < 13 ? y0 + (y1 - y0) * t : i === 11 ? (t < 0.5 ? y0 : y1) : y0 + (y1 - y0) * t,
+        C = c * (c < 0.12 ? 0.9 : d0 + (d1 - d0) * t) * 0.94,
+        f = n => {
+          const k = (n + ((H + 360) % 360) / 60) % 6;
+          return -C * Math.max(0, Math.min(k, 4 - k, 1));
+        },
+        v = [f(5), f(3), f(1)],
+        o = 0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2],
+        L = 0.03 + 0.92 * l;
+      return '#' + v.map((e, j) => hx(255 * (L + e - o + [0.02, 0.004, -0.03][j]))).join('');
+    };
     const renk = h => {
       h = h.toLowerCase();
       if (ON_[h]) return ON_[h];
@@ -55,6 +96,7 @@
       let a = 0,
         q;
       if (c) a = 60 * (mx === r ? ((g - b) / c + 6) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4);
+      if (PERDE) return (ON_[h] = (l < 0.17 ? MUREKKEP : boyaPerde(r, g, b, a, c, l)) + son);
       // koyu renkler mürekkebe, kırmızı mühür kırmızısına, mor toprak rengine döner; ten ve sarı sıcak kalır
       if (l < 0.17) q = MUREKKEP;
       else if (c > 0.36 && (a < 14 || a > 345)) q = l > 0.52 ? '#cf8468' : l < 0.25 ? '#83301f' : '#b04330';
@@ -87,7 +129,11 @@
           `<stop offset="${x - 0.006}" stop-opacity="0"/><stop offset="${x - 0.006}" stop-opacity=".5"/><stop offset="${x + 0.006}" stop-opacity=".5"/><stop offset="${x + 0.006}" stop-opacity="0"/>`,
       )
       .join('');
-    const TANIM = `<linearGradient id="tbten" x1="0" y1="0" x2="1" y2=".22">${tDur.replace(/<stop/g, `<stop stop-color="${MUREKKEP}"`)}</linearGradient><linearGradient id="tbtara" x1="0" y1="0" x2="1" y2=".22">${dur.replace(/<stop/g, `<stop stop-color="${MUREKKEP}"`)}</linearGradient>`;
+    // perdede tarama yerine: tende yumuşak ışık, kumaşta iğne deliği sıraları
+    const PTANIM = `<linearGradient id="tbten" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".2"/><stop offset=".55" stop-color="#ffe9b8" stop-opacity="0"/><stop offset=".78" stop-color="${MUREKKEP}" stop-opacity="0"/><stop offset=".8" stop-color="${MUREKKEP}" stop-opacity=".17"/></linearGradient><pattern id="tbtara" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><g fill="${MUREKKEP}" opacity=".3"><circle cx="3.2" cy="3.2" r="2"/><circle cx="9.7" cy="9.7" r="2"/></g><g fill="#fbeecb" opacity=".8"><circle cx="3.2" cy="3.2" r="1.15"/><circle cx="9.7" cy="9.7" r="1.15"/></g></pattern>`;
+    const TANIM = PERDE
+      ? PTANIM
+      : `<linearGradient id="tbten" x1="0" y1="0" x2="1" y2=".22">${tDur.replace(/<stop/g, `<stop stop-color="${MUREKKEP}"`)}</linearGradient><linearGradient id="tbtara" x1="0" y1="0" x2="1" y2=".22">${dur.replace(/<stop/g, `<stop stop-color="${MUREKKEP}"`)}</linearGradient>`;
     const uygun = (dolgu, cizgi, kal, ozel) =>
       !ozel && kal >= 2 && dolgu && dolgu !== 'none' && dolgu[0] === '#' && cizgi && cizgi !== 'none';
     // yazı hâlindeki çizim: resme çevrilen oyuncular (oyuncu.js) buradan geçer
@@ -152,6 +198,7 @@
     };
     const koyult = d => {
       if (d[0] !== '#') return d;
+      if (PERDE) return renk(d);
       const h = renk(d.slice(0, 7)),
         v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)),
         l = 0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2];

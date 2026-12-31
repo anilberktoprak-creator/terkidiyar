@@ -1,5 +1,5 @@
-// Taşbaskı haritalarında akan sular, tüten ocaklar (1600 x 1000). incelemeler/tasbaski/harita.js üretir
-if (window.TEMA === 'tasbaski') {
+// Tema haritalarında (hepsinde nehirler ve evler aynı yerdedir) akan sular, tüten ocaklar (1600 x 1000). incelemeler/tasbaski/harita.js üretir
+if (window.TEMA) {
   const Y = {
     'tokat': {
       'i': [
