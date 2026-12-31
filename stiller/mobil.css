@@ -1918,7 +1918,7 @@ main > .ortaperde {
   #giris .liste.temalar .alt:not([role]) {
     display: none;
   }
-  #giris .liste.temalar :is(h2, .alt, [data-m]) {
+  #giris .liste.temalar :is(h2, .alt) {
     grid-column: 1/-1;
     margin: 0 !important;
   }
@@ -1930,7 +1930,7 @@ main > .ortaperde {
   #giris .liste .temakart img {
     grid-row: auto;
     width: 100%;
-    height: 64px;
+    height: 48px;
   }
   /* yan tutulan telefonda alçaklık az: resim ve ad yeter, iki sıra kaydırmadan sığar */
   #giris .liste .temakart small {
@@ -2145,5 +2145,33 @@ main > .ortaperde {
   }
   #panel .kumeler:has(.k-ben button:nth-child(4)) .kume button {
     gap: 0 2px !important;
+  }
+}
+
+/* Temalar, dik telefon: iki sütun, resim ve ad. Beş görünüş ve Geri kaydırmadan sığar */
+@media (orientation: portrait) {
+  #giris .liste.temalar {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  #giris .liste.temalar :is(h2, .alt) {
+    grid-column: 1/-1;
+    margin: 0 !important;
+  }
+  #giris .liste .temakart {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    padding: 9px !important;
+  }
+  #giris .liste .temakart img {
+    grid-row: auto;
+    width: 100%;
+    height: 78px;
+  }
+  #giris .liste .temakart b {
+    font-size: 20px;
+  }
+  #giris .liste .temakart small {
+    display: none;
   }
 }

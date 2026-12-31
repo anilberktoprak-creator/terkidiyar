@@ -3695,8 +3695,12 @@ html.hafif #dervis:not(.yuruyen) :is(.eteg, .kesk) {
     width: min(92vw, 700px);
     grid-template-columns: 1fr 1fr;
   }
-  html:not(.tel) #giris .liste.temalar :is(h2, .alt, [data-m]) {
+  html:not(.tel) #giris .liste.temalar :is(h2, .alt) {
     grid-column: 1/-1;
+    margin-block: 0;
+  }
+  html:not(.tel) #giris .liste.temalar [data-m] {
+    align-self: end;
   }
   html:not(.tel) #giris .liste .temakart {
     grid-template-columns: 112px 1fr;
@@ -3733,4 +3737,11 @@ html.hafif #dervis:not(.yuruyen) :is(.eteg, .kesk) {
 #giris .liste .temakart.secili {
   outline: 3px solid var(--altin);
   outline-offset: 1px;
+}
+
+/* ilk açılışta dede sözü menüden geniş durur: üç satıra iner, amblem yukarıdaki düğmeye değmez */
+@media (min-width: 900px) {
+  html:not(.tel) #giris .liste .g-dede {
+    margin-right: -130px;
+  }
 }

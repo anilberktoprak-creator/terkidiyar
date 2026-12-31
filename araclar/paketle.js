@@ -26,7 +26,7 @@ const OYUN =
 const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil calar hata'.split(' ');
 
 // TEMALAR: her biri yalnız seçilince iner. Renkleri araclar/tema.js çevirir, elle yazılanlar stiller/<ad>.css içinde
-const TEMA = ['tasbaski', 'kokboyasi', 'kilim'];
+const TEMA = ['tasbaski', 'kokboyasi', 'kilim', 'murakka'];
 
 const oku = y =>
   y === 'kod/oyun.js'

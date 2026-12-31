@@ -210,7 +210,7 @@ html.t-tasbaski #s-dizin button:not(.simdi) {
 }
 @media (max-width: 700px) {
   html.t-tasbaski #giris .on {
-    background: linear-gradient(#e8dec8f2 20%, #e8dec800 36%, #e8dec800 45%, #e8dec8 75%);
+    background: linear-gradient(#e8dec8f2 20%, #e8dec8b8 36%, #e8dec8b8 45%, #e8dec8 75%);
   }
 }
 @media (max-width: 950px) and (max-height: 500px) {
@@ -230,4 +230,8 @@ html.t-tasbaski #sonsahne h2 {
   background: var(--kag);
   color: var(--mur);
   outline: 1.5px solid var(--mur);
+}
+/* klavyeyle gelinen menü düğmesinde yazı kâğıtta kaybolmasın */
+html.t-tasbaski #giris .liste button:focus-visible:not(.bas, :hover) {
+  color: var(--mur);
 }

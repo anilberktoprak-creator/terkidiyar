@@ -1,0 +1,320 @@
+/* MURAKKA: çevrilen stillerin üstüne binen el işi. Âharlı kâğıt, altın cetvel, köşelerde tezhip, zeminde ebru.
+   Kırmızı yalnız tehlikede ve asıl düğmede, başlıklar lacivert. Seçiciler hep html.t-murakka ile başlar */
+html.t-murakka {
+  --mur: #33231a;
+  --kag: #fbf4e1;
+  --sepya: #5a4231;
+  --kirmizi: #a63a2b;
+  --kayrak: #3f6187;
+  --safran: #dcb45a;
+  background: #f3e6c8 url(../gorseller/mr_duvar.webp) 0 0/420px;
+}
+/* Şüphe arttıkça sayfa kararmaz, kenardan soluk lacivert ilerler */
+html.t-murakka body::before {
+  background: radial-gradient(ellipse at 50% 42%, #f3e6c8 30%, #f3e6c800 85%), linear-gradient(#7a3b2466, #7a3b2466);
+}
+html.t-murakka #tahta .resim {
+  filter: sepia(calc(var(--kor) * 0.35)) contrast(calc(1 + 0.08 * var(--kor)));
+}
+html.t-murakka :is(#tahta, #orta) .gravur {
+  background: #7a3b2455;
+  -webkit-mask: radial-gradient(ellipse at 50% 50%, #0000 45%, #000 100%);
+  mask: radial-gradient(ellipse at 50% 50%, #0000 45%, #000 100%);
+}
+html.t-murakka :is(#tahta, #orta) .gravur::after {
+  background: none;
+}
+/* KUTULAR */
+html.t-murakka #panel,
+html.t-murakka .yaprak,
+html.t-murakka #alt > details,
+html.t-murakka :is(#anadolu, #agac) .ankutu,
+html.t-murakka #defterim .dkutu,
+html.t-murakka #bhaber,
+html.t-murakka #bilgi,
+html.t-murakka .i-kutu,
+html.t-murakka .eg-liste > div,
+html.t-murakka #giris .g-dede,
+html.t-murakka #giris .temakart {
+  outline: 1.5px solid var(--mur);
+  outline-offset: 0;
+  box-shadow:
+    0 0 0 4px #f3e6c8,
+    0 0 0 5.5px var(--mur);
+}
+html.t-murakka #alt > details,
+html.t-murakka #bhaber,
+html.t-murakka #bilgi {
+  box-shadow: none;
+}
+html.t-murakka #giris .g-dede {
+  border: 0;
+  margin-bottom: 6px;
+}
+html.t-murakka header > button,
+html.t-murakka #olay button:not(.bas, .baglink),
+html.t-murakka #giris .liste :is(button, .satir),
+html.t-murakka #defterim nav button,
+html.t-murakka .ankutu > .anust button {
+  box-shadow: inset 0 0 0 1.5px var(--mur) !important;
+}
+html.t-murakka #giris .liste .temakart {
+  box-shadow:
+    0 0 0 4px #f3e6c8,
+    0 0 0 5.5px var(--mur) !important;
+}
+html.t-murakka #giris .liste button,
+html.t-murakka #giris .liste .satir {
+  background: #fbf4e1f5;
+  border-color: #0000;
+}
+html.t-murakka #giris .liste button.bas {
+  background: var(--kirmizi);
+  color: #fdf5e0;
+}
+html.t-murakka #giris .liste button:hover:not(:disabled, .bas, .temakart) {
+  background: #edd596;
+  color: var(--mur);
+}
+html.t-murakka #giris .liste .temakart {
+  color: var(--mur);
+}
+html.t-murakka #giris .liste .temakart {
+  margin: 6px;
+  background: var(--kag);
+}
+html.t-murakka #giris .liste .temakart.secili {
+  outline: 4px solid var(--kirmizi);
+}
+html.t-murakka #giris .liste .temakart.secili small::first-line {
+  color: var(--kirmizi);
+}
+html.t-murakka .rc-tam :is(.bulut, [class*="bulut"]) {
+  filter: saturate(0.2) sepia(0.2);
+}
+/* dede portreleri: zemin kâğıt */
+html.t-murakka .g-dede i,
+html.t-murakka #orta {
+  background-color: #f3e6c8;
+}
+/* ÖLÇÜLER */
+html.t-murakka #olcu .kume {
+  background: #fbf4e1;
+  border-top: 0;
+}
+html.t-murakka #olcu .kume > small {
+  color: var(--mur);
+  filter: none;
+}
+html.t-murakka #olcu .k-devlet > small {
+  color: #9c3021;
+}
+html.t-murakka #olcu .k-devlet {
+  background: #f2d8c6;
+}
+/* DURAKLAR */
+html.t-murakka .kare > span:not(.tas) {
+  background: #fbf4e1f2;
+  color: var(--mur);
+}
+/* KIRK MAKAM: gece soluk lacivert, nur altın */
+html.t-murakka #makam {
+  background: radial-gradient(120% 90% at 50% 0, #d3dbe0, #a9bccb 80%);
+}
+html.t-murakka #makam[data-k="1"] {
+  background: radial-gradient(120% 90% at 50% 0, #e6e0e2, #c5b9ca 80%);
+}
+html.t-murakka #makam[data-k="2"] {
+  background: radial-gradient(120% 90% at 50% 0, #f8ecd4, #e3bfa6 80%);
+}
+html.t-murakka #makam[data-k="3"] {
+  background: radial-gradient(120% 90% at 50% 0, #fdf6e2, #edd08a 80%);
+}
+html.t-murakka .b-isin {
+  background: repeating-conic-gradient(#dcb45a50 0 0.7deg, #dcb45a00 0.7deg 5deg);
+}
+html.t-murakka #makam li,
+html.t-murakka #makam li:not(.var) .b-cerag {
+  background: #f3e6c8;
+  color: var(--mur);
+  box-shadow: 0 0 0 2px var(--mur);
+}
+html.t-murakka #makam li:not(.var) .b-cerag {
+  background: none;
+  color: #6e6354;
+  box-shadow: none;
+}
+html.t-murakka #makam li.var {
+  background: #edd596;
+}
+html.t-murakka #makam li::before {
+  background: var(--kag);
+  box-shadow: 0 0 0 2px var(--mur);
+}
+html.t-murakka #makam .b-kapilar button {
+  box-shadow: inset 0 0 0 1.5px var(--mur);
+}
+html.t-murakka #makam .b-kapilar [aria-pressed="true"],
+html.t-murakka #makam .b-kapilar [aria-current],
+html.t-murakka #makam .b-kapilar .sec {
+  background: var(--safran);
+}
+/* HİKÂYE */
+html.t-murakka .i-kutu {
+  color: var(--mur);
+}
+html.t-murakka .i-kutu #i-ad {
+  background: var(--mur);
+  color: #fdf5e0;
+}
+html.t-murakka .i-cubuk,
+html.t-murakka #i-geri {
+  color: #fdf5e0;
+}
+html.t-murakka .antop *,
+html.t-murakka .cip.kotu,
+html.t-murakka .kotu > :is(b, span) {
+  color: #fdf5e0;
+}
+/* odak çizgisi: tek mürekkep çerçeve */
+html.t-murakka :is(button, a, input, summary):focus-visible {
+  outline: 3px solid var(--mur);
+  outline-offset: 2px;
+}
+html.t-murakka #intro .i-kutu #i-ad {
+  background: var(--mur);
+}
+html.t-murakka .duste #olay.kutu,
+html.t-murakka.duste #olay.kutu {
+  background: linear-gradient(#f0e0c8, #e6c7a4);
+}
+html.t-murakka .rtust * {
+  color: #fdf5e0;
+}
+html.t-murakka :is(#deyis, .dizek) em[style*="--kr"],
+html.t-murakka .antop,
+html.t-murakka .antop * {
+  color: #fdf5e0 !important;
+}
+html.t-murakka #kunye .y i {
+  background: linear-gradient(90deg, var(--kayrak) var(--w), #5b402822 var(--w));
+}
+html.t-murakka #sozluk .sayfa,
+html.t-murakka #s-dizin button:not(.simdi) {
+  color: var(--mur);
+}
+html.t-murakka .as-alt em[style*="--kr"] {
+  filter: brightness(0.72);
+}
+/* final sahnesinin adı karanlık resimde de okunsun */
+html.t-murakka #sonsahne h2 {
+  width: max-content;
+  max-width: 90vw;
+  margin-inline: auto;
+  padding: 2px 26px 8px;
+  background: var(--kag);
+  color: var(--mur);
+  outline: 1.5px solid var(--mur);
+}
+
+/* ALTIN CETVEL: büyük kutuların kenarı. Köşede lacivert tezhip, kenarda altın ve al çizgi */
+html.t-murakka :is(.yaprak .kutu, .ankutu, .dkutu, .i-kutu, .kitap, #giris .g-dede, .eg-liste > div) {
+  border: 0 solid #0000;
+  border-image: url(../gorseller/mr_bordur.webp) 56 / 14px / 0 round;
+  border-radius: 0;
+  outline: 0 !important;
+  box-shadow: 0 6px 18px #5b402840 !important;
+}
+html.t-murakka :is(#giris .g-dede, .eg-liste > div) {
+  border-image-width: 8px;
+}
+html.t-murakka .yaprak {
+  outline: 0;
+  box-shadow: none;
+}
+/* üst şerit ebrunun üstünde düz kâğıt */
+html.t-murakka header {
+  background: linear-gradient(#fbf4e1f5, #f8edd2e8 80%, #f3e6c800);
+}
+/* ince çift cetvel: altın çizgi, dışında sepya */
+html.t-murakka header > button,
+html.t-murakka #olay button:not(.bas, .baglink),
+html.t-murakka #giris .liste :is(button, .satir):not(.temakart),
+html.t-murakka #defterim nav button,
+html.t-murakka .ankutu > .anust button {
+  box-shadow:
+    inset 0 0 0 1.2px #5b4028,
+    inset 0 0 0 3.2px #fbf4e1,
+    inset 0 0 0 4.4px #c99a3c !important;
+}
+html.t-murakka #giris .liste button.bas {
+  box-shadow:
+    inset 0 0 0 1.2px #5b2018,
+    inset 0 0 0 3.2px #a63a2b,
+    inset 0 0 0 4.4px #edc877 !important;
+}
+/* lacivert başlıklar */
+html.t-murakka :is(.kutu, .ankutu, .dkutu, .kitap) :is(h1, h2),
+html.t-murakka header h1 {
+  color: #2f4f75;
+}
+/* üç küme üç ayrı yıkama: safran, çağla, gül */
+html.t-murakka #panel .k-ben.kume {
+  background: #f6e3b0 !important;
+}
+html.t-murakka #panel .k-halk.kume {
+  background: #dfe6c4 !important;
+}
+html.t-murakka #panel .k-devlet.kume {
+  background: #f2d3c4 !important;
+}
+/* kapak: lacivert gök, altın yazı */
+html.t-murakka #giris .on {
+  background: linear-gradient(90deg, #22355af0 16%, #22355a99 32%, #22355a00 54%) !important;
+}
+html.tel.t-murakka #giris .on {
+  background: linear-gradient(#22355ae0, #22355aa6 60%, #22355a40) !important;
+}
+html.t-murakka #giris :is(h1, .liste > h2) {
+  color: #f0cd7c !important;
+  text-shadow: 0 2px 0 #1b2944;
+}
+html.t-murakka #giris .on > p,
+html.t-murakka #giris .on > div > p,
+html.t-murakka #giris .liste > :is(p, .alt, small):not(.satir) {
+  color: #fbf1d8;
+}
+/* kapatma düğmeleri lacivert */
+html.t-murakka :is(.anust button, .dkutu nav [data-kapa], .eg-lalt button) {
+  background: #3f6187;
+  color: #fdf5e0;
+  box-shadow:
+    inset 0 0 0 1.2px #22355a,
+    inset 0 0 0 3.2px #3f6187,
+    inset 0 0 0 4.4px #edc877 !important;
+}
+/* telefonda yer dar: cetvel incelir, yazının üstüne binmez */
+html.tel.t-murakka :is(.yaprak .kutu, .ankutu, .dkutu, .kitap) {
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 2px #c99a3c,
+    inset 0 0 0 3px #5b4028 !important;
+}
+html.tel.t-murakka .yaprak .kutu {
+  box-shadow:
+    inset 0 3px 0 #c99a3c,
+    inset 0 4.2px 0 #5b4028 !important;
+}
+/* anlatanın adı: dede al, torun lacivert kurdele */
+html.t-murakka :is(#intro, #final) :is(#i-ad, #f-ad) {
+  background: #a63a2b !important;
+  color: #fdf5e0;
+}
+html.t-murakka #intro[data-kim="a"] #i-ad,
+html.t-murakka #final[data-kim="a"] #f-ad {
+  background: #3f6187 !important;
+}
+/* klavyeyle gelinen menü düğmesinde yazı kâğıtta kaybolmasın */
+html.t-murakka #giris .liste button:focus-visible:not(.bas, :hover) {
+  color: var(--mur);
+}

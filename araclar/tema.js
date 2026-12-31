@@ -125,9 +125,46 @@ function kilim_(L, C, H, a) {
   if (H < 105) return yaz(L > 0.88 ? rgb(L * 0.98, C * 0.95, 86) : rgb(L * 0.95, C * 0.88, 78), a);
   return yaz(rgb(L * 0.93, C * 0.7, 125), a);
 }
+// MURAKKA: âharlı kâğıt üstüne sepya yazı, sulu boya renkler, altın cetvel. Kırmızı asıl iş ve tehlike, lacivert başlık
+const SEPYA = '#33231a',
+  MAL = '#a63a2b',
+  KAGIT = '#fbf4e1';
+function mZemin(L, C, H, a) {
+  if (kirmizi(L, C, H)) return yaz(L < 0.33 ? '#863024' : MAL, a);
+  if (L > 0.93 && a < 0.45) return yaz('#8a6a3c', a * 0.6);
+  if (L > 0.82) return yaz(altin(L, C, H) && C > 0.1 ? '#edd596' : KAGIT, a);
+  if (altin(L, C, H)) return yaz('#dcb45a', a);
+  if (C < 0.03 && L < 0.35) return yaz(SEPYA, a);
+  if (L < 0.56) return yaz(L < 0.27 ? '#f0e2c0' : L < 0.4 ? '#f7ecd2' : '#e6d6ae', a > 0.5 ? Math.min(1, a * 1.15) : a);
+  return yaz(rgb(L, C * 0.72, H), a);
+}
+function mYazi(L, C, H, a, ustunde) {
+  if (ustunde) return yaz(L > 0.55 ? '#fdf5e0' : SEPYA, a);
+  if (C > 0.09 && (H < 48 || H > 340) && L < 0.82) return yaz('#9c3021', a);
+  if (altin(L, C, H) && C > 0.1) return yaz('#7a4f12', a);
+  if (C > 0.1 && H > 105) return yaz(rgb(0.42, Math.min(C, 0.09), H), a);
+  return yaz(L > 0.45 && L < 0.62 ? '#5a4231' : SEPYA, a < 1 ? Math.max(a, 0.78) : 1);
+}
+function mKenar(L, C, H, a) {
+  if (kirmizi(L, C, H) && L > 0.45) return yaz(MAL, a);
+  return yaz(altin(L, C, H) ? '#b98a34' : '#5b4028', L > 0.9 && a < 0.6 ? a * 0.9 : a);
+}
+function mCizim(L, C, H, a) {
+  if (L < 0.27) return yaz('#3b2a20', a);
+  return yaz(rgb(0.3 + 0.67 * ((L - 0.2) / 0.8) ** 1.02, C * (H > 285 && H < 345 ? 0.5 : 0.78), H), a);
+}
 const TASBASKI = { on: 'tb_', zemin, yazi, kenar, cizim, duz: 1, acik: /#(b33524|8b2a1d|181512)(?![0-9a-f])/i },
   KOKBOYASI = { on: 'kp_', zemin: kokboyasi_, yazi: kokboyasi_, kenar: kokboyasi_, cizim: kokboyasi_ },
-  KILIM = { on: 'kl_', zemin: kilim_, yazi: kilim_, kenar: kilim_, cizim: kilim_ };
+  KILIM = { on: 'kl_', zemin: kilim_, yazi: kilim_, kenar: kilim_, cizim: kilim_ },
+  MURAKKA = {
+    on: 'mr_',
+    zemin: mZemin,
+    yazi: mYazi,
+    kenar: mKenar,
+    cizim: mCizim,
+    duz: 1,
+    acik: /#(a63a2b|863024|33231a)(?![0-9a-f])/i,
+  };
 function donustur(css, K) {
   const { zemin, yazi, kenar, cizim } = K,
     TUR = p => TURLER(p, K);
@@ -181,7 +218,8 @@ function donustur(css, K) {
     kok.walkRules(k => {
       if (k.nodes.some(n => n.prop === 'color') || /::|^\d|from|to$/.test(k.selector)) return;
       const z = k.nodes.filter(n => n._z).pop();
-      if (z && /^#(b33524|8b2a1d|181512)$/i.test(z.value.trim())) k.append({ prop: 'color', value: '#f6eeda' });
+      if (z && /^#(b33524|8b2a1d|181512|a63a2b|863024|33231a)$/i.test(z.value.trim()))
+        k.append({ prop: 'color', value: '#f6eeda' });
     });
   kok.walkComments(c => c.remove());
   for (let i = 0; i < 3; i++)
@@ -194,6 +232,7 @@ module.exports = {
   tasbaski: t => donustur(t, TASBASKI),
   kokboyasi: t => donustur(t, KOKBOYASI),
   kilim: t => donustur(t, KILIM),
+  murakka: t => donustur(t, MURAKKA),
   cizim,
   lch,
   ayir,

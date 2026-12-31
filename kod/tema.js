@@ -3,7 +3,7 @@
 // Temanın resimleri gorseller/ içinde kendi ön adıyla durur: taşbaskıda tb_harita.webp gibi
 {
   const TEMA = window.TEMA || '',
-    ON = { tasbaski: 'tb_', kokboyasi: 'kp_', kilim: 'kl_' }[TEMA] || '',
+    ON = { tasbaski: 'tb_', kokboyasi: 'kp_', kilim: 'kl_', murakka: 'mr_' }[TEMA] || '',
     // eğitimdeki müzik kareleri temada kendi sahnesiyle gösterilir
     ES = {
       muzik_konya: 'sahne_kubbe',
@@ -44,12 +44,19 @@
       ne: 'Dağlar, ağaçlar kilim gibi dokunmuş. Evler, insanlar dikişli keçe.',
       r: 'gorseller/kl_sahne_oba.webp',
     },
+    {
+      id: 'murakka',
+      ad: 'Murakka',
+      ne: 'Saray albümü gibi. Sulu boya minyatür, altın cetvel, ebru kâğıdı.',
+      r: 'gorseller/mr_sahne_oba.webp',
+    },
   ];
   if (TEMA) {
     const KILIM = TEMA === 'kilim',
-      PERDE = TEMA === 'kokboyasi' || KILIM; // ikisi de boya kazanından geçer, kumaş deseni ayrıdır
+      MURAKKA = TEMA === 'murakka', // sulu boya: renkler yerinde kalır, açılır; tarama yerine yumuşak gölge
+      PERDE = TEMA === 'kokboyasi' || KILIM || MURAKKA; // ikisi de boya kazanından geçer, kumaş deseni ayrıdır
     // İNSANLAR, HAYVANLAR, SİMGELER: çizim kodu aynı kalır, sayfaya girerken renkleri solar ve sağ yanlarına tarama biner
-    const MUREKKEP = KILIM ? '#2a1c17' : PERDE ? '#2b1b13' : '#181512',
+    const MUREKKEP = MURAKKA ? '#3b2a20' : KILIM ? '#2a1c17' : PERDE ? '#2b1b13' : '#181512',
       ON_ = {},
       hx = n =>
         Math.round(Math.max(0, Math.min(255, n)))
@@ -74,6 +81,11 @@
     ];
     // yün boyası biraz daha soluk
     if (KILIM) for (const k of KAZAN) k[2] *= 0.88;
+    if (MURAKKA)
+      KAZAN.forEach((k, i) => {
+        k[1] = [8, 12, 28, 42, 54, 82, 114, 154, 188, 214, 238, 292, 338, 368][i];
+        k[2] = [0.76, 0.8, 0.9, 0.86, 0.76, 0.6, 0.54, 0.48, 0.52, 0.58, 0.5, 0.42, 0.52, 0.76][i];
+      });
     const boyaPerde = (r, g, b, a, c, l) => {
       let i = 1;
       while (KAZAN[i][0] < a) i++;
@@ -88,7 +100,7 @@
         },
         v = [f(5), f(3), f(1)],
         o = 0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2],
-        L = 0.03 + 0.92 * l;
+        L = MURAKKA ? 0.085 + 0.885 * l : 0.03 + 0.92 * l;
       return '#' + v.map((e, j) => hx(255 * (L + e - o + [0.02, 0.004, -0.03][j]))).join('');
     };
     const renk = h => {
@@ -140,9 +152,11 @@
       .join('');
     // perdede tarama yerine: tende yumuşak ışık, kumaşta iğne deliği sıraları
     // keçede kısa çapraz iplikler, perdede iğne deliği sıraları
-    const KUMAS = KILIM
-      ? `<pattern id="tbtara" width="12" height="12" patternUnits="userSpaceOnUse"><g stroke-width="1.5" stroke-linecap="round"><path d="M1.5 4.5l3-3M7.5 10.5l3-3" stroke="${MUREKKEP}" stroke-opacity=".3"/><path d="M7.5 1.5l3 3M1.5 7.5l3 3" stroke="#f4ead2" stroke-opacity=".42"/></g></pattern>`
-      : `<pattern id="tbtara" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><g fill="${MUREKKEP}" opacity=".3"><circle cx="3.2" cy="3.2" r="2"/><circle cx="9.7" cy="9.7" r="2"/></g><g fill="#fbeecb" opacity=".8"><circle cx="3.2" cy="3.2" r="1.15"/><circle cx="9.7" cy="9.7" r="1.15"/></g></pattern>`;
+    const KUMAS = MURAKKA
+      ? `<linearGradient id="tbtara" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#fff6dc" stop-opacity=".34"/><stop offset=".45" stop-color="#fff6dc" stop-opacity="0"/><stop offset=".6" stop-color="${MUREKKEP}" stop-opacity="0"/><stop offset="1" stop-color="${MUREKKEP}" stop-opacity=".26"/></linearGradient>`
+      : KILIM
+        ? `<pattern id="tbtara" width="12" height="12" patternUnits="userSpaceOnUse"><g stroke-width="1.5" stroke-linecap="round"><path d="M1.5 4.5l3-3M7.5 10.5l3-3" stroke="${MUREKKEP}" stroke-opacity=".3"/><path d="M7.5 1.5l3 3M1.5 7.5l3 3" stroke="#f4ead2" stroke-opacity=".42"/></g></pattern>`
+        : `<pattern id="tbtara" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><g fill="${MUREKKEP}" opacity=".3"><circle cx="3.2" cy="3.2" r="2"/><circle cx="9.7" cy="9.7" r="2"/></g><g fill="#fbeecb" opacity=".8"><circle cx="3.2" cy="3.2" r="1.15"/><circle cx="9.7" cy="9.7" r="1.15"/></g></pattern>`;
     const PTANIM = `<linearGradient id="tbten" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".2"/><stop offset=".55" stop-color="#ffe9b8" stop-opacity="0"/><stop offset=".78" stop-color="${MUREKKEP}" stop-opacity="0"/><stop offset=".8" stop-color="${MUREKKEP}" stop-opacity=".17"/></linearGradient>${KUMAS}`;
     const TANIM = PERDE
       ? PTANIM
@@ -211,7 +225,7 @@
     };
     const koyult = d => {
       if (d[0] !== '#') return d;
-      if (PERDE) return renk(d);
+      if (PERDE && !MURAKKA) return renk(d);
       const h = renk(d.slice(0, 7)),
         v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)),
         l = 0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2];
