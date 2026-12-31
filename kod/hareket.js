@@ -535,8 +535,6 @@
     kay = -999;
   addEventListener('scroll', () => (kay = performance.now()), { passive: true });
   (function don(t) {
-    requestAnimationFrame(don);
-    if (t - son < (window.HAFIF ? 64 : 31) || t - kay < 140) return;
     if (kapali() || window.ORTULU?.()) {
       if (son) {
         son = 0;
@@ -545,8 +543,11 @@
         korSil();
         korGor(false);
       }
+      setTimeout(() => requestAnimationFrame(don), document.hidden ? 1000 : 350);
       return;
     }
+    requestAnimationFrame(don);
+    if (t - son < (window.HAFIF ? 64 : 31) || t - kay < 140) return;
     const d = son ? Math.min(0.1, (t - son) / 1000) : 0.03;
     son = t;
     if (gor && D && W) kare(t / 1000, d);

@@ -14,10 +14,12 @@ const taze = () => S.gecAd === S.adim,
 // günün saati: her yürüyüşte bir vakit geçer, yalnız ışığı değiştirir
 const VAKIT = ['sabah', 'ogle', 'aksam', 'gece'],
   vakit = () => VAKIT[S.adim % 4];
-let anSec = '';
+let anSec = '',
+  anOdak = null;
 function anadoluAc(id) {
   anSec = id || S.bol;
   const o = $('anadolu');
+  if (o.hidden) anOdak = document.activeElement;
   o.hidden = false;
   anadoluCiz();
   const y = o.querySelector('.anyer.secili');
@@ -25,7 +27,11 @@ function anadoluAc(id) {
   if (y && EN() < 620) y.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 const anadoluKapa = () => {
-  $('anadolu').hidden = true;
+  const o = $('anadolu');
+  if (o.hidden) return;
+  o.hidden = true;
+  anOdak?.isConnected && anOdak.focus({ preventScroll: true });
+  anOdak = null;
 };
 function anadoluCiz() {
   const X = q => [(q[0] - 25.5) * 82.9, (42.4 - q[1]) * 118],

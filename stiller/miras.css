@@ -204,19 +204,19 @@
 
 /* Ocakta Eşya İşleme ekranı */
 .isle-adim {
-  margin: 8px 0;
+  margin: 4px 0 6px;
 }
 .isle-esya {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 6px;
+  margin-bottom: 6px;
 }
 .isle-esya button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
+  gap: 6px;
+  padding: 4px 10px;
   border: 2px solid #2b152630;
   border-radius: 4px 14px;
   background: #fdf1f3;
@@ -227,18 +227,23 @@
   background: #fff2d8;
 }
 .isle-esya svg {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
 }
 .yapilar.isle-yama {
-  gap: 4px;
+  gap: 3px;
 }
 .yapilar.isle-yama button {
-  padding: 5px 10px;
+  padding: 3px 9px;
+  min-height: 0;
+  line-height: 1.2;
+}
+.yapilar.isle-yama button > small {
+  line-height: 1.18;
 }
 .yapilar.isle-yama svg {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
 }
 
 /* Menakıbname Çile mühürleri */

@@ -43,12 +43,25 @@ $('mevsim').addEventListener('click', mevsimAc);
 $('hava').addEventListener('click', mevsimAc);
 $('mevbil').addEventListener('click', mevsimAc);
 $('agdugme').addEventListener('click', () => agacAc());
+const ODAK_SEC =
+  'button:not([disabled]):not([hidden]),a[href],input:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
+function odakTuzak(kok, ev) {
+  const L = [...kok.querySelectorAll(ODAK_SEC)].filter(e => e.offsetParent !== null);
+  if (!L.length) return;
+  const ilk = L[0],
+    son = L[L.length - 1];
+  if (
+    ev.shiftKey
+      ? document.activeElement === ilk || !kok.contains(document.activeElement)
+      : document.activeElement === son || !kok.contains(document.activeElement)
+  ) {
+    ev.preventDefault();
+    (ev.shiftKey ? son : ilk).focus({ preventScroll: true });
+  }
+}
 $('agac').addEventListener('click', ev => {
   const b = ev.target.closest('button');
-  if (ev.target.id === 'agac' || b?.dataset.kapa) {
-    $('agac').hidden = true;
-    return;
-  }
+  if (ev.target.id === 'agac' || b?.dataset.kapa) return agacKapa();
   if (b?.dataset.agsek) return agSekme(b.dataset.agsek);
   if (b?.dataset.kokdeg) return kokDeg();
   if (b?.dataset.dalac) return dalAc(b.dataset.dalac);
@@ -61,9 +74,11 @@ $('agac').addEventListener('click', ev => {
 addEventListener(
   'keydown',
   ev => {
-    if (!$('agac').hidden && ev.key === 'Escape') {
+    if ($('agac').hidden) return;
+    if (ev.key === 'Tab') return odakTuzak($('agac'), ev);
+    if (ev.key === 'Escape') {
       ev.stopImmediatePropagation();
-      $('agac').hidden = true;
+      agacKapa();
     }
   },
   true,
@@ -85,7 +100,9 @@ $('anadolu').addEventListener('click', ev => {
 addEventListener(
   'keydown',
   ev => {
-    if (!$('anadolu').hidden && ev.key === 'Escape') {
+    if ($('anadolu').hidden) return;
+    if (ev.key === 'Tab') return odakTuzak($('anadolu'), ev);
+    if (ev.key === 'Escape') {
       ev.stopImmediatePropagation();
       anadoluKapa();
     }
@@ -102,7 +119,9 @@ $('topdugme').addEventListener('click', () => {
 addEventListener(
   'keydown',
   ev => {
-    if (dAcik && ev.key === 'Escape') {
+    if (!dAcik) return;
+    if (ev.key === 'Tab') return odakTuzak($('defterim'), ev);
+    if (ev.key === 'Escape') {
       ev.stopImmediatePropagation();
       if (!HEYBE.vazgec()) defterAc('');
     }

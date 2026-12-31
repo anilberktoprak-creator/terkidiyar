@@ -173,8 +173,6 @@
   let temiz = true,
     sesli = '';
   (function don(t) {
-    requestAnimationFrame(don);
-    if (t - son < 32) return;
     const sk = sesKapali(),
       s = sk ? '' : ort === 'ocak' ? ort : !tip ? ort : ic ? 'ic' : kis && tip === 'firtina' ? 'tipi' : tip;
     if (s !== sesli) {
@@ -188,21 +186,20 @@
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.clearRect(0, 0, cv.width, cv.height);
       }
-      if (sk || !tip) {
-        son = t;
-        return;
-      }
-      const d = Math.min(0.1, (t - son) / 1000);
-      son = t;
-      if (!ic && tip === 'firtina' && !kis) {
+      if (!sk && tip && !ic && tip === 'firtina' && !kis) {
+        const d = son ? Math.min(0.5, (t - son) / 1000) : 0.03;
         sonraki -= d;
         if (sonraki < 0) {
           sonraki = rn(6, 13);
           setTimeout(() => window.SES?.gok(), rn(350, 1200));
         }
       }
+      son = t;
+      setTimeout(() => requestAnimationFrame(don), document.hidden ? 1000 : 350);
       return;
     }
+    requestAnimationFrame(don);
+    if (t - son < 32) return;
     const d = Math.min(0.1, (t - son) / 1000);
     son = t;
     guc = Math.min(1, guc + d * 0.8);

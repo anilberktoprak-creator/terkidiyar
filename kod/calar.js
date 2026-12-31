@@ -38,7 +38,7 @@ window.CALAR_KUR = ({ A, uygula, yaz }) => {
   function ciz() {
     const h = SES.hal(),
       p = P[h.parca];
-    if (!p.yer) A.parca = h.parca;
+    if (!p.yer && !h.gecici) A.parca = h.parca;
     A.sirayla = h.sirayla;
     A.duruk = h.dur;
     yaz('terkidiyar_ayar', A);
@@ -60,7 +60,8 @@ window.CALAR_KUR = ({ A, uygula, yaz }) => {
     q('#c-ses').value = A.muzik;
     if (!M.hidden) q('.mz-res').style.backgroundImage = yol(p.resim);
   }
-  let odak = null;
+  let odak = null,
+    izSaat = 0;
   function ac() {
     if (!M.hidden) return;
     odak = document.activeElement;
@@ -72,6 +73,10 @@ window.CALAR_KUR = ({ A, uygula, yaz }) => {
     }
     ciz();
     q('.mz-iz i').style.width = SES.hal().oran * 100 + '%';
+    clearInterval(izSaat);
+    izSaat = setInterval(() => {
+      q('.mz-iz i').style.width = SES.hal().oran * 100 + '%';
+    }, 500);
     const s = q('.simdi');
     s?.scrollIntoView({ block: 'nearest' });
     (s || q('[data-c=kapat]')).focus({ preventScroll: true });
@@ -79,13 +84,12 @@ window.CALAR_KUR = ({ A, uygula, yaz }) => {
   function kapat() {
     if (M.hidden) return;
     M.hidden = true;
+    clearInterval(izSaat);
+    izSaat = 0;
     odak?.focus?.({ preventScroll: true });
   }
   SES.dinle(ciz);
   ciz();
-  setInterval(() => {
-    if (!M.hidden) q('.mz-iz i').style.width = SES.hal().oran * 100 + '%';
-  }, 500);
   const bas = ev => {
     if (ev.target === M) return kapat();
     const c = ev.target.closest('button')?.dataset.c;

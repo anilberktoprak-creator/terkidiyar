@@ -1215,6 +1215,10 @@ html:not(.az) .degis .pcer {
   color: var(--kr);
   filter: brightness(1.35);
 }
+html:not(.tema) #olcu .k-devlet > small {
+  color: #ff8c7a;
+  filter: none;
+}
 #olcu .kume > div {
   display: grid;
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));

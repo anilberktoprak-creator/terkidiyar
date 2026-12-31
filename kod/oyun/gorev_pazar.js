@@ -182,11 +182,18 @@ const ozDefter = () => {
         .join('')}</ol></div></article>`;
   return `<div class="dgor ozhikd"><h3>Kendi hikâyen</h3>${b.map(n => sat(n, 3)).join('')}${S.hik?.b ? sat(S.hik.n, S.hik.b) : ''}${!b.length && !S.hik?.b ? `<p>${TIP[S.tip][0]} olarak yürürken yalnız sana ait bir hikâye başlayacak. Yolda kendiliğinden gelir.</p>` : ''}</div>`;
 };
+let dOdak = null;
 function defterAc(ne) {
   dAcik = ne || '';
-  const o = $('defterim');
+  const o = $('defterim'),
+    yeniAc = !!ne && o.hidden;
+  if (yeniAc) dOdak = document.activeElement;
   o.hidden = !ne;
-  if (!ne) return;
+  if (!ne) {
+    dOdak?.isConnected && dOdak.focus({ preventScroll: true });
+    dOdak = null;
+    return;
+  }
   $('d-ic').innerHTML =
     ne === 'top'
       ? `<div class="dtop"><p>Bir toplulukla ${elE() === 2 ? 'iki' : 'üç'} kere yakınlaşırsan ondan el alırsın, verdiği güç hep seninle kalır. Yakınlık, onların duraklarındaki olaylardan ve görevlerden gelir.</p>${Object.entries(
@@ -224,6 +231,10 @@ function defterAc(ne) {
     b.classList.toggle('simdi', b.dataset.sek === ne);
     if (b.dataset.sek === 'gorev') b.hidden = !acildi('gorev');
   });
+  if (yeniAc)
+    (o.querySelector('[data-sek].simdi:not([hidden])') || o.querySelector('[data-kapa]'))?.focus({
+      preventScroll: true,
+    });
 }
 const giyilir = () => S.f !== 'yeni' && S.f !== 'son' && S.f !== 'bedel' && !yuruyor;
 function defterTik(ev) {

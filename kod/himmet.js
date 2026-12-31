@@ -82,7 +82,7 @@
     acik = false;
     cancelAnimationFrame(don);
     const h = SES.hal();
-    if (eski && h && !h.dur && h.parca === parca('Dem deyişi') && eski.parca !== h.parca) SES.sec(eski.parca);
+    if (eski && h && !h.dur && h.parca === parca('Dem deyişi') && eski.parca !== h.parca) SES.sec(eski.parca, 1);
     const f = () => {
       kok.hidden = true;
       kok.classList.remove('cik');
@@ -130,7 +130,7 @@
       eski = SES.hal();
       if (eski && !eski.dur) {
         const i = parca('Dem deyişi');
-        if (i >= 0 && eski.parca !== i) SES.sec(i);
+        if (i >= 0 && eski.parca !== i) SES.sec(i, 1);
       }
       kok.querySelector('.h-kapat').focus({ preventScroll: true });
       if (AZ) {
