@@ -2,8 +2,12 @@
 const AGACIK =
     '<path d="M16 30V16M16 22L7 14M16 20l9-8" stroke="#7a4a30" stroke-width="4" fill="none"/><g stroke="#2a1a18" stroke-width="1.500"><circle cx="7" cy="11" r="6" fill="#c9634a"/><circle cx="25" cy="10" r="6" fill="#5f9a5a"/><circle cx="16" cy="8" r="7" fill="#a98bcb"/></g>',
   devirK_ = t => {
-    const e = JSON.parse(t);
-    return e.yil + '-' + e.d;
+    try {
+      const e = JSON.parse(t);
+      return e && e.yil !== undefined ? e.yil + '-' + e.d : '';
+    } catch (e) {
+      return '';
+    }
   };
 function ciz(odak) {
   cizim(odak);
@@ -200,7 +204,7 @@ function cizim(odak) {
         q[0].startsWith('sar_')
           ? `${YARA[q[0].slice(4)][0]} geçer. ${q[2].r ? 'Rızık −1' : 'Bedelsiz'}`
           : q[0] === 'dilen'
-            ? `${S.ny?.id === 'dilen' ? 'Niyetini bozar. ' : ''}Rızık +${1 + dilenEk()}${rut('g', 1) ? '' : ' ya da +' + (2 + dilenEk())}${S.h > 6 ? ', Hâl −1' : ''}`
+            ? `${S.ny?.id === 'dilen' ? 'Niyetini bozar. ' : ''}Rızık +${1 + dilenEk() + ayiEk()}${rut('g', 1) ? '' : ' ya da +' + (2 + dilenEk() + ayiEk())}${S.h > 6 ? ', Hâl −1' : ''}`
             : q[0] === 'hayrat'
               ? `Her malzemeden 2 gider. Gönül +1, Feyz +${HAYRAT}`
               : q[0] === 'insa'
@@ -342,7 +346,7 @@ function cizim(odak) {
       )}</div>${S.tay ? '<button class="yan" data-a="tayyok">Vazgeç, zarı dinle</button>' : Y('mekan') && S.nf >= 2 && !S.nef ? '<button class="yan tayb" data-a="tay">Tayy-i mekân, dilediğin durağa var <b>2 Nefes</b></button>' : ''}${S.tay ? '' : S.nef ? '<button class="yan" data-a="nefyok">Vazgeç, zarı dinle</button>' : S.nf && acildi('nf') ? `<button class="yan" data-a="nef">Nefes harca, yolu kendin seç <b>${S.nf} nefesin var</b></button>` : ''}`;
   }
   if (S.f === 'kap')
-    H = `<p class="yer">Heyhat Sahrası</p><h2>${['Uykuya vardın', 'Çöl sürüyor', 'Bir durak daha', 'Son durak'][S.ruya.n >= 2 + tak('Müttekâ') ? 3 : S.ruya.n]}</h2>${IP}<p>${['Tokat yok, yol yok, zar yok. Kumun üstünde üç şey görünüyor. Hangisine yürürsen o yaklaşacak.', 'Arkana baktın, geldiğin yer silinmiş. Yine üç şey görünüyor.', 'Müttekâna yaslandın, uyku seni bırakmadı. Üç şey daha görünüyor.', 'Ufuk ağarıyor. Uyanmadan bir yere daha varabilirsin.'][S.ruya.n >= 2 + tak('Müttekâ') ? 3 : S.ruya.n].replace(/([üÜ])ç şey/, (m, u) => (S.ruya.kap.length > 3 ? (u === 'ü' ? 'dört' : 'Dört') + ' şey' : m))}</p><div class="kapilar">${S.ruya.kap.map((id, i) => `<button data-kap="${id}" style="animation-delay:${0.15 + i * 0.12}s"><svg viewBox="0 0 64 64" aria-hidden="true">${DUS_IK[id] || ''}</svg><span>${HEPSI[id].kapi}</span></button>`).join('')}</div>`;
+    H = `<p class="yer">Heyhat Sahrası</p><h2>${['Uykuya vardın', 'Çöl sürüyor', 'Bir durak daha', 'Son durak'][S.ruya.n >= 2 + tak('Müttekâ') ? 3 : S.ruya.n]}</h2>${IP}<p>${[`${DIYAR().ad} yok, yol yok, zar yok. Kumun üstünde üç şey görünüyor. Hangisine yürürsen o yaklaşacak.`, 'Arkana baktın, geldiğin yer silinmiş. Yine üç şey görünüyor.', 'Müttekâna yaslandın, uyku seni bırakmadı. Üç şey daha görünüyor.', 'Ufuk ağarıyor. Uyanmadan bir yere daha varabilirsin.'][S.ruya.n >= 2 + tak('Müttekâ') ? 3 : S.ruya.n].replace(/([üÜ])ç şey/, (m, u) => (S.ruya.kap.length > 3 ? (u === 'ü' ? 'dört' : 'Dört') + ' şey' : m))}</p><div class="kapilar">${S.ruya.kap.map((id, i) => `<button data-kap="${id}" style="animation-delay:${0.15 + i * 0.12}s"><svg viewBox="0 0 64 64" aria-hidden="true">${DUS_IK[id] || ''}</svg><span>${HEPSI[id].kapi}</span></button>`).join('')}</div>`;
   if (S.f === 'bedel') {
     const k = HEPSI[S.kart];
     H = `<p class="yer">${yer}</p><h2>Oldu, ama bedeli var</h2><p>${S.sonuc.z} Kıl payı kaldı. İstediğini alırsın, karşılığında bir şey bırakırsın.</p><div class="sec">${S.sonuc.b.map((b, i) => `<button data-i="${i}" style="animation-delay:${0.2 + i * 0.1}s">${CERAG}<span>${b.y}</span><small>${b.n}</small></button>`).join('')}</div>`;

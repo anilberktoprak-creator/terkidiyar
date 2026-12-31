@@ -142,7 +142,7 @@
       'dilsiz',
       'Yanına otur, iki suskun olun',
       { h: 2, G: 1, n: 1 },
-      'Bütün gün taşların başında konuştunuz, tek söz etmeden. Kalkarken en küçük taşı avcuna bıraktı.',
+      'Bütün gün taşların başında konuştunuz, tek söz etmeden. Kalkarken en küçük taşı avucuna bıraktı.',
       'Dilsiz bir çocukla bütün gün susarak konuşmuş. Akşam ikisi de yorgunmuş.',
     ],
     [

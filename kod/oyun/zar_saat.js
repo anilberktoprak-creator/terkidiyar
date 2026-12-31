@@ -85,6 +85,7 @@ function saatler(c) {
     S.tef = 0;
     S.e = S.e.filter(q => q !== 'Sahte berat');
     S.tk = S.tk.filter(q => q !== 'Sahte berat');
+    takDuz();
     c?.push(['Sahte berat emini geri çevirdi, sonra yandı', 0]);
     if (!c)
       S.not = (
@@ -110,12 +111,18 @@ function saatler(c) {
         const hi = o.findIndex(q => eh.includes(q)),
           i = o.splice(hi >= 0 ? hi : Math.floor(Math.random() * o.length), 1)[0];
         S.mulk[i] = 'bey';
-        c?.push([adi(i) + ' ortaklıktan alındı, beye verildi', 1]);
+        const m = adi(i) + ' ortaklıktan alındı, beye verildi';
+        if (c) c.push([m, 1]);
+        else S.not = ((S.not || '') + ' ' + m + '.').trim();
       }
     } else {
       const eb = eh.find(i => !S.mulk[i] && !S.yapi[i]),
         m = eb !== undefined ? ((S.mulk[eb] = 'bey'), [adi(eb)]) : mezat(1);
-      if (m.length) c?.push([m[0] + ' mezatta satıldı', 1]);
+      if (m.length) {
+        const y = m[0] + ' mezatta satıldı';
+        if (c) c.push([y, 1]);
+        else S.not = ((S.not || '') + ' ' + y + '.').trim();
+      }
     }
     siraya(diyarKarti('teftis', 'teftis2', 'teftis3'));
   }

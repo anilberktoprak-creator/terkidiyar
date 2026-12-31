@@ -1081,90 +1081,6 @@
       }
     return 8 * E;
   }
-  // 8. PARÇA: Mahya gecesi. 5/8 (2+3), biri söyler, meclis cevap verir
-  const MH = [
-      [
-        [0, 0, 1],
-        [2, 1, 1],
-        [3, 2, 1],
-        [4, 3, 2],
-      ],
-      [
-        [5, 0, 2],
-        [4, 2, 1],
-        [3, 3, 2],
-      ],
-      [
-        [4, 0, 1],
-        [3, 1, 1],
-        [2, 2, 1],
-        [3, 3, 1],
-        [2, 4, 1],
-      ],
-      [
-        [1, 0, 2],
-        [0, 2, 3],
-      ],
-      [
-        [4, 0, 2],
-        [7, 2, 3],
-      ],
-      [
-        [6, 0, 1],
-        [7, 1, 1],
-        [6, 2, 1],
-        [5, 3, 1],
-        [4, 4, 1],
-      ],
-      [
-        [5, 0, 1],
-        [4, 1, 1],
-        [3, 2, 1],
-        [4, 3, 2],
-      ],
-      [
-        [3, 0, 1],
-        [2, 1, 1],
-        [1, 2, 1],
-        [0, 3, 2],
-      ],
-    ],
-    MHS = [0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 7, 4, 5, 6, 7, 0, 1, 2, 7];
-  function mahya(c, o, i, t) {
-    const n = MHS.length,
-      tur = Math.floor((i - 4) / n),
-      E = 0.222 - 0.014 * Math.max(0, tur),
-      e = i - 4,
-      q = ((e % n) + n) % n,
-      cevap = q % 8 >= 4,
-      D = (b, d, s, f) => def(c, o, oyna(t + b * E), d, s, f);
-    D(0, 1, 0.5, 1);
-    D(2, 1, 0.34, 1.25);
-    D(3, 0, 0.2, 1.1);
-    D(4, 0, 0.26, 1.1);
-    if (i >= 2) {
-      D(1, 0, 0.12, 1.4);
-      D(3.5, 0, 0.09, 1.4);
-    }
-    if (tur >= 1) for (let k = 0; k < 5; k++) D(k + 0.5, 0, 0.075, 1.8);
-    if (i % 4 === 0) zil(c, o, t, 0.05);
-    cal(c, o, HU(0, -1), t, 0.26);
-    cal(c, o, HU(4, -1), t + 2 * E, 0.16);
-    if (e >= 0) {
-      for (const [d, b, u] of MH[MHS[q]]) {
-        const z = oyna(t + b * E);
-        cal(c, o, HU(d), z, 0.36);
-        if (cevap || tur > 0) cal(c, o, HU(d, 1), z + 0.008, 0.15);
-        if (u >= 2) cal(c, o, HU(d), z + E, 0.13);
-        if (cevap) kemane(c, o, z, u * E, HU(d), 0.04);
-      }
-      if (cevap && q % 2 === 0) {
-        nefes(c, o, t, 4.4 * E, 0.17, HU(0, -1));
-        nefes(c, o, t + 5 * E, 4.4 * E, 0.17, HU(q % 4 === 2 ? 0 : 3, -1));
-      }
-    }
-    return 5 * E;
-  }
   // resim: müzik penceresindeki kare, gorseller/ içinden
   const PARCALAR = [
     {
@@ -1417,7 +1333,9 @@
           })
           .then(b => new Promise((f, h) => c.decodeAudioData(b, f, h)))
           .then(b => (efb[a] = b))
-          .catch(() => {});
+          .catch(() => {
+            delete ortb[a];
+          });
   }
   // Açılmış bir parça bellekte 60 MB tutar: bilgisayar öncekini de saklar, telefon yalnız çalanı
   const bellek = {},
@@ -1444,25 +1362,48 @@
       }));
   }
   let kaynak = null;
+  function baslatKaynak(k, t) {
+    if (hat !== k.h || dur) return;
+    if (k.eski) {
+      try {
+        k.eski.stop();
+        k.eski.disconnect();
+      } catch (x) {}
+      k.eski = null;
+    }
+    const q = c.createBufferSource();
+    q.buffer = k.b;
+    if (k.p.yer) {
+      q.loop = true;
+      q.loopStart = k.dBas;
+      q.loopEnd = k.son;
+    } else
+      q.onended = () => {
+        if (hat === k.h && k.q === q && !dur) gec(sirayla ? sonrakiParca() : parca);
+      };
+    q.connect(k.h);
+    const basla = Math.max(t, c.currentTime + 0.05);
+    let ofset = k.ofset;
+    if (k.p.yer && ofset >= k.son) ofset = k.dBas + ((ofset - k.dBas) % k.L);
+    else if (!k.p.yer && ofset >= k.son - 0.05) ofset = 0;
+    q.start(basla, ofset);
+    k.q = q;
+    k.t = basla - ofset;
+  }
+  function gecenKaynak(k) {
+    if (!k) return 0;
+    if (dur || !k.q) return k.ofset;
+    const g = Math.max(0, c.currentTime - k.t);
+    return k.p.yer && g >= k.son ? k.dBas + ((g - k.dBas) % k.L) : Math.min(k.son, g);
+  }
   function dosyaCal(p, h, t) {
     yukle_(p)
       .then(({ b, bas, son }) => {
         if (hat !== h) return;
-        const q = c.createBufferSource();
-        q.buffer = b;
-        if (p.yer) {
-          q.loop = true;
-          q.loopStart = bas;
-          q.loopEnd = son;
-        } else
-          q.onended = () => {
-            if (hat === h) gec(sirayla ? sonrakiParca() : parca);
-          };
-        q.playbackRate.value = dur ? 0 : 1;
-        q.connect(h);
-        t = Math.max(t, c.currentTime + 0.05);
-        q.start(t, p.atla || 0);
-        h.kaynak = kaynak = { q, t, L: p.yer ? son - bas : son };
+        const L = p.yer ? son - bas : son,
+          k = { p, h, b, dBas: bas, son, L, ofset: p.atla || 0, q: null, eski: null, t: 0 };
+        h.kaynak = kaynak = k;
+        if (!dur) baslatKaynak(k, t);
       })
       .catch(() => {
         delete bellek[p.dosya];
@@ -1491,7 +1432,8 @@
         setTimeout(
           () => {
             try {
-              e.kaynak?.q.stop();
+              e.kaynak?.q?.stop();
+              e.kaynak?.eski?.stop();
             } catch (x) {}
             e.disconnect();
           },
@@ -1673,7 +1615,9 @@
         ortb[a] = { b, bas: (p + n) / sr, son: N / sr };
         if (havaS === a) havaCal();
       })
-      .catch(() => {});
+      .catch(() => {
+        delete ortb[a];
+      });
   }
   function havaCal() {
     if (!c) return;
@@ -1690,8 +1634,8 @@
     if (K && !ortb[havaS]) ortamYukle(havaS);
     const kayit = K && ortb[havaS]?.b ? ortb[havaS] : null,
       T = HAVAS[havaS];
-    // kayıtlı rüzgâr çalarken sürekli esen yapay rüzgâr susar
-    ruz?.gain.setTargetAtTime(kayit && havaS !== 'ocak' ? 0 : 1, c.currentTime, 0.9);
+    // kayıtlı rüzgâr çalarken ya da kapalı/ocak/menü halindeyken yapay rüzgâr susar
+    ruz?.gain.setTargetAtTime(!havaS || havaS === 'ocak' || havaS === 'ic' || kayit ? 0 : 1, c.currentTime, 0.9);
     if (!kayit && !T) return;
     const v = (havaD = c.createGain());
     v.gain.value = 0;
@@ -1750,7 +1694,7 @@
       const i = PARCALAR.findIndex(p => y && p.yer === y && !p.yok);
       if (i >= 0) {
         if (i !== parca) gec(i, !c);
-      } else if (PARCALAR[parca].yer) gec(y || !sirayla ? oyunP : 0);
+      } else if (PARCALAR[parca].yer) gec(oyunP);
     },
     ayarla,
     bas() {
@@ -1764,14 +1708,15 @@
     },
     durum: () => c?.state,
     parcalar: PARCALAR.map(p => ({ ad: p.ad, ne: p.ne, yer: p.yer, bol: p.bol, resim: p.resim })),
+    uygun: ad => !PARCALAR.find(p => p.ad === ad)?.yok,
     dinle: f => dinleyen.add(f),
     hal: () => ({
       parca,
       sirayla,
       dur,
       oran: PARCALAR[parca].dosya
-        ? kaynak
-          ? (Math.max(0, c.currentTime - kaynak.t) % kaynak.L) / kaynak.L
+        ? kaynak && kaynak.L
+          ? (gecenKaynak(kaynak) % kaynak.L) / kaynak.L
           : 0
         : Math.min(1, no / PARCALAR[parca].n),
     }),
@@ -1789,13 +1734,35 @@
       gec(n < 0 ? (gecmis.length ? gecmis.pop() : cek()) : sonrakiParca(), 1);
     },
     durdur(v) {
-      dur = v === undefined ? +!dur : +v;
+      const yeni = v === undefined ? +!dur : +v;
+      if (yeni === dur) return;
+      dur = yeni;
       if (!dur) SES.bas();
       if (c && hat) {
         hat.gain.cancelScheduledValues(c.currentTime);
-        hat.gain.setTargetAtTime(dur ? 0 : 1, c.currentTime, 0.12);
-        if (kaynak) kaynak.q.playbackRate.setValueAtTime(dur ? 0 : 1, c.currentTime + (dur ? 0.4 : 0));
-        if (!dur) sonraki = Math.max(sonraki, c.currentTime + 0.1);
+        if (dur) {
+          hat.gain.setTargetAtTime(0, c.currentTime, 0.08);
+          if (kaynak) {
+            kaynak.ofset = gecenKaynak(kaynak);
+            const eski = kaynak.q;
+            kaynak.q = null;
+            if (eski) {
+              eski.onended = null;
+              kaynak.eski = eski;
+              setTimeout(() => {
+                try {
+                  eski.stop();
+                } catch (x) {}
+                if (kaynak && kaynak.eski === eski) kaynak.eski = null;
+              }, 350);
+            }
+          }
+        } else {
+          hat.gain.setValueAtTime(hat.gain.value, c.currentTime);
+          hat.gain.setTargetAtTime(1, c.currentTime, 0.08);
+          if (kaynak && !kaynak.q) baslatKaynak(kaynak, c.currentTime + 0.02);
+          sonraki = Math.max(sonraki, c.currentTime + 0.1);
+        }
       }
       haber();
     },
@@ -2051,5 +2018,13 @@
     if (!c || sus) return;
     document.hidden ? c.suspend() : c.resume().catch(() => {});
   });
+  for (const ev of ['pointerdown', 'keydown'])
+    document.addEventListener(
+      ev,
+      () => {
+        if (c && !sus && c.state !== 'running') c.resume().catch(() => {});
+      },
+      { passive: true },
+    );
   window.SES = SES;
 }

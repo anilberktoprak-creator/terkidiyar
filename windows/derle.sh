@@ -27,6 +27,7 @@ find "$T/win/locales" -name '*.pak' ! -name 'tr.pak' ! -name 'en-US.pak' -delete
 cp "$W"/kabuk/*.js "$T/app/"
 echo "{\"name\":\"celalname\",\"productName\":\"Celâlname\",\"version\":\"$AD\",\"main\":\"ana.js\"}" > "$T/app/package.json"
 cp -r "$KOK"/{index.html,ikon180.png,ikon192.png,ikon512.png,site.webmanifest,paket,gorseller,sesler,yazilar} "$T/app/oyun/"
+rm -f "$T/app/oyun/paket/"*mobil*.css
 "$ONB/arac/node_modules/.bin/asar" pack "$T/app" "$T/win/resources/app.asar"
 convert "$KOK/ikon512.png" -define icon:auto-resize=256,128,64,48,32,24,16 "$T/ikon.ico"
 cp "$W/hazirla.js" "$ONB/arac/hazirla.js"

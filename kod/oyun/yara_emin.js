@@ -132,7 +132,12 @@ const sizKim = () =>
           ? 'emin'
           : '',
   sizYer = y => eminAday().filter(i => !S.emin.h.includes(i) && (y > 0 ? i > S.kon : i < S.kon)),
-  sizZor = (w, y) => (w === 'emin' ? 8 : y > 0 ? 7 : 9);
+  sizZor = (w, y) =>
+    (w === 'emin' ? 8 : y > 0 ? 7 : 9) +
+    zrl()[2] +
+    un() -
+    (Y('sath2') && S.k >= 5 ? 1 : 0) -
+    (OZ('sair', 4) && S.kon && S.mulk[S.kon] === 'bey' ? 2 : 0);
 function izSal(ne) {
   const w = S.siz;
   if (S.f !== 'soylenti' || sizKim() !== w || yuruyor) return;
@@ -154,7 +159,7 @@ function izSal(ne) {
     S.zar = [a, b];
     ok = top >= d || cift(a, b);
     yarim = !ok && top >= d - PAY();
-    soz = ` Zarlar ${a} ve ${b}, Dil ${g}. Toplam ${top}, gereken ${d}.${top < d && ok ? ' Ama zarlar çift, ebced tuttu.' : ''}`;
+    soz = ` Zarlar ${a} ve ${b}, Dil ${g}. Toplam ${top}, gereken ${d}.${harfNot(a, b)}${top < d && ok ? ' Ama zarlar çift, ebced tuttu.' : ''}`;
   }
   kezSay('siz_' + w);
   S.yapt.push('siz');
@@ -196,6 +201,9 @@ function izSal(ne) {
   if (tuttu) window.MENAKIB?.yaz('iz:' + w);
   S.not = `${tuttu ? T[ne] : T.kac}${yarim ? ' Söyleyenin dili biraz sürçtü.' : ''}${soz} ${sonucYaz(c)}`.trim();
   S.gun.unshift(`${adi(S.kon)}: ${T.ad.toLocaleLowerCase('tr')} ${tuttu ? 'tuttu' : 'tutmadı'}`);
+  const dumanHedef = w === 'izci' ? halkaY(S.kon, 4 * y) : (S.emin?.h[0] ?? S.kon);
+  saatler();
+  bitti();
   kayit();
   const an = S.adim;
   yuruyor = 1;
@@ -219,15 +227,20 @@ function izSal(ne) {
         );
   sahne(() => {
     yuruyor = 0;
-    if (S.adim !== an || S.f !== 'zar') return;
+    if (S.adim !== an) return;
+    if (S.f === 'son')
+      return gecis(() => {
+        ciz(1);
+        ses('nefir');
+      });
+    if (S.f !== 'zar') return;
     if (AZ) ses(tuttu ? 'tuttu' : 'olmadi');
     isSonu();
     const t = $('tahta').querySelector('.ytas.' + w);
     if (!t || AZ) return;
     t.classList.add(tuttu ? 'kandi' : 'uyandi');
     setTimeout(() => t.classList.remove('kandi', 'uyandi'), 2600);
-    if (tuttu && ne !== 'adak')
-      duman(NOKTALAR[S.kon], NOKTALAR[w === 'izci' ? halkaY(S.kon, 4 * y) : (S.emin?.h[0] ?? S.kon)]);
+    if (tuttu && ne !== 'adak') duman(NOKTALAR[S.kon], NOKTALAR[dumanHedef]);
   });
 }
 // KIRMIZI BAYRAK: beyin yerinde, devirde bir kez, konaktaki bir işin yerine. Halk hazırsa açılır: İsyan 5 ya da Yoldaş 4
@@ -237,7 +250,16 @@ const bayrakVar = () =>
     S.mulk[S.kon] === 'bey' &&
     (S.isy >= 5 || S.y >= 4) &&
     kez('bayrak', 1),
-  bayrakZor = q => q.zor + zorN() - (gonul() >= 3 ? 1 : 0) - (Y('sath3') ? 3 : 0),
+  bayrakZor = q =>
+    q.zor +
+    zorN() +
+    zrl()[2] +
+    un() -
+    (gonul() >= 3 ? 1 : 0) -
+    (Y('sath2') && S.k >= 5 ? 1 : 0) -
+    (Y('sath3') ? 3 : 0) -
+    (OZ('sair', 4) && q.huy === 'dil' ? 2 : 0) -
+    (OZ('gazi', 3) && q.huy === 'cesaret' && S.y >= 4 ? 1 : 0),
   bayrakKapali = y =>
     y === 'o' && S.r < 2 ? 'Sofraya koyacak Rızık yok' : y === 't' && !bacNe() ? 'Burada zaten bac vermiyorsun' : '';
 function bayrakSor(ne) {
@@ -269,15 +291,23 @@ function bayrakSor(ne) {
   }
   if (ok) window.MENAKIB?.yaz('byr:' + ne);
   S.not =
-    `${ok ? q.tuttu : q.kac} Zarlar ${a} ve ${b}, ${HUY[q.huy]} ${g}. Toplam ${top}, gereken ${d}.${top < d && ok ? ' Ama zarlar çift, ebced tuttu.' : ''} ${sonucYaz(c)}`.trim();
+    `${ok ? q.tuttu : q.kac} Zarlar ${a} ve ${b}, ${HUY[q.huy]} ${g}. Toplam ${top}, gereken ${d}.${harfNot(a, b)}${top < d && ok ? ' Ama zarlar çift, ebced tuttu.' : ''} ${sonucYaz(c)}`.trim();
   S.gun.unshift(`${yer}: bayrağın hesabı ${ok ? 'soruldu' : 'sorulamadı'}`);
+  saatler();
+  bitti();
   kayit();
   const an = S.adim;
   yuruyor = 1;
   ++tur;
   const bit = () => {
     yuruyor = 0;
-    if (S.adim !== an || S.f !== 'zar') return;
+    if (S.adim !== an) return;
+    if (S.f === 'son')
+      return gecis(() => {
+        ciz(1);
+        ses('nefir');
+      });
+    if (S.f !== 'zar') return;
     if (AZ) ses(ok ? 'tuttu' : 'olmadi');
     isSonu();
   };

@@ -181,7 +181,8 @@ function donustur(css, K) {
     else if (/^border.*radius$/.test(p)) {
       if (!/%|999|50em/.test(eski) && +(eski.match(/[\d.]+(?=px)/g) || []).sort((a, b) => b - a)[0] > 2)
         v = K.duz ? '1px' : eski.replace(/(\d+)px/g, (t, n) => Math.min(+n, 5) + 'px');
-    } else if (/^filter$/.test(p) && /drop-shadow/.test(eski)) v = 'none';
+    } else if (/^filter$/.test(p) && /drop-shadow/.test(eski))
+      v = eski.replace(/drop-shadow\((?:[^()]+|\([^()]*\))*\)\s*/g, '').trim() || 'none';
     else if (p.startsWith('--') && RENK.test(eski)) {
       RENK.lastIndex = 0;
       v = cevir(eski, p === '--koyu' || p === '--zemin' ? zemin : p === '--kagit' || p === '--leylak' ? yazi : cizim);

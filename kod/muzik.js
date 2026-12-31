@@ -8,7 +8,7 @@
     eski = -1,
     yurt = null;
   const G = document.getElementById('giris');
-  const diyarin = b => SES.parcalar.find(p => p.bol === b)?.ad || '';
+  const diyarin = b => SES.parcalar.find(p => p.bol === b && (!SES.uygun || SES.uygun(p.ad)))?.ad || '';
   // dönen: hangi parça, ne kadar öncelikli
   function gerekli(S) {
     if (S.f === 'son')

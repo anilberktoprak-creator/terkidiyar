@@ -6,13 +6,13 @@ if(TEL)document.documentElement.classList.add('tel');
 </script><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0b1a33"><meta name="description" content="1519 Tokat’ında bir kalenderi dervişinin yolculuğu. Bir Zebercet oyunu."><meta property="og:title" content="Celâlname"><meta property="og:description" content="1519 Tokat’ında bir kalenderi dervişinin yolculuğu. Bir Zebercet oyunu."><meta property="og:type" content="website"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Celâlname</title><link rel="icon" type="image/png" href="ikon192.png"><link rel="apple-touch-icon" href="ikon180.png">
 <link rel="preload" href="yazilar/yazi_alegreya_400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="yazilar/yazi_rakkas.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="paket/oyun.js?v=7a1d59a332" as="script" fetchpriority="high">
+<link rel="preload" href="paket/oyun.js?v=7eb09cb981" as="script" fetchpriority="high">
 <!-- Oyunun kodu kod/, görünüşü stiller/ klasöründedir. paket/ onlardan üretilir: npm run paket -->
-<script>if(TEL)document.write('<link rel="preload" href="paket/mobil.css?v=186d4c9b13" as="style">')</script>
-<link rel="stylesheet" href="paket/oyun.css?v=a15402b503"><script>if(TEL)document.write('<link rel="stylesheet" href="paket/mobil.css?v=186d4c9b13">')</script>
+<script>if(TEL)document.write('<link rel="preload" href="paket/mobil.css?v=2a5203b95a" as="style">')</script>
+<link rel="stylesheet" href="paket/oyun.css?v=531b9e7876"><script>if(TEL)document.write('<link rel="stylesheet" href="paket/mobil.css?v=2a5203b95a">')</script>
 <script>
 // TEMA: seçilen görünüşün stili burada, sayfa çizilmeden iner. Seçim ana ekrandaki Temalar bölümünde
-var TEMAV='e1bc795194',TEMA='';try{TEMA=(JSON.parse(localStorage.getItem('terkidiyar_ayar'))||{}).tema||''}catch(e){}
+var TEMAV='5d3e97c8d5',TEMA='';try{TEMA=(JSON.parse(localStorage.getItem('terkidiyar_ayar'))||{}).tema||''}catch(e){}
 if(!/^(tasbaski|kokboyasi|kilim|murakka)$/.test(TEMA))TEMA='';
 if(TEMA){document.documentElement.classList.add('tema','t-'+TEMA);document.write('<link rel="stylesheet" href="paket/'+TEMA+'.css?v='+TEMAV+'">'+(window.TEL?'<link rel="stylesheet" href="paket/'+TEMA+'_mobil.css?v='+TEMAV+'">':''))}
 </script>
@@ -34,7 +34,7 @@ if(TEMA){document.documentElement.classList.add('tema','t-'+TEMA);document.write
 </main>
 <section id="alt">
 <details><summary>Nasıl oynanır</summary><ul><li>Her devrin başında bir niyet tutabilirsin. Tutarsan karşılığını alırsın, bozarsan Hâl 1 azalır. Niyetini bozacak seçimlerin altında yazar.</li>
-<li>Şüphe ilk kez 10 olunca kaleye düşersin: üç sahnede bir çıkış yolu ararsın. İkincisinde yol biter. Marifet kapısında bu yalnız ilk iki yılda olur, Hakikat kapısında ilk yakalanış da sondur.</li>
+<li>Şüphe ilk kez 10 olunca kaleye düşersin: üç sahnede bir çıkış yolu ararsın. İkincisinde yol biter. Marifet kapısında bu yalnız ilk dört yılda olur, Hakikat kapısında ilk yakalanış da sondur.</li>
 <li>Bazı seçimler çok sonra, başka bir diyarda karşına geri döner. İki yoldaş zıt şey isterse birini seçersin, öteki küser.</li>
 <li>Rızık ilk kez biterse yol bitmez: biri seni bulup doyurur, sen de aç kalmamanın bir yolunu öğrenirsin. İkincisinde yol biter. Hakikat kapısında kaldıran yoktur.</li>
 <li>Yolda sana bir menkıbe anlatılırsa iyi dinle. İçine alırsan birkaç konak sonra düşünde onu yaşarsın. Menkıbeye uyarsan ödülü başka, kendi yoluna saparsan başkadır.</li>
@@ -64,7 +64,7 @@ if(TEMA){document.documentElement.classList.add('tema','t-'+TEMA);document.write
 <li>Cür’adan bir meclis kurar. Hâl açar, ama herkesin gözü önünde Şüphe çeker.</li>
 <li>Deliye yatmak kurtarır, ama her seferinde inandırmak zorlaşır.</li>
 <li>Şüphe 10 olursa yakalanırsın. Rütben arttıkça adın yayılır, her devirde Şüphe gelir. Diyarın zorluğu ve adının duyulması bir taban kurar, Şüphe onun altına inmez. Rızık biterse yol biter.</li>
-<li>Kınanma düşman değildir: 6 ve üstündeyken her devir sonunda Hâl kazandırır. 8’i geçerse dile düşersin, devirde Şüphe 1 artar. Halk her devirde biraz unutur.</li>
+<li>Kınanma düşman değildir: 6 ve üstündeyken her devir sonunda Hâl kazandırır. 8 ve üstünde dile düşersin, devirde Şüphe 1 artar. Halk her devirde biraz unutur.</li>
 <li>Kılıç, Tekke ve Ortaklık yollarının dörder rütbesi var. Eşiğe varınca bir olay çıkar: rütbeyi alırsan bir güç ve bir yük kazanırsın, geri çevirirsen puanın biraz düşer. Sağdaki yolun adına basınca hepsini görürsün.</li>
 <li>Rütben yükseldikçe yolun kendi olayları, eski olaylarda yeni seçimler çıkar. İki yolda birden II olursan yollar çatışır. IV’e varan yol büyük bir son açar.</li>
 <li>9. makamda uyku kapısı açılır, konakta uykuya yatabilirsin. Yalnız Hâlin 3’ün altındaysa uyku tutmaz. Heyhat Sahrası’nda zar atılmaz, üç durak seçersin. Orada kazandığın uyanınca da sende kalır. Her devirde bir düş hakkın var. Başka donda doğsan da kapı açık kalır, yeni oyunda baştan açılır.</li>
@@ -73,7 +73,7 @@ if(TEMA){document.documentElement.classList.add('tema','t-'+TEMA);document.write
 <li>Her olay Feyz verir, Feyz dolunca makamın yükselir ve bir Himmet kazanırsın. Heyben dolunca konakta hayrat bırakabilirsin: her malzemeden 2 gider, 6 Feyz ve buranın gönlü gelir. Himmetle Yol ağacından dal açarsın. Himmetin her dala yetmez. Çataldaki iki tomurcuktan yalnız biri açık durur, 1 Himmetle ötekine aşılayabilirsin. Kökteki güç dervişine göre değişir. Bazı dallar bir olayı görmeni ister.</li>
 <li>Kışın kar altındaki geçit ve yaylalar atlanır. Baharda yaylalar açılır. Güzün ortak yerler çok, bac da çok olur. Mevsim yazısına basınca hepsini görürsün.</li>
 <li>Haritada ünlem olan durakta birinin derdi var. Dinlemek hakkından yemez, elinde en çok üç iş taşırsın. Gidilecek yer mavi baklavayla işaretlenir.</li>
-<li>Eşyalar yalnız takılıyken işe yarar. Başında, boynunda, belinde, sırtında birer; elinde ve koynunda ikişer yer var. Pazarda tezgâhtan da alabilirsin, her devirde bir tane.</li>
+<li>Eşyalar yalnız takılıyken işe yarar. Başında, boynunda, belinde, sırtında, ayağında birer; elinde ve koynunda ikişer yer var. Pazarda tezgâhtan da alabilirsin, her devirde bir tane.</li>
 <li>Zaviyedeki ana iş bitince yeni diyarların yolu açılır. Haritanın köşesindeki Anadolu düğmesinden seçersin; yola geçitten ya da zaviyeden çıkılır. Eşya, yoldaş ve rütbe seninle gelir, kurdukların yerinde kalır. Her diyarın kendi kuralı, toplulukları ve ana işi var.</li>
 <li>Eski pirler ışık içinde karşına çıkabilir. Çoğu devirde en az biri görünür.</li></ul></details>
 <details><summary>Yol güncesi</summary><ul id="gunce"><li>Henüz yola çıkılmadı.</li></ul></details>
@@ -105,5 +105,5 @@ if(TEMA){document.documentElement.classList.add('tema','t-'+TEMA);document.write
 <li><a href="https://islamansiklopedisi.org.tr/divane-mehmed-celebi">Dîvâne Mehmed Çelebi</a></li>
 <li><a href="https://dergipark.org.tr/tr/download/article-file/398702">16. yüzyılda Konya</a></li></ul></details>
 </section>
-<script src="paket/oyun.js?v=7a1d59a332"></script>
+<script src="paket/oyun.js?v=7eb09cb981"></script>
 </body></html>

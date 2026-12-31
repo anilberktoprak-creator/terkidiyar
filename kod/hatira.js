@@ -668,7 +668,7 @@
           { h: 2, k: 1 },
           'Aradı, buldu, çevirdi. Kilit açıldı. Boynundan düşünce anladı ne taşıdığını.',
         ],
-        ['Avcuna su dök', { G: 1, h: 1, y: 1 }, '“Kaça?” dedi alışkanlıkla. Sonra yüzünü yıkadı, uzun uzun.'],
+        ['Avucuna su dök', { G: 1, h: 1, y: 1 }, '“Kaça?” dedi alışkanlıkla. Sonra yüzünü yıkadı, uzun uzun.'],
       ],
       'tuccar',
     ),
@@ -854,7 +854,7 @@
       'elizi',
       ['sv_han', [0, 1]],
       'Elini arayan',
-      'Avcu kırmızı topraklı bir kadın önünde duruyor, elini tutup kendi eline ölçüyor. “Han duvarında elimin yanında bir el vardı,” diyor. “Giderken yoktu. Yalnız dönmedim o gün, kimmiş diye merak ettim.”',
+      'Avucu kırmızı topraklı bir kadın önünde duruyor, elini tutup kendi eline ölçüyor. “Han duvarında elimin yanında bir el vardı,” diyor. “Giderken yoktu. Yalnız dönmedim o gün, kimmiş diye merak ettim.”',
       [
         [
           'Elini elinde bırak, beraber yürü',
@@ -992,7 +992,7 @@
           { h: 2, k: 1 },
           '“Peki,” dedi, ilk defa söz dinledi. Uzaklaşırken ikiniz de aynı anda dönüp baktınız.',
           { A: 1, h: -1 },
-          'Cebinden bir akçe çıkardı, avcuna koydu. Avcun kapandı.',
+          'Cebinden bir akçe çıkardı, avucuna koydu. Avucun kapandı.',
         ],
       ],
       '-',
@@ -1102,7 +1102,7 @@
       'ayici',
       'Çözülen tuzak',
       'Durmuş yola bir tuzak kurmuş, atlılar için. Sabah tuzak bozulmuş. Ayıcı saklamıyor: “İçine tilki düşmüştü. Çözdüm.” Durmuş ipin ucunu eline dolamış.',
-      ['Tuzağı yeniden kur', { g: 2, s: -1 }, 'Ayıcı bir şey demedi. Bütün gün eski zincirin izine, avcuna baktı.'],
+      ['Tuzağı yeniden kur', { g: 2, s: -1 }, 'Ayıcı bir şey demedi. Bütün gün eski zincirin izine, avucuna baktı.'],
       [
         'Bırak, kurulmasın',
         { h: 2, G: 1 },
@@ -1213,7 +1213,7 @@
       'mirza',
       'ayici',
       'Gürültü davası',
-      'Mirza üç gecedir yüksek sesle kitap yazıyor. Ayıcı üç gecedir uyumuyor. Bu gece kalktı, Mirza’nın ağzını avcuyla kapattı, öylece bekliyor. Mirza’nın gözleri sana dönük, hâlâ konuşuyor.',
+      'Mirza üç gecedir yüksek sesle kitap yazıyor. Ayıcı üç gecedir uyumuyor. Bu gece kalktı, Mirza’nın ağzını avucuyla kapattı, öylece bekliyor. Mirza’nın gözleri sana dönük, hâlâ konuşuyor.',
       [
         'Ayıcı’dan yana ol: gece gecedir',
         { h: 1, n: 1 },

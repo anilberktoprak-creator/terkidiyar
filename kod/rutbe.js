@@ -759,7 +759,7 @@ const MADEN = ['#a9b3ba', '#d98a4a', '#e4ebef', '#ffcf3f', '#ff6a4d'],
       { g: 2, is: 2, s: 1, D: 1 },
       'Emin defteri uzattı, eli kendiliğinden gitti. “Bende bir suret var,” dedi yutkunarak.',
       { s: 3, is: 1 },
-      'Atlılar halka oldu. Defter emin’in koynunda ısındı.',
+      'Atlılar halka oldu. Defter eminin koynunda ısındı.',
     ],
   );
   R(
@@ -803,7 +803,7 @@ const MADEN = ['#a9b3ba', '#d98a4a', '#e4ebef', '#ffcf3f', '#ff6a4d'],
   );
   R(
     ['o', 1],
-    ['sofra', 'kurak', 'm_kira'],
+    ['koy_sofra', 'kurak', 'm_kira'],
     [
       'Komşu köyün ortaklarını çağır',
       { o: 2, G: 2, r: -1 },

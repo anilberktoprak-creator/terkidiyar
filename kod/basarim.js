@@ -2,7 +2,7 @@
 {
   const deg = o => Object.values(o || {}),
     iyi = S => S.f === 'son' && S.son && !['zindan', 'aclik', 'molla'].includes(S.son),
-    gun = (S, r) => r.test(S.gun?.[0] || '');
+    gun = (S, r) => (S.gun || []).slice(0, 3).some(x => r.test(x || ''));
   // [kimlik, ad, ne yapılır, sınama(S durum, H hafıza)]
   const MAKAM = [
     [
@@ -67,7 +67,7 @@
         [
           'rutbe',
           'Yolun başı',
-          'Kılıç, Tekke ya da Ortak yolunda dördüncü rütbeye var.',
+          'Kılıç, Tekke ya da Ortaklık yolunda dördüncü rütbeye var.',
           S => deg(S.rut).some(v => v >= 4),
         ],
         [

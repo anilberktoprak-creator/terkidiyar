@@ -126,7 +126,7 @@ function devirRutbe() {
     const n = S.rut.g + S.rut.t + S.rut.o,
       q = Math.min(2, Math.ceil(n / 3)) + (S.k >= 8 && !Y('sathB') ? 1 : 0) + 1;
     if (q) L.push(...uygula({ s: q }).map(x => ['Adın yayıldı, ' + x[0], x[1]]));
-    if (S.k > 2) L.push(...uygula({ k: -3 }).map(x => ['Halk unutur, ' + x[0], 0]));
+    if (S.k > 0) L.push(...uygula({ k: -3 }).map(x => ['Halk unutur, ' + x[0], 0]));
     if (S.y > 6) L.push(...uygula({ y: 6 - S.y }).map(x => ['Kalabalık dağıldı, ' + x[0], x[1]]));
   }
   if (rut('t', 1)) {

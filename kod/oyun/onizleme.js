@@ -19,6 +19,7 @@ function secimDene(k, c, e, bedel) {
     if (bedel) uygula(bedel);
     if (!e.bast && !ozelK(k)) S.dar = Math.max(0, Math.min(5, S.dar + kabzNe(c)));
     if (devirMi(S.kart)) {
+      S.d++;
       if (S.k >= 6) uygula({ h: 1 });
       uygula({ r: 2 + (tak('Şaban’ın kesesi') ? 2 : 0) + (S.nasip === 'azik' ? 2 : 0) });
       uygula({ n: 1 });
@@ -47,7 +48,7 @@ function olasilik(b) {
       v = !gz && S.mulk[h] === 'ortak' && (rut('o', 2) || S.yedi[h] !== S.d) ? ortakV() : 0;
     return [
       dene(() => {
-        S.r = Math.min(10, S.r - yolRizik() - (gz ? 0 : sitma(h) + kurak(h) - gocer(h)) + v);
+        S.r = Math.max(0, Math.min(10, S.r - yolRizik() - (gz ? 0 : sitma(h) + kurak(h) - gocer(h)) + v));
         S.h -= solar();
         S.tef = Math.min(TEFM(), S.tef + tefAdim());
         if (v && Y('sofraA') && S.tef > 0) S.tef--;
@@ -74,6 +75,7 @@ function olasilik(b) {
           const q = S.kon;
           S.kon = h;
           uygula(rut('t', 2) ? { ...yp.ugra, r: (yp.ugra.r || 0) + 1 } : yp.ugra);
+          if (Y('sofraB') && S.s > supTaban()) uygula({ s: -1 });
           S.kon = q;
         }
       }),
@@ -90,8 +92,9 @@ function olasilik(b) {
   }
   if (d.siz) return d.siz === 'adak' ? [] : [dene(() => {}), dene(() => uygula({ s: 2 }))];
   if (d.k) return [dene(() => uygula(YAPI[d.k].kur))];
+  if (d.e === 'esrar')
+    return ['pazar', 'kasaba'].includes(KARELER[S.kon][1]) && !Y('sema4') ? [dene(() => uygula({ s: 1 }))] : [];
   if (
-    d.e === 'esrar' ||
     d.e === 'insa' ||
     d.e === 'tezgah' ||
     d.e === 'uyu' ||

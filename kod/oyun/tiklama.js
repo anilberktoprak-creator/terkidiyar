@@ -63,7 +63,7 @@ $('olay').addEventListener('click', ev => {
     } else if (es && uykuVar()) return uyu();
     else if (S.sira.length) {
       let id;
-      while ((id = S.sira.shift()) && HEPSI[id].dost && !dostum(HEPSI[id].dost));
+      while ((id = S.sira.shift()) && (!HEPSI[id] || (HEPSI[id].dost && !dostum(HEPSI[id].dost))));
       if (id) {
         S.kart = id;
         S.f = 'kart';

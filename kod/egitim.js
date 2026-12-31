@@ -127,7 +127,7 @@
         },
         {
           h: '#olcu [data-o=k]',
-          t: 'Gördün mü, bu kartla yeni bir ölçü belirdi: Kınanma. Gerçek yolda da böyledir, her şey ilk lazım olduğunda açılır, ben de o an anlatırım. Kınanma’dan korkma, 6’yı geçince Hâl getirir.',
+          t: 'Gördün mü, bu kartla yeni bir ölçü belirdi: Kınanma. Gerçek yolda da böyledir, her şey ilk lazım olduğunda açılır, ben de o an anlatırım. Kınanma’dan korkma, 6 ve üstündeyken Hâl getirir.',
         },
         {
           h: '#olay .sec [data-i="1"]',
@@ -142,7 +142,7 @@
         DEVAM,
         {
           h: '#mevsim',
-          t: 'Bir devir yirmi dört duraktır, tahtayı bir dönünce mevsim değişir: kış, bahar, güz. Kışın karlı duraklar atlanır, güzün teftiş sıkılaşır. Üç mevsim bir yıl eder.',
+          t: 'Bir devir yirmi dört duraktır, tahtayı bir dönünce mevsim değişir: kış, bahar, güz. Kışın karlı duraklar atlanır, baharda yaylalar açılır, güzün hasat bereketi de beyin bacı da artar. Üç mevsim bir yıl eder.',
         },
         {
           t: 'Yürümesini öğrendin. Bundan ötesi yolun süsü değil, kendisi: semah, söz, toprak, yoldaş, düş. Sıradan gidelim, yorulursan dur, kaldığın bölüm seni bekler.',

@@ -275,7 +275,7 @@ const KARSILA = {
     D(
       'ayici',
       'Ayıcı’nın dileği',
-      'Ayıcı ormanın kıyısında durmuş, kokluyor. “Burada,” diyor. “Saldığım. Gelir mi, gelmez mi?” Avcunda bir zil var, ayının boynundan çıkardığı.',
+      'Ayıcı ormanın kıyısında durmuş, kokluyor. “Burada,” diyor. “Saldığım. Gelir mi, gelmez mi?” Avucunda bir zil var, ayının boynundan çıkardığı.',
       [
         [
           'Zili çalmadan bekleyin',

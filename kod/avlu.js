@@ -1144,8 +1144,15 @@
     ilk = true,
     gitti = false;
   const acikMi = () => !G.hidden && !G.inert && !G.classList.contains('kapan');
+  let don = 0;
+  function baslat() {
+    if (!don && !G.hidden && !G.classList.contains('kapan') && !document.hidden) {
+      once = performance.now();
+      don = requestAnimationFrame(kare);
+    }
+  }
   function kare(t) {
-    requestAnimationFrame(kare);
+    don = 0;
     const d = Math.min(0.05, (t - once) / 1000);
     once = t;
     if (G.hidden || G.classList.contains('kapan')) {
@@ -1153,13 +1160,15 @@
       gitti = true;
       return;
     }
+    if (document.hidden) return;
+    don = requestAnimationFrame(kare);
     if (gitti) {
       gitti = false;
       yeniDervis();
       miril = saat + 3;
       ilk = true;
     }
-    if (G.inert) return;
+    if (G.inert || window.AZ) return;
     saat += d;
     for (const a of [...gelen]) {
       if (!a.vardi) continue;
@@ -1197,7 +1206,16 @@
       }
     }
   }
-  requestAnimationFrame(kare);
+  new MutationObserver(() => {
+    if (G.hidden || G.classList.contains('kapan')) {
+      if (gelen.length || soz) temizle();
+      gitti = true;
+    } else baslat();
+  }).observe(G, { attributes: true, attributeFilter: ['hidden', 'class'] });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) baslat();
+  });
+  baslat();
 
   // ——— DOKUNMA ———
   const tur = {};

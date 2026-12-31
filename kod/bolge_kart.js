@@ -3370,8 +3370,8 @@
       [16, 18, 15],
       'kn_su',
       'Suyun sırası',
-      'Meram’da su sırayla. Bir bağ bir gece içer, sonra öbürü. Bu gece sıra dul bir kadının, ama kahyanın adamı arka bağa kürek vurmuş, su ağanın elmalarına gidiyor. Kadın arkın başında elinde fenerle duruyor: “Su da beni tanımıyor,” diyor. “Yirmi yıldır aynı saatte beklerim.”',
-      'Meram bağlarında suyun sırayla, ortaklaşa kullanıldığı 16. yüzyıl Konya’sını anlatan çalışmalarda geçer. Kahya ve kadın kurmacadır.',
+      'Meram’da su sırayla. Bir bağ bir gece içer, sonra öbürü. Bu gece sıra dul bir kadının, ama kâhyanın adamı arka bağa kürek vurmuş, su ağanın elmalarına gidiyor. Kadın arkın başında elinde fenerle duruyor: “Su da beni tanımıyor,” diyor. “Yirmi yıldır aynı saatte beklerim.”',
+      'Meram bağlarında suyun sırayla, ortaklaşa kullanıldığı 16. yüzyıl Konya’sını anlatan çalışmalarda geçer. Kâhya ve kadın kurmacadır.',
       [
         [
           'Arka yat, bedeninle suyu çevir',
@@ -3379,7 +3379,7 @@
           'Göğsün set oldu, su bir düşündü, kadının bağına döndü. Sabah kalktığında kulağında bir elma fidesi vardı.',
         ],
         [
-          'Kahyanın adamına küreğin öyküsünü anlat',
+          'Kâhyanın adamına küreğin öyküsünü anlat',
           ['dil', 8],
           { o: 3, s: 1 },
           'Anlatırken kürek elinden senin eline, oradan kadının eline geçti. Öykü de uzundu zaten, su sabaha kadar yolunu buldu.',
@@ -3576,18 +3576,18 @@
         ['Sille’de demirciye deliklerini dağlat', { yer: 11 }],
         ['Meram’a, neyzene dön', { yer: 16 }],
       ],
-      'Kamışın içi oyuldu, yedi delik dağlandı, hâlâ yanık kokuyor. Neyzen dudağına götürüyor, üflemiyor. “İlk ses,” diyor, “kimin nefesiyse onun derdini taşır, ömür boyu. Benimki yorgun.” Neyi sana uzatıyor. Bağın öbür ucunda ağanın kahyası el çırpıyor: “Düğün var, çalgı lazım, hadi!”',
+      'Kamışın içi oyuldu, yedi delik dağlandı, hâlâ yanık kokuyor. Neyzen dudağına götürüyor, üflemiyor. “İlk ses,” diyor, “kimin nefesiyse onun derdini taşır, ömür boyu. Benimki yorgun.” Neyi sana uzatıyor. Bağın öbür ucunda ağanın kâhyası el çırpıyor: “Düğün var, çalgı lazım, hadi!”',
       [
         [
           'Gözünü kapa, yolun derdini üfle',
           ['cezbe', 8],
           { e: 'Ney', tp: 'mev', h: 3 },
-          'Ses çıktı, çatlak, uzun. Kamış sazlığı hatırladı, sen köyünü. Kahyanın eli havada kaldı, düğünü unuttu, oturup anasını anlattı.',
+          'Ses çıktı, çatlak, uzun. Kamış sazlığı hatırladı, sen köyünü. Kâhyanın eli havada kaldı, düğünü unuttu, oturup anasını anlattı.',
           { e: 'Ney', tp: 'mev', h: 1 },
           'Fıs. Bir daha, fıs. Neyzen güldü: “Benimki de üç yıl böyle konuştu.” Neyi geri almadı.',
         ],
         [
-          'Kahyaya üflet',
+          'Kâhyaya üflet',
           ['dil', 8],
           { e: 'Ney', tp: 'mev', o: 3 },
           'Kızardı, şişti, sonunda bir inilti çıktı. “Bu benden mi çıktı?” dedi. O gece düğünde hiç bağırmamış.',

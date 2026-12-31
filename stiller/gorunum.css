@@ -425,6 +425,7 @@ main > div:first-child {
 }
 #olay.kutu {
   position: relative;
+  overflow-x: hidden;
   background: #f1e2c2 url(../gorseller/kagit.webp) 0 0/400px;
   border-radius: 0 0 6px 34px;
   padding: 30px 28px 26px;

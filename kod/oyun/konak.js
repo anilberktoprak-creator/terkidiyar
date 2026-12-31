@@ -155,10 +155,8 @@ function insa(id) {
   HATIRA.say('cati');
   window.MENAKIB?.yaz('yp:' + id);
   S.f = 'zar';
-  saatler();
-  bitti();
   ses('tuttu');
-  gecis(() => ciz(1));
+  isSonu();
 }
 function eylem(a) {
   const q = isler().find(q => q[0] === a);
@@ -187,18 +185,17 @@ function eylem(a) {
   const yaz = () => sonucYaz(c);
   if (a === 'esrar') {
     S.mz.C--;
-    if (['pazar', 'kasaba'].includes(KARELER[S.kon][1]) && !Y('sema4')) uygula({ s: 1 });
+    const kc = ['pazar', 'kasaba'].includes(KARELER[S.kon][1]) && !Y('sema4') ? uygula({ s: 1 }) : [];
     S.kart = cek('esrar');
     gordum(S.kart);
     S.f = 'kart';
-    S.not =
-      ['pazar', 'kasaba'].includes(KARELER[S.kon][1]) && !Y('sema4')
-        ? 'Kalabalığın ortasında olmadı ya, oldu: Şüphe +1.'
-        : '';
+    S.not = kc.length ? 'Kalabalığın ortasında olmadı ya, oldu: ' + sonucYaz(kc) : '';
+    saatler();
+    bitti();
     kayit();
     gecis(() => {
       ciz(1);
-      ses('pir');
+      ses(S.f === 'son' ? 'nefir' : 'pir');
     });
     return;
   }
@@ -293,6 +290,7 @@ function eylem(a) {
   if (a === 'ortak') {
     c = uygula(q[2]);
     S.not = `${adi(S.kon)} artık kimsenin değil, herkesin. ` + sonucYaz(c.filter(x => !/ortak$/.test(x[0])));
+    gorevVar(S.kon);
   }
   if (a === 'karis') HATIRA.say('halk');
   S.not = (S.not || '').trim();
@@ -325,5 +323,6 @@ function isSonu() {
     });
     return;
   }
+  kayit();
   ciz();
 }

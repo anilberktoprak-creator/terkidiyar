@@ -57,8 +57,9 @@
         l: 0.2 + Math.random() * 0.15,
       }));
     function kare(t) {
-      if (AZ || !acikMi()) {
+      if (AZ || document.hidden || (window.HAFIF && cv.id === 'oruzgar') || !acikMi()) {
         don = 0;
+        g.clearRect(0, 0, W, H);
         return;
       }
       requestAnimationFrame(kare);
@@ -104,7 +105,7 @@
       g.globalAlpha = 1;
     }
     return () => {
-      if (!AZ && !don) {
+      if (!AZ && !don && !(window.HAFIF && cv.id === 'oruzgar')) {
         don = 1;
         boy();
         requestAnimationFrame(kare);
@@ -152,7 +153,11 @@
     gelen = null;
   async function indir(b) {
     const { onc, ...S } = OYUN.durum(),
-      gozler = Object.fromEntries(GOZ.map(n => [n, oku(K(n))]).filter(([, k]) => k)),
+      gozler = Object.fromEntries(
+        GOZ.map(n => [n, oku(K(n))])
+          .filter(([, k]) => k)
+          .map(([n, { onc: _o, ...k }]) => [n, k]),
+      ),
       gun = new Date(),
       ad = `celalname-${gun.getFullYear()}-${String(gun.getMonth() + 1).padStart(2, '0')}-${String(gun.getDate()).padStart(2, '0')}.json`,
       yazi = JSON.stringify({
@@ -304,7 +309,7 @@
       ilk = (ek === 'ana' || ek === 'dogrudan') && yeniGelen();
     $('giris').classList.toggle('ilk', ilk);
     if (ek === 'dogrudan')
-      h = `${dedeSoz('Dur hele can. Bu oyunda zar atmaktan çok iş var: semah, deyiş, düş, yoldaşlar, yapılar, hayat ağacı… Doğrudan girersen bazılarını hiç fark etmeden geçersin. Önce benimle bir ısın.')}<button class="bas" data-m="egitim">Önce eğitime gir</button><button data-m="yenikesin">Yine de doğrudan başla</button><button data-m="ana">Geri</button>`;
+      h = `${dedeSoz('Dur hele can. Bu oyunda zar atmaktan çok iş var: semah, deyiş, düş, yoldaşlar, yapılar, Yol ağacı… Doğrudan girersen bazılarını hiç fark etmeden geçersin. Önce benimle bir ısın.')}<button class="bas" data-m="egitim">Önce eğitime gir</button><button data-m="yenikesin">Yine de doğrudan başla</button><button data-m="ana">Geri</button>`;
     if (ek === 'ana')
       h = `${ilk ? dedeSoz('Hoş geldin can. İlk kez geliyorsan önce eğitime buyur. Oyunun nesi var nesi yok, orada elinden geçer.') + '<button class="bas g-egitim" data-m="egitim">Eğitim<small>Buradan başla</small></button>' : ''}${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v || ilk ? '' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}${ilk ? '' : '<button data-m="egitim">Eğitim</button>'}<button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="tema">Temalar</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button>${MENAKIB.raf().length ? `<button data-m="raf">Menakıbname rafı</button>` : ''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
     if (ek === 'kaydet' || ek === 'yukle')
@@ -440,6 +445,12 @@
         ciz();
         $('liste').querySelector(`[data-n="${n}"]`).focus();
       } else if (ek === 'yukle') {
+        if (!OYUN.uygunMu(k)) {
+          dosyaNot = 'Bu kayıt bozulmuş, açılamadı. Oyununa dokunulmadı.';
+          eminlik = '';
+          ciz();
+          return;
+        }
         OYUN.yukle(k);
         kapat();
         OYUN.hatirlat();
@@ -447,7 +458,7 @@
         eminlik = 'g' + n;
         ciz();
         $('liste').querySelector(`[data-n="${n}"]`).focus();
-      } else if (yaz(K(n), { ...OYUN.durum(), zaman: Date.now() })) {
+      } else if (yaz(K(n), (({ onc: _o, ...d }) => ({ ...d, zaman: Date.now() }))(OYUN.durum()))) {
         eminlik = '';
         ciz();
         $('liste').querySelector(`[data-n="${n}"]`).focus();
