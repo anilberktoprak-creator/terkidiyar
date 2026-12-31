@@ -13,14 +13,25 @@ function agSekme(s) {
   ses('tik');
   agacCiz();
 }
+let agOdak = null;
 function agacAc(id) {
   if (S.f === 'yeni' || yuruyor || agOynuyor) return;
   if (!agIdler().includes(id || agSec)) agSec = agIdler().find(dalAcik) || agIdler()[0];
   else if (id) agSec = id;
-  $('agac').hidden = false;
+  const o = $('agac');
+  if (o.hidden) agOdak = document.activeElement;
+  o.hidden = false;
   agacCiz();
-  const y = $('agac').querySelector('.dugum.secili');
+  const y = o.querySelector('.dugum.secili') || o.querySelector('[data-kapa]');
+  y?.focus({ preventScroll: true });
   if (y && EN() < 620) y.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function agacKapa() {
+  const o = $('agac');
+  if (o.hidden) return;
+  o.hidden = true;
+  agOdak?.isConnected && agOdak.focus({ preventScroll: true });
+  agOdak = null;
 }
 let agOynuyor = 0;
 // Düğüm çiçeği: kapalıyken tomurcuk, açılınca taç yapraklar yayılır

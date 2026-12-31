@@ -1202,6 +1202,23 @@ const SOZLUK = [
     'keydown',
     ev => {
       if (kok.hidden) return;
+      if (ev.key === 'Tab') {
+        const L = [
+          ...kok.querySelectorAll('button:not([disabled]):not([hidden]),input:not([disabled]),a[href]'),
+        ].filter(e => e.offsetParent !== null);
+        if (!L.length) return;
+        const ilk = L[0],
+          son = L[L.length - 1];
+        if (
+          ev.shiftKey
+            ? document.activeElement === ilk || !kok.contains(document.activeElement)
+            : document.activeElement === son || !kok.contains(document.activeElement)
+        ) {
+          ev.preventDefault();
+          (ev.shiftKey ? son : ilk).focus({ preventScroll: true });
+        }
+        return;
+      }
       if (ev.key === 'Escape') {
         ev.stopImmediatePropagation();
         kapat();

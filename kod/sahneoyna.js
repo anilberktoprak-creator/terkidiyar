@@ -1627,9 +1627,9 @@
   let kay = -999;
   addEventListener('scroll', () => (kay = performance.now()), { passive: true });
   (function don(t) {
-    requestAnimationFrame(don);
-    if (t - son < (window.HAFIF ? 64 : 33) || !hazir || !W || t - kay < 140) return;
     if (
+      !hazir ||
+      !W ||
       AZ ||
       document.hidden ||
       !gor ||
@@ -1639,8 +1639,11 @@
       window.ORTULU?.()
     ) {
       son = 0;
+      setTimeout(() => requestAnimationFrame(don), document.hidden ? 1000 : 350);
       return;
     }
+    requestAnimationFrame(don);
+    if (t - son < (window.HAFIF ? 64 : 33) || t - kay < 140) return;
     const d = son ? Math.min(0.1, (t - son) / 1000) : 0.03;
     son = t;
     kare(t, d);

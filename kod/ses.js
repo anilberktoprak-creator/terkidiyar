@@ -1324,16 +1324,19 @@
     },
     efb = {};
   function efkYukle() {
+    const yuk = {};
     for (const a in EFK)
-      if (!efb[a])
-        fetch(EFK[a][0])
+      if (!efb[a]) {
+        const u = EFK[a][0];
+        (yuk[u] ??= fetch(u)
           .then(r => {
             if (!r.ok) throw 0;
             return r.arrayBuffer();
           })
-          .then(b => new Promise((f, h) => c.decodeAudioData(b, f, h)))
+          .then(b => new Promise((f, h) => c.decodeAudioData(b, f, h))))
           .then(b => (efb[a] = b))
           .catch(() => {});
+      }
   }
   // Açılmış bir parça bellekte 60 MB tutar: bilgisayar öncekini de saklar, telefon yalnız çalanı
   const bellek = {},
@@ -1419,8 +1422,10 @@
     baslama = 0;
   const dinleyen = new Set(),
     haber = () => dinleyen.forEach(f => f());
-  function gec(i, hemen) {
+  let geciciP = 0;
+  function gec(i, hemen, gecici) {
     parca = (i + PARCALAR.length) % PARCALAR.length;
+    geciciP = gecici ? 1 : 0;
     no = 0;
     if (c) {
       const e = hat;
@@ -1452,7 +1457,7 @@
       sonraki = c.currentTime + (hemen ? 0.25 : 1.6);
       if (PARCALAR[parca].dosya && A.muzik > 0) dosyaCal(PARCALAR[parca], hat, sonraki);
     }
-    if (!PARCALAR[parca].yer) oyunP = parca;
+    if (!PARCALAR[parca].yer && !geciciP) oyunP = parca;
     haber();
   }
   // Karışık çalar: sekizi de bir kere çalmadan hiçbiri dönmez, torba yenilenince de aynı parça üst üste gelmez
@@ -1740,19 +1745,20 @@
       parca,
       sirayla,
       dur,
+      gecici: geciciP,
       oran: PARCALAR[parca].dosya
         ? kaynak && kaynak.L
           ? (gecenKaynak(kaynak) % kaynak.L) / kaynak.L
           : 0
         : Math.min(1, no / PARCALAR[parca].n),
     }),
-    sec(i) {
+    sec(i, gecici) {
       dur = 0;
       if (PARCALAR[i]?.yok) return;
       SES.bas();
-      if (i !== parca) gecmis.push(parca);
-      torba = torba.filter(x => x !== i);
-      gec(i, 1);
+      if (!gecici && i !== parca) gecmis.push(parca);
+      if (!gecici) torba = torba.filter(x => x !== i);
+      gec(i, 1, gecici);
     },
     atla(n) {
       dur = 0;

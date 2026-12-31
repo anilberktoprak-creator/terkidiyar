@@ -561,7 +561,8 @@
       BASARIM.acikMi() ||
       MENAKIB.acikMi() ||
       MIRAS.acikMi() ||
-      FASIL.acikMi()
+      FASIL.acikMi() ||
+      window.RITIM?.acikMi?.()
     )
       return;
     if (ev.key === 'Escape') {

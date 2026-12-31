@@ -176,7 +176,7 @@
     const h = SES.hal?.();
     if (!h || h.dur) return;
     const i = SES.parcalar.findIndex(p => p.ad === ad);
-    if (i >= 0 && h.parca !== i) SES.sec(i);
+    if (i >= 0 && h.parca !== i) SES.sec(i, 1);
   }
   // Deyişin son dörtlüğü: gökyüzüne kelime kelime yazılır
   const DEYIS = [
@@ -603,7 +603,7 @@
     yaziyor = 0;
     dz.forEach(clearTimeout);
     tur++;
-    if (eski && !eski.dur && SES.hal().parca !== eski.parca) SES.sec(eski.parca);
+    if (eski && !eski.dur && SES.hal().parca !== eski.parca) SES.sec(eski.parca, 1);
     const f = () => {
       kok.hidden = true;
       kok.classList.remove('cik', 'deyiste', 'soru');

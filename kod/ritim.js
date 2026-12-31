@@ -152,9 +152,10 @@
       if (tam) window.CANLI?.kivilcim(d.left + d.width / 2, d.top + d.height * 0.4, 9, 190);
     }
     const tus = ev => {
-        if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.key === 'Tab' || ev.key === 'Escape') return;
+        if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.key === 'Tab') return;
         ev.preventDefault();
         ev.stopPropagation();
+        if (ev.key === 'Escape') return;
         if (!ev.repeat) bas();
       },
       dok = ev => {

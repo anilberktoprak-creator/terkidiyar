@@ -787,11 +787,32 @@
   // ——— SAAT ——— yalnız görünen kuklalar oynar; ekran kapalıyken jestler de bekler
   addEventListener('scroll', () => (kay = performance.now()), { passive: true });
   (function don(t) {
+    if (document.hidden) {
+      son = t;
+      setTimeout(() => requestAnimationFrame(don), 1000);
+      return;
+    }
+    let canli = 0;
+    for (const k of KU) {
+      if (!k.kok.isConnected) {
+        k.sil();
+        continue;
+      }
+      if (k.o.acik && !k.o.acik()) continue;
+      if (window.AZ && k.donuk) continue;
+      canli = 1;
+      break;
+    }
+    if (!canli) {
+      son = t;
+      setTimeout(() => requestAnimationFrame(don), 350);
+      return;
+    }
     requestAnimationFrame(don);
     if (t - son < (window.HAFIF ? 64 : 31)) return;
     const d = son ? Math.min(0.1, (t - son) / 1000) : 0.03;
     son = t;
-    if (document.hidden || t - kay < 140) return;
+    if (t - kay < 140) return;
     saat += d;
     for (const k of KU) {
       if (!k.kok.isConnected) {

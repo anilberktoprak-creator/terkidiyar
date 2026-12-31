@@ -40,17 +40,37 @@ jobs:
           echo "var=1" >> "$GITHUB_OUTPUT"
       - if: steps.bak.outputs.var
         uses: actions/checkout@v4
-        with: { persist-credentials: false }
-      - if: steps.bak.outputs.var
+        with: { persist-credentials: false, fetch-depth: 2 }
+      - id: degisti
+        if: steps.bak.outputs.var
+        env:
+          IS: ${{ matrix.is }}
+          OLAY: ${{ github.event_name }}
+          ONCE: ${{ github.event.before }}
+        run: |
+          if [ "$OLAY" != "push" ] || [ -z "$ONCE" ] || [ "$ONCE" = "0000000000000000000000000000000000000000" ]; then
+            echo "evet=1" >> "$GITHUB_OUTPUT"
+          elif git cat-file -e "$ONCE^{commit}" 2>/dev/null; then
+            if git diff --name-only "$ONCE" "$GITHUB_SHA" -- "$IS/surum.json" | grep -q .; then
+              echo "evet=1" >> "$GITHUB_OUTPUT"
+            else
+              echo "::notice::$IS/surum.json değişmedi, $IS derlemesi atlandı"
+            fi
+          elif git diff --name-only HEAD~1 HEAD -- "$IS/surum.json" | grep -q .; then
+            echo "evet=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::$IS/surum.json değişmedi, $IS derlemesi atlandı"
+          fi
+      - if: steps.degisti.outputs.evet
         uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - if: steps.bak.outputs.var
+      - if: steps.degisti.outputs.evet
         run: npm ci
-      - if: steps.bak.outputs.var && matrix.is == 'windows'
+      - if: steps.degisti.outputs.evet && matrix.is == 'windows'
         run: |
           sudo apt-get update && sudo apt-get install -y nsis imagemagick unzip
           windows/derle.sh "cikti/Celalname-Kurulum-$(node -p "require('./windows/surum.json').ad").exe"
-      - if: steps.bak.outputs.var && matrix.is == 'android'
+      - if: steps.degisti.outputs.evet && matrix.is == 'android'
         env:
           IMZA: ${{ secrets.ANDROID_IMZA }}
           PAROLA: ${{ secrets.ANDROID_PAROLA }}
@@ -59,7 +79,7 @@ jobs:
           D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
           printf %s "$IMZA" | base64 -di > "$D/celalname.jks"; printf %s "$PAROLA" > "$D/parola.txt"
           android/derle.sh "$D" "cikti/Celalname-$(node -p "require('./android/surum.json').ad").apk"
-      - if: steps.bak.outputs.var && (github.event_name == 'push' || inputs.itch)
+      - if: steps.degisti.outputs.evet && (github.event_name == 'push' || inputs.itch)
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
           IS: ${{ matrix.is }}
@@ -68,7 +88,7 @@ jobs:
           unzip -q /tmp/butler.zip -d /tmp/butler; chmod +x /tmp/butler/butler
           /tmp/butler/butler push cikti/* "$SAYFA:$IS" --userversion "$(node -p "require('./$IS/surum.json').ad")"
       # İki iş aynı anda gelebilir: sürümü ilk gelen açar, ikisi de kendi dosyasını ekler
-      - if: steps.bak.outputs.var
+      - if: steps.degisti.outputs.evet
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
