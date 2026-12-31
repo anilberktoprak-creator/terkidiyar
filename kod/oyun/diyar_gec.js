@@ -89,7 +89,7 @@ function yilDon() {
     c.map(x => x[0]).join(', ') +
     (m.length ? `. ${m[0]} beye satıldı.` : '.') +
     SARAY.haber(S) +
-    (S.zrl !== 0 && S.zrl !== 2 && S.yil === 1521 && !S.znd
+    (S.zrl !== 0 && S.zrl !== 2 && S.yil === HATIRA.KACISSIZ && !S.znd
       ? ' Adın artık defterde: bundan sonra yakalanırsan kaleden çıkış yok.'
       : '');
   bitti();
@@ -162,7 +162,7 @@ function bolGec(id) {
   S.not = (
     S.not +
     SARAY.haber(S) +
-    (S.zrl !== 0 && S.zrl !== 2 && S.yil === 1521 && !S.znd
+    (S.zrl !== 0 && S.zrl !== 2 && S.yil === HATIRA.KACISSIZ && !S.znd
       ? ' Adın artık defterde: bundan sonra yakalanırsan kaleden çıkış yok.'
       : '')
   ).trim();

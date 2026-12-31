@@ -402,7 +402,7 @@
     s: [
       '#ff8a7d',
       10,
-      'Şüphe, devletin sana ne kadar göz diktiğidir. 10 olursa yakalanırsın. İlk yakalanışta kaleden bir çıkış yolu ararsın: Tarikat’ta her zaman, Marifet’te yalnız ilk iki yıl, Hakikat’te hiç. Devirler döndükçe rütben kadar adın da yayılır, Şüphe artar. Her diyarın bir tabanı vardır, Şüphe onun altına inmez.',
+      'Şüphe, devletin sana ne kadar göz diktiğidir. 10 olursa yakalanırsın. İlk yakalanışta kaleden bir çıkış yolu ararsın: Tarikat’ta her zaman, Marifet’te yalnız ilk dört yıl, Hakikat’te hiç. Devirler döndükçe rütben kadar adın da yayılır, Şüphe artar. Her diyarın bir tabanı vardır, Şüphe onun altına inmez.',
       '<path d="M1 12Q12-1 23 12 12 25 1 12z"/><circle cx="12" cy="12" r="4.5" fill="#0a383e"/>',
     ],
     r: [
