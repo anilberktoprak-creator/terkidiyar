@@ -386,7 +386,7 @@ async function okunmayan(b, u, ne) {
   await c.close();
 }
 
-// Oyunu ilk açan önce temaları görür: seçince ekran o görünüşle gelir, “devam” hikâyeyi başlatır, bir daha sorulmaz
+// Oyunu ilk açan önce temaları görür: seçince ekran o görünüşle gelir ve hikâye doğrudan başlar, bir daha sorulmaz
 async function ilkAcilis(b, u) {
   const c = await b.newContext({ viewport: { width: 1366, height: 768 } }),
     p = await c.newPage(),
@@ -398,8 +398,8 @@ async function ilkAcilis(b, u) {
   else {
     await Promise.all([p.waitForNavigation(), p.click('[data-tema=kilim]')]);
     await p.waitForFunction(() => window.GIRIS);
-    if (!(await p.$('.ilktema [data-tema=kilim].secili'))) kotu('seçilen tema açılmadı');
-    await p.click('[data-m=ilkdevam]');
+    if ((await p.evaluate(() => window.TEMA)) !== 'kilim') kotu('seçilen tema açılmadı');
+    if (await p.$('.ilktema')) kotu('tema seçimi kapanmadı');
     if (!(await p.evaluate(() => INTRO.acikMi()))) kotu('hikâye başlamadı');
     await p.reload();
     await p.waitForFunction(() => window.GIRIS);
@@ -408,7 +408,7 @@ async function ilkAcilis(b, u) {
   await c.close();
 }
 
-// Eski oyuncu: süren oyunu ve kaydı var, tema hiç sorulmamış. Bir kez görür, hikâye başlamaz, oyunu yerinde durur
+// Eski oyuncu: süren oyunu ve kaydı var, tema hiç sorulmamış. Bir kez görür, seçince hikâye başlamaz, oyunu yerinde durur
 async function eskiOyuncu(b, u) {
   const c = await b.newContext({ viewport: { width: 1366, height: 768 } }),
     p = await c.newPage(),
@@ -428,9 +428,9 @@ async function eskiOyuncu(b, u) {
   else {
     await Promise.all([p.waitForNavigation(), p.click('[data-tema=murakka]')]);
     await p.waitForFunction(() => window.GIRIS);
-    if (!(await p.$('.ilktema [data-tema=murakka].secili'))) kotu('seçilen tema açılmadı');
+    if ((await p.evaluate(() => window.TEMA)) !== 'murakka') kotu('seçilen tema açılmadı');
     if (process.env.RESIM) await p.screenshot({ path: `${process.env.RESIM}.eski.png` });
-    await p.click('[data-m=ilkdevam]');
+    if (await p.$('.ilktema')) kotu('tema seçimi kapanmadı');
     if (await p.evaluate(() => INTRO.acikMi())) kotu('hikâye baştan başladı');
     if (!(await p.$('[data-m=devam]'))) kotu('süren oyun görünmüyor');
     if ((await hal()) !== once) kotu('süren oyun değişti');

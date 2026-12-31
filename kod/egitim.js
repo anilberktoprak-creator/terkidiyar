@@ -585,6 +585,7 @@
       } catch (e) {}
     };
   let izR = '',
+    sonIz = '',
     ADIM = [],
     bl = 0,
     n = -1,
@@ -637,6 +638,7 @@
     lis.hidden = true;
     kok.classList.remove('listede');
     bl = i;
+    sonIz = '';
     ADIM = BOLUM[i].adim;
     OYUN.egit.basla({
       f: 'zar',
@@ -660,8 +662,8 @@
     if (!a?.h) return null;
     return [...document.querySelectorAll(a.h)].find(gorunur) || null;
   };
-  // ritim, zar ve kısa sahne sürerken eğitim çekilir, dokunuş oyuna gider
-  const arada = () => RITIM.acikMi() || !!window.SONSAHNE?.acikMi();
+  // ritim, zar, yürüyüş ve kısa sahne sürerken eğitim çekilir, dokunuş oyuna gider
+  const arada = () => RITIM.acikMi() || !!window.SONSAHNE?.acikMi() || OYUN.egit.mesgul();
   function yerles() {
     if (!acik || liste || n < 0) return;
     const e = hedef(),
@@ -748,10 +750,13 @@
     bas_ = Date.now();
     const a = ADIM[n];
     kok.classList.add('bekle');
-    OYUN.egit.izin(a.iz || '');
+    const yeniIz = a.iz || '',
+      izDegisti = yeniIz !== sonIz;
+    sonIz = yeniIz;
+    OYUN.egit.izin(yeniIz);
     OYUN.egit.zar(a.z || []);
     OYUN.egit.kart(a.c || '');
-    OYUN.egit.yama(a.o?.() || {});
+    if (a.o || izDegisti) OYUN.egit.yama(a.o?.() || {});
     window.MOBIL?.hazirla(a.h || '');
     bak();
   }
@@ -777,7 +782,7 @@
     } else if (a.don?.()) adim(n - 1);
     else {
       yerles();
-      if (a.y?.()) adim(n + 1);
+      if (a.y?.() && !OYUN.egit.mesgul()) adim(n + 1);
     }
   }
   // Yalnız gösterilen yere basılabilir

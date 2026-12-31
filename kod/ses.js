@@ -1333,9 +1333,7 @@
           })
           .then(b => new Promise((f, h) => c.decodeAudioData(b, f, h)))
           .then(b => (efb[a] = b))
-          .catch(() => {
-            delete ortb[a];
-          });
+          .catch(() => {});
   }
   // Açılmış bir parça bellekte 60 MB tutar: bilgisayar öncekini de saklar, telefon yalnız çalanı
   const bellek = {},
@@ -1558,6 +1556,7 @@
     efk.gain.setTargetAtTime(A.efekt * 1.1, c.currentTime, 0.1);
   }
   let sus = 0,
+    kilitAcildi = 0,
     elle_ = -1e9,
     KIS = 1,
     havaS = '',
@@ -1699,8 +1698,30 @@
     ayarla,
     bas() {
       sus = 0;
+      if (navigator.audioSession)
+        try {
+          navigator.audioSession.type = 'playback';
+        } catch (e) {}
       kur();
-      if (c?.state !== 'running') c?.resume().catch(() => {});
+      if (c && c.state !== 'running') {
+        c.resume().catch(() => {});
+        try {
+          const q = c.createBufferSource();
+          q.buffer = c.createBuffer(1, 1, 22050);
+          q.connect(c.destination);
+          q.start(0);
+        } catch (e) {}
+      }
+      if (!kilitAcildi) {
+        kilitAcildi = 1;
+        try {
+          const a = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');
+          a.setAttribute('playsinline', '');
+          a.play().catch(() => {
+            kilitAcildi = 0;
+          });
+        } catch (e) {}
+      }
     },
     sustur() {
       sus = 1;
@@ -2018,13 +2039,14 @@
     if (!c || sus) return;
     document.hidden ? c.suspend() : c.resume().catch(() => {});
   });
-  for (const ev of ['pointerdown', 'keydown'])
+  for (const ev of ['touchend', 'click', 'keydown'])
     document.addEventListener(
       ev,
-      () => {
-        if (c && !sus && c.state !== 'running') c.resume().catch(() => {});
+      ev_ => {
+        if (sus || ev_.target?.closest?.('[data-m=cikis]')) return;
+        if (!c || c.state !== 'running' || !kilitAcildi) SES.bas();
       },
-      { passive: true },
+      { capture: true, passive: true },
     );
   window.SES = SES;
 }
