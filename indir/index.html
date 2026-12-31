@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr">
 <!-- İNDİRME SAYFASI: oyundan ayrıdır, paket/ ile ilgisi yoktur, kayıtlara dokunmaz.
-     İndirme itch.io sayfasından yapılır: yeni sürümde dosyalar oraya yüklenir, burada bir şey değişmez. -->
+     İndirme itch.io sayfasından yapılır. Sürüm adını ../windows/surum.json'dan kendisi okur.
+     Elle yenilenecekler: “Son güncellemede” bölümü, dosya boyları ve oyundan-*.webp görüntüleri. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -40,12 +41,33 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
 .indir { display: block; padding: 14px 22px 15px; color: #fff; text-decoration: none; background: #101a3ae6; box-shadow: 0 0 0 2px #e0a92e99; border-radius: 3px 20px; }
 .indir b { display: block; font-size: 25px; line-height: 1.2; }
 .indir span { font-size: 17px; }
+.indir i { font-style: normal; }
 .indir.bas, .indir:hover { background: #b5352a; }
 .indir:hover { box-shadow: 0 0 0 3px #ffd76a; }
 
+/* İlk ekranın altındaki çağrı: aşağıda daha çok şey olduğunu söyler */
+.asagi { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 10px 20px 11px; white-space: nowrap; color: #2b1526; background: #ffd76a; text-decoration: none; font-weight: 700; font-size: 20px; line-height: 1.2; border-radius: 3px 18px; box-shadow: 0 6px 18px #0008; }
+.asagi:hover { background: #fff0c2; }
+.asagi svg { flex: none; width: 20px; height: 20px; animation: in 1.6s ease-in-out infinite; }
+@keyframes in { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .asagi svg { animation: none; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Oyunu anlatan bölümler */
+.bolum { padding: 56px max(24px, 6vw) 0; max-width: 1400px; margin: 0 auto; }
+.bolum > h2, .bolum > p { margin-top: 12px; max-width: 44em; }
+.neler { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 34px; margin: 28px 0 0; }
+.neler dt { font-weight: 700; font-size: 22px; line-height: 1.25; color: #ffd76a; }
+.neler dd { margin: 4px 0 0; }
+.gorunus { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+.gorunus img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 38% 50%; border-radius: 3px 16px; box-shadow: 0 0 0 2px #e0a92e99; }
+.gorunus b { display: block; margin-top: 10px; font-size: 21px; line-height: 1.2; color: #ffd76a; }
+.gorunus span { display: block; font-size: 18px; line-height: 1.35; }
+.yeni { margin: 18px 0 0; padding-left: 1.2em; max-width: 46em; }
+.yeni li { margin-bottom: 10px; }
+.yeni li::marker { color: #e0a92e; }
+
 /* Orta: oyunun içinden */
-.oyundan { padding: 56px max(24px, 6vw) 0; max-width: 1400px; margin: 0 auto; }
-.oyundan h2 { font-size: 40px; }
 .resimler { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 22px; margin-top: 24px; }
 .resimler figure { margin: 0; }
 .resimler figure:first-child { grid-column: 1 / -1; }
@@ -64,20 +86,49 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
 .kart ol { margin: 14px 0 0; padding-left: 1.3em; }
 .kart li { margin-bottom: 10px; }
 .kart a { color: #a32a20; }
+.kart p { margin-top: 12px; }
+.kart dl { margin: 12px 0 0; }
+.kart dl div { display: grid; grid-template-columns: 6.2em 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid #2b152626; }
+.kart dt { font-weight: 700; }
+.kart dd { margin: 0; }
+.kur h2.ara { margin-top: 48px; }
+.soru { max-width: 1100px; margin-top: 22px; }
+.soru details { border-top: 2px solid #e0a92e66; }
+.soru details:last-child { border-bottom: 2px solid #e0a92e66; }
+.soru summary { padding: 14px 4px; font-weight: 700; font-size: 21px; line-height: 1.3; cursor: pointer; }
+.soru summary:hover { color: #ffd76a; }
+.soru p { padding: 0 4px 16px; max-width: 44em; }
+.son { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+.son .indir { flex: 1 1 280px; max-width: 430px; }
 .once { order: -1; }
 
 @media (max-width: 700px) {
-  .kapak { justify-content: flex-start; padding: 32px 20px 46vw; background: linear-gradient(#101a3a99, #101a3a00 70%), url(../gorseller/kapak.webp) 66% 100% / auto 100%; }
+  .asagi { font-size: 18px; padding: 10px 16px 11px; }
+  .kapak { justify-content: flex-start; padding: 32px 20px 96px; background: linear-gradient(#101a3a99, #101a3a00 70%), url(../gorseller/kapak.webp) 66% 100% / auto 100%; }
   .kunye { column-gap: 14px; }
   .kunye img { width: clamp(84px, 25vw, 112px); }
   h1 { font-size: clamp(36px, 12vw, 56px); }
   .kunye p { font-size: 18px; margin-top: 6px; }
   .dugmeler { width: 100%; margin-top: 24px; }
-  .oyundan { padding: 40px 20px 0; }
-  .oyundan h2 { font-size: 34px; }
+  .bolum { padding: 40px 20px 0; }
+  .bolum > h2 { font-size: 34px; }
+  .gorunus { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+  .gorunus li:first-child { grid-column: 1 / -1; }
+  .gorunus li:first-child img { aspect-ratio: 2 / 1; }
   .resimler { grid-template-columns: 1fr; gap: 20px; }
   .kur { padding: 40px 20px 48px; }
   .kur > h2 { font-size: 34px; }
+}
+/* Yan tutulan telefon ve basık pencere: çağrı düğmelerin üstüne binmesin */
+@media (max-height: 560px) and (min-width: 560px) {
+  .kapak { justify-content: flex-start; padding: 18px max(24px, 5vw) 76px; }
+  .kunye img { width: 88px; }
+  h1 { font-size: 48px; }
+  .kunye p { font-size: 18px; margin-top: 4px; }
+  .dugmeler { flex-direction: row; width: 100%; max-width: 760px; margin-top: 16px; }
+  .indir { flex: 1; padding: 10px 16px 11px; }
+  .indir b { font-size: 21px; }
+  .asagi { bottom: 12px; }
 }
 </style>
 </head>
@@ -92,36 +143,109 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
     <a class="indir bas" href="https://zebercet.itch.io/celalname"><b>Oyunu indir</b><span>itch.io’da, Windows ve Android için ücretsiz</span></a>
     <a class="indir" href="../"><b>Tarayıcıda oyna</b><span>Kurulum istemez, iPhone ve Mac’te de açılır</span></a>
   </div>
+  <a class="asagi" href="#oyun">Daha fazla bilgi için aşağı kaydır<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v13M4 11l6 6 6-6"/></svg></a>
 </section>
 
-<section class="oyundan">
+<section class="bolum" id="oyun">
+  <h2>Nasıl bir oyun?</h2>
+  <p>Celâlname tek kişilik bir masa ve rol yapma oyunu. Bir kalenderi dervişisin. Zar atar, haritada yürür, karşına çıkan olaylarda karar verirsin. Yol Tokat’ta başlar, Anadolu’yu dolaşır, yeterse İstanbul’a, padişahın karşısına kadar gider.</p>
+  <dl class="neler">
+    <div><dt>Yedi derviş</dt><dd>Meczup, Gazi, Hurufi, Işık şairi, Nefirci, Rum bacısı, Ayı oynatan. Her birinin kendi hikâyesi, düşleri ve yetenek ağacı var.</dd></div>
+    <div><dt>On diyar</dt><dd>Tokat, Sivas, Dersim, Kırşehir, Ankara, Seyitgazi, Elmalı, Maraş, Antakya, Konya. Mevsim döndükçe harita da değişir.</dd></div>
+    <div><dt>Yüzlerce olay, on altı son</dt><dd>Hâlini, rızkını, yoldaşlarını ve devletin şüphesini gözetirsin. Seçimlerin sonradan önüne gelir.</dd></div>
+    <div><dt>Zardan başka işler</dt><dd>Semah dönmek, âşıklarla atışmak, deyiş söylemek, düş görmek, gölge oyunu seyretmek, köylerde bir şeyler kurmak.</dd></div>
+    <div><dt>Üç zorluk</dt><dd>Tarikat kolay, Marifet orta, Hakikat zor. Muharrem Dede’nin yedi bölümlük eğitimi yolu gösterir.</dd></div>
+    <div><dt>Tarihe dayanır</dt><dd>Olaylar kurmaca, dünyası araştırma. Kartlarda tarih notları, oyunda bir Kalenderi sözlüğü ve kaynak listesi var.</dd></div>
+  </dl>
+</section>
+
+<section class="bolum">
+  <h2>Beş ayrı görünüş</h2>
+  <p>Aynı oyunu beş ayrı temada oynayabilirsin. İlk açılışta sorulur, sonra ana menüdeki Temalar bölümünden istediğin zaman değiştirirsin. Kurallar ve kayıtların aynı kalır.</p>
+  <ul class="gorunus">
+    <li><img src="../gorseller/sahne_oba.webp" alt="" width="1000" height="460" loading="lazy"><b>Nakış</b><span>Canlı renkler, süslü çerçeveler. Oyunun ilk günkü görünüşü.</span></li>
+    <li><img src="../gorseller/tb_sahne_oba.webp" alt="" width="1000" height="460" loading="lazy"><b>Taşbaskı</b><span>Eski kitap resimleri gibi, mürekkep çizgili.</span></li>
+    <li><img src="../gorseller/kp_sahne_oba.webp" alt="" width="1000" height="460" loading="lazy"><b>Kökboyası Perde</b><span>Gölge oyunu perdesi ve Tokat yazması gibi.</span></li>
+    <li><img src="../gorseller/kl_sahne_oba.webp" alt="" width="1000" height="460" loading="lazy"><b>Kilim ve Keçe</b><span>Dokunmuş dağlar, dikişli keçe insanlar.</span></li>
+    <li><img src="../gorseller/mr_sahne_oba.webp" alt="" width="1000" height="460" loading="lazy"><b>Murakka</b><span>Saray albümü gibi, sulu boya minyatür.</span></li>
+  </ul>
+</section>
+
+<section class="bolum oyundan">
   <h2>Oyunun içinden</h2>
+  <p>Büyütmek için resme bas.</p>
   <div class="resimler">
-    <figure><a href="oyundan-2-konya-haritasi.webp"><img src="oyundan-2-konya-haritasi.webp" alt="Konya haritası, sağda Mevlânâ türbesinde geçen bir olay ve üç seçenek" width="1600" height="900" loading="lazy"></a><figcaption>Konya haritası baharda. Her durakta başka bir olay, her seçimin bir bedeli var.</figcaption></figure>
-    <figure><a href="oyundan-5-dervisler.webp"><img src="oyundan-5-dervisler.webp" alt="Dervişler, bir ayı ve bir geyik yan yana duruyor" width="1600" height="900" loading="lazy"></a><figcaption>Yedi derviş, yedi ayrı yol.</figcaption></figure>
-    <figure><a href="oyundan-3-atisma.webp"><img src="oyundan-3-atisma.webp" alt="İki âşık karşılıklı atışıyor, altta seçilecek dizeler" width="1600" height="900" loading="lazy"></a><figcaption>Zöhre Bacı ile atışma: ayağa uygun dizeyle karşılık ver.</figcaption></figure>
-    <figure><a href="oyundan-4-maras-kis.webp"><img src="oyundan-4-maras-kis.webp" alt="Karlı Maraş haritası ve bir ağıtçı olayı" width="1600" height="900" loading="lazy"></a><figcaption>Maraş’ta kış. Kar bazı durakları kapatır.</figcaption></figure>
-    <figure><a href="oyundan-1-yola-cikis.webp"><img src="oyundan-1-yola-cikis.webp" alt="Bir derviş ile köpeği gün doğarken yola çıkıyor, Muharrem Dede anlatıyor" width="1600" height="900" loading="lazy"></a><figcaption>Hikâyeyi Muharrem Dede anlatır.</figcaption></figure>
+    <figure><a href="oyundan-1-konya-haritasi.webp"><img src="oyundan-1-konya-haritasi.webp" alt="Konya haritası, sağda Mevlânâ türbesinde geçen bir olay ve üç seçenek" width="1600" height="900" loading="lazy"></a><figcaption>Baharda Konya. Haritada yürürsün, durduğun yerde bir olay çıkar. Zar isteyen seçeneğin yanında tutma ihtimali yazar.</figcaption></figure>
+    <figure><a href="oyundan-2-kabak-meclisi.webp"><img src="oyundan-2-kabak-meclisi.webp" alt="Altı kişi ateşin çevresinde bağdaş kurmuş, su kabağından nargile içiyor" width="1600" height="900" loading="lazy"></a><figcaption>Abdalların meclisi. Kabak elden ele dolaşır.</figcaption></figure>
+    <figure><a href="oyundan-4-atisma.webp"><img src="oyundan-4-atisma.webp" alt="İki âşık karşılıklı atışıyor, altta seçilecek dizeler" width="1600" height="900" loading="lazy"></a><figcaption>Zöhre Bacı ile atışma. Onun açtığı ayağa uyan dizeyi seç.</figcaption></figure>
+    <figure><a href="oyundan-3-kokboyasi-tokat.webp"><img src="oyundan-3-kokboyasi-tokat.webp" alt="Kökboyası Perde temasında Tokat haritası ve Zile panayırı olayı" width="1600" height="900" loading="lazy"></a><figcaption>Güzün Zile panayırı, Kökboyası Perde temasıyla.</figcaption></figure>
+    <figure><a href="oyundan-5-tasbaski-elmali.webp"><img src="oyundan-5-tasbaski-elmali.webp" alt="Taşbaskı temasında Elmalı haritası ve Tahtacı obasında bir olay" width="1600" height="900" loading="lazy"></a><figcaption>Elmalı’da Tahtacı obası, Taşbaskı temasıyla.</figcaption></figure>
+    <figure><a href="oyundan-6-kilim-kirsehir.webp"><img src="oyundan-6-kilim-kirsehir.webp" alt="Kilim ve Keçe temasında Kırşehir haritası ve bir düğün olayı" width="1600" height="900" loading="lazy"></a><figcaption>Kırşehir’de düğün, Kilim ve Keçe temasıyla.</figcaption></figure>
+    <figure><a href="oyundan-7-murakka-antakya.webp"><img src="oyundan-7-murakka-antakya.webp" alt="Murakka temasında Antakya haritası ve altında tarih notu açık bir olay" width="1600" height="900" loading="lazy"></a><figcaption>Antakya’da su dolabı, Murakka temasıyla. Kartın altındaki tarih notu açık.</figcaption></figure>
+    <figure><a href="oyundan-9-yetenek-agaci.webp"><img src="oyundan-9-yetenek-agaci.webp" alt="Meczup dervişin yetenek ağacı, açılmış dallar yeşermiş" width="1600" height="900" loading="lazy"></a><figcaption>Her dervişin kendi ağacı var. Açtığın dal yeşerir.</figcaption></figure>
+    <figure><a href="oyundan-8-temalar.webp"><img src="oyundan-8-temalar.webp" alt="Ana menüde beş temanın seçildiği ekran" width="1600" height="900" loading="lazy"></a><figcaption>Görünüşü ana menüdeki Temalar bölümünden seçersin.</figcaption></figure>
   </div>
 </section>
 
-<section class="kur">
-  <h2>Kurarken</h2>
-  <p>Oyun mağazadan gelmediği için telefonun ya da bilgisayarın uyarı gösterebilir. Yalnız <a href="https://zebercet.itch.io/celalname">itch.io sayfamızdan</a> indirdiğin dosyayı kur. İndirirken bağış sorulursa boş geçebilirsin. Kurduktan sonra oyun internetsiz oynanır.</p>
+<section class="bolum">
+  <h2>Son güncellemede</h2>
+  <p>2.0.0 sürümüyle gelenler:</p>
+  <ul class="yeni">
+    <li><b>Dört yeni tema:</b> Taşbaskı, Kökboyası Perde, Kilim ve Keçe, Murakka. Haritalar, insanlar, hayvanlar ve sahneler her tema için ayrı görünür.</li>
+    <li><b>Kabak nargile:</b> Abdal meclislerinde dervişler ateşin çevresine oturur, kabak elden ele dolaşır.</li>
+    <li><b>Tarih notları:</b> Not artık yalnız gerçek bir tarih bilgisi olan kartlarda çıkar. Daha açmadığın not parlar.</li>
+    <li><b>Zindandan çıkış:</b> Orta zorlukta, yani Marifet’te, yakalanan derviş 1522’nin sonuna kadar kaleden bir çıkış yolu arayabilir.</li>
+  </ul>
+</section>
+
+<section class="kur" id="kur">
+  <h2>Hangisini seçmeliyim?</h2>
+  <p>Üçü de aynı oyun, üçü de ücretsiz. Kurulan oyunda her şey içindedir, tarayıcıdaki ise oynadıkça iner.</p>
+  <div class="iki">
+    <div class="kart" data-ne="windows">
+      <h2>Windows</h2>
+      <dl>
+        <div><dt>Gereken</dt><dd>64 bit Windows 10 ya da 11</dd></div>
+        <div><dt>İnen dosya</dt><dd>exe, yaklaşık 280 MB</dd></div>
+        <div><dt>İnternet</dt><dd>Yalnız indirirken</dd></div>
+      </dl>
+    </div>
+    <div class="kart" data-ne="android">
+      <h2>Android</h2>
+      <dl>
+        <div><dt>Gereken</dt><dd>Android 8 ya da yenisi</dd></div>
+        <div><dt>İnen dosya</dt><dd>apk, yaklaşık 180 MB</dd></div>
+        <div><dt>İnternet</dt><dd>Yalnız indirirken</dd></div>
+      </dl>
+    </div>
+    <div class="kart">
+      <h2>Tarayıcı</h2>
+      <dl>
+        <div><dt>Gereken</dt><dd>Güncel bir tarayıcı. iPhone, Mac ve Linux için yol budur</dd></div>
+        <div><dt>İnen dosya</dt><dd>Yok, kurulum istemez</dd></div>
+        <div><dt>İnternet</dt><dd>Oynarken gerekir</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <h2 class="ara">Kurarken</h2>
+  <p>Oyun mağazadan gelmediği için telefonun ya da bilgisayarın uyarı gösterebilir. Yalnız <a href="https://zebercet.itch.io/celalname">itch.io sayfamızdan</a> indirdiğin dosyayı kur. İndirirken bağış sorulursa boş geçebilirsin.</p>
   <div class="iki">
     <div class="kart" data-ne="windows">
       <h2>Bilgisayarda</h2>
       <ol>
-        <li>İnen <b>Celalname-Kurulum</b> dosyasını çalıştır. Zip olarak indiyse önce onu aç.</li>
+        <li>itch.io sayfasında Windows dosyasını indir.</li>
         <li>Tarayıcı dosyayı bekletirse indirilenler listesinde dosyanın yanındaki menüden <b>saklamayı</b> seç.</li>
+        <li>İnen <b>exe</b> dosyasını çalıştır. Yönetici izni istemez.</li>
         <li>“Windows kişisel bilgisayarınızı korudu” yazısı çıkarsa <b>Ek bilgi</b>’ye, sonra <b>Yine de çalıştır</b>’a bas.</li>
-        <li>Kurulum bitince oyun masaüstünde durur.</li>
+        <li>Kurulum bitince Celâlname masaüstünde ve Başlat menüsünde durur.</li>
       </ol>
       <p>Windows hiç izin vermiyorsa oyunu <a href="../">tarayıcıda oynayabilirsin</a>.</p>
     </div>
     <div class="kart" data-ne="android">
       <h2>Telefonda</h2>
       <ol>
+        <li>itch.io sayfasında Android dosyasını indir.</li>
         <li>İnen <b>apk</b> dosyasına dokun. Bulamazsan Dosyalar uygulamasında İndirilenler’e bak.</li>
         <li>Telefon bu kaynaktan yüklemeye izin vermediğini söylerse <b>Ayarlar</b>’a dokun, izni aç, geri dön.</li>
         <li><b>Yükle</b>’ye dokun.</li>
@@ -130,7 +254,23 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
       <p>Kurduktan sonra verdiğin izni aynı yerden kapatabilirsin.</p>
     </div>
   </div>
-  <p>Tarayıcıda başladığın oyun kendiliğinden gelmez. Oradan kayıt dosyanı indirip kurduğun oyunda açabilirsin.</p>
+
+  <h2 class="ara">Sık sorulanlar</h2>
+  <div class="soru">
+    <details><summary>Yeni sürüm çıkınca ne yapacağım?</summary><p>Tarayıcıdaki oyun kendiliğinden yenilenir. Kurduğun oyunda, internet varsa ana menüde “Yeni sürüm var” düğmesi çıkar. Yeni dosyayı indirip eskisinin üstüne kur, önce kaldırman gerekmez.</p></details>
+    <details><summary>Kaldığım yer nerede saklanıyor?</summary><p>Kendi cihazında. Tarayıcıda oynuyorsan o tarayıcının içindedir, tarayıcının site verilerini silersen kayıtların da gider. Ana menüde Kaydı yükle bölümündeki “Dosya olarak indir” ile yedeğini alabilirsin.</p></details>
+    <details><summary>Tarayıcıda başladığım oyunu telefona ya da bilgisayara taşıyabilir miyim?</summary><p>Evet, ama kendiliğinden gelmez. Eski yerde Kaydı yükle bölümünden “Dosya olarak indir”e bas. Dosyayı öteki cihaza gönder, orada aynı bölümden “Dosyadan aç” ile aç.</p></details>
+    <details><summary>iPhone’a kurulur mu?</summary><p>Kurulan sürümü yok. Safari’de <a href="../">tarayıcıdan oynayabilirsin</a>, telefon görünümü kendiliğinden gelir.</p></details>
+    <details><summary>Hiç bilmiyorum, nereden başlayayım?</summary><p>Ana menüdeki Eğitim’den. Yedi bölümdür, istediğin bölümü ayrı da açabilirsin. Kısa yoldan görmek istersen önce Tarikat kapısını, yani kolay zorluğu seç.</p></details>
+    <details><summary>Çocuklar oynayabilir mi?</summary><p>Oyunda isyan, zindan, ölüm ve esrar meclisi sahneleri var. Bu yüzden yetişkinler için düşünülmesi daha doğru.</p></details>
+    <details><summary>Oyunu kim yaptı?</summary><p>Bir Zebercet oyunu. Yapay zekâ yardımıyla yapıldı: kod ve çizimler Claude ile, müzikler ve sesler ElevenLabs ile.</p></details>
+    <details><summary>Bir hata bulursam nereye yazayım?</summary><p><a href="https://zebercet.itch.io/celalname">itch.io sayfasının</a> altındaki yorumlara yaz. Hangi cihazda oynadığını ve ana menünün köşesindeki sürüm yazısını da eklersen bulmak kolaylaşır.</p></details>
+  </div>
+
+  <div class="son">
+    <a class="indir bas" href="https://zebercet.itch.io/celalname"><b>Oyunu indir</b><span>itch.io’da, <i data-surum hidden></i>ücretsiz</span></a>
+    <a class="indir" href="../"><b>Tarayıcıda oyna</b><span>Kurulum istemez</span></a>
+  </div>
 </section>
 </main>
 <script>
@@ -138,6 +278,13 @@ h1 { font-size: clamp(50px, 8vw, 92px); line-height: 0.95; text-shadow: 0 5px 0 
 if (/Android/i.test(navigator.userAgent)) {
   document.querySelectorAll('[data-ne=android]').forEach(e => e.classList.add('once'));
 }
+// Yayındaki sürümün adı. Okunamazsa düğmede yalnız “ücretsiz” yazar
+fetch('../windows/surum.json').then(r => r.json()).then(s => {
+  if (!/^[\d.]+$/.test(s.ad)) return;
+  const e = document.querySelector('[data-surum]');
+  e.textContent = 'sürüm ' + s.ad + ', ';
+  e.hidden = false;
+}).catch(() => {});
 </script>
 </body>
 </html>
