@@ -193,10 +193,11 @@
       dur_.call(this, x, tuval(v));
     };
     window.TEMASVG = { svg: t => svg(t).replace(/(<svg\b[^>]*>)/, `$1<defs>${TANIM}</defs>`), boya, renk };
-    const RNK = ['fill', 'stroke', 'stop-color'];
+    const RNK = ['fill', 'stroke', 'stop-color', 'color'];
     const isle = (e, tara) => {
       if (e.nodeType !== 1 || e._tb) return;
       if (e.namespaceURI !== 'http://www.w3.org/2000/svg') return;
+      if (e.closest?.('[data-ham], mask')) return;
       e._tb = 1;
       for (const a of RNK) {
         const v = e.getAttribute(a);
@@ -206,7 +207,7 @@
       if (st && st.includes('#'))
         e.setAttribute(
           'style',
-          st.replace(/(fill|stroke)\s*:\s*(#[0-9a-f]+)/gi, (t, a, c) => a + ':' + renk(c)),
+          st.replace(/(fill|stroke|color)\s*:\s*(#[0-9a-f]+)/gi, (t, a, c) => a + ':' + renk(c)),
         );
       if (!tara || !/^(path|ellipse|rect|circle)$/.test(e.localName)) return;
       const d = e.getAttribute('fill');
@@ -229,7 +230,7 @@
     // yazı içinde renk taşıyan kutular: zemin ve değişkenler solar, açık yazı mürekkebe döner
     const htm = e => {
       const s = e.getAttribute?.('style');
-      if (!s || e._tb || !s.includes('#') || e.closest('svg')) return;
+      if (!s || e._tb || !s.includes('#') || e.closest('svg, [data-ham]')) return;
       e._tb = 1;
       e.setAttribute(
         'style',

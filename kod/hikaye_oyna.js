@@ -54,7 +54,7 @@ window.HIKAYEOYNA = (() => {
   const hazirla = ad =>
     V[ad]
       ? Promise.all([
-          al(RESIM('arka_' + ad)),
+          al(RESIM('arka_' + (ad === 'tahtbos' ? 'taht' : ad))),
           al(RESIM((YENI.has(ad) ? 'film_' : 'parca_') + ad)),
           OYUNCU.hazirla((KISILER[ad]?.() || []).map(k => [k[1], secenek(k)])),
         ])
@@ -364,7 +364,9 @@ window.HIKAYEOYNA = (() => {
       if (AZ) st.tazele?.(0.001);
     };
     st.olc();
+    kutu._ro?.disconnect();
     const ro = window.ResizeObserver && new ResizeObserver(() => st.olc());
+    kutu._ro = ro;
     ro?.observe(kutu);
     // çizim yardımcıları
     const K = 1.5,

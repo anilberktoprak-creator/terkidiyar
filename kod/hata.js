@@ -177,7 +177,8 @@
     try {
       ham = localStorage.getItem(K);
     } catch (e) {}
-    if (!ham || ham === 'null' || oku(K)?.f || kutu || !window.GIRIS) return;
+    const ok = oku(K);
+    if (!ham || ham === 'null' || (ok?.f && (!window.OYUN || window.OYUN.uygunMu(ok))) || kutu || !window.GIRIS) return;
     yaz(OKUNMAYAN, ham);
     const d = [durak[1], durak[0]].map(d => {
         try {

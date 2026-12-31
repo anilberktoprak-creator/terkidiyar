@@ -266,13 +266,14 @@ const tezgah = () => {
 };
 function tezgahAl(n) {
   if (!TEZGAH[n] || S.alis === devirK() + S.bol) return;
-  S.alis = devirK() + S.bol;
   const b = tezBedel(n);
   if (S.e.includes(n) || !Object.entries(b).every(([a, v]) => S.mz[a] >= v)) return;
+  S.alis = devirK() + S.bol;
   for (const a in b) S.mz[a] -= b[a];
   const c = uygula({ e: n });
   S.not = c.map(x => x[0]).join(', ') + '. ' + ESYALAR[n][2];
   S.f = 'zar';
+  kayit();
   ses('tuttu');
   gecis(() => ciz(1));
 }

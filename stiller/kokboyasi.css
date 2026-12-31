@@ -47,6 +47,9 @@ html.t-kokboyasi #giris .liste :is(button:not(.bas), .satir) {
 html.t-kokboyasi #giris .on {
   background: linear-gradient(90deg, #14283af2 18%, #14283a99 32%, #14283a00 52%) !important;
 }
+html.tel.t-kokboyasi #giris .on {
+  background: linear-gradient(#14283ae6, #14283aa8 60%, #14283a44) !important;
+}
 html.t-kokboyasi #giris .liste .temakart.secili {
   outline: 3px solid #f0c565;
   background: #7a2a1e !important;

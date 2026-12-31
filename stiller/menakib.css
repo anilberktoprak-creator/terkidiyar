@@ -55,8 +55,9 @@
   border-radius: 3px 16px;
   background: #1d2050;
   color: #f6e6c8;
-  font: 700 17px/1 inherit;
-  font-family: inherit;
+  font:
+    700 17px/1 Alegreya,
+    serif;
   box-shadow: 0 0 0 2px #f3cf6a;
 }
 .mn-ust .mn-kapat {

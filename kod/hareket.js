@@ -550,7 +550,7 @@
     const d = son ? Math.min(0.1, (t - son) / 1000) : 0.03;
     son = t;
     if (gor && D && W) kare(t / 1000, d);
-    korKare(t / 1000, d);
+    if (!window.HAFIF) korKare(t / 1000, d);
     nefes(t / 1000);
   })(0);
 

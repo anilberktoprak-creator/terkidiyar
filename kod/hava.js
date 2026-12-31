@@ -163,8 +163,7 @@
       yag(g, M, 1600, 1000, 1.35, d);
     }
   }
-  const dur = () =>
-    window.AZ ||
+  const sesKapali = () =>
     document.hidden ||
     !gor ||
     !document.getElementById('giris').hidden ||
@@ -176,27 +175,37 @@
   (function don(t) {
     requestAnimationFrame(don);
     if (t - son < 32) return;
-    const kapali = dur(),
-      s = kapali ? '' : ort === 'ocak' ? ort : !tip ? ort : ic ? 'ic' : kis && tip === 'firtina' ? 'tipi' : tip;
+    const sk = sesKapali(),
+      s = sk ? '' : ort === 'ocak' ? ort : !tip ? ort : ic ? 'ic' : kis && tip === 'firtina' ? 'tipi' : tip;
     if (s !== sesli) {
       sesli = s;
       window.SES?.hava(s);
     }
-    if (kapali || !tip || ic || !W) {
+    const ck = sk || window.AZ || window.HAFIF;
+    if (ck || !tip || ic || !W) {
       if (!temiz) {
         temiz = true;
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.clearRect(0, 0, cv.width, cv.height);
       }
-      if (!tip || kapali) {
+      if (sk || !tip) {
         son = t;
         return;
       }
+      const d = Math.min(0.1, (t - son) / 1000);
+      son = t;
+      if (!ic && tip === 'firtina' && !kis) {
+        sonraki -= d;
+        if (sonraki < 0) {
+          sonraki = rn(6, 13);
+          setTimeout(() => window.SES?.gok(), rn(350, 1200));
+        }
+      }
+      return;
     }
     const d = Math.min(0.1, (t - son) / 1000);
     son = t;
     guc = Math.min(1, guc + d * 0.8);
-    if (ic || !W) return;
     temiz = false;
     kare(t / 1000, d);
   })(0);

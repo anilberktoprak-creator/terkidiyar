@@ -64,12 +64,14 @@ function dusDevam() {
     S.ruya = null;
     S.f = 'zar';
     S.not = 'Gözünü açtın. Kimse daldığını görmemiş. ' + dusYol();
+    gorevVar(S.kon);
     return;
   }
   if (uyanisMi(S.kart)) {
     S.ruya = null;
     S.f = 'zar';
     S.not = 'Uyandın. Düşte aldığın, elinde kaldı. ' + dusYol();
+    gorevVar(S.kon);
     return;
   }
   r.n++;

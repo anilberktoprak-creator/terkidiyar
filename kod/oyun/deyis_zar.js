@@ -136,12 +136,20 @@ function deyisAc() {
       S.dey = [d.join(' / '), ...(S.dey || [])].slice(0, 12);
       S.gun.unshift(`${adi(S.kon)}: “${d[0]}…” deyişini söyledin`);
       S.not = `${DEYIS.uyak(L) ? 'Uyak tuttu, dinleyen bir daha istedi.' : rast(['Söyledin, sustular, sonra biri mırıldanmaya başladı.', 'Sen bitirdin, onlar bitirmedi. Dize artık onların.', 'Bir çocuk ezberledi bile, yanlış ama güzel.'])} ${c.map(x => x[0]).join(', ') || 'Kimseye bir şey olmadı, olsun'}.`;
+      saatler();
+      bitti();
       kayit();
       const an = S.adim;
       yuruyor = 1;
       DEYIS.soyle(d, L, () => {
         yuruyor = 0;
-        if (S.adim === an && S.f === 'zar') isSonu();
+        if (S.adim !== an) return;
+        if (S.f === 'son')
+          return gecis(() => {
+            ciz(1);
+            ses('nefir');
+          });
+        if (S.f === 'zar') isSonu();
       });
     },
   });

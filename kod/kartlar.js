@@ -258,7 +258,7 @@ const KARTLAR = {
   ],
   koy: [
     {
-      id: 'sofra',
+      id: 'koy_sofra',
       b: 'Bir köylü sofrası',
       x: 'Kapıyı açan kadın kaşsız yüzünü görünce irkildi, sonra tarhana koydu. Çocuklar sana bakmaktan yemeğini yemiyor.',
       n: 'Devletin baskısına rağmen halktan gördükleri ilgi kesilmemiştir; Şentürk bunun örneklerini verir.',

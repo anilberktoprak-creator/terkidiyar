@@ -764,7 +764,7 @@
   addEventListener('scroll', () => (kay = performance.now()), { passive: true });
   (function don(t) {
     requestAnimationFrame(don);
-    if (t - son < 31) return;
+    if (t - son < (window.HAFIF ? 64 : 31)) return;
     const d = son ? Math.min(0.1, (t - son) / 1000) : 0.03;
     son = t;
     if (document.hidden || t - kay < 140) return;

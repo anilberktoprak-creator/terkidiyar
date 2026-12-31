@@ -1229,7 +1229,7 @@
     kt(
       'm_dilsizkoy',
       'Susmuş köy',
-      'Satılmış köyde kimse konuşmuyor. Çeşme başında kadınlar, kahya geçince sırtını dönüyor. Bir çocuk sana parmağıyla “sus” yapıyor, sonra bir kapıyı gösteriyor.',
+      'Satılmış köyde kimse konuşmuyor. Çeşme başında kadınlar, kâhya geçince sırtını dönüyor. Bir çocuk sana parmağıyla “sus” yapıyor, sonra bir kapıyı gösteriyor.',
       [
         [
           'Kapıdan gir',
@@ -1517,7 +1517,7 @@
         ],
         ['Şiir yerine sus, bir dize boyu', { h: 3 }, 'Tam on bir hece sustun. Saydı, eksik bulamadı.'],
         [
-          'Onun şiirini öv, kaseye ortak ol',
+          'Onun şiirini öv, kâseye ortak ol',
           { A: 2, h: -1 },
           'Caizesini bölüştü. Gece ikiniz de aynı kötü şarabı içtiniz.',
         ],

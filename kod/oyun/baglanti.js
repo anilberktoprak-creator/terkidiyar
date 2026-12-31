@@ -1,10 +1,53 @@
 // BAGLANTI: kaydı açma, öteki dosyalara verilen işler (window.OYUN)
+const kurDurum = d => {
+  const b = JSON.parse(JSON.stringify(BOS)),
+    v = { ...b, ...d };
+  v.rut = { ...b.rut, ...(d.rut && typeof d.rut === 'object' ? d.rut : {}) };
+  v.mz = { ...b.mz, ...(d.mz && typeof d.mz === 'object' ? d.mz : {}) };
+  const gv = d.gv && typeof d.gv === 'object' ? d.gv : {};
+  v.gv = {
+    ...b.gv,
+    ...gv,
+    al: gv.al && typeof gv.al === 'object' && !Array.isArray(gv.al) ? { ...gv.al } : {},
+    bit: Array.isArray(gv.bit) ? [...gv.bit] : [],
+  };
+  return v;
+};
+const uygunMu_ = s =>
+  !!s &&
+  typeof s === 'object' &&
+  !Array.isArray(s) &&
+  TIP[s.tip] !== undefined &&
+  !!BOLGE[s.bol || 'tokat'] &&
+  typeof s.ad === 'string' &&
+  s.f !== 'yeni' &&
+  ['h', 'k', 's', 'r', 'y', 'kon', 'd'].every(a => Number.isFinite(s[a])) &&
+  Number.isInteger(s.kon) &&
+  s.kon >= 0 &&
+  s.kon < 24 &&
+  Number.isInteger(s.d) &&
+  s.d >= 1 &&
+  s.d <= 3 &&
+  (!s.kart || !!HEPSI[s.kart]) &&
+  (s.f !== 'kart' || !!HEPSI[s.kart]) &&
+  (s.f !== 'son' || !!SONLAR[s.son]) &&
+  (s.f !== 'sonuc' || (!!s.sonuc && typeof s.sonuc === 'object')) &&
+  (s.f !== 'bedel' || (!!s.sonuc?.b && !!s.bekle)) &&
+  (s.f !== 'semah' || (!!s.sem && typeof s.sem === 'object')) &&
+  (s.f !== 'kap' || Array.isArray(s.ruya?.kap)) &&
+  Object.entries(BOS).every(([a, v]) => {
+    if (s[a] === undefined) return true;
+    if (v === null) return true;
+    if (typeof v === 'object')
+      return s[a] !== null && typeof s[a] === 'object' && Array.isArray(s[a]) === Array.isArray(v);
+    return true;
+  });
 const basla = d => {
   try {
     const v = d && d.f ? d : JSON.parse(localStorage.getItem(K) || 'null');
-    if (v && v.f) {
-      S = { ...S, ...v };
-      if (!v.ac && v.f !== 'yeni') S.hep = 1;
+    if (uygunMu_(v)) {
+      S = kurDurum(v);
+      if (!v.ac && S.f !== 'yeni') S.hep = 1;
       if (!v.tk) takDuz();
       if (v.yt === undefined && S.f !== 'yeni') feyz(Math.min(220, (S.adim || 0) * 4));
     }
@@ -91,35 +134,17 @@ window.OYUN = {
   durum: () => S,
   bilgi: id => HEPSI[id],
   yeni: sifir,
-  uygunMu: s =>
-    !!s &&
-    typeof s === 'object' &&
-    !Array.isArray(s) &&
-    TIP[s.tip] !== undefined &&
-    !!BOLGE[s.bol || 'tokat'] &&
-    typeof s.ad === 'string' &&
-    s.f !== 'yeni' &&
-    ['h', 'k', 's', 'r', 'y', 'kon', 'd'].every(a => Number.isFinite(s[a])) &&
-    s.kon >= 0 &&
-    s.kon < 24 &&
-    (!s.kart || !!HEPSI[s.kart]) &&
-    Object.entries(BOS).every(
-      ([a, v]) =>
-        s[a] === undefined ||
-        s[a] === null ||
-        v === null ||
-        typeof v !== 'object' ||
-        Array.isArray(s[a]) === Array.isArray(v),
-    ),
+  uygunMu: uygunMu_,
   kaydet: () => kayit(),
   yer: k => {
     const B = BOLGE[k.bol] || BOLGE.tokat;
     return `${B.kareler[k.kon]?.[0].replace('- ', '') || ''}, ${B.ad}`;
   },
   yukle: d => {
-    S = { ...JSON.parse(JSON.stringify(BOS)), ...d };
+    S = kurDurum(d);
     if (!d.ac) S.hep = 1;
     if (!d.tk) takDuz();
+    if (d.yt === undefined && S.f !== 'yeni') feyz(Math.min(220, (S.adim || 0) * 4));
     delete S.zaman;
     eski = null;
     ciz();

@@ -51,7 +51,7 @@ function sec(i, fin) {
     const b = S.sonuc.b[i],
       q = S.bekle;
     S.bekle = null;
-    return sonuclan(k, k.c[q.i], q.e, q.t + ' ' + b.t, b.e);
+    return sonuclan(k, k.c[q.i], q.e, q.t + ' ' + b.t, b.e, true);
   }
   const c = k.c[i];
   let e, t;
@@ -117,8 +117,17 @@ function oynat(c) {
 }
 function geriSar() {
   if (!S.onc || S.f !== 'sonuc' || yuruyor) return;
+  let onc;
+  try {
+    onc = JSON.parse(S.onc);
+  } catch (e) {
+    S.onc = '';
+    kayit();
+    ciz();
+    return;
+  }
   const k = devirK_(S.onc);
-  S = { ...JSON.parse(S.onc), zmn: k, onc: '' };
+  S = { ...onc, zmn: k, onc: '' };
   S.not = 'Zaman kıvrıldı, sözün ağzına geri döndü. Bir daha seç.';
   eski = null;
   kayit();
@@ -158,6 +167,7 @@ function sonuclan(k, c, e, t, bedel, zarli) {
   S.sonuc.t = t;
   const L = (S.sonuc.c = uygula(e));
   if (bedel) L.push(...uygula(bedel));
+  if (e.gv?.[0] === 'al') gorevVar(S.kon);
   hikYurut(k, k.c.indexOf(c), L);
   window.MENAKIB?.kart(k, k.c.indexOf(c), S.sonuc.ok, e);
   FASIL.secildi(k, k.c.indexOf(c), S.sonuc.ok);
@@ -249,5 +259,5 @@ function sonuclan(k, c, e, t, bedel, zarli) {
   )
     S.sonuc.pa = 1;
   S.f = 'sonuc';
-  goster(c[0], zarli);
+  goster(c[0], zarli && !bedel);
 }

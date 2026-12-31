@@ -220,7 +220,13 @@ function diyarBilgi(id) {
           .join(' ya da ') +
         ' bitir.',
     );
-  else if (!bu) G('gec', 'Yolu açık.', S.gez.includes(id) ? 'Dönüş 2 Rızık götürür.' : varisYaz(B), '»');
+  else if (!bu)
+    G(
+      'gec',
+      'Yolu açık.',
+      S.gez.includes(id) ? (Y('seferB') ? 'Azığın yeter, Rızık gitmez.' : 'Dönüş 2 Rızık götürür.') : varisYaz(B),
+      '»',
+    );
   return `<header><i style="--r:#f3dfb0">${mini({ tokat: IK.tekke, sivas: IK.ziyaret, kirsehir: IK.yol, ankara: IK.kasaba, seyitgazi: IK.tekke, dersim: IK.dag, elmali: IK.koy, maras: IK.yol, antakya: IK.su, konya: IK.ziyaret }[id])}</i><div><h3>${B.ad}</h3><small>${bu ? 'Şimdi buradasın.' : S.gez.includes(id) ? 'Daha önce geldin.' : 'Hiç gitmedin.'}</small></div></header><p>${B.tan}</p><ul>${L.join('')}</ul>`;
 }
 document.body.insertAdjacentHTML('beforeend', '<aside id="bilgi" role="tooltip" hidden></aside>');

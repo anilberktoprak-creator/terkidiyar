@@ -174,7 +174,7 @@ const ETKI = {
   ns: v => FASIL.NASIP[v][1],
   izs: () => (S.izci ? 'hafiye izini yitirir' : ''),
   yra: v => 'Yara: ' + YARA[v][0],
-  tp: v => ((S.top?.[v] || 0) < 3 ? TOPLULUK[v][0] + ' ile yakınlaşırsın' : ''),
+  tp: v => ((S.top?.[v] || 0) < elE() ? TOPLULUK[v][0] + ' ile yakınlaşırsın' : ''),
   gv: ([ne, id]) => (ne === 'al' ? `Görevi alırsın${GOREV[id].odul ? '. ' + odulYaz(id) : ''}` : ''),
   torba: () => 'Fitne torbasını kaparsın',
   iz: v => HATIR[v].ad + ' yumuşar',

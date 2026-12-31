@@ -139,9 +139,12 @@ function uygula(e) {
       const f = kirp('r', -bacNe(), 10);
       c.push(f ? ['Bac ödedin, Rızık ' + isaret(f), 1] : ['Senden bac istemediler', 0]);
     } else if (a === 'm') {
-      const i = SATILIR.includes(S.kon)
-        ? S.kon
-        : [...SATILIR].filter(i => S.mulk[i] !== 'ortak').sort((x, y) => Math.abs(x - S.kon) - Math.abs(y - S.kon))[0];
+      const i =
+        SATILIR.includes(S.kon) && S.mulk[S.kon] !== 'ortak'
+          ? S.kon
+          : [...SATILIR]
+              .filter(i => S.mulk[i] !== 'ortak')
+              .sort((x, y) => Math.abs(x - S.kon) - Math.abs(y - S.kon))[0];
       if (i !== undefined) {
         S.mulk[i] = 'ortak';
         if (acildi('is')) kirp('isy', 1, ISYM());
@@ -166,7 +169,7 @@ function uygula(e) {
         const o = gonul();
         S.gon[S.kon] = Math.max(0, Math.min(5, o + v));
         const f = gonul() - o;
-        if (f) c.push([(f > 0 ? 'Buranın gönlü ' : 'Buranın gönlü ') + isaret(f), f < 0]);
+        if (f) c.push(['Buranın gönlü ' + isaret(f), f < 0]);
       }
     } else if (a === 'da') S.dar = Math.max(0, Math.min(5, S.dar + v));
     else if (a === 'bast') S.dar = 0;
@@ -216,7 +219,7 @@ function uygula(e) {
     } else if (a === 'tp') {
       S.top ??= {};
       const o = S.top[v] || 0;
-      if (o < 3) {
+      if (o < elE()) {
         S.top[v] = o + 1;
         c.push([`${TOPLULUK[v][0]} ile yakınlık ${Math.min(o + 1, elE())}/${elE()}`, 0]);
         if (o + 1 === elE()) c.push(['El aldın: ' + TOPLULUK[v][1], 0]);
@@ -236,7 +239,7 @@ function uygula(e) {
         f = Math.min(S[y], q.esik[S.rut[y]] - 3) - S[y];
       S[y] += f;
       S.retz = { ...S.retz, [y]: { t: S.adim, n: (S.retz?.[y]?.n || 0) + 1 } };
-      c.push([q.ad + ' yolu ' + isaret(f), 0]);
+      if (f) c.push([q.ad + ' yolu ' + isaret(f), 0]);
     } else if (a === 'bos') {
       delete S.mulk[S.kon];
       c.push([adi(S.kon) + ' beyden kurtuldu', 0]);
@@ -246,7 +249,7 @@ function uygula(e) {
         .slice(0, v);
       for (const i of L) S.mulk[i] = 'ortak';
       if (L.length) c.push(['Ortak oldu: ' + L.map(adi).join(', '), 0]);
-    } else {
+    } else if (a in AD) {
       if (a === 'g' && v > 0 && rut('t', 4)) continue;
       const o = S[a];
       S[a] =

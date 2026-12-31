@@ -26,6 +26,7 @@ function yuru(n) {
   S.h -= solar();
   S.tef += tefAdim();
   S.yolda = (S.yolda || 0) + 1;
+  if (S.d === 1 && !tay) for (let k = nere + yon; k !== hedef_; k += yon) if (karda(k)) S.kisg = 1;
   S.kon = hedef_;
   if (nefle && OZ('nefirci', 'b') && uygula({ h: 1 }).length) S.not = 'Nefesini üflemedin, içinde büyüdü: Hâl +1.';
   if (S.kon >= 24) {
@@ -74,6 +75,7 @@ function yuru(n) {
             S.kart = rast(oz.length ? oz : az).id;
           }
           S.mevk = S.adim;
+          if (S.d === 1) S.kisg = 1;
         } else {
           const sk = KARTLAR.sinif.filter(k => k.tip === S.tip && !S.gk[k.id]);
           S.kart = cek(S.adim > 2 && sk.length && Math.random() < 0.2 ? 'sinif' : yolKarti() ? 'rutbe' : q[1]);

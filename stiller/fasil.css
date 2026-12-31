@@ -266,6 +266,9 @@
 .hz-isilti {
   animation: hzis 3.4s ease-in-out infinite alternate;
 }
+html.hafif .hz-isilti {
+  animation: none;
+}
 @keyframes hzis {
   from {
     opacity: 0.75;

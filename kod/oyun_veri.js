@@ -180,7 +180,7 @@
   const ACILIS = {
     k: [
       'Kınanma',
-      'Bak, seni ayıplayan biri çıktı. Adına Kınanma derler, yukarıda Halk’ın altında durur. Korkma ondan: 6’yı geçince her devirde Hâl getirir. Fazlası dile düşürür.',
+      'Bak, seni ayıplayan biri çıktı. Adına Kınanma derler, yukarıda Halk’ın altında durur. Korkma ondan: 6 ve üstündeyken her devirde Hâl getirir. 8 ve üstü dile düşürür.',
     ],
     y: [
       'Yoldaş',
