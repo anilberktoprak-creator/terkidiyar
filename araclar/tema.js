@@ -176,6 +176,8 @@ function donustur(css, K) {
       kural = d.parent;
     let v = eski;
     if (!K.duz && /shadow$|^filter$/.test(p)) v = cevir(eski, kenar);
+    // telefonda açılan küçük pencerenin çerçevesi ve arkasındaki karartma gölgeyle çizilir, düz temada da kalır
+    else if (p === 'box-shadow' && /100vmax/.test(eski)) v = cevir(eski, kenar);
     else if (p === 'box-shadow') v = /inset/.test(eski) && !/,/.test(eski) ? cevir(eski, kenar) : 'none';
     else if (p === 'text-shadow') v = 'none';
     else if (/^border.*radius$/.test(p)) {

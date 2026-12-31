@@ -20,11 +20,12 @@ if (window.TEL) {
               ? 'tam'
               : '';
   const AD = { dik: 'Dik oyna', cik: 'Tam ekrandan çık', yatay: 'Yatay oyna', tam: 'Tam ekran oyna' };
-  let mesgul = false;
+  let mesgul = false,
+    cevap = false; // yatay sorusuna bu açılışta karşılık verildi mi
   async function bas() {
     const h = hal();
     if (mesgul || !h) return;
-    mesgul = true;
+    mesgul = cevap = true;
     try {
       localStorage.setItem('terkidiyar_yatay', '1');
     } catch {}
@@ -77,7 +78,7 @@ if (window.TEL) {
   oner.addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b) return;
-    oner.hidden = true;
+    cevap = oner.hidden = true;
     if (b.dataset.y) bas();
     else
       try {
@@ -90,6 +91,8 @@ if (window.TEL) {
   } catch {}
   if (!gordu && !icte) {
     const s = setInterval(() => {
+      // önce buna bakılır: “Böyle iyi” diyene ana menüde bir kez daha çıkmasın
+      if (cevap) return clearInterval(s);
       if (!oner.hidden && yan()) oner.hidden = true;
       else if (
         oner.hidden &&
@@ -100,9 +103,6 @@ if (window.TEL) {
         !document.getElementById('giris').hidden
       )
         oner.hidden = false;
-      try {
-        if (localStorage.getItem('terkidiyar_yatay')) clearInterval(s);
-      } catch {}
     }, 900);
   }
   window.YATAY = { ad: () => AD[hal()] || '', bas };
