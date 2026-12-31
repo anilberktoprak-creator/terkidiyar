@@ -221,3 +221,13 @@ html.t-tasbaski #s-dizin button:not(.simdi) {
 html.t-tasbaski .as-alt em[style*="--kr"] {
   filter: brightness(0.72);
 }
+/* final sahnesinin adı karanlık resimde de okunsun */
+html.t-tasbaski #sonsahne h2 {
+  width: max-content;
+  max-width: 90vw;
+  margin-inline: auto;
+  padding: 2px 26px 8px;
+  background: var(--kag);
+  color: var(--mur);
+  outline: 1.5px solid var(--mur);
+}
