@@ -119,6 +119,7 @@ const hamGuc = h => {
     if (S.p) g += OZ('ayici', 3);
     if (tak('Geyik postu') && ['dag', 'ziyaret'].includes(KARELER[S.kon][1])) g += 1;
     if (tak('Kül hokkası')) g += S.h <= 4 ? 2 : S.h >= 8 ? -1 : 0;
+    if (kok2('hurufi') && S.s >= 8) g -= 1;
     if (S.p === 'geyik') g += 1 + Y('sema3');
     if (dostum('ayici')) g += 1;
     if (S.h >= 7) g += 1 + 2 * Y('semaB');
@@ -132,7 +133,6 @@ const hamGuc = h => {
   }
   if (h === 'dil') {
     g += (dostum('mirza') ? 1 : 0) + Y('sath1') + OZ('hurufi', 1);
-    if (kok2('hurufi') && S.s >= 7) g -= 1;
   }
   return g;
 };

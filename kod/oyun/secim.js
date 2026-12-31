@@ -246,10 +246,9 @@ function sonuclan(k, c, e, t, bedel, zarli) {
     S.zar = [];
     if (S.k >= 6) L.push(...uygula({ h: 1 }).map(x => ['Kınanmadan ' + x[0], 0]));
     L.push(
-      ...uygula({ r: 2 + (tak('Şaban’ın kesesi') ? 2 : 0) + (S.nasip === 'azik' ? 2 : 0) }).map(x => [
-        'Zaviye sofrası, ' + x[0],
-        0,
-      ]),
+      ...uygula({
+        r: (MIRAS.cileVar(S, 'kitlik') ? 1 : 2) + (tak('Şaban’ın kesesi') ? 2 : 0) + (S.nasip === 'azik' ? 2 : 0),
+      }).map(x => ['Zaviye sofrası, ' + x[0], 0]),
       ...uygula({ n: 1, C: 1 }),
       ...devirRutbe(),
     );

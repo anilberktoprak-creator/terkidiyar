@@ -201,7 +201,7 @@ function cizim(odak) {
     ).join('')}${(() => {
       const em = MIRAS.emanetler();
       if (!em.length) return '';
-      return `</div><div class="emanet-sec"><b>Tekke Emaneti (isteğe bağlı, başlangıçta Şüphe +1)</b><div class="emanet-liste"><label><input type="radio" name="emanet" value="" ${!S.emanet ? 'checked' : ''}><span>Emanetsiz (saf yol)</span></label>${em
+      return `</div><div class="emanet-sec"><b>Tekke Emaneti (isteğe bağlı, başlangıçta Şüphe +1, Rızık −1)</b><div class="emanet-liste"><label><input type="radio" name="emanet" value="" ${!S.emanet ? 'checked' : ''}><span>Emanetsiz (saf yol)</span></label>${em
         .map(x => {
           const y = MIRAS.YAMALAR[x.yama];
           return `<label><input type="radio" name="emanet" value="${esc(x.id)}" ${S.emanet?.id === x.id ? 'checked' : ''}><svg viewBox="0 0 48 48" aria-hidden="true">${ESYALAR[x.esya]?.[3] || ''}</svg><span><b>${esc(x.esya)}</b>${y ? ` (${y.ad})` : ''} · ${esc(x.ad)}</span></label>`;
@@ -478,7 +478,7 @@ function cizim(odak) {
       if (!aday.length) return '';
       return `<div class="emanet-birak"><h3>Tekke emaneti bırak</h3><p>${
         S.emBirak
-          ? `<b>${esc(S.emBirak)}</b> rafa ayrıldı. Sonraki yolculuğunda yeni dervişin bu emaneti bedeliyle (Şüphe +1) yanında götürebilir.`
+          ? `<b>${esc(S.emBirak)}</b> rafa ayrıldı. Sonraki yolculuğunda yeni dervişin bu emaneti bedeliyle (Şüphe +1, Rızık −1) yanında götürebilir.`
           : 'Bu yolculuktan tek bir eşyayı (varsa yamasıyla) sonraki dervişlerine emanet bırakabilirsin.'
       }</p><div class="em-butonlar">${aday
         .map(n => {

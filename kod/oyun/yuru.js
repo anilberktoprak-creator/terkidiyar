@@ -98,7 +98,7 @@ function yuru(n) {
         S.tef--;
         S.not += ' Kırk ağız aynı şeyi söyledi: Teftiş −1.';
       }
-      if (kok2('baci') && kez('kulocak', 2)) {
+      if (kok2('baci') && kez('kulocak', 1)) {
         kezSay('kulocak');
         uygula({ A: 1 });
         S.not += ' Kül ocağından bir adak geldi: Adak +1.';

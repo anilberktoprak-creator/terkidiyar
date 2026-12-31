@@ -144,8 +144,9 @@ function yolaCik() {
     if (em.yama && MIRAS.YAMALAR[em.yama]) S.yama = { ...(S.yama || {}), [em.esya]: em.yama };
     takVarsa(em.esya);
     S.s = Math.min(9, S.s + 1);
+    S.r = Math.max(1, S.r - 1);
     S.ac.esya = 1;
-    S.gun.unshift(`Tekke emaneti: ${em.ad}’ın ${em.esya} eşyası (Şüphe +1).`);
+    S.gun.unshift(`Tekke emaneti: ${em.ad}’ın ${em.esya} eşyası (Şüphe +1, Rızık −1).`);
   };
   if (S.hep) {
     mezat(3);
