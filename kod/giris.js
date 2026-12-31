@@ -314,13 +314,15 @@
       )}${ek === 'kaydet' ? '<button data-m="indir">Dosya olarak indir<small>Başka bir cihazda sürdürmek ya da saklamak için</small></button>' : gelen ? `<button class="bas" data-m="dosyaac">${v && gelen.oyun ? 'Süren oyunun yerine bunu aç' : 'Bunu aç'}<small>${gelen.oyun ? ozet({ ...gelen.oyun, zaman: gelen.zaman }) : 'Kayıtlar, çerağlar ve menakıbnameler'}</small></button>` : '<button data-m="dosya">Dosyadan aç<small>Başka bir cihazda indirdiğin kayıt</small></button><input id="a-dosya" type="file" accept=".json,application/json" hidden>' + (v ? '' : '<button data-m="indir">Dosya olarak indir<small>Kayıtlar, çerağlar ve menakıbnameler</small></button>')}${dosyaNot ? `<p class="alt" role="status">${dosyaNot}</p>` : ''}<button data-m="ana">Geri</button>`;
     if (ek === 'ayar')
       h = `<h2>Ayarlar</h2><label class="satir">Müzik<input id="a-muzik" type="range" min="0" max="1" step=".05" value="${A.muzik}"></label><label class="satir">Rüzgâr ve efektler<input id="a-efekt" type="range" min="0" max="1" step=".05" value="${A.efekt}"></label><label class="satir">Büyük yazı<input id="a-buyuk" type="checkbox" ${A.buyuk ? 'checked' : ''}></label><label class="satir">Hareketler<input id="a-canli" type="checkbox" ${AZ ? '' : 'checked'}></label><p class="alt">Sürüm ${window.SURUM}</p>${v ? `<button data-m="kapi">Yolun kapısı: ${OYUN.zorAd()}</button>` : ''}<button data-m="ana">Geri</button>`;
-    if (ek === 'tema')
-      h = `<h2>Temalar</h2><p class="alt">Oyunun görünüşünü seç. Kurallar ve kayıtların değişmez.</p>${TEMALAR.map(
+    if (ek === 'tema' || ek === 'ilktema')
+      h = `${ek === 'tema' ? '<h2>Temalar</h2><p class="alt">Oyunun görünüşünü seç. Kurallar ve kayıtların değişmez.</p>' : '<div class="g-dede ilkacik"><p><b role="heading" aria-level="2">Temanı seç</b>Bu oyunu farklı temalarda oynayabilirsin, hangisini istersen onu seç. Fikrin değişirse sonradan ana ekrandaki Temalar bölümünden değiştirebilirsin.</p></div>'}${TEMALAR.map(
         t => {
           const s = t.id === (window.TEMA || '');
           return `<button class="temakart${s ? ' secili' : ''}" data-tema="${t.id}" aria-pressed="${s}"><img src="${t.r}" alt="" width="1000" height="460"><b>${t.ad}</b><small>${s ? 'Şimdi bu açık. ' : ''}${t.ne}</small></button>`;
         },
-      ).join('')}${temaNot ? `<p class="alt" role="status">${temaNot}</p>` : ''}<button data-m="ana">Geri</button>`;
+      ).join(
+        '',
+      )}${temaNot ? `<p class="alt" role="status">${temaNot}</p>` : ''}${ek === 'tema' ? '<button data-m="ana">Geri</button>' : '<button class="bas" data-m="ilkdevam">Bununla devam et</button>'}`;
     if (ek === 'kapi')
       h = `<h2>Yolun kapısı</h2><div class="kapiayar">${OYUN.zorSec('kapi')}</div><button data-m="ayar">Geri</button>`;
     if (ek === 'cikis')
@@ -328,7 +330,8 @@
     L.classList.toggle('iki', ek === 'ana');
     L.classList.toggle('dogrudan', ek === 'dogrudan');
     L.classList.toggle('yukle', ek === 'yukle');
-    L.classList.toggle('temalar', ek === 'tema');
+    L.classList.toggle('temalar', ek === 'tema' || ek === 'ilktema');
+    L.classList.toggle('ilktema', ek === 'ilktema');
     L.innerHTML = h;
     yeniYer();
     if (ek === 'ana') yeniSurum();
@@ -338,7 +341,10 @@
     eminlik = dosyaNot = '';
     gelen = null;
     ciz();
-    $('liste').querySelector('button:not(:disabled),input')?.focus({ preventScroll: true });
+    const L = $('liste');
+    ((ek === 'ilktema' && L.querySelector('.secili')) || L.querySelector('button:not(:disabled),input'))?.focus({
+      preventScroll: true,
+    });
   };
   // TEMA: oyun kaydedilir, seçim yazılır, sayfa yeni görünüşle baştan açılır
   function temaDonus() {
@@ -351,17 +357,35 @@
     }
   }
   function temaSec(id) {
-    if (id === (window.TEMA || '')) return git('ana');
+    const ilk = ek === 'ilktema';
+    if (id === (window.TEMA || '')) return ilk ? ilkDevam() : git('ana');
     if (suren()) OYUN.kaydet();
     A.tema = id;
     if (!yaz('terkidiyar_ayar', A)) {
       temaNot = 'Tarayıcı seçimini saklamaya izin vermedi, görünüş değişmedi.';
       return ciz();
     }
-    try {
-      sessionStorage.setItem('terkidiyar_temadon', '1');
-    } catch (e) {}
+    // ilk açılışın ekranı yenilenince kendiliğinden gelir; Temalar sayfasına dönüş için iz bırakılır
+    if (!ilk)
+      try {
+        sessionStorage.setItem('terkidiyar_temadon', '1');
+      } catch (e) {}
     location.reload();
+  }
+  // İLK AÇILIŞ: önce tema seçilir, sonra hikâye başlar. Seçim bir kez sorulur
+  const temaSoruldu = () => {
+    try {
+      return !!localStorage.getItem('terkidiyar_temasoruldu');
+    } catch (e) {
+      return false;
+    }
+  };
+  function ilkDevam() {
+    try {
+      localStorage.setItem('terkidiyar_temasoruldu', '1');
+    } catch (e) {}
+    git('ana');
+    hikaye();
   }
   let perde = 0;
   const kapat = () => {
@@ -466,6 +490,7 @@
       git('cikis');
     } else if (m === 'appkapat') UYGULAMA.kapat();
     else if (m === 'don') git('ana');
+    else if (m === 'ilkdevam') ilkDevam();
     else git(m);
   });
   $('liste').addEventListener('change', ev => {
@@ -502,6 +527,7 @@
       return;
     if (ev.key === 'Escape') {
       if ($('giris').hidden || $('giris').classList.contains('kapan')) ac();
+      else if (ek === 'ilktema') ilkDevam();
       else if (ek !== 'ana') git('ana');
       else if (suren()) kapat();
     }
@@ -520,7 +546,7 @@
       );
       return true;
     };
-  // İlk açılışta önce hikâye gelir, sonra başlık ekranı
+  // İlk açılışta önce tema seçimi, sonra hikâye gelir, en son başlık ekranı
   function hikaye() {
     $('giris').inert = true;
     SES.yer('hikaye');
@@ -548,5 +574,5 @@
     },
   };
   if (window.HATA?.donus() && suren()) kapat();
-  else if (!INTRO.gorulmus()) hikaye();
+  else if (!INTRO.gorulmus()) temaSoruldu() ? hikaye() : git('ilktema');
 }
