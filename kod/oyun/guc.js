@@ -205,7 +205,7 @@ const ZORLUK = [
         'Adın ilk üç duyuluşunda Şüphe’nin inebileceği taban 1’er yükselir.',
         '3. makamdan sonra 2 ve üstü Şüphe artışları 1 fazla yazılır.',
         'Her devir dönüşünde Şüphe 1 artar.',
-        'İlk iki yılda yakalanırsan kaleden bir çıkış yolu ararsın, sonra yakalanış sondur.',
+        'İlk dört yılda yakalanırsan kaleden bir çıkış yolu ararsın, sonra yakalanış sondur.',
         'Açlıktan ilk yığılışında biri seni kaldırır.',
       ],
       [1, 2, 3],
