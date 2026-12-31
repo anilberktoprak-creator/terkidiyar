@@ -110,8 +110,24 @@ function kokboyasi_(L, C, H, a) {
   if (H < 105) return yaz(L > 0.88 ? rgb(L * 0.99, C * 1.05, 84) : rgb(L * 0.95, C * 0.95, 74), a);
   return yaz(rgb(L * 0.95, C * 0.8, 118), a);
 }
+// KİLİM VE KEÇE: lacivert zemin koyu kök kırmızısı yüne döner, düğmeler çivit kalır (stiller/kilim.css), kâğıt ham yün olur
+function kilim_(L, C, H, a) {
+  if (L < 0.2) return yaz('#22130f', a);
+  if (L > 0.94) return yaz(rgb(L * 0.975, 0.028, 88), a);
+  if (C < 0.018) return yaz(L > 0.9 ? rgb(L * 0.975, 0.028, 88) : rgb(L, 0.022, 45), a);
+  if (H > 200 && H < 300) {
+    if (L < 0.52) return yaz(rgb(0.16 + L * 0.66, 0.066, 28), a);
+    return yaz(rgb(L * 0.95, C * 0.55, 248), a);
+  }
+  if (H >= 300 && H < 345) return yaz(rgb(L, C * 0.7, 10), a);
+  if (H >= 165) return yaz(H < 200 ? rgb(L * 0.86, C * 0.7, 245) : rgb(L, C * 0.85, 24), a);
+  if (H < 45) return yaz(rgb(L * 0.96, C * 0.86, 30), a);
+  if (H < 105) return yaz(L > 0.88 ? rgb(L * 0.98, C * 0.95, 86) : rgb(L * 0.95, C * 0.88, 78), a);
+  return yaz(rgb(L * 0.93, C * 0.7, 125), a);
+}
 const TASBASKI = { on: 'tb_', zemin, yazi, kenar, cizim, duz: 1, acik: /#(b33524|8b2a1d|181512)(?![0-9a-f])/i },
-  KOKBOYASI = { on: 'kp_', zemin: kokboyasi_, yazi: kokboyasi_, kenar: kokboyasi_, cizim: kokboyasi_ };
+  KOKBOYASI = { on: 'kp_', zemin: kokboyasi_, yazi: kokboyasi_, kenar: kokboyasi_, cizim: kokboyasi_ },
+  KILIM = { on: 'kl_', zemin: kilim_, yazi: kilim_, kenar: kilim_, cizim: kilim_ };
 function donustur(css, K) {
   const { zemin, yazi, kenar, cizim } = K,
     TUR = p => TURLER(p, K);
@@ -174,4 +190,11 @@ function donustur(css, K) {
     });
   return kok.toString();
 }
-module.exports = { tasbaski: t => donustur(t, TASBASKI), kokboyasi: t => donustur(t, KOKBOYASI), cizim, lch, ayir };
+module.exports = {
+  tasbaski: t => donustur(t, TASBASKI),
+  kokboyasi: t => donustur(t, KOKBOYASI),
+  kilim: t => donustur(t, KILIM),
+  cizim,
+  lch,
+  ayir,
+};

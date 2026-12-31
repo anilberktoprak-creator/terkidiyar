@@ -3689,6 +3689,22 @@ html.hafif #dervis:not(.yuruyen) :is(.eteg, .kesk) {
 #giris .liste.temalar {
   width: min(100%, 420px);
 }
+/* geniş ekranda iki sütun: beş görünüş kaydırmadan sığar */
+@media (min-width: 900px) {
+  html:not(.tel) #giris .liste.temalar {
+    width: min(92vw, 700px);
+    grid-template-columns: 1fr 1fr;
+  }
+  html:not(.tel) #giris .liste.temalar :is(h2, .alt, [data-m]) {
+    grid-column: 1/-1;
+  }
+  html:not(.tel) #giris .liste .temakart {
+    grid-template-columns: 112px 1fr;
+  }
+  html:not(.tel) #giris .liste .temakart img {
+    width: 112px;
+  }
+}
 #giris .liste .temakart {
   display: grid;
   grid-template-columns: 150px 1fr;

@@ -1932,8 +1932,9 @@ main > .ortaperde {
     width: 100%;
     height: 64px;
   }
+  /* yan tutulan telefonda alçaklık az: resim ve ad yeter, iki sıra kaydırmadan sığar */
   #giris .liste .temakart small {
-    font-size: 15px;
+    display: none;
   }
   #giris .liste.iki button {
     min-height: 44px !important;

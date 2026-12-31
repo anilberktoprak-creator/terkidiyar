@@ -3,7 +3,7 @@
 // Temanın resimleri gorseller/ içinde kendi ön adıyla durur: taşbaskıda tb_harita.webp gibi
 {
   const TEMA = window.TEMA || '',
-    ON = { tasbaski: 'tb_', kokboyasi: 'kp_' }[TEMA] || '',
+    ON = { tasbaski: 'tb_', kokboyasi: 'kp_', kilim: 'kl_' }[TEMA] || '',
     // eğitimdeki müzik kareleri temada kendi sahnesiyle gösterilir
     ES = {
       muzik_konya: 'sahne_kubbe',
@@ -38,11 +38,18 @@
       ne: 'Gölge oyunu perdesi ve Tokat yazması gibi. Boyalı deri, iğne delikleri, damgalar.',
       r: 'gorseller/kp_sahne_oba.webp',
     },
+    {
+      id: 'kilim',
+      ad: 'Kilim ve Keçe',
+      ne: 'Dağlar, ağaçlar kilim gibi dokunmuş. Evler, insanlar dikişli keçe.',
+      r: 'gorseller/kl_sahne_oba.webp',
+    },
   ];
   if (TEMA) {
-    const PERDE = TEMA === 'kokboyasi';
+    const KILIM = TEMA === 'kilim',
+      PERDE = TEMA === 'kokboyasi' || KILIM; // ikisi de boya kazanından geçer, kumaş deseni ayrıdır
     // İNSANLAR, HAYVANLAR, SİMGELER: çizim kodu aynı kalır, sayfaya girerken renkleri solar ve sağ yanlarına tarama biner
-    const MUREKKEP = PERDE ? '#2b1b13' : '#181512',
+    const MUREKKEP = KILIM ? '#2a1c17' : PERDE ? '#2b1b13' : '#181512',
       ON_ = {},
       hx = n =>
         Math.round(Math.max(0, Math.min(255, n)))
@@ -65,6 +72,8 @@
       [330, 356, 0.62],
       [360, 366, 0.86],
     ];
+    // yün boyası biraz daha soluk
+    if (KILIM) for (const k of KAZAN) k[2] *= 0.88;
     const boyaPerde = (r, g, b, a, c, l) => {
       let i = 1;
       while (KAZAN[i][0] < a) i++;
@@ -130,7 +139,11 @@
       )
       .join('');
     // perdede tarama yerine: tende yumuşak ışık, kumaşta iğne deliği sıraları
-    const PTANIM = `<linearGradient id="tbten" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".2"/><stop offset=".55" stop-color="#ffe9b8" stop-opacity="0"/><stop offset=".78" stop-color="${MUREKKEP}" stop-opacity="0"/><stop offset=".8" stop-color="${MUREKKEP}" stop-opacity=".17"/></linearGradient><pattern id="tbtara" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><g fill="${MUREKKEP}" opacity=".3"><circle cx="3.2" cy="3.2" r="2"/><circle cx="9.7" cy="9.7" r="2"/></g><g fill="#fbeecb" opacity=".8"><circle cx="3.2" cy="3.2" r="1.15"/><circle cx="9.7" cy="9.7" r="1.15"/></g></pattern>`;
+    // keçede kısa çapraz iplikler, perdede iğne deliği sıraları
+    const KUMAS = KILIM
+      ? `<pattern id="tbtara" width="12" height="12" patternUnits="userSpaceOnUse"><g stroke-width="1.5" stroke-linecap="round"><path d="M1.5 4.5l3-3M7.5 10.5l3-3" stroke="${MUREKKEP}" stroke-opacity=".3"/><path d="M7.5 1.5l3 3M1.5 7.5l3 3" stroke="#f4ead2" stroke-opacity=".42"/></g></pattern>`
+      : `<pattern id="tbtara" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><g fill="${MUREKKEP}" opacity=".3"><circle cx="3.2" cy="3.2" r="2"/><circle cx="9.7" cy="9.7" r="2"/></g><g fill="#fbeecb" opacity=".8"><circle cx="3.2" cy="3.2" r="1.15"/><circle cx="9.7" cy="9.7" r="1.15"/></g></pattern>`;
+    const PTANIM = `<linearGradient id="tbten" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".2"/><stop offset=".55" stop-color="#ffe9b8" stop-opacity="0"/><stop offset=".78" stop-color="${MUREKKEP}" stop-opacity="0"/><stop offset=".8" stop-color="${MUREKKEP}" stop-opacity=".17"/></linearGradient>${KUMAS}`;
     const TANIM = PERDE
       ? PTANIM
       : `<linearGradient id="tbten" x1="0" y1="0" x2="1" y2=".22">${tDur.replace(/<stop/g, `<stop stop-color="${MUREKKEP}"`)}</linearGradient><linearGradient id="tbtara" x1="0" y1="0" x2="1" y2=".22">${dur.replace(/<stop/g, `<stop stop-color="${MUREKKEP}"`)}</linearGradient>`;
