@@ -376,7 +376,7 @@
     for (const q of SIR_KART) if (!KARTLAR[q.tur].some(x => x.id === q.k.id)) KARTLAR[q.tur].push(q.k);
 
   // ——— KALICI DEPO (terkidiyar_miras) ———
-  const YOK = { emanet: [], cile: [], esya: [], hat: [], yama: [], onizle: 0 };
+  const YOK = { emanet: [], cile: [], esya: [], hat: [], yama: [] };
   let M = JSON.parse(JSON.stringify(YOK));
   try {
     const o = JSON.parse(localStorage.getItem(AD) || 'null');
@@ -384,7 +384,6 @@
       if (Array.isArray(o.emanet)) M.emanet = o.emanet.filter(x => x && typeof x.esya === 'string').slice(0, 7);
       for (const k of ['cile', 'esya', 'hat', 'yama'])
         if (Array.isArray(o[k])) M[k] = o[k].filter(x => typeof x === 'string');
-      M.onizle = o.onizle ? 1 : 0;
     }
   } catch (e) {}
   const yaz = () => {
@@ -401,26 +400,11 @@
       }
     return d;
   };
-  const cerag = () => (M.onizle ? 24 : window.BASARIM?.say?.() || 0);
+  const cerag = () => window.BASARIM?.say?.() || 0;
   const acikEsya = n => !SIR_ESYA[n] || cerag() >= SIR_ESYA[n].cerag;
   const acikKok2 = () => cerag() >= 8;
 
-  // Örnek deneme emaneti (sadece Deneme önizlemesi açıkken ve gerçek emanet yokken görünür)
-  const ORNEK_EMANET = {
-    id: 'ornek_emanet',
-    esya: 'Teber',
-    yama: 'ocak',
-    ad: 'Kızıl Deli',
-    tip: 'gazi',
-    yil: 1521,
-    sonad: 'Yol sürdü',
-    ornek: 1,
-  };
-  const emanetler = () => {
-    const L = M.emanet.filter(x => typeof ESYALAR !== 'undefined' && ESYALAR[x.esya]?.[0]);
-    if (M.onizle && !L.length) return [ORNEK_EMANET];
-    return L;
-  };
+  const emanetler = () => M.emanet.filter(x => typeof ESYALAR !== 'undefined' && ESYALAR[x.esya]?.[0]);
   function emanetBirak(k) {
     if (!k || !k.esya || typeof ESYALAR === 'undefined' || !ESYALAR[k.esya]?.[0]) return 0;
     const id = [k.ad, k.tip, k.esya, k.yama || ''].join('|');
@@ -551,11 +535,7 @@
       const d = b.dataset;
       window.SES?.efekt?.('tik');
       if (d.kul === 'kapat') kapat();
-      else if (d.kul === 'onizle') {
-        M.onizle = M.onizle ? 0 : 1;
-        yaz();
-        ciz();
-      } else if (d.ksek) {
+      else if (d.ksek) {
         sek = d.ksek;
         ciz();
       } else if (d.emsil) {
@@ -581,7 +561,6 @@
     if (!kok) return;
     const B = window.BASARIM?.hafiza?.() || { dus: [], pir: [], son: [] },
       c = cerag(),
-      gercekC = window.BASARIM?.say?.() || 0,
       [gor, top] = ozetSayi();
     const esListe = typeof ESYALAR !== 'undefined' ? Object.entries(ESYALAR) : [],
       snListe = typeof SONLAR !== 'undefined' ? Object.entries(SONLAR) : [],
@@ -602,8 +581,7 @@
     let ic = '';
     if (sek === 'sir') {
       const em = emanetler();
-      ic = `<div class="kl-oniz"><div><b>Deneme önizlemesi</b><small>${M.onizle ? `Açık: 4, 8, 12 ve 18 çerağ sırları ile örnek bir Tekke Emaneti denemen için geçici olarak açıldı (gerçek çerağın: ${gercekC}/40).` : `Gerçek ilerlemen: ${gercekC}/40 çerağ. Bütün yeni sırları, ikinci kökleri ve emanet sistemini hemen denemek istersen açabilirsin.`}</small></div><button class="kl-obtn${M.onizle ? ' acik' : ''}" data-kul="onizle">${M.onizle ? 'Önizlemeyi kapat' : 'Deneme için sırları aç'}</button></div>
-<section class="kl-bol"><h3>Kırk Makam Sır Defteri <small>${Math.min(c, 18)}/18 çerağ</small></h3><div class="kl-esik">${ESIK4.map(([n, ad, ac]) => `<article class="${c >= n ? 'kl-ac' : 'kl-kap'}"><i>${n} çerağ</i><div><b>${ad}</b><span>${ac}</span></div><em>${c >= n ? 'Açık' : `${n - c} çerağ kaldı`}</em></article>`).join('')}</div></section>
+      ic = `<section class="kl-bol"><h3>Kırk Makam Sır Defteri <small>${Math.min(c, 18)}/18 çerağ</small></h3><div class="kl-esik">${ESIK4.map(([n, ad, ac]) => `<article class="${c >= n ? 'kl-ac' : 'kl-kap'}"><i>${n} çerağ</i><div><b>${ad}</b><span>${ac}</span></div><em>${c >= n ? 'Açık' : `${n - c} çerağ kaldı`}</em></article>`).join('')}</div></section>
 <section class="kl-bol"><h3>Çile Mühürleri <small>${M.cile.length}/${CILELER.length}</small></h3><p class="kl-not">Yeni oyunda seçtiğin bir çileyle yolu düşmeden bitirince mührü burada ve Menakıbname’nde yanar.</p><div class="kl-grid">${CILELER.map(
         q => {
           const ok = M.cile.includes(q.id);
@@ -615,7 +593,7 @@
           ? `<div class="kl-grid">${em
               .map(x => {
                 const y = YAMALAR[x.yama];
-                return `<article class="kl-kart acik"><svg viewBox="0 0 48 48" aria-hidden="true">${ESYALAR[x.esya]?.[3] || ''}</svg><div><b>${esc(x.esya)}${y ? ` <em>(${y.ad})</em>` : ''}</b><span>${esc(x.ad)} (${x.yil}) emaneti${x.ornek ? ' · örnek' : ''}.</span><small>${ESYALAR[x.esya]?.[1] || ''}${y ? ` · ${y.arti}, ${y.yuk}` : ''}</small></div>${x.ornek ? '' : `<button class="kl-sil" data-emsil="${esc(x.id)}" title="Raftan kaldır">Kaldır</button>`}</article>`;
+                return `<article class="kl-kart acik"><svg viewBox="0 0 48 48" aria-hidden="true">${ESYALAR[x.esya]?.[3] || ''}</svg><div><b>${esc(x.esya)}${y ? ` <em>(${y.ad})</em>` : ''}</b><span>${esc(x.ad)} (${x.yil}) emaneti.</span><small>${ESYALAR[x.esya]?.[1] || ''}${y ? ` · ${y.arti}, ${y.yuk}` : ''}</small></div><button class="kl-sil" data-emsil="${esc(x.id)}" title="Raftan kaldır">Kaldır</button></article>`;
               })
               .join('')}</div>`
           : '<p class="kl-bos">Henüz rafta emanet yok. Bir yolu düşmeden bitirdiğinde ya da Menakıbname rafındaki bir kitabın içinden emanet bırakabilirsin.</p>'
