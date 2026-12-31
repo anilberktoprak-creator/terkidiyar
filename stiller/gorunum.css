@@ -3684,3 +3684,85 @@ html.hafif #dervis:not(.yuruyen) :is(.eteg, .kesk) {
     font-size: 15px;
   }
 }
+
+/* ---- Temalar sayfası: her görünüşün küçük resmi, adı ve bir satırlık sözü ---- */
+#giris .liste.temalar {
+  width: min(100%, 420px);
+}
+/* geniş ekranda iki sütun: beş görünüş kaydırmadan sığar */
+@media (min-width: 900px) {
+  html:not(.tel) #giris .liste.temalar {
+    width: min(92vw, 700px);
+    grid-template-columns: 1fr 1fr;
+  }
+  html:not(.tel) #giris .liste.temalar :is(h2, .alt) {
+    grid-column: 1/-1;
+    margin-block: 0;
+  }
+  html:not(.tel) #giris .liste.temalar [data-m] {
+    align-self: end;
+  }
+  html:not(.tel) #giris .liste .temakart {
+    grid-template-columns: 112px 1fr;
+  }
+  html:not(.tel) #giris .liste .temakart img {
+    width: 112px;
+  }
+}
+#giris .liste .temakart {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 2px 14px;
+  align-items: start;
+  padding: 8px;
+}
+#giris .liste .temakart img {
+  grid-row: 1 / 3;
+  width: 150px;
+  height: 86px;
+  object-fit: cover;
+  object-position: 70% 60%;
+  border-radius: 6px;
+}
+#giris .liste .temakart b {
+  font:
+    400 24px/1.1 Rakkas,
+    serif;
+}
+#giris .liste .temakart small {
+  font-size: 16px;
+  line-height: 1.25;
+}
+#giris .liste .temakart.secili {
+  outline: 3px solid var(--altin);
+  outline-offset: 1px;
+}
+
+/* ilk açılışta dede sözü menüden geniş durur: üç satıra iner, amblem yukarıdaki düğmeye değmez */
+@media (min-width: 900px) {
+  html:not(.tel) #giris .liste .g-dede {
+    margin-right: -130px;
+  }
+}
+
+/* İlk açılıştaki tema seçimi: sürüm yazısı düğmenin üstüne gelmesin, alçak pencerede amblem yer açsın */
+#giris:has(.ilktema) #g-surum {
+  display: none;
+}
+#giris .liste .ilkacik {
+  padding: 11px 18px 12px !important;
+}
+#giris .ilkacik b {
+  font-size: 1.35em;
+}
+@media (min-width: 900px) {
+  html:not(.tel) #giris .liste .ilkacik {
+    margin-right: 0;
+  }
+}
+@media (max-height: 720px) {
+  html:not(.tel) #giris .on:has(.ilktema) .kunyelogo {
+    display: none;
+  }
+}

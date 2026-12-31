@@ -443,8 +443,8 @@
     if (!L || AZ) return;
     Promise.all(
       HAM[y]
-        ? [res(`gorseller/sahne_${y}.webp`), res(`gorseller/sahne_${y}.webp`)]
-        : [res(`gorseller/canli_${y}.webp`), res(`gorseller/oynar_${y}.webp`)],
+        ? [res(RESIM('sahne_' + y)), res(RESIM('sahne_' + y))]
+        : [res(RESIM('canli_' + y)), res(RESIM('oynar_' + y))],
     )
       .then(async ([a, b]) => {
         const no = ++secNo,

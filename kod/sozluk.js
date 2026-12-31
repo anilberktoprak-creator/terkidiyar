@@ -53,6 +53,10 @@ const KAYNAK = {
   cel: ['TDV, Celâlî isyanları', 'https://islamansiklopedisi.org.tr/celali-isyanlari'],
   dev: ['TDV, Devran', 'https://islamansiklopedisi.org.tr/devran'],
   kes: ['Keşkül-i fukara üzerine makale', 'https://dergipark.org.tr/en/download/article-file/2581187'],
+  kab: [
+    'Osmanlı’dan Cumhuriyet’e İstanbul’da esrar tekkeleri',
+    'https://dergipark.org.tr/tr/pub/atauniad/article/1501801',
+  ],
   cur: ['Klasik şiirde abdallar üzerine makale', 'https://dergipark.org.tr/en/download/article-file/2506081'],
   ocak: [
     'A. Y. Ocak, Kalenderi dervişleri ve Osmanlı yönetimi',
@@ -282,6 +286,16 @@ const SOZLUK = [
     'Konakta dolaştırınca bir meclis kurulur.',
     'cur',
     /cür.?a/i,
+  ],
+  [
+    'kabak',
+    'Kabak',
+    'esya',
+    'Su kabağından nargile',
+    'İçi oyulup kurutulmuş su kabağına bir kamış geçirilir, içine su konur. Osmanlı anlatılarında ocakçı kabağı uyandırır, kabak halkada sırayla dolaşır, sonunda “cilâ” diye herkese tatlı dağıtılır. Bu ayrıntılar 1519’dan sonraki yüzyıllardan gelir; o yıl için böyle bir tarif yok.',
+    'Cür’adanını dolaştırınca mecliste elden ele geçer.',
+    'kab',
+    /kaba[kğ]/i,
   ],
   [
     'esrar',
@@ -1030,6 +1044,8 @@ const SOZLUK = [
         '<path d="M12 66h86q-6 34-43 34T12 66z" fill="#8f5530" stroke="#2b1526" stroke-width="3"/><path d="M55 64q-30-10-20-38 4 10 11 10 2-20 16-32-2 18 9 28 14 26-16 32z" fill="#e8502a"/><path d="M55 62q-13-6-6-22 6 3 8-8 13 20-2 30z" fill="#ffd76a"/>',
       curadan:
         '<path d="M42 12h26v18l14 34q0 34-27 34T28 64l14-34z" fill="#5da06b" stroke="#2b1526" stroke-width="4"/><path d="M38 8h34v10H38z" fill="#f0bd3a" stroke="#2b1526" stroke-width="3"/><path d="M34 62h42" stroke="#fdf1f3" stroke-width="4"/>',
+      kabak:
+        '<path d="M34 100Q10 92 14 70 18 52 32 48 40 42 33 32 30 20 36 14h14q6 6 3 18-7 10 1 16 16 6 18 22 4 22-20 30z" fill="#d9983a" stroke="#2b1526" stroke-width="4"/><ellipse cx="43" cy="14" rx="8" ry="3" fill="#2b1526"/><path d="M58 64L92 26" stroke="#2b1526" stroke-width="11" stroke-linecap="round"/><path d="M58 64L92 26" stroke="#e0bf78" stroke-width="6" stroke-linecap="round"/><path d="M32 49q11 5 22 0" stroke="#c22f25" stroke-width="5" fill="none"/>',
       tahrir:
         '<path d="M8 20q24-8 47 4 23-12 47-4v72q-24-8-47 4-23-12-47-4z" fill="#fff" stroke="#2b1526" stroke-width="3.500"/><path d="M55 24v72" stroke="#c9a7a0" stroke-width="4"/><path d="M18 38h28M18 50h24M18 62h28M64 38h28M64 50h22M64 62h28" stroke="#2b1526" stroke-width="3"/><path d="M66 82l24-10" stroke="#c22f25" stroke-width="6"/>',
       bac: '<path d="M18 100V20M92 100V20" stroke="#6b3b2a" stroke-width="9"/><path d="M12 42h86M12 64h86" stroke="#c22f25" stroke-width="9"/><circle cx="55" cy="86" r="14" fill="#f0bd3a" stroke="#2b1526" stroke-width="3"/>',

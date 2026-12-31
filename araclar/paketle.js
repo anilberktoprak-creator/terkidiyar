@@ -8,10 +8,10 @@ const fs = require('fs'),
 const KOK = path.join(__dirname, '..');
 
 // SIRA ÖNEMLİ: her dosya kendinden öncekilerin adlarını kullanabilir. Yeni dosyayı buraya ekle
-const KOD = `hata telefon uygulama
+const KOD = `tema hata telefon uygulama
   kartlar kartlar2 yoldas olaylar rutbe ruya gorev siir_mevsim agac ozel_agac ozel_kart hatira menakib fasil yara izler hesap saray
   egitim bolge bnok bolge_kart diyar_kart yeni_dus yeni_gorev
-  sahne kilik kukla kadro insan hayvan yapibuyuk giyim ses canli resimcan sozluk ayar simge yer_canli buyuk ritim deyis hava hareket
+  sahne kilik kukla kadro insan kabak hayvan yapibuyuk giyim ses canli resimcan sozluk tarihnot ayar simge yer_canli tema_yer buyuk ritim deyis hava hareket
   sahne_canli sahneoyna heybe
   oyun_veri oyun
   hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay tamekran calar giris avlu sonsahne anlar muzik hiz`.split(
@@ -24,6 +24,9 @@ const OYUN =
   ruya_don konak semah ipucu_yazi masa cizim tiklama onizleme bilgi dugmeler baglanti`.split(/\s+/);
 // Sonra gelen öncekinin üstüne yazar. mobil.css yalnız telefonda iner, bu yüzden ayrı durur
 const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil calar hata'.split(' ');
+
+// TEMALAR: her biri yalnız seçilince iner. Renkleri araclar/tema.js çevirir, elle yazılanlar stiller/<ad>.css içinde
+const TEMA = ['tasbaski', 'kokboyasi', 'kilim', 'murakka'];
 
 const oku = y =>
   y === 'kod/oyun.js'
@@ -40,7 +43,7 @@ function kur() {
   for (const [kl, L, ek] of [
     ['kod', KOD, '.js'],
     ['kod/oyun', OYUN, '.js'],
-    ['stiller', [...STIL, 'mobil'], '.css'],
+    ['stiller', [...STIL, 'mobil', ...TEMA], '.css'],
   ])
     for (const f of fs.readdirSync(path.join(KOK, kl)))
       if (f.endsWith(ek) && !L.includes(f.replace(ek, '')))
@@ -66,12 +69,28 @@ function kur() {
   new vm.Script(js, { filename: 'paket/oyun.js' });
   const css = sikistir(STIL.map(f => oku(`stiller/${f}.css`)).join('\n'), 'css');
   const mobil = sikistir(oku('stiller/mobil.css'), 'css');
+  const temalar = {};
+  for (const t of TEMA) {
+    const cevir = require('./tema.js')[t],
+      c = L => sikistir(L.map(f => cevir(oku(`stiller/${f}.css`))).join('\n') + oku(`stiller/${t}.css`), 'css');
+    temalar[`paket/${t}.css`] = c(STIL);
+    // telefonda mobil.css de çevrilir; elle yazılanlar en sonda kalsın diye bir daha gelir
+    temalar[`paket/${t}_mobil.css`] = c(['mobil']);
+    for (const q of [`paket/${t}.css`, `paket/${t}_mobil.css`])
+      for (const [, y] of temalar[q].matchAll(/((?:gorseller)\/\w+\.\w+)/g))
+        if (!fs.existsSync(path.join(KOK, y))) hata.push(`${q}: ${y} bulunamadı`);
+  }
+  const tsurum = imza(Object.values(temalar).join(''));
   // Adın sonundaki imza dosya değişince değişir: tarayıcı eski parçayla yeni parçayı karıştırmaz
   const html = oku('index.html')
     .replace(/paket\/oyun\.js\?v=\w*/g, 'paket/oyun.js?v=' + imza(js))
     .replace(/paket\/oyun\.css\?v=\w*/g, 'paket/oyun.css?v=' + imza(css))
-    .replace(/paket\/mobil\.css\?v=\w*/g, 'paket/mobil.css?v=' + imza(mobil));
-  return [{ 'paket/oyun.js': js, 'paket/oyun.css': css, 'paket/mobil.css': mobil, 'index.html': html }, hata];
+    .replace(/paket\/mobil\.css\?v=\w*/g, 'paket/mobil.css?v=' + imza(mobil))
+    .replace(/TEMAV='\w*'/, `TEMAV='${tsurum}'`);
+  return [
+    { 'paket/oyun.js': js, 'paket/oyun.css': css, 'paket/mobil.css': mobil, ...temalar, 'index.html': html },
+    hata,
+  ];
 }
 
 if (require.main === module) {

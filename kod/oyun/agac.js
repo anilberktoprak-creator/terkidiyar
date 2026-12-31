@@ -5,7 +5,7 @@ let agSec = '',
 // İki sekme: dervişin kendi ağacı ve ortak Yol ağacı. Kök ikisinde de durur. Eğitimde yalnız ortak ağaç görünür
 const agOz = () => agSek === 'oz' && !asil,
   agIdler = () => (agOz() ? [...OZAGAC.idler(S.tip), 'kok'] : Object.keys(AGAC)),
-  agResim = (ek = '') => `gorseller/agac${agOz() ? '_' + S.tip : ''}${ek}.webp`;
+  agResim = (ek = '') => RESIM(`agac${agOz() ? '_' + S.tip : ''}${ek}`);
 function agSekme(s) {
   if (agOynuyor || agSek === s) return;
   agSek = s;

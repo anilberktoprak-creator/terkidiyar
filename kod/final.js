@@ -73,7 +73,7 @@
       d = document.createElement('div');
     resim = r;
     d.className = 'is' + (e && !AZ ? ' yeni' : '');
-    d.innerHTML = `<div class="itab ${{ cem: 1, taht: 1, tahtbos: 1 }[r] ? 'dip' : ''}"><svg class="fr" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="gorseller/arka_${r}.webp" width="1600" height="900" preserveAspectRatio="none"/></svg></div>`;
+    d.innerHTML = `<div class="itab ${{ cem: 1, taht: 1, tahtbos: 1 }[r] ? 'dip' : ''}"><svg class="fr" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="${RESIM('arka_' + r)}" width="1600" height="900" preserveAspectRatio="none"/></svg></div>`;
     sahne.append(d);
     oyna = window.HIKAYEOYNA?.tak(d.firstChild, r, { x: ODAK[r] || 800, tip: kisi ? B.tip : 0 });
     kadraj(ODAK[r] || 800, 1);
@@ -575,7 +575,7 @@
   window.FINAL = {
     acikMi: () => acik,
     ozet: f => (f ? `<p>${[f.kapi, f.ceza, f.riza].filter(Boolean).join(' ')}</p>` : ''),
-    not: '<details><summary>Tarih notu</summary>Bu son bir “ya olsaydı”dır. Kalender Çelebi 1527’de Hacı Bektaş dergâhından yürüdü, ordusu dağıtıldı, aynı yıl öldürüldü. Tahrir defterleri, koyun, kovan, değirmen ve gelin resimleri gerçektir. Çaldıran seferinden önce Kızılbaşların deftere yazdırıldığını dönemin kaynakları anlatır, sayıları tarihçiler tartışır. Dörtlük, Hubyar semahında söylenen geleneksel deyiştendir.</details>',
+    not: 'Bu son bir “ya olsaydı”dır. Kalender Çelebi 1527’de Hacı Bektaş dergâhından yürüdü, ordusu dağıtıldı, aynı yıl öldürüldü. Tahrir defterleri, koyun, kovan, değirmen ve gelin resimleri gerçektir. Çaldıran seferinden önce Kızılbaşların deftere yazdırıldığını dönemin kaynakları anlatır, sayıları tarihçiler tartışır. Dörtlük, Hubyar semahında söylenen geleneksel deyiştendir.',
     ac(b, f) {
       B = b;
       bitince = f;

@@ -1,5 +1,6 @@
 // EKRAN DENEMESİ: oyunu gerçek tarayıcıda açar.
 // 1) her kartı açar, her seçeneğe basar  2) eski kayıtlardan rastgele oynar  3) bilerek hata çıkarır, hata penceresi geliyor mu bakar; geri tuşunu dener
+// TEMA=tasbaski ile aynı denemeler o temada yapılır
 // npm run dene:ekran -- [hepsi | kart 1/3 | rastgele 40 | hata]. Parçalar ayrı ayrı çalışabilir. Tarayıcı: playwright ya da playwright-core kurulu olmalı
 const path = require('path'),
   KOK = path.join(__dirname, '../..'),
@@ -14,6 +15,7 @@ const [NE = 'hepsi', EK = ''] = process.argv.slice(2),
   [PAY, KAC] = NE === 'kart' && EK ? EK.split('/').map(Number) : [1, 1],
   SN = +(NE === 'rastgele' && EK) || 40,
   P = 4,
+  TEMA = process.env.TEMA || '',
   HATA = {},
   T = { kart: 0, secim: 0, oyun: 0, adim: 0 };
 const hata = (m, y) => (HATA[m.slice(0, 260)] ??= []).push(y);
@@ -42,10 +44,11 @@ async function kartlar(c, u, w) {
   const p = await sayfa(
     c,
     [
-      () => {
-        localStorage.terkidiyar_intro = '2';
-        localStorage.terkidiyar_ayar = JSON.stringify({ canli: false });
+      tema => {
+        localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
+        localStorage.terkidiyar_ayar = JSON.stringify({ canli: false, tema });
       },
+      TEMA,
     ],
     () => su,
   );
@@ -154,13 +157,13 @@ async function rastgele(c, u, w) {
     const p = await sayfa(
       c,
       [
-        ([k, canli]) => {
-          localStorage.terkidiyar_intro = '2';
+        ([k, canli, tema]) => {
+          localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
           localStorage.terkidiyar1 ??= k;
-          localStorage.terkidiyar_ayar = JSON.stringify({ canli });
+          localStorage.terkidiyar_ayar = JSON.stringify({ canli, tema });
         },
         // yarısı hareketler kapalı oynar, daha çok adım atar
-        [ESKI[(w * 9 + g * 5) % ESKI.length], w % 2 === 0],
+        [ESKI[(w * 9 + g * 5) % ESKI.length], w % 2 === 0, TEMA],
       ],
       () => su,
     );
@@ -183,7 +186,13 @@ async function rastgele(c, u, w) {
         if (document.body.classList.contains('gecilir')) return (document.querySelector('main').click(), { su });
         for (const q of ['[role=dialog]', '.fspen', '#an', '#ritim', '#deyis']) {
           const L = v(q + ' button');
-          if (L.length) return (rs(L).click(), { su });
+          if (!L.length) continue;
+          const b = rs(L),
+            tema = b.dataset.tema !== undefined && b.dataset.tema !== (window.TEMA || '');
+          // Tema seçilince sayfa baştan açılır: eski sayfa işaretlenir, yenisi beklenir
+          if (tema) window.eskiSayfa = 1;
+          b.click();
+          return { su, tema };
         }
         const L = v('#olay button');
         if (!L.length || OYUN.egit.mesgul()) return { su, bos: 1 };
@@ -194,6 +203,7 @@ async function rastgele(c, u, w) {
         return { su, oldu: 1 };
       });
       su = r.su;
+      if (r.tema) await p.waitForFunction(() => !window.eskiSayfa && window.GIRIS && window.OYUN);
       if (r.hata) hata('oyun sırasında hata penceresi açıldı', su);
       if (process.env.IZ && (r.son || r.hata)) console.log(w, g, su);
       if (r.son || r.hata) break;
@@ -215,7 +225,7 @@ async function bozuk(b, u) {
     p = await c.newPage();
   await p.route(/\.mp3/, r => r.abort());
   await p.addInitScript(k => {
-    localStorage.terkidiyar_intro = '2';
+    localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
     localStorage.terkidiyar1 ??= k;
   }, ESKI[7]);
   await p.goto(u);
@@ -259,7 +269,7 @@ async function geri(b, u) {
     p = await c.newPage();
   await p.route(/\.mp3/, r => r.abort());
   await p.addInitScript(() => {
-    localStorage.terkidiyar_intro = '2';
+    localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
     window.CELAL_APP = { yon() {}, kapat() {}, kaydet() {} };
   });
   await p.goto(u);
@@ -297,7 +307,7 @@ async function kayitsiz(b, u) {
     p = await c.newPage();
   await p.route(/\.mp3/, r => r.abort());
   await p.addInitScript(k => {
-    localStorage.terkidiyar_intro = '2';
+    localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2';
     localStorage.terkidiyar1 ??= k;
     const asil = Storage.prototype.setItem;
     Storage.prototype.setItem = function (...a) {
@@ -344,7 +354,7 @@ async function okunmayan(b, u, ne) {
       return !!(await p.$('#hata'));
     };
   await p.route(/\.mp3/, r => r.abort());
-  await p.addInitScript(() => (localStorage.terkidiyar_intro = '2'));
+  await p.addInitScript(() => (localStorage.terkidiyar_intro = localStorage.terkidiyar_temasoruldu = '2'));
   await p.goto(u);
   if (await ac()) kotu('ilk gelişte uyarı çıktı');
   await p.evaluate(k => (localStorage.terkidiyar1 = k), ESKI[7]);
@@ -376,13 +386,72 @@ async function okunmayan(b, u, ne) {
   await c.close();
 }
 
+// Oyunu ilk açan önce temaları görür: seçince ekran o görünüşle gelir, “devam” hikâyeyi başlatır, bir daha sorulmaz
+async function ilkAcilis(b, u) {
+  const c = await b.newContext({ viewport: { width: 1366, height: 768 } }),
+    p = await c.newPage(),
+    kotu = m => hata(m, 'ilk açılış');
+  await p.route(/\.mp3/, r => r.abort());
+  await p.goto(u);
+  await p.waitForFunction(() => window.GIRIS);
+  if (!(await p.$('.ilktema'))) kotu('tema seçimi gelmedi');
+  else {
+    await Promise.all([p.waitForNavigation(), p.click('[data-tema=kilim]')]);
+    await p.waitForFunction(() => window.GIRIS);
+    if (!(await p.$('.ilktema [data-tema=kilim].secili'))) kotu('seçilen tema açılmadı');
+    await p.click('[data-m=ilkdevam]');
+    if (!(await p.evaluate(() => INTRO.acikMi()))) kotu('hikâye başlamadı');
+    await p.reload();
+    await p.waitForFunction(() => window.GIRIS);
+    if ((await p.$('.ilktema')) || !(await p.evaluate(() => INTRO.acikMi()))) kotu('tema ikinci kez soruldu');
+  }
+  await c.close();
+}
+
+// Eski oyuncu: süren oyunu ve kaydı var, tema hiç sorulmamış. Bir kez görür, hikâye başlamaz, oyunu yerinde durur
+async function eskiOyuncu(b, u) {
+  const c = await b.newContext({ viewport: { width: 1366, height: 768 } }),
+    p = await c.newPage(),
+    kotu = m => hata(m, 'eski oyuncu'),
+    hal = () => p.evaluate(() => JSON.stringify([OYUN.durum().ad, OYUN.durum().adim, OYUN.durum().d]));
+  await p.route(/\.mp3/, r => r.abort());
+  await p.goto(u);
+  await p.evaluate(k => {
+    localStorage.clear();
+    localStorage.terkidiyar_intro = '2';
+    localStorage.terkidiyar1 = localStorage.terkidiyar_kayit1 = k;
+  }, ESKI[7]);
+  await p.reload();
+  await p.waitForFunction(() => window.GIRIS);
+  const once = await hal();
+  if (!(await p.$('.ilktema'))) kotu('tema seçimi gelmedi');
+  else {
+    await Promise.all([p.waitForNavigation(), p.click('[data-tema=murakka]')]);
+    await p.waitForFunction(() => window.GIRIS);
+    if (!(await p.$('.ilktema [data-tema=murakka].secili'))) kotu('seçilen tema açılmadı');
+    if (process.env.RESIM) await p.screenshot({ path: `${process.env.RESIM}.eski.png` });
+    await p.click('[data-m=ilkdevam]');
+    if (await p.evaluate(() => INTRO.acikMi())) kotu('hikâye baştan başladı');
+    if (!(await p.$('[data-m=devam]'))) kotu('süren oyun görünmüyor');
+    if ((await hal()) !== once) kotu('süren oyun değişti');
+    if (!(await p.evaluate(() => localStorage.terkidiyar_kayit1))) kotu('kayıt silindi');
+    await p.reload();
+    await p.waitForFunction(() => window.GIRIS);
+    if (await p.$('.ilktema')) kotu('tema ikinci kez soruldu');
+    await p.click('[data-m=devam]');
+    await p.waitForTimeout(1500);
+    if (!(await p.evaluate(() => document.getElementById('giris').hidden))) kotu('oyun sürmedi');
+  }
+  await c.close();
+}
+
 (async () => {
   const s = await require('./sunucu').ac(KOK),
     b = await pw.chromium.launch(process.env.KANAL ? { channel: process.env.KANAL } : {}),
     yeni = () => b.newContext({ viewport: { width: 1366, height: 768 } });
   const is = ad => NE === 'hepsi' || NE === ad;
   if (is('hata')) {
-    await Promise.all([bozuk(b, s.u), geri(b, s.u), kayitsiz(b, s.u)]);
+    await Promise.all([bozuk(b, s.u), geri(b, s.u), kayitsiz(b, s.u), ilkAcilis(b, s.u), eskiOyuncu(b, s.u)]);
     await Promise.all(['var', 'yok'].map(ne => okunmayan(b, s.u, ne)));
   }
   if (is('kart')) await Promise.all([...Array(P)].map(async (_, w) => kartlar(await yeni(), s.u, w)));

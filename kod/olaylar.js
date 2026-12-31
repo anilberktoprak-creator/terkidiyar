@@ -1271,7 +1271,7 @@
         ],
       ],
       {
-        n: 'Kaynaklarda Rum abdallarının esrar kullandığı, cür’adan taşıdığı anlatılır. “Hayran” hem bu hâlin hem şaşkınlığın adıdır. Oyunda esrar, sırların çoğulu olarak da okunur.',
+        n: 'Kaynaklarda Rum abdallarının esrar kullandığı, cür’adan taşıdığı anlatılır. “Hayran” hem bu hâlin hem şaşkınlığın adıdır. Oyunda esrar, sırların çoğulu olarak da okunur. Sahnede elden ele dolaşan kabak, su kabağına kamış takılarak yapılan basit bir nargiledir. Ocakçılı, sıralı, sonunda tatlı dağıtılan meclis daha sonraki yüzyılların anlatılarından alındı; 1519 için böyle ayrıntılı bir tarif yok.',
       },
     ),
     kt(
@@ -1895,7 +1895,9 @@
     },
     subasi: {
       ad: 'Subaşı',
-      yuz: { deri: '#c98a5e', sac: '#2b1526', biyik: 1, bas: '#c22f25' },
+      yuz: window.TEMA
+        ? { deri: '#c98a5e', sac: '#2b1526', biyik: 1, baslik: 'subasi' }
+        : { deri: '#c98a5e', sac: '#2b1526', biyik: 1, bas: '#c22f25' },
       dost: 'Adamlarını iki adım geri gönderiyor. “Kısa keselim,” diyor, “ben de sıkıldım bu işten.”',
       dusman: '“Yanındaki yarayı sen açtın,” diyor, gururunu gösteriyor. On kişi gelmiş.',
       deli: 'Adamları seni görünce havlıyor, gülüyorlar. Subaşı gülmüyor.',

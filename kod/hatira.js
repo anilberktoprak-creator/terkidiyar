@@ -1,5 +1,5 @@
 // HATIRA: yolun hatırladıkları. Dört iş bir arada:
-//  1. Zindan bölümü: ilk yakalanış oyunu bitirmez, bedelli bir kaçış başlar (Marifet kapısında yalnız ilk iki yıl, Hakikat kapısında yine son)
+//  1. Zindan bölümü: ilk yakalanış oyunu bitirmez, bedelli bir kaçış başlar (Marifet kapısında yalnız ilk dört yıl, Hakikat kapısında yine son)
 //  2. Geri dönen kararlar: bir devir ya da bir diyar sonra, seçtiğin şeyin sonucu karşına çıkar
 //  3. Niyet: her devrin başında tutulan bir söz
 //  4. Çatışan yoldaşlar: ikisi zıt şey ister, birini seçersin
@@ -1352,7 +1352,9 @@
       u = o;
     },
     // Yakalanınca: son yerine bölüm. 1 dönerse oyun sürüyor
-    kacisVar: () => !S.znd && S.zrl !== 2 && (S.zrl === 0 || S.yil < 1521),
+    // Marifet’te kaçışın kapandığı yıl: 1519-1522 açık. Ölçüm: incelemeler/denge/BENIOKU.md
+    KACISSIZ: 1523,
+    kacisVar: () => !S.znd && S.zrl !== 2 && (S.zrl === 0 || S.yil < HATIRA.KACISSIZ),
     yakala() {
       if (!HATIRA.kacisVar()) return 0;
       S.znd = 1;

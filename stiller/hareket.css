@@ -1624,9 +1624,9 @@ main > #panel #kunye,
   font-size: 15px;
   white-space: nowrap;
 }
+/* hayvanın ne işe yaradığı yalnız üstüne basınca açılır, yanındaki yoldaşın üstüne taşmaz */
 #panel .bl small {
-  font-size: 15px;
-  line-height: 1.05;
+  display: none;
 }
 #panel .bag {
   white-space: nowrap;
@@ -1978,8 +1978,7 @@ main > #panel #kunye,
   gap: 3px;
   padding: 1px 2px;
 }
-#panel .cok .bl b,
-#panel .cok .bl small {
+#panel .cok .bl b {
   display: none;
 }
 #panel .cok .bl .yuz {
@@ -1992,8 +1991,7 @@ main > #panel #kunye,
     gap: 7px;
     flex: 1 1 40%;
   }
-  #panel.acik .cok .bl b,
-  #panel.acik .cok .bl small {
+  #panel.acik .cok .bl b {
     display: block;
   }
 }

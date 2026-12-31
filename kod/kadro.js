@@ -557,7 +557,7 @@ geyik:geyik tavk:demirci elif:abdal,nefirci yalniz:- dis:abdal mevcut:abdal hulu
 m_cit:+koylu m_ambar:+kadin m_kopru:+kadin m_mera:+coban m_golge:+ m_kira:+ihtiyar m_tohum:+koylu m_senet:+ m_dilsizkoy:+cocuk teftis:+asker isyan:koylu,sipahi teftis2:+molla teftis3:+ isyan2:koylu,kadin isyan3:bey isyan_yg:asker,koylu isyan_yo:kadin,koylu isyan_yt:koylu,kadin bast_meczup:koylu bast_gazi:bey bast_hurufi:- bast_sair:bey bast_nefirci:- bast_baci:bey bast_ayici:-
 y_bakir:demirci y_yazma:kadin,tuccar y_kopru:usta y_ana:koylu y_orman:oduncu y_tahta:oduncu,koylu y_cati:+ y_sal:kayikci y_kaplica:bey,köpek y_asma:lohusa y_burc:yeniceri y_medrese:+genc y_ruya:ihtiyar y_sis:abdal y_bag:ermeni y_ova:+koylu y_dehliz:ihtiyar y_el:sipahi y_kovuk:sipahi y_zindan:- y_panayir:tuccar,cocuk y_deve:- y_kurt:kurt,koylu y_kar:tuccar,kadin y_harami:sipahi
 sv_oba:seyh sv_kis:kadin sv_pasa:bey,koylu sv_balik:ihtiyar sv_defter:kadin,komsu sv_kopru:ihtiyar sv_medrese:molla,genc kr_teber:ihtiyar,koylu kr_davul:bey,koylu kr_ahi:usta,cocuk kr_kuyu:molla kr_asik:koylu kr_comlek:usta an_sof:kadin,komsu an_lonca:bey,usta an_roman:demirci an_bayram:ihtiyar an_hisar:asker an_karasar:genc sg_mahya:seyh,nefirci sg_yetim:abdal,koylu sg_hashas:kadin sg_yunus:koylu sg_ulak:asker
-dr_cem:seyh,kiz dr_asiret:koylu,coban dr_vank:kesis dr_bey:bey dr_goze:coban dr_yaban:oduncu dr_gecit:kadin,koylu el_tahtaci:oduncu el_kadin:oduncukadin el_gemi:molla el_duden:kayikci el_elma:tuccar el_batik:kayikci e_hayran:seyh,abdal e_harf:hurufi e_baskin:abdal e_uyku:- e_pir:seyh,abdal e_koylu:koylu e_atli:seyh e_sofu:molla
+dr_cem:seyh,kiz dr_asiret:koylu,coban dr_vank:kesis dr_bey:bey dr_goze:coban dr_yaban:oduncu dr_gecit:kadin,koylu el_tahtaci:oduncu el_kadin:oduncukadin el_gemi:molla el_duden:kayikci el_elma:tuccar el_batik:kayikci e_hayran:seyh,abdal e_harf:abdal,hurufi e_baskin:abdal,seyh e_uyku:- e_pir:seyh,abdal e_koylu:koylu,abdal e_atli:seyh,abdal e_sofu:molla,seyh
 s_mec1:kadin s_mec2:abdal s_gaz1:sipahi s_gaz2:cocuk,cocuk2 s_hur1:bey s_hur2:molla s_sai1:bey s_sai2:oduncu s_nef1:- s_nef2:- s_bac1:tuccar s_bac2:kadin,komsu s_ayi1:koylu s_ayi2:bey esik_g1:ihtiyar,koylu esik_g2:coban esik_g3:sipahi,koylu esik_g4:nefirci,sipahi esik_t1:koylu esik_t2:abdal,seyh esik_t3:molla esik_t4:abdal esik_o1:cocuk esik_o2:kocakari esik_o3:koylu,kadin esik_o4:tahsildar
 rg_cocuk:cocuk,cocuk2 rg_ana:kadin rg_dilekce:koylu,kadin rg_basi:ihtiyar rg_hain:sipahi rt_kavga:abdal,nefirci rt_adakci:bey,kadin rt_kopya:nefirci rt_vakif:bey rt_ayna:koylu ro_kasik:kadin,koylu ro_tembel:koylu ro_teklif:bezirgan ro_kacak:agayalin,cocuk ro_buyuk:genc,ihtiyar kv_gt:sipahi,abdal kv_go:sipahi,koylu kv_to:cocuk
 d_seyh:seyh d_torba:seyh d_agac:- d_pazar:- d_sayvan:seyh d_geyik:- d_nemrud:- d_behlul:- d_sehir:- d_hesap:molla d_balik:- d_dukkan:- d_col:- d_uyan:- d_har1:harabi d_har2:harabi d_har3:harabi mk_tipi:- mk_ocak:kadin,cocuk mk_hizir:koylu mk_kurt:cocuk,cocuk2 mb_hidrellez:kadin,kiz mb_sel:koylu mb_goc:nine,tahsildar mb_leylek:koylu mg_osur:tahsildar,koylu mg_yaprak:molla mg_cebelu:sipahi,kadin mg_bag:ihtiyar,bey
@@ -912,7 +912,8 @@ seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_k
                 : 'bak';
   // yoldaşların yeri: kartta arkada, konakta ateş başında
   const KARTYER = [298, 72, 366, 20, 428],
-    KONAKYER = [548, 640, 728, 812, 896];
+    KONAKYER = [548, 640, 728, 812, 896],
+    MECYER = [84, 276, 356, 494, 20];
 
   let sonO = null,
     ro = 0;
@@ -931,6 +932,7 @@ seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_k
     pirle(o);
     hayvanla(o);
     if (o.yeni || o.pir || ne === 'kap' || ne === 'son') {
+      KABAK.bitir();
       bosalt();
       sonAn = '';
       return;
@@ -941,7 +943,10 @@ seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_k
       yeniEvre = sonAn !== an + '~' + evre + '~' + s.adim;
     sonAn = an + '~' + evre + '~' + s.adim;
     const W = sag(),
-      anl = kartta ? kimler(k) : [],
+      // esrar meclisi: herkes ateşin çevresine oturur, kabak elden ele dolaşır (kabak.js)
+      kbk = kartta && !o.dus ? KABAK.tur(k, s, ne) : '',
+      mec = kbk === 'meclis' || kbk === 'cila',
+      anl = kartta && kbk !== 'ates' ? kimler(k) : [],
       dostlar =
         o.dus || (kartta && (k?.zn || k?.ack || k?.sry)) ? [] : s.dost.map(d => ['d:' + d.id, DOSTTAN[d.id] || d.id]),
       ist = new Map();
@@ -953,9 +958,25 @@ seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_k
     anl.forEach((q, i) =>
       ist.set(q[0], { q, x: i ? ax + (HAYV[q[1]] ? 150 : 112) + gn * 34 : ax + (HAYV[q[1]] ? 20 : 0), ana: i ? 2 : 1 }),
     );
+    if (mec) {
+      // önde pir ile yanındaki; kapıda duran en sağda kalır
+      let x = 436;
+      for (const [key, p] of [...ist].sort(
+        (a, b) => KABAK.ayakta(k, a[1].q[1], s, ne) - KABAK.ayakta(k, b[1].q[1], s, ne),
+      )) {
+        p.ayak = KABAK.ayakta(k, p.q[1], s, ne);
+        p.x = p.ayak ? 690 : x;
+        x += 124;
+        ist.set(key, p);
+      }
+    }
     let i = 0;
     for (const q of dostlar) {
       if (ist.has(q[0])) continue;
+      if (mec) {
+        ist.set(q[0], { q, x: MECYER[i++], arka: 1, kat: 0.84, y: 420 });
+        continue;
+      }
       const y = kartta
         ? KARTYER[i] + gn * (i === 1 || i === 3 ? 0 : i === 0 ? 6 : i === 2 ? 28 : 46)
         : KONAKYER[i] + gn * i * 24;
@@ -974,7 +995,7 @@ seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_k
       if (!a) {
         const uzak = dost ? p.x - 250 : !yeniYer && p.ana ? W + 90 : p.x;
         a = new Oyuncu(key, p.q[1], p.q[2] || (() => ciziv(p.q[1])), {
-          x: window.AZ || !acik() ? p.x : uzak,
+          x: window.AZ || !acik() || mec ? p.x : uzak,
           y: p.y,
           kat: p.kat,
           arka: p.arka,
@@ -993,11 +1014,22 @@ seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_k
         a.koy();
       }
       if (yeniEvre) a.ek = 0;
+      if (mec && yeniEvre) a.yer(p.x, { y: p.y, kat: p.kat, arka: p.arka, hemen: 1 });
       a.asil = p;
-      a.don = kartta && p.arka && p.x < ax ? 1 : -1;
+      a.don = kartta && p.arka && p.x < (mec ? KABAK.ATESX : ax) ? 1 : -1;
       if (!kartta && dost) a.don = -1;
       if (!a.hz) a.bak(a.don);
     }
+    if (kbk) {
+      const H = [{ ad: 'D', x: 196, y: 438.7, s: 0.68, yon: 1, k: KUKLA.D }];
+      if (mec)
+        for (const [key, p] of ist) {
+          const a = L.get(key);
+          if (a && !a.hv && !p.ayak)
+            H.push({ ad: key, x: p.x, y: a.y, s: a.boy * a.kat, yon: a.don, k: () => (L.get(key) === a ? a.k : null) });
+        }
+      KABAK.kur(kbk, sonAn, k.id, H, acik);
+    } else KABAK.bitir();
     if (!yeniEvre || window.AZ) return;
     const D = KUKLA.D(),
       A = anl[0] && L.get(anl[0][0]),
@@ -1007,12 +1039,13 @@ seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_k
       if (!a.giden) a.k.birak().durus({ bak: 1, ...(BOYU[a.tip] < 0.7 ? { bak2: -1 } : {}) });
     }
     if (ne === 'kart' && A) {
-      const g = yeniYer ? 1 : 0.7;
+      // mecliste söz, kabak dervişe geçince başlar
+      const g = mec ? 3.6 : yeniYer ? 1 : 0.7;
       D?.durus({ bak: 1, ...(BOYU[A.tip] < 0.7 || A.hv ? { bak2: 1 } : {}) });
       if (ton) hatirla(A, ton, g, ax);
       else if (A.hv) A.k.oyna(k.id === 'kopek' ? 'kiz' : 'ilgi', g);
       else {
-        soyle(A, sozden(k.x || ''), g + 0.3);
+        soyle(A, kbk === 'kusak' ? 'goster' : sozden(k.x || ''), g + 0.3);
         B && (B.hv ? B.k.oyna('ilgi', g + 1) : B.k.oyna(ras(['bak', 'dusun', 'omuz']), g + 1.6));
       }
       // yoldaşlar sırayla akıl verir
@@ -1288,7 +1321,7 @@ seyitgazi_var:nefirci,abdal sg_suca:ihtiyar sg_uryan:ihtiyar sg_midas:coban sg_k
       }
     }
     const kartta = ['kart', 'sonuc', 'bedel'].includes(o.ne);
-    hh = kartta ? 394 : 392;
+    hh = kartta ? (['meclis', 'cila'].includes(KABAK.tur(o.k, o.S, o.ne)) ? 790 : 394) : 392;
     if (H && yeni && !ilk && !window.AZ && acik()) {
       hx = hh - 270;
       hv = 0;

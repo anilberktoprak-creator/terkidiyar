@@ -310,7 +310,7 @@
           y: () => s().f !== 'soylenti' && !OYUN.egit.mesgul(),
         },
         {
-          t: 'Şüphe 10 olursa kaleye götürürler. Tarikat’ta ilk seferinde bir çıkış yolu ararsın, Marifet’te yalnız ilk iki yıl, Hakikat’te kapı bir daha açılmaz. Onun için sırtını hep ortak yere daya.',
+          t: 'Şüphe 10 olursa kaleye götürürler. Tarikat’ta ilk seferinde bir çıkış yolu ararsın, Marifet’te yalnız ilk dört yıl, Hakikat’te kapı bir daha açılmaz. Onun için sırtını hep ortak yere daya.',
           r: 'muzik_zindan',
         },
       ],
@@ -624,7 +624,7 @@
           : 'Yedi bölüm var, her biri birkaç dakika. Sırayla git derim, ama istediğinden de başlarsın.';
     lis.innerHTML = `<div class="eg-lkutu"><div class="eg-lust"><div class="eg-yuz" aria-hidden="true">${portreDede()}</div><div><h2>Eğitim</h2><p>${soz}</p></div></div><div class="eg-bol">${BOLUM.map(
       (b, i) =>
-        `<button data-b="${i}" class="${B.includes(i) ? 'tamam' : ''}${i === ilk ? ' sira' : ''}"><i style="background-image:url(gorseller/${b.r}.webp)"></i><b>${i + 1}. ${b.ad}</b><small>${b.ne}</small>${B.includes(i) ? '<em>Bitti</em>' : i === ilk ? '<em>Sırada</em>' : ''}</button>`,
+        `<button data-b="${i}" class="${B.includes(i) ? 'tamam' : ''}${i === ilk ? ' sira' : ''}"><i style="background-image:url(${RESIM(b.r)})"></i><b>${i + 1}. ${b.ad}</b><small>${b.ne}</small>${B.includes(i) ? '<em>Bitti</em>' : i === ilk ? '<em>Sırada</em>' : ''}</button>`,
     ).join(
       '',
     )}</div><div class="eg-lalt"><span>${B.length}/${BOLUM.length} bölüm bitti</span><button data-b="cik">Ana menüye dön</button></div></div>`;
@@ -716,7 +716,7 @@
     kok.querySelector('.eg-yuz').innerHTML = d ? portreDede() : portreAnil();
     kok.querySelector('.eg-ad').textContent = d ? 'Muharrem Dede' : 'Anıl';
     res.hidden = !a.r;
-    res.style.backgroundImage = a.r ? `url(gorseller/${a.r}.webp)` : '';
+    res.style.backgroundImage = a.r ? `url(${RESIM(a.r)})` : '';
     kutu.querySelector('p').textContent = t;
     kok.querySelector('.eg-alt span').textContent = `${n + 1}/${ADIM.length}`;
     const b = kok.querySelector('.eg-ileri');

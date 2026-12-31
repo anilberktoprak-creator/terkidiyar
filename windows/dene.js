@@ -56,6 +56,9 @@ async function kapat(o) {
   const hata = [];
   o.p.on('pageerror', e => hata.push(String(e)));
   o.p.on('console', m => m.type() === 'error' && hata.push(m.text()));
+  // İlk açılışta önce tema seçimi, sonra hikâye gelir
+  await o.p.screenshot({ path: path.join(resim, 'tema.png') });
+  await bas(o.p, '[data-m=ilkdevam]');
   await o.p.screenshot({ path: path.join(resim, 'hikaye.png') });
   if (await o.p.evaluate(() => !document.getElementById('intro').hidden)) await bas(o.p, '#i-atla');
   await bekle(1500);

@@ -95,7 +95,7 @@ function cizim(odak) {
         setTimeout(() => e.remove(), 950);
       }
       z.dataset.y = yr;
-      z.style.backgroundImage = `url(gorseller/sahne_${yr}.webp)`;
+      z.style.backgroundImage = `url(${RESIM('sahne_' + yr)})`;
     }
     window.SAHNEOYNA?.vakit(vakit());
     window.SAHNEOYNA?.sec(yr, yeni || dus ? 0 : S.d);
@@ -399,11 +399,11 @@ function cizim(odak) {
           kotu = kotuE(c, c[6] && S.deli ? c[6][0] : c[4]);
         return `<button data-i="${i}" style="animation-delay:${0.35 + i * 0.1}s">${CERAG}<span>${c[0]}${oz(c)}${yz(i)}</span><small>${ct(i)}${HUY[c[1][0]]} zarı.${zorluk(c) ? ` ${zorluk(c) > 0 ? 'Zorlaştı +' : 'Kolaylaştı −'}${Math.abs(zorluk(c))}.` : ''}${tr(c)}${ny(c)}${c[6] && S.deli ? ' Numaranı biliyorlar.' : ''}${c[2]?.e && !S.e.includes(c[2].e) ? ` Tutarsa ${c[2].e}.` : ''}${kotu.s > 0 && supOn(kotu.s).v ? ' Tutmazsa Şüphe artar.' : kotu.r < 0 ? ' Tutmazsa Rızık azalır.' : ''}</small><span class="o ${y < 40 ? 'az' : y < 67 ? 'orta' : ''}">%${y}<span>${by ? `+%${by} bedelli` : 'şans'}</span></span></button>`;
       })
-      .join('')}</div>${k.n ? `<details><summary>Tarih notu</summary>${k.n}</details>` : ''}${sozBag(k)}`;
+      .join('')}</div>${TARIHNOT.ciz(k.n)}${sozBag(k)}`;
   }
   if (S.f === 'sonuc') {
     const k = HEPSI[S.kart];
-    H = `<p class="yer">${yer}</p><h2>${k.b}</h2>${IP}${S.sonuc.z ? `<p><b>${S.sonuc.y ? 'Oldu, bedelini ödedin.' : S.sonuc.ok ? 'Tuttu.' : 'Tutmadı.'}</b> ${S.sonuc.z}</p>` : ''}<p>${CANLI.belirt(HEPSI[S.kart].bol ? S.sonuc.t : yerel(S.sonuc.t))}</p><ul class="cip">${S.sonuc.c.map(c => `<li class="${c[1] ? 'kotu' : ''}">${c[0]}</li>`).join('')}</ul>${S.sonuc.yara ? yaraKutu(S.sonuc.yara) : ''}${S.sonuc.dz !== undefined ? DEYIS.kutu(S.sonuc.dz) : ''}${S.sonuc.m?.length ? `<div class="tepki">${S.sonuc.m.map(([id, v]) => `<span class="${v < 0 ? 'kt' : 'iy'}">${yuzCiz(id)}${DOST_[id].kisa} ${v > 0 ? 'memnun' : 'küstü'}</span>`).join('')}</div>` : ''}${S.hm ? `<button class="gvb himb" data-agac="1"><svg class="yuz" viewBox="-6 -6 44 44">${AGACIK}</svg><span>${S.hm} Himmetin var<small>Yol ağacından bir dal aç</small></span></button>` : ''}${S.onc && Y('zaman') && S.zmn !== devirK_(S.onc) ? `<button class="yan tayb" data-a="geri">Tayy-i zaman, bu seçimi geri sar <b>devirde bir</b></button>` : ''}<button class="ana" data-a="devam">Devam et</button>${k.n ? `<details><summary>Tarih notu</summary>${k.n}</details>` : ''}${sozBag(k)}`;
+    H = `<p class="yer">${yer}</p><h2>${k.b}</h2>${IP}${S.sonuc.z ? `<p><b>${S.sonuc.y ? 'Oldu, bedelini ödedin.' : S.sonuc.ok ? 'Tuttu.' : 'Tutmadı.'}</b> ${S.sonuc.z}</p>` : ''}<p>${CANLI.belirt(HEPSI[S.kart].bol ? S.sonuc.t : yerel(S.sonuc.t))}</p><ul class="cip">${S.sonuc.c.map(c => `<li class="${c[1] ? 'kotu' : ''}">${c[0]}</li>`).join('')}</ul>${S.sonuc.yara ? yaraKutu(S.sonuc.yara) : ''}${S.sonuc.dz !== undefined ? DEYIS.kutu(S.sonuc.dz) : ''}${S.sonuc.m?.length ? `<div class="tepki">${S.sonuc.m.map(([id, v]) => `<span class="${v < 0 ? 'kt' : 'iy'}">${yuzCiz(id)}${DOST_[id].kisa} ${v > 0 ? 'memnun' : 'küstü'}</span>`).join('')}</div>` : ''}${S.hm ? `<button class="gvb himb" data-agac="1"><svg class="yuz" viewBox="-6 -6 44 44">${AGACIK}</svg><span>${S.hm} Himmetin var<small>Yol ağacından bir dal aç</small></span></button>` : ''}${S.onc && Y('zaman') && S.zmn !== devirK_(S.onc) ? `<button class="yan tayb" data-a="geri">Tayy-i zaman, bu seçimi geri sar <b>devirde bir</b></button>` : ''}<button class="ana" data-a="devam">Devam et</button>${TARIHNOT.ciz(k.n)}${sozBag(k)}`;
   }
   if (S.f === 'son') {
     const s = SONLAR[S.son];
@@ -429,7 +429,7 @@ function cizim(odak) {
       )
       .join(
         '',
-      )}</div></div>${{ terk: 1, taht: 1 }[S.son] ? FINAL.not : ''}<button class="ana" data-a="yeni">Baştan başla</button>`;
+      )}</div></div>${{ terk: 1, taht: 1 }[S.son] ? TARIHNOT.ciz(FINAL.not) : ''}<button class="ana" data-a="yeni">Baştan başla</button>`;
   }
   if (kaldi) H = `<div class="kaldik" role="status"><i aria-hidden="true">${portreDede()}</i><p>${kaldi}</p></div>` + H;
   o.innerHTML = H;
@@ -457,7 +457,12 @@ function cizim(odak) {
   }
   HAREKET.sahne({
     odak,
-    buyuk: S.f === 'kart' && /^(isyan|teftis)/.test(S.kart) ? { sure: 2600, ad: HEPSI[S.kart].b, ofke: true } : null,
+    buyuk:
+      S.f === 'kart' && /^(isyan|teftis)/.test(S.kart)
+        ? { sure: 2600, ad: HEPSI[S.kart].b, ofke: true }
+        : S.f === 'kart' && !dus && KABAK.tur(HEPSI[S.kart], S, S.f) === 'meclis'
+          ? { sure: 8000, ad: HEPSI[S.kart].b } // kabak uyanır, dervişe geçer, derviş üfler
+          : null,
     yeni,
     dus,
     bol: S.bol,

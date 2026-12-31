@@ -69,7 +69,7 @@
           q.s = n < 0 ? 1.25 : 1.1;
           q.e.forEach((e, i) => {
             e.style.transition = 'fill .6s';
-            e.style.fill = c[i];
+            e.style.fill = window.TEMASVG ? TEMASVG.renk(c[i]) : c[i];
           });
           A.sac(n < 0 ? 16 : 34, () => ({
             ...A.KIV(800, 730),

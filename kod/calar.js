@@ -33,7 +33,7 @@ window.CALAR_KUR = ({ A, uygula, yaz }) => {
   const kok = [C, M],
     hepsi = s => kok.flatMap(k => [...k.querySelectorAll(s)]),
     q = s => M.querySelector(s),
-    yol = r => `url(gorseller/${r || 'sahne_yol'}.webp)`;
+    yol = r => `url(${RESIM(r || 'sahne_yol')})`;
   // Yerinde günceller; düğmeler yeniden yaratılmaz, yoksa ilk tıklama boşa gider
   function ciz() {
     const h = SES.hal(),

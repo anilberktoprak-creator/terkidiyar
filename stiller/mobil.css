@@ -1907,8 +1907,34 @@ main > .ortaperde {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 6px !important;
   }
+  /* büyük düğme iki sütun tutar ki on bir düğme dört sıraya sığsın */
   #giris .liste.iki .bas {
-    grid-column: 1/-1 !important;
+    grid-column: 1/3 !important;
+  }
+  #giris .liste.temalar {
+    width: min(80%, 720px) !important;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  #giris .liste.temalar .alt:not([role]) {
+    display: none;
+  }
+  #giris .liste.temalar :is(h2, .alt) {
+    grid-column: 1/-1;
+    margin: 0 !important;
+  }
+  #giris .liste .temakart {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    padding: 8px !important;
+  }
+  #giris .liste .temakart img {
+    grid-row: auto;
+    width: 100%;
+    height: 48px;
+  }
+  /* yan tutulan telefonda alçaklık az: resim ve ad yeter, iki sıra kaydırmadan sığar */
+  #giris .liste .temakart small {
+    display: none;
   }
   #giris .liste.iki button {
     min-height: 44px !important;
@@ -2119,5 +2145,90 @@ main > .ortaperde {
   }
   #panel .kumeler:has(.k-ben button:nth-child(4)) .kume button {
     gap: 0 2px !important;
+  }
+}
+
+/* Temalar, dik telefon: iki sütun, resim ve ad. Beş görünüş ve Geri kaydırmadan sığar */
+@media (orientation: portrait) {
+  #giris .liste.temalar {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  #giris .liste.temalar :is(h2, .alt) {
+    grid-column: 1/-1;
+    margin: 0 !important;
+  }
+  #giris .liste .temakart {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    padding: 9px !important;
+  }
+  #giris .liste .temakart img {
+    grid-row: auto;
+    width: 100%;
+    height: 78px;
+  }
+  #giris .liste .temakart b {
+    font-size: 20px;
+  }
+  #giris .liste .temakart small {
+    display: none;
+  }
+}
+
+/* İlk açılıştaki tema seçimi: açıklama kutusu, beş görünüş ve düğme kaydırmadan sığar */
+#giris .on:has(.ilktema) .kunyelogo .alt {
+  display: none;
+}
+@media (max-height: 760px) {
+  #giris .on:has(.ilktema) .kunyelogo {
+    display: none;
+  }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  #giris .liste.ilktema {
+    gap: 7px;
+  }
+  #giris .liste.ilktema .temakart {
+    padding: 6px !important;
+  }
+  #giris .liste.ilktema .temakart img {
+    height: 44px;
+  }
+}
+@media (orientation: landscape) {
+  /* çalar sağ üstte durur: kutu ona değmez */
+  #giris .liste.ilktema .ilkacik {
+    grid-column: 1/3;
+    padding: 7px 14px 8px !important;
+  }
+  #giris .liste.ilktema .ilkacik p {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  #giris .liste.ilktema .temakart:nth-of-type(1) {
+    grid-column: 1;
+  }
+}
+@media (orientation: landscape) and (max-height: 350px) {
+  #giris .liste.ilktema {
+    gap: 5px;
+  }
+  #giris .liste.ilktema .ilkacik {
+    padding: 4px 12px 5px !important;
+  }
+  #giris .liste.ilktema .ilkacik b {
+    font-size: 17px;
+  }
+  #giris .liste.ilktema .temakart {
+    min-height: 0 !important;
+    padding: 5px !important;
+  }
+  #giris .liste.ilktema .temakart img {
+    height: 34px;
+  }
+  #giris .liste.ilktema .temakart b {
+    font-size: 17px;
+    white-space: nowrap;
   }
 }

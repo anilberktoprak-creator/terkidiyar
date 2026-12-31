@@ -1,0 +1,244 @@
+/* TAŞBASKI: çevrilen stillerin üstüne binen el işi. Kâğıt, tek mürekkep, köşeli çift çizgili kutular.
+   Kırmızı yalnız tehlikede, Şüphe'de, seçili olanda ve asıl düğmede. Seçiciler hep html.t-tasbaski ile başlar */
+html.t-tasbaski {
+  --mur: #181512;
+  --kag: #efe0bc;
+  --sepya: #4a3b2f;
+  --kirmizi: #b33524;
+  --kayrak: #415a6b;
+  --safran: #c4963d;
+  background: #e5d4ae url(../gorseller/tb_duvar.webp) 0 0/300px;
+}
+/* Şüphe arttıkça sayfa kararmaz, kenardan mürekkep taraması ilerler */
+html.t-tasbaski body::before {
+  background:
+    radial-gradient(ellipse at 50% 42%, #e5d4ae 30%, #e5d4ae00 85%),
+    repeating-linear-gradient(58deg, #181512a0 0 1.4px, #18151200 1.4px 7px);
+}
+html.t-tasbaski #tahta .resim {
+  filter: sepia(calc(var(--kor) * 0.35)) contrast(calc(1 + 0.08 * var(--kor)));
+}
+html.t-tasbaski :is(#tahta, #orta) .gravur {
+  background: repeating-linear-gradient(52deg, #18151290 0 1.3px, #18151200 1.3px 6px);
+  -webkit-mask: radial-gradient(ellipse at 50% 50%, #0000 45%, #000 100%);
+  mask: radial-gradient(ellipse at 50% 50%, #0000 45%, #000 100%);
+}
+html.t-tasbaski :is(#tahta, #orta) .gravur::after {
+  background: none;
+}
+/* KUTULAR */
+html.t-tasbaski #panel,
+html.t-tasbaski .yaprak,
+html.t-tasbaski #alt > details,
+html.t-tasbaski :is(#anadolu, #agac) .ankutu,
+html.t-tasbaski #defterim .dkutu,
+html.t-tasbaski #bhaber,
+html.t-tasbaski #bilgi,
+html.t-tasbaski .i-kutu,
+html.t-tasbaski .eg-liste > div,
+html.t-tasbaski #giris .g-dede,
+html.t-tasbaski #giris .temakart {
+  outline: 1.5px solid var(--mur);
+  outline-offset: 0;
+  box-shadow:
+    0 0 0 4px #e5d4ae,
+    0 0 0 5.5px var(--mur);
+}
+html.t-tasbaski #alt > details,
+html.t-tasbaski #bhaber,
+html.t-tasbaski #bilgi {
+  box-shadow: none;
+}
+html.t-tasbaski #giris .g-dede {
+  border: 0;
+  margin-bottom: 6px;
+}
+html.t-tasbaski header > button,
+html.t-tasbaski #olay button:not(.bas, .baglink),
+html.t-tasbaski #giris .liste :is(button, .satir),
+html.t-tasbaski #defterim nav button,
+html.t-tasbaski .ankutu > .anust button {
+  box-shadow: inset 0 0 0 1.5px var(--mur) !important;
+}
+html.t-tasbaski #giris .liste .temakart {
+  box-shadow:
+    0 0 0 4px #e5d4ae,
+    0 0 0 5.5px var(--mur) !important;
+}
+html.t-tasbaski #giris .liste button,
+html.t-tasbaski #giris .liste .satir {
+  background: #efe0bcf5;
+  border-color: #0000;
+}
+html.t-tasbaski #giris .liste button.bas {
+  background: var(--kirmizi);
+  color: #f7ebcd;
+}
+html.t-tasbaski #giris .liste button:hover:not(:disabled, .bas, .temakart) {
+  background: #dcc078;
+  color: var(--mur);
+}
+html.t-tasbaski #giris .liste .temakart {
+  color: var(--mur);
+}
+html.t-tasbaski #giris .on {
+  background: linear-gradient(90deg, #e5d4ae 24%, #e5d4aec0 36%, #e5d4ae00 56%);
+}
+html.t-tasbaski #giris .liste .temakart {
+  margin: 6px;
+  background: var(--kag);
+}
+html.t-tasbaski #giris .liste .temakart.secili {
+  outline: 4px solid var(--kirmizi);
+}
+html.t-tasbaski #giris .liste .temakart.secili small::first-line {
+  color: var(--kirmizi);
+}
+html.t-tasbaski .rc-tam :is(.bulut, [class*="bulut"]) {
+  filter: saturate(0.2) sepia(0.2);
+}
+/* dede portreleri: zemin kâğıt */
+html.t-tasbaski .g-dede i,
+html.t-tasbaski #orta {
+  background-color: #e5d4ae;
+}
+/* ÖLÇÜLER */
+html.t-tasbaski #olcu .kume {
+  background: #efe0bc;
+  border-top: 0;
+}
+html.t-tasbaski #olcu .kume > small {
+  color: var(--mur);
+  filter: none;
+}
+html.t-tasbaski #olcu .k-devlet > small {
+  color: #a32c1c;
+}
+html.t-tasbaski #olcu .k-devlet {
+  background: #e8c9a8;
+}
+/* DURAKLAR */
+html.t-tasbaski .kare > span:not(.tas) {
+  background: #efe0bcf2;
+  color: var(--mur);
+}
+/* KIRK MAKAM: gece mürekkep taraması, nur kâğıt beyazı */
+html.t-tasbaski #makam {
+  background: repeating-linear-gradient(58deg, #18151228 0 1.3px, #18151200 1.3px 7px), #ccbb93;
+}
+html.t-tasbaski #makam[data-k="1"] {
+  background: repeating-linear-gradient(58deg, #1815121c 0 1.3px, #18151200 1.3px 8px), #d6c59c;
+}
+html.t-tasbaski #makam[data-k="2"] {
+  background: repeating-linear-gradient(58deg, #18151210 0 1.3px, #18151200 1.3px 9px), #e5d4ae;
+}
+html.t-tasbaski #makam[data-k="3"] {
+  background: #efe0bc;
+}
+html.t-tasbaski .b-isin {
+  background: repeating-conic-gradient(#c4963d50 0 0.7deg, #c4963d00 0.7deg 5deg);
+}
+html.t-tasbaski #makam li,
+html.t-tasbaski #makam li:not(.var) .b-cerag {
+  background: #e5d4ae;
+  color: var(--mur);
+  box-shadow: 0 0 0 2px var(--mur);
+}
+html.t-tasbaski #makam li:not(.var) .b-cerag {
+  background: none;
+  color: #6e6354;
+  box-shadow: none;
+}
+html.t-tasbaski #makam li.var {
+  background: #dcc078;
+}
+html.t-tasbaski #makam li::before {
+  background: var(--kag);
+  box-shadow: 0 0 0 2px var(--mur);
+}
+html.t-tasbaski #makam .b-kapilar button {
+  box-shadow: inset 0 0 0 1.5px var(--mur);
+}
+html.t-tasbaski #makam .b-kapilar [aria-pressed="true"],
+html.t-tasbaski #makam .b-kapilar [aria-current],
+html.t-tasbaski #makam .b-kapilar .sec {
+  background: var(--safran);
+}
+/* HİKÂYE */
+html.t-tasbaski .i-kutu {
+  color: var(--mur);
+}
+html.t-tasbaski .i-kutu #i-ad {
+  background: var(--mur);
+  color: #f7ebcd;
+}
+html.t-tasbaski .i-cubuk,
+html.t-tasbaski #i-geri {
+  color: #f7ebcd;
+}
+html.t-tasbaski .antop *,
+html.t-tasbaski .cip.kotu,
+html.t-tasbaski .kotu > :is(b, span) {
+  color: #f7ebcd;
+}
+/* odak çizgisi: tek mürekkep çerçeve */
+html.t-tasbaski :is(button, a, input, summary):focus-visible {
+  outline: 3px solid var(--mur);
+  outline-offset: 2px;
+}
+html.t-tasbaski #intro .i-kutu #i-ad {
+  background: var(--mur);
+}
+html.t-tasbaski .duste #olay.kutu,
+html.t-tasbaski.duste #olay.kutu {
+  background: linear-gradient(#ecd6ae, #e6c7a4);
+}
+html.t-tasbaski .rtust * {
+  color: #f7ebcd;
+}
+html.t-tasbaski :is(#deyis, .dizek) em[style*="--kr"],
+html.t-tasbaski .antop,
+html.t-tasbaski .antop * {
+  color: #f7ebcd !important;
+}
+html.t-tasbaski #kunye .y i {
+  background: linear-gradient(90deg, var(--kayrak) var(--w), #18151222 var(--w));
+}
+html.t-tasbaski #sozluk .sayfa,
+html.t-tasbaski #s-dizin button:not(.simdi) {
+  color: var(--mur);
+}
+@media (max-width: 700px) {
+  html.t-tasbaski #giris .on {
+    background: linear-gradient(#e5d4aef2 20%, #e5d4aeb8 36%, #e5d4aeb8 45%, #e5d4ae 75%);
+  }
+}
+@media (max-width: 950px) and (max-height: 500px) {
+  html.t-tasbaski #giris .on {
+    background: linear-gradient(90deg, #e5d4ae 30%, #e5d4aec0 50%, #e5d4ae00 68%);
+  }
+}
+html.t-tasbaski .as-alt em[style*="--kr"] {
+  filter: brightness(0.72);
+}
+/* final sahnesinin adı karanlık resimde de okunsun */
+html.t-tasbaski #sonsahne h2 {
+  width: max-content;
+  max-width: 90vw;
+  margin-inline: auto;
+  padding: 2px 26px 8px;
+  background: var(--kag);
+  color: var(--mur);
+  outline: 1.5px solid var(--mur);
+}
+/* klavyeyle gelinen menü düğmesinde yazı kâğıtta kaybolmasın */
+html.t-tasbaski #giris .liste button:focus-visible:not(.bas, :hover) {
+  color: var(--mur);
+}
+/* açılmamış tarih notu: bu temada gölgeler silinir, ışık geri verilir */
+html.t-tasbaski #olay > .yeninot > summary::after {
+  background: #f2a81c4d;
+  box-shadow:
+    0 0 0 2px #b8791a,
+    0 0 14px 6px #f0a020d9;
+}

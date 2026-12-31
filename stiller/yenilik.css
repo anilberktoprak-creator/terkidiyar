@@ -1435,3 +1435,37 @@ header > button[hidden] {
   position: relative;
   z-index: 2;
 }
+/* TARİH NOTU: hiç açılmamış not altın ışıkla parlar. Işık yer kaplamaz, kartın ölçüsü değişmez */
+#olay > .yeninot > summary {
+  position: relative;
+}
+html:not(.tel) #olay > .yeninot > summary {
+  width: fit-content;
+}
+#olay > .yeninot > summary::after {
+  content: "";
+  position: absolute;
+  inset: -3px -9px 5px -7px;
+  border-radius: 16px;
+  pointer-events: none;
+  background: #ffc22e4d;
+  box-shadow:
+    0 0 0 2px #d99a1c,
+    0 0 14px 6px #ffa81ce6;
+  animation: notparla 1.7s ease-in-out infinite alternate;
+}
+html.tel #olay > .yeninot > summary::after {
+  inset: 0 0 9px;
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  border-radius: 50%;
+}
+@keyframes notparla {
+  from {
+    opacity: 0.35;
+  }
+}
+html.az #olay > .yeninot > summary::after {
+  animation: none;
+}

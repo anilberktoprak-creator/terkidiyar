@@ -138,7 +138,7 @@
   const parca = (y, i, x, yy, o) => {
       const [ad, W, H, L] = YAPRAK[y],
         [a, b, c, d] = L[i];
-      return `<svg x="${x}" y="${yy}" width="${(c * o).toFixed(1)}" height="${(d * o).toFixed(1)}" viewBox="${a} ${b} ${c} ${d}"><image href="gorseller/${ad}.webp" width="${W}" height="${H}"/></svg>`;
+      return `<svg x="${x}" y="${yy}" width="${(c * o).toFixed(1)}" height="${(d * o).toFixed(1)}" viewBox="${a} ${b} ${c} ${d}"><image href="${RESIM(ad)}" width="${W}" height="${H}"/></svg>`;
     },
     // her parça kendi vaktinde kıpırdar, hepsi aynı anda değil
     vakit = (i, s) => `animation-duration:${s}s;animation-delay:-${((i * 7.3 + 2) % s).toFixed(1)}s`;
@@ -179,6 +179,6 @@
       `<svg class="rc-tam" viewBox="0 0 1600 900" preserveAspectRatio="${oran}" aria-hidden="true">${ciz(ad)}</svg>`,
     // son ağaç: gövde durur, üç dal katı ayrı ayrı salınır
     agac: (x, y, w, h) =>
-      `<g class="rc-ag"><image href="gorseller/son_agac.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>${[1, 2, 3].map(i => `<image class="rc-dal" style="transform-origin:${x + w / 2}px ${y + h * 0.56}px;${vakit(i, 3.4 + i * 0.6)}" href="gorseller/son_agac_${i}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}</g>`,
+      `<g class="rc-ag"><image href="${RESIM('son_agac')}" x="${x}" y="${y}" width="${w}" height="${h}"/>${[1, 2, 3].map(i => `<image class="rc-dal" style="transform-origin:${x + w / 2}px ${y + h * 0.56}px;${vakit(i, 3.4 + i * 0.6)}" href="${RESIM('son_agac_' + i)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}</g>`,
   };
 }

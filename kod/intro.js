@@ -167,7 +167,7 @@
       eski = sahne.querySelector('.is:last-child'),
       d = document.createElement('div');
     d.className = 'is' + (eski && !AZ ? (yon < 0 ? ' geri' : ' yeni') : '');
-    d.innerHTML = `<div class="itab"><img src="gorseller/arka_${r}.webp" alt="" class="im_${r}">${isik ? `<i class="iisik" style="left:${isik[0]}%;top:${isik[1]}%"></i>` : ''}</div>`;
+    d.innerHTML = `<div class="itab"><img src="${RESIM('arka_' + r)}" alt="" class="im_${r}">${isik ? `<i class="iisik" style="left:${isik[0]}%;top:${isik[1]}%"></i>` : ''}</div>`;
     sahne.append(d);
     oyna = window.HIKAYEOYNA?.tak(d.firstChild, r);
     kilit = 1;

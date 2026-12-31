@@ -401,7 +401,9 @@ window.OYUNCU = (() => {
       i.src =
         'data:image/svg+xml;charset=utf-8,' +
         encodeURIComponent(
-          `<svg xmlns="${NS}" width="${w}" height="${h}" viewBox="0 0 ${w / R} ${h / R}">${ic.join('')}</svg>`,
+          (window.TEMASVG?.svg || (t => t))(
+            `<svg xmlns="${NS}" width="${w}" height="${h}" viewBox="0 0 ${w / R} ${h / R}">${ic.join('')}</svg>`,
+          ),
         );
       await i.decode();
       const c = (v.c = document.createElement('canvas'));
@@ -414,7 +416,7 @@ window.OYUNCU = (() => {
         const d = x.createPattern(dokular(), 'repeat');
         d.setTransform(new DOMMatrix().scale(max(0.75, R) * 1.15));
         x.fillStyle = d;
-        x.globalAlpha = 0.7;
+        x.globalAlpha = window.TEMASVG ? 0.12 : 0.7;
         x.fillRect(0, 0, w, h);
         x.globalAlpha = 1;
       }
