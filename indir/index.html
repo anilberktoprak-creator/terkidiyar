@@ -82,7 +82,7 @@ a { color: var(--altin); }
 .hero {
   position: relative; min-height: calc(100svh - 56px);
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: 22px max(22px, 5vw) 34px; overflow: hidden;
+  padding: 16px max(22px, 5vw) 22px; overflow: hidden;
 }
 .hero-bg {
   position: absolute; inset: 0; z-index: 0;
@@ -128,7 +128,7 @@ a { color: var(--altin); }
 }
 .canli-tema button.aktif, .canli-tema button:hover { background: var(--altin); color: #1b1015; }
 
-.hero-orta { text-align: center; max-width: 780px; margin: 18px auto; padding: 0 10px; }
+.hero-orta { text-align: center; max-width: 780px; margin: 12px auto; padding: 0 10px; }
 .amblem-hale {
   display: inline-grid; place-items: center; position: relative;
   padding: 10px; border-radius: 50%;
@@ -162,14 +162,33 @@ a { color: var(--altin); }
 .cta.ana span { color: #ffe8c2; }
 .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 0 2px #ffe89e; }
 
+.hero-dip {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
 .hero-alt {
   display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap;
-  padding: 12px 22px; margin: 0 auto; border-radius: 99px;
+  padding: 10px 22px; margin: 0 auto; border-radius: 99px;
   background: rgba(10, 23, 46, 0.78); border: 1px solid rgba(243, 207, 106, 0.32);
   font-size: 15px; color: var(--soluk);
 }
 .hero-alt b { color: var(--altin); font-size: 17px; }
 .hero-alt .yildiz { color: var(--altin2); font-size: 12px; }
+.asagi-ipucu {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 20px 9px; border-radius: 99px; text-decoration: none;
+  background: linear-gradient(135deg, #f6d575, #e3b23c); color: #24131c;
+  font: 700 16px/1.2 Alegreya, serif;
+  border: 1.5px solid #fff0be;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(243, 207, 106, 0.28);
+  transition: transform .15s, background .15s;
+}
+.asagi-ipucu:hover { background: #ffe89e; transform: translateY(2px); }
+.asagi-ipucu svg { width: 18px; height: 18px; flex: none; animation: asagiSalin 1.7s ease-in-out infinite; }
+@keyframes asagiSalin {
+  0%, 100% { transform: translateY(-2px); opacity: 0.78; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
 
 /* Altın tezhip ayırıcı */
 .cetvel {
@@ -437,12 +456,18 @@ a { color: var(--altin); }
     </div>
   </div>
 
-  <div class="hero-alt">
-    <span><b>7</b> Derviş</span><span class="yildiz" aria-hidden="true">✦</span>
-    <span><b>10</b> Anadolu Diyarı</span><span class="yildiz" aria-hidden="true">✦</span>
-    <span><b>16</b> Farklı Son</span><span class="yildiz" aria-hidden="true">✦</span>
-    <span><b>5</b> Tema</span><span class="yildiz" aria-hidden="true">✦</span>
-    <span><b>194</b> Külliyat Kaydı</span>
+  <div class="hero-dip">
+    <div class="hero-alt">
+      <span><b>7</b> Derviş</span><span class="yildiz" aria-hidden="true">✦</span>
+      <span><b>10</b> Anadolu Diyarı</span><span class="yildiz" aria-hidden="true">✦</span>
+      <span><b>16</b> Farklı Son</span><span class="yildiz" aria-hidden="true">✦</span>
+      <span><b>5</b> Tema</span><span class="yildiz" aria-hidden="true">✦</span>
+      <span><b>194</b> Külliyat Kaydı</span>
+    </div>
+    <a class="asagi-ipucu" href="#fragman">
+      <span>İncelemeye devam et · Aşağı kaydır</span>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5L10 12l5.5-5.5M4.5 11.5L10 17l5.5-5.5"/></svg>
+    </a>
   </div>
 </section>
 
