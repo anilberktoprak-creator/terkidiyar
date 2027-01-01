@@ -650,7 +650,7 @@
   d(
     'd_yarimiz',
     'Kumda tek başına duran bir kazan ve boş bir kın',
-    'r_yol',
+    'r_av',
     'Yarım kalan adım',
     'Kumda yan yana iki ayak izi gidiyor. Tam tepenin sırtında soldaki iz birden duruyor; yanında bir yük bırakılmış — bazen boş bir kın, bazen isli bir kazan, bazen yarım bir defter. Sağdaki iz tek başına devam etmiş ama her adımda biraz daha derine batmış.',
     [

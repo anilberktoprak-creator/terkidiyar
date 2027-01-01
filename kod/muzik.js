@@ -17,7 +17,7 @@
     if (S.f === 'son') return AGIR_SON.includes(S.son) ? 'Yol burada bitti' : S.son ? 'Menzil' : '';
     if (S.ruya) return 'Heyhat';
     if (S.f === 'semah') return 'Halka zikri';
-    if (S.zn || window.FASIL?.yigil?.()) return 'Taş oda';
+    if (S.zn) return 'Taş oda';
     if (S.sry) return 'Divan önünde';
     if (S.kart === 'dugun' && (S.f === 'kart' || S.f === 'sonuc')) return 'Teber düğünü';
     const k = S.f === 'kart' ? OYUN.bilgi(S.kart) : null;

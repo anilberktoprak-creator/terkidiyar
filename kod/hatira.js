@@ -1083,7 +1083,7 @@
           'Gemici başını salladı: “Denizde de silsile soran olmaz.”',
         ],
       ],
-      'yolcu',
+      'kayikci',
     ),
     h(
       'at_corba',
@@ -1105,7 +1105,7 @@
         ['Tasın yanına bir kaşık çiz', { o: 2, h: 2 }, 'Bekçi tebeşiri cebine sakladı. “Bu da bizden kalsın,” dedi.'],
         ['“Kimse ölmedi mi?”', { h: 1, y: 1, G: 1 }, '“Ölen oldu,” dedi. “Ama yalnız ölen olmadı.”'],
       ],
-      'yolcu',
+      'koylu',
     ),
   ];
 
