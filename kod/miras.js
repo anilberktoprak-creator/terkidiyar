@@ -592,25 +592,39 @@
     kok.setAttribute('aria-label', 'Yol Külliyatı');
     document.body?.append?.(kok);
     kok.addEventListener?.('click', ev => {
-      const b = ev.target.closest?.('button');
+      const b = ev.target.closest?.('button,[data-lvtur]');
       if (!b) return;
       const d = b.dataset;
+      if (d.emsil) {
+        window.SES?.efekt?.('tik');
+        M.emanet = M.emanet.filter(x => x.id !== d.emsil);
+        yaz();
+        ciz();
+        return;
+      }
+      if (d.lvtur) {
+        levhaAc(d.lvtur, d.lvid);
+        return;
+      }
       window.SES?.efekt?.('tik');
       if (d.kul === 'kapat') kapat();
       else if (d.ksek) {
         sek = d.ksek;
         ciz();
         kok.querySelector(`[data-ksek="${sek}"]`)?.focus?.({ preventScroll: true });
-      } else if (d.emsil) {
-        M.emanet = M.emanet.filter(x => x.id !== d.emsil);
-        yaz();
-        ciz();
       }
+    });
+    kok.addEventListener?.('keydown', ev => {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      const k = ev.target.closest?.('[data-lvtur]');
+      if (!k || ev.target.closest?.('button')) return;
+      ev.preventDefault();
+      levhaAc(k.dataset.lvtur, k.dataset.lvid);
     });
     addEventListener(
       'keydown',
       ev => {
-        if (!acik) return;
+        if (!acik || window.LEVHA?.acikMi?.()) return;
         if (ev.key === 'Tab') {
           const L = [...kok.querySelectorAll('button,[tabindex="0"]')];
           if (!L.length) return;
@@ -626,6 +640,36 @@
       },
       true,
     );
+  }
+
+  function levhaAc(t, id) {
+    if (!window.LEVHA) return;
+    const B = window.BASARIM?.hafiza?.() || { dus: [], pir: [], son: [] };
+    let L = [],
+      i = 0;
+    if (t === 'pir') {
+      L = (typeof PIR !== 'undefined' ? PIR : []).filter(k => (B.pir || []).includes(k.id));
+      i = L.findIndex(k => k.id === id);
+    } else if (t === 'esya') {
+      L = (typeof ESYALAR !== 'undefined' ? Object.entries(ESYALAR) : []).filter(([ad]) => M.esya.includes(ad));
+      i = L.findIndex(([ad]) => ad === id);
+    } else if (t === 'son') {
+      L = (typeof SONLAR !== 'undefined' ? Object.entries(SONLAR) : []).filter(([k]) => (B.son || []).includes(k));
+      i = L.findIndex(([k]) => k === id);
+    } else if (t === 'dus') {
+      L = dusListe().filter(k => (B.dus || []).includes(k.id) || M.ozdus.includes(k.id));
+      i = L.findIndex(k => k.id === id);
+    } else if (t === 'hat') {
+      L = (typeof HATIRA !== 'undefined' && HATIRA.hepsi ? HATIRA.hepsi() : []).filter(k => M.hat.includes(k.id));
+      i = L.findIndex(k => k.id === id);
+    } else if (t === 'cile') {
+      L = CILELER.map(q => ({ ...q, _acik: M.cile.includes(q.id) }));
+      i = L.findIndex(q => q.id === id);
+    } else if (t === 'emanet') {
+      L = emanetler();
+      i = L.findIndex(x => x.id === id);
+    }
+    if (L.length) window.LEVHA.ac(t, L, Math.max(0, i));
   }
 
   function ciz() {
@@ -655,7 +699,7 @@
 <section class="kl-bol"><h3>Çile Mühürleri <small>${M.cile.length}/${CILELER.length}</small></h3><p class="kl-not">Yeni oyunda seçtiğin bir çileyle yolu düşmeden bitirince mührü burada ve Menakıbname’nde yanar.</p><div class="kl-grid">${CILELER.map(
         q => {
           const ok = M.cile.includes(q.id);
-          return `<article class="kl-kart${ok ? ' acik' : ' sil'}" style="--r:${q.r}"><svg viewBox="0 0 48 48" aria-hidden="true">${q.ik}</svg><div><b>${q.ad}</b><span>${q.yuk}</span><small>${q.tat}</small></div></article>`;
+          return `<article class="kl-kart${ok ? ' acik' : ' sil'}" style="--r:${q.r}" data-lvtur="cile" data-lvid="${esc(q.id)}" role="button" tabindex="0"><svg viewBox="0 0 48 48" aria-hidden="true">${q.ik}</svg><div><b>${q.ad}</b><span>${q.yuk}</span><small>${q.tat}</small></div></article>`;
         },
       ).join('')}</div></section>
 <section class="kl-bol"><h3>Tekke Emanetleri <small>${em.length}/7</small></h3><p class="kl-not">Biten bir yolculuktan tek bir eşyayı (varsa yamasıyla) rafa bırakıp yeni dervişine bedeliyle devredebilirsin.</p>${
@@ -663,7 +707,7 @@
           ? `<div class="kl-grid">${em
               .map(x => {
                 const y = YAMALAR[x.yama];
-                return `<article class="kl-kart acik"><svg viewBox="0 0 48 48" aria-hidden="true">${ESYALAR[x.esya]?.[3] || ''}</svg><div><b>${esc(x.esya)}${y ? ` <em>(${y.ad})</em>` : ''}</b><span>${esc(x.ad)} (${x.yil}) emaneti.</span><small>${ESYALAR[x.esya]?.[1] || ''}${y ? ` · ${y.arti}, ${y.yuk}` : ''}</small></div><button class="kl-sil" data-emsil="${esc(x.id)}" title="Raftan kaldır">Kaldır</button></article>`;
+                return `<article class="kl-kart acik" data-lvtur="emanet" data-lvid="${esc(x.id)}" role="button" tabindex="0"><svg viewBox="0 0 48 48" aria-hidden="true">${ESYALAR[x.esya]?.[3] || ''}</svg><div><b>${esc(x.esya)}${y ? ` <em>(${y.ad})</em>` : ''}</b><span>${esc(x.ad)} (${x.yil}) emaneti.</span><small>${ESYALAR[x.esya]?.[1] || ''}${y ? ` · ${y.arti}, ${y.yuk}` : ''}</small></div><button class="kl-sil" data-emsil="${esc(x.id)}" title="Raftan kaldır">Kaldır</button></article>`;
               })
               .join('')}</div>`
           : '<p class="kl-bos">Henüz rafta emanet yok. Bir yolu düşmeden bitirdiğinde ya da Menakıbname rafındaki bir kitabın içinden emanet bırakabilirsin.</p>'
@@ -679,14 +723,14 @@
             : typeof TEZGAH !== 'undefined' && TEZGAH[ad]
               ? 'Pazar tezgâhında karşına çıkabilir.'
               : 'Bir görevin ya da karşılaşmanın karşılığı.';
-          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"><svg viewBox="0 0 48 48" aria-hidden="true">${e[3] || ''}</svg><div><b>${ok ? esc(ad) : '???'}</b><span>${ok ? `${esc(e[1])}. (${yer})` : ipucu}</span>${ok ? `<small>${esc(e[2])}</small>` : ''}</div></article>`;
+          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"${ok ? ` data-lvtur="esya" data-lvid="${esc(ad)}" role="button" tabindex="0"` : ''}><svg viewBox="0 0 48 48" aria-hidden="true">${e[3] || ''}</svg><div><b>${ok ? esc(ad) : '???'}</b><span>${ok ? `${esc(e[1])}. (${yer})` : ipucu}</span>${ok ? `<small>${esc(e[2])}</small>` : ''}</div></article>`;
         })
         .join('')}</div>`;
     } else if (sek === 'son') {
       ic = `<div class="kl-grid">${snListe
         .map(([id, s]) => {
           const ok = (B.son || []).includes(id);
-          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"><div><b>${ok ? esc(s[0]) : 'Keşfedilmemiş son'}</b><span>${
+          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"${ok ? ` data-lvtur="son" data-lvid="${esc(id)}" role="button" tabindex="0"` : ''}><div><b>${ok ? esc(s[0]) : 'Keşfedilmemiş son'}</b><span>${
             ok
               ? esc(
                   String(s[1])
@@ -713,7 +757,7 @@
             ip = k.tip
               ? `${TIPAD[k.tip] || 'Özel derviş'} olarak uykuya yatınca görünür.`
               : 'Heyhat Sahrası’nda bir kapının ardında.';
-          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"><svg viewBox="0 0 64 64" aria-hidden="true">${(typeof DUS_IK !== 'undefined' && DUS_IK[k.id]) || ''}</svg><div><b>${ok ? esc(k.kapi || k.b) : 'Görülmeyen düş'}</b><span>${ok ? esc(k.b) : ip}</span></div></article>`;
+          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"${ok ? ` data-lvtur="dus" data-lvid="${esc(k.id)}" role="button" tabindex="0"` : ''}><svg viewBox="0 0 64 64" aria-hidden="true">${(typeof DUS_IK !== 'undefined' && DUS_IK[k.id]) || ''}</svg><div><b>${ok ? esc(k.kapi || k.b) : 'Görülmeyen düş'}</b><span>${ok ? esc(k.b) : ip}</span></div></article>`;
         })
         .join('')}</div>`;
     } else if (sek === 'pir') {
@@ -721,14 +765,14 @@
         .map(k => {
           const ok = (B.pir || []).includes(k.id),
             bol = k.bol && typeof BOLGE !== 'undefined' ? BOLGE[k.bol]?.ad : 'Anadolu yolları';
-          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"><div><b>${ok ? esc(k.pir[0]) : 'Işıkta bir pir'}</b><span>${ok ? esc(k.b) : `${bol} taraflarında ışıkta görünür.`}</span></div></article>`;
+          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"${ok ? ` data-lvtur="pir" data-lvid="${esc(k.id)}" role="button" tabindex="0"` : ''}><div><b>${ok ? esc(k.pir[0]) : 'Işıkta bir pir'}</b><span>${ok ? esc(k.b) : `${bol} taraflarında ışıkta görünür.`}</span></div></article>`;
         })
         .join('')}</div>`;
     } else if (sek === 'hat') {
       ic = `<div class="kl-grid">${htListe
         .map(k => {
           const ok = M.hat.includes(k.id);
-          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"><div><b>${ok ? esc(k.b) : 'Geri dönmeyen söz'}</b><span>${ok ? esc(String(k.x).slice(0, 120)) + '…' : 'Eski bir kararın başka bir diyarda geri dönmesiyle açılır.'}</span></div></article>`;
+          return `<article class="kl-kart${ok ? ' acik' : ' sil'}"${ok ? ` data-lvtur="hat" data-lvid="${esc(k.id)}" role="button" tabindex="0"` : ''}><div><b>${ok ? esc(k.b) : 'Geri dönmeyen söz'}</b><span>${ok ? esc(String(k.x).slice(0, 120)) + '…' : 'Eski bir kararın başka bir diyarda geri dönmesiyle açılır.'}</span></div></article>`;
         })
         .join('')}</div>`;
     }
@@ -761,6 +805,7 @@
     CILE_MAP,
     YAMALAR,
     SIR_ESYA,
+    SON_IPUCU,
     KOK2,
     cerag,
     acikEsya,

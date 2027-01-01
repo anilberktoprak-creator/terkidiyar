@@ -1,0 +1,640 @@
+/* LEVHA: Yol Külliyatı'ndan açılan tam ekran canlı ve etkileşimli inceleme sahnesi */
+
+/* Külliyat içindeki tıklanabilir kartların canlılık hissi */
+.kl-kart[data-lvtur] {
+  cursor: pointer;
+  position: relative;
+  transition:
+    transform 0.14s,
+    border-color 0.14s,
+    box-shadow 0.14s;
+}
+.kl-kart[data-lvtur]:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  border-color: #c9932e;
+  box-shadow: 0 6px 16px #2a1a1826;
+}
+.kl-kart[data-lvtur]::after {
+  content: "İncele ›";
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #8e1d16;
+  opacity: 0.72;
+}
+.kl-kart[data-lvtur]:has(.kl-sil)::after {
+  top: 6px;
+  right: 10px;
+}
+.kl-kart[data-lvtur] > div {
+  padding-right: 48px;
+}
+
+/* Levha açıkken Sözlük ve Son Sahne onun üstünde açılır */
+body:has(#levha:not([hidden])) #sozluk,
+body:has(#levha:not([hidden])) #sonsahne {
+  z-index: 55;
+}
+
+#levha {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: #07091ae6;
+  color: #2a1a18;
+}
+#levha[hidden] {
+  display: none;
+}
+#levha button::before,
+#levha button::after {
+  content: none !important;
+  display: none !important;
+}
+#levha .hdil {
+  transform-box: view-box;
+  animation: none !important;
+}
+
+.lv-kutu {
+  width: min(1120px, 100%);
+  height: min(700px, calc(100dvh - 24px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px 26px;
+  overflow: hidden;
+  background: #141736;
+  border: 2px solid #e0a92e;
+  box-shadow: 0 22px 64px #000b;
+  animation: lvAc 0.24s ease-out;
+}
+@keyframes lvAc {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lv-ust {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #0b0d2a;
+  border-bottom: 1.5px solid #e0a92e66;
+}
+.lv-sayac {
+  font-family: Rakkas, Alegreya, serif;
+  font-size: 24px;
+  color: #f3cf6a;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.lv-sayac b {
+  font-family: Alegreya, serif;
+  font-size: 16px;
+  color: #f6e6c8;
+  opacity: 0.85;
+}
+.lv-gec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lv-gec button {
+  min-height: 38px;
+  padding: 4px 14px;
+  border-radius: 3px 14px;
+  border: 1.5px solid #e0a92e70;
+  background: #232757;
+  color: #f6e6c8;
+  font:
+    700 15px/1 Alegreya,
+    serif;
+  cursor: pointer;
+}
+.lv-gec button:hover {
+  background: #333978;
+  border-color: #f3cf6a;
+}
+.lv-gec .lv-kapa {
+  background: #b5352a;
+  color: #fff;
+  border-color: #f3cf6a;
+}
+.lv-gec .lv-kapa:hover {
+  background: #ce3f33;
+}
+
+.lv-gov {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.96fr) minmax(340px, 1.04fr);
+}
+
+/* Sol canlı sahne */
+.lv-sah {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: radial-gradient(circle at 50% 46%, #243264 0%, #0d122b 76%);
+  border-right: 1.5px solid #e0a92e44;
+}
+.lv-pir .lv-sah {
+  background: radial-gradient(circle at 50% 42%, #19446b 0%, #0a1026 78%);
+}
+.lv-dus .lv-sah {
+  background: radial-gradient(circle at 50% 45%, #342154 0%, #0d0a20 78%);
+}
+.lv-cile .lv-sah {
+  background: radial-gradient(circle at 50% 46%, #451c24 0%, #120918 78%);
+}
+.lv-par {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.lv-manzara {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0.42;
+  filter: saturate(0.95);
+  z-index: 0;
+}
+.lv-dus-fon {
+  opacity: 0.34;
+}
+.lv-sah::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 46%, #0000 32%, #07091acc 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lv-pir-nur {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9be2ff66 0%, #4da6e822 46%, #0000 72%);
+  z-index: 1;
+  animation: lvNefes 3.6s ease-in-out infinite;
+}
+@keyframes lvNefes {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.lv-modbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+  margin-bottom: auto;
+  padding: 4px;
+  border-radius: 99px;
+  background: #0b0d2acc;
+  border: 1px solid #e0a92e66;
+}
+.lv-modbar button {
+  min-height: 0;
+  padding: 5px 13px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: #f6e6c8;
+  font:
+    700 14px/1.1 Alegreya,
+    serif;
+  cursor: pointer;
+}
+.lv-modbar button.sec {
+  background: #f3cf6a;
+  color: #1c1220;
+}
+
+.lv-fig-btn,
+.lv-esya-btn,
+.lv-hat-muhur {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: #f6e6c8;
+  cursor: pointer;
+  padding: 6px;
+}
+.lv-fig {
+  width: min(260px, 52vw);
+  height: min(410px, 52vh);
+  display: block;
+  filter: drop-shadow(0 12px 24px #0009);
+  transition: transform 0.18s;
+}
+.lv-fig-btn:hover .lv-fig {
+  transform: scale(1.025);
+}
+
+.lv-esya-btn {
+  margin: auto 0;
+  width: 240px;
+  height: 240px;
+}
+.lv-halka {
+  position: absolute;
+  width: 206px;
+  height: 206px;
+  border-radius: 50%;
+  border: 2px dashed var(--lv, #f3cf6a);
+  background: radial-gradient(circle, #f3cf6a26 0%, #0000 70%);
+  opacity: 0.72;
+  animation: lvDon 26s linear infinite;
+}
+@keyframes lvDon {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lv-buyuk-ik {
+  position: relative;
+  z-index: 2;
+  width: 152px;
+  height: 152px;
+  filter: drop-shadow(0 10px 22px #000a);
+  animation: lvSuz 3.4s ease-in-out infinite;
+  transition: transform 0.18s;
+}
+@keyframes lvSuz {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.lv-sah.canlan .lv-buyuk-ik,
+.lv-sah.canlan .lv-hat-muhur svg {
+  animation: lvParla 0.48s ease-out;
+}
+@keyframes lvParla {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.14) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.lv-hat-muhur svg {
+  width: 98px;
+  height: 98px;
+  filter: drop-shadow(0 8px 18px #000b);
+}
+
+.lv-ipucu {
+  position: relative;
+  z-index: 3;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #0b0d2acc;
+  border: 1px solid #f3cf6a66;
+  color: #f3cf6a;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.lv-son-orta {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 20px 18px;
+  border-radius: 6px 22px;
+  background: #0b0d2ad8;
+  border: 1.5px solid #f3cf6a80;
+  max-width: 92%;
+}
+.lv-son-rozet {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f3cf6a;
+}
+.lv-son-orta strong {
+  font:
+    400 34px/1.1 Rakkas,
+    Alegreya,
+    serif;
+  color: #fff6de;
+}
+.lv-izle-btn {
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 4px 16px;
+  border: 2px solid #f3cf6a;
+  background: #b5352a;
+  color: #fff;
+  font:
+    700 17px/1.1 Alegreya,
+    serif;
+  cursor: pointer;
+  box-shadow: 0 8px 22px #0007;
+}
+.lv-izle-btn:hover {
+  background: #d14034;
+}
+
+.lv-tipbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.lv-tipbar button {
+  min-height: 0;
+  padding: 5px 10px;
+  border-radius: 3px 10px;
+  border: 1px solid #f3cf6a55;
+  background: #14193de0;
+  color: #f6e6c8;
+  font:
+    700 13px/1.1 Alegreya,
+    serif;
+  cursor: pointer;
+}
+.lv-tipbar button.sec {
+  background: #f3cf6a;
+  color: #1c1220;
+  border-color: #f3cf6a;
+}
+
+.lv-fisil {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translate(-50%, -6px);
+  z-index: 5;
+  margin: 0;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: #0b0d2ae8;
+  border: 1px solid #f3cf6a;
+  color: #ffe89e;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.22s,
+    transform 0.22s;
+}
+.lv-sah:has(.lv-modbar) .lv-fisil {
+  top: 54px;
+}
+.lv-fisil.ac {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Sağ bilgi ve tarih notu yaprağı */
+.lv-bilgi {
+  overflow: auto;
+  padding: 22px 26px 26px;
+  background: #f5e8cc;
+  color: #2a1a18;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.lv-etiket {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 3px 10px;
+  background: #2a1a18;
+  color: #f3cf6a;
+  font-size: 13px;
+  font-weight: 700;
+}
+.lv-bilgi h3 {
+  font-family: Rakkas, Alegreya, serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.08;
+  color: #8e1d16;
+  margin: 0;
+}
+.lv-bilgi h3 small {
+  font-family: Alegreya, serif;
+  font-size: 18px;
+  color: #2a1a18;
+}
+.lv-altbas {
+  margin: -4px 0 0;
+  font-weight: 700;
+  font-size: 16px;
+  opacity: 0.8;
+}
+.lv-kural {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px 12px;
+  background: #fff9ec;
+  border-left: 4px solid #b5352a;
+  font-size: 16px;
+  font-weight: 700;
+}
+.lv-metin {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.52;
+}
+.lv-sozblok {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 4px 14px;
+  background: #fff9ec;
+  border: 1.5px solid #c9932e80;
+  font-size: 16.5px;
+  line-height: 1.5;
+  font-style: italic;
+}
+.lv-tarih,
+.lv-defter,
+.lv-yollar {
+  padding: 11px 14px;
+  border-radius: 4px 14px;
+  background: #ebd8b4;
+  border: 1.5px solid #2a1a1830;
+}
+.lv-defter {
+  background: #2a1a1814;
+  border-style: dashed;
+}
+.lv-tarih h4,
+.lv-defter h4,
+.lv-yollar h4 {
+  margin: 0 0 4px;
+  font-family: Rakkas, Alegreya, serif;
+  font-weight: 400;
+  font-size: 19px;
+  color: #1f4e8c;
+}
+.lv-defter h4 {
+  color: #8e1d16;
+}
+.lv-tarih p,
+.lv-defter p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.48;
+}
+.lv-yollar ul {
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+  font-size: 15px;
+  line-height: 1.42;
+}
+.lv-yollar li {
+  margin-bottom: 3px;
+}
+.lv-ipnot {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.88;
+}
+.lv-soz {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed #2a1a1833;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.lv-soz span {
+  font-weight: 700;
+  opacity: 0.8;
+}
+.lv-soz button {
+  min-height: 0;
+  padding: 4px 10px;
+  border-radius: 3px 10px;
+  border: 1.5px solid #1f4e8c;
+  background: #fff9ec;
+  color: #1f4e8c;
+  font:
+    700 14px/1.1 Alegreya,
+    serif;
+  cursor: pointer;
+}
+.lv-soz button:hover {
+  background: #1f4e8c;
+  color: #fff;
+}
+
+/* Hareket azaltılmışsa tüm levha animasyonları sakinleşir */
+html.az .lv-kutu,
+html.az .lv-pir-nur,
+html.az .lv-halka,
+html.az .lv-buyuk-ik,
+html.az .lv-sah.canlan .lv-buyuk-ik,
+html.hafif .lv-halka {
+  animation: none !important;
+}
+
+@media (max-width: 840px) {
+  .lv-kutu {
+    height: min(94dvh, 760px);
+  }
+  .lv-gov {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(220px, 0.95fr) minmax(0, 1.15fr);
+  }
+  .lv-sah {
+    border-right: 0;
+    border-bottom: 1.5px solid #e0a92e55;
+    padding: 12px;
+  }
+  .lv-fig {
+    width: min(175px, 44vw);
+    height: min(230px, 31vh);
+  }
+  .lv-esya-btn {
+    width: 170px;
+    height: 170px;
+  }
+  .lv-halka {
+    width: 148px;
+    height: 148px;
+  }
+  .lv-buyuk-ik {
+    width: 112px;
+    height: 112px;
+  }
+  .lv-bilgi {
+    padding: 14px 16px 18px;
+    gap: 8px;
+  }
+  .lv-bilgi h3 {
+    font-size: 26px;
+  }
+  .lv-sayac {
+    font-size: 20px;
+  }
+  .lv-gec button {
+    padding: 4px 10px;
+    font-size: 14px;
+  }
+}

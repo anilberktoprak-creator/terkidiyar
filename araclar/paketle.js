@@ -14,7 +14,7 @@ const KOD = `tema hata telefon uygulama
   sahne kilik kukla kadro insan kabak hayvan yapibuyuk giyim ses canli resimcan sozluk tarihnot ayar simge yer_canli tema_yer buyuk ritim deyis hava hareket
   sahne_canli sahneoyna heybe
   oyun_veri oyun
-  hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay tamekran calar giris avlu sonsahne anlar muzik hiz`.split(
+  hikaye_parca oyuncu hikaye_oyna intro final himmet basarim mobil yatay tamekran calar giris avlu sonsahne levha anlar muzik hiz`.split(
   /\s+/,
 );
 // OYUNUN KURALLARI: kod/oyun/ içindeki parçalar bu sırayla tek bir { } içinde birleşir, 'oyun' adıyla pakete girer.
@@ -23,7 +23,7 @@ const OYUN =
   `temel guc etki kart_cek bolge yoldas yara_emin zar_saat diyar_gec agac hikaye yuru secim deyis_zar gorev_pazar
   ruya_don konak semah ipucu_yazi masa cizim tiklama onizleme bilgi dugmeler baglanti`.split(/\s+/);
 // Sonra gelen öncekinin üstüne yazar. mobil.css yalnız telefonda iner, bu yüzden ayrı durur
-const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil calar hata miras'.split(' ');
+const STIL = 'yazi temel gorunum menakib final basarim hareket heybe yenilik fasil calar hata miras levha'.split(' ');
 
 // TEMALAR: her biri yalnız seçilince iner. Renkleri araclar/tema.js çevirir, elle yazılanlar stiller/<ad>.css içinde
 const TEMA = ['tasbaski', 'kokboyasi', 'kilim', 'murakka'];
