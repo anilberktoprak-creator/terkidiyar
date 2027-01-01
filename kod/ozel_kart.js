@@ -689,7 +689,7 @@ const OZEL_HIK = {
         ],
         [
           'İlk söz',
-          'Kız seni köyün çıkışında bekliyor. Elinde bir kâmış, ucu kesik, kalem olmuş. Senin avucunu açıyor, bir şekil çiziyor. Sonra ağzını açıyor. Bir ses çıkacak gibi.',
+          'Kız seni köyün çıkışında bekliyor. Elinde bir kamış, ucu kesik, kalem olmuş. Senin avucunu açıyor, bir şekil çiziyor. Sonra ağzını açıyor. Bir ses çıkacak gibi.',
           [
             ['Bekle. Çıkmasa da bekle', { h: 3, n: 1 }, 'Çıkmadı. Avucundaki şekle baktın: “Yol.” Zaten söylemişti.'],
             [
@@ -2156,7 +2156,7 @@ const OZEL_HIK = {
         { h: 1, k: 1 },
         '“Yok,” dediler, “kaşık daha iyiydi.”',
       ],
-      ['Sen de kaşık vur', { h: 2, y: 1 }, 'O sessizlikte onun sesini duydun, kısık, biraz detone.'],
+      ['Sen de kaşık vur', { h: 2, y: 1 }, 'O sessizlikte onun sesini duydun, kısık, biraz çatlak.'],
       ['Türküyü öğren, yola götür', { G: 1, h: 1, n: 1 }, 'Üç köy sonra başka bir kaşıkla karşılaştın.'],
     ],
   );

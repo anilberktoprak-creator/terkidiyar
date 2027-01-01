@@ -136,33 +136,38 @@ function yolaCik() {
   S.zrmin = S.zrl;
   if (S.zrl === 2 || MIRAS.cileVar(S, 'tekdon')) S.post = 0;
   if (MIRAS.cileVar(S, 'kitlik')) S.r = Math.max(1, S.r - 2);
+  if (MIRAS.cileVar(S, 'teftis')) S.nf = Math.min(NFM(), (S.nf || 0) + 1);
   S.gv = { al: {}, bit: [], dus: 0 };
   const emUygula = () => {
     const em = S.emanet;
     if (!em || !ESYALAR[em.esya]?.[0]) return;
+    const bd = MIRAS.emanetBedel ? MIRAS.emanetBedel(em.esya) : { s: 1, r: -1 };
     const vardi = S.e.includes(em.esya);
     if (!vardi) S.e.push(em.esya);
     if (em.yama && MIRAS.YAMALAR[em.yama]) S.yama = { ...(S.yama || {}), [em.esya]: em.yama };
     if (vardi && !em.yama) {
       S.mz.A = Math.min(MALM(), S.mz.A + 2);
-      S.gun.unshift(`Tekke emaneti: ${em.esya} zaten elindeydi, yerine 2 Adak ayrıldı.`);
+      S.s = Math.min(9, S.s + bd.s);
+      S.r = Math.max(1, S.r + bd.r);
+      S.gun.unshift(
+        `Tekke emaneti: ${em.esya} zaten elindeydi, yerine 2 Adak ayrıldı (Şüphe +${bd.s}, Rızık ${bd.r}).`,
+      );
       return;
     }
     takVarsa(em.esya);
-    S.s = Math.min(9, S.s + 1);
-    S.r = Math.max(1, S.r - 1);
+    S.s = Math.min(9, S.s + bd.s);
+    S.r = Math.max(1, S.r + bd.r);
     S.ac.esya = 1;
-    S.gun.unshift(`Tekke emaneti: ${em.ad}’ın ${em.esya} eşyası (Şüphe +1, Rızık −1).`);
+    S.gun.unshift(`Tekke emaneti: ${em.ad}’ın ${em.esya} eşyası (Şüphe +${bd.s}, Rızık ${bd.r}).`);
   };
+  S.y = 1;
   if (S.hep) {
-    mezat(3);
     uygula(TIP[S.tip][3]);
     emUygula();
     return;
   }
   S.ac = {};
   S.acq = [];
-  S.y = 1;
   S.hep = 1;
   uygula(TIP[S.tip][3]);
   S.hep = 0;

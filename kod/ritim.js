@@ -129,13 +129,15 @@
         my?.son(i);
       }
       say();
+      window.SES?.kacir?.();
+      if (!window.AZ && window.TEL) navigator.vibrate?.(26);
       don(ara * 700, 1);
       if (kacan > af) kapat(false);
     }
     function bas() {
       if (bitti) return;
       const t = an() - (window.SES?.gecikme?.() || 0);
-      dv.animate([{ transform: 'scale(.93)' }, { transform: 'none' }], { duration: 130 });
+      if (!window.AZ) dv.animate([{ transform: 'scale(.93)' }, { transform: 'none' }], { duration: 130 });
       if (t < GIRIS * ara - ara / 2) return; // sayılırken basmak ısınmadır
       const q = V.find(q => !q.h && Math.abs(q.z - t) <= P);
       if (!q) return kac(null);
@@ -144,6 +146,8 @@
       const i = V.indexOf(q),
         tam = Math.abs(q.z - t) < P * 0.45;
       ic[i].className = tam ? 'v tam' : 'v';
+      window.SES?.vurus?.(tam);
+      if (!window.AZ && window.TEL) navigator.vibrate?.(tam ? [10, 18, 12] : 10);
       my?.yak(i);
       don(ara * 1000);
       const r = dv.getBoundingClientRect(),

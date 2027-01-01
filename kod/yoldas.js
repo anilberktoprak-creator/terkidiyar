@@ -260,7 +260,7 @@ const KARSILA = {
         [
           'Keseyi sofraya dök, sırrını sakla',
           { r: 3, s: -1, e: 'Şaban’ın kesesi' },
-          'Kimseye bir şey demedin. O gece et vardı. Şaban ilk kez başkalarına servis yaptı.',
+          'Kimseye bir şey demedin. O gece et vardı. Şaban ilk kez başkalarına kepçe tuttu.',
         ],
         [
           '“Yanlış yolu söyle, kese sende kalsın”',
@@ -459,8 +459,8 @@ const KARSILA = {
       c: [
         [
           'Bırak ulusun',
-          { h: 4, k: 3, s: 2, bast: 1 },
-          'Köpekler cevap verdi, dağ cevap verdi, bir de minareden bir ses: “Yeter!” Yetmedi.',
+          { h: 4, k: 3, s: 3, bast: 1 },
+          'Köpekler cevap verdi, dağ cevap verdi, bir de minareden bir ses: “Yeter!” Yetmedi; subaşı da duydu.',
         ],
         [
           'Dağa koş, kimse görmesin',
@@ -469,8 +469,8 @@ const KARSILA = {
         ],
         [
           'Yoldaşlarının ortasında dön',
-          { h: 2, y: 1, k: 1, bast: 1 },
-          'Çevrende halka oldular. Düşeceğin yerde hep bir omuz vardı.',
+          { h: 2, k: 2, r: -1, bast: 1 },
+          'Çevrende halka oldular; biri ürktü ama düşeceğin yerde yine omuz vardı.',
         ],
       ],
     },
@@ -495,8 +495,8 @@ const KARSILA = {
         ],
         [
           'Gece boyunca odun yar',
-          { t: 2, r: 1, h: 1, bast: 1 },
-          'Sabah bütün köyün odunu yarılmıştı. Kollarının sesi kesildi, içinin de.',
+          { t: 2, r: -1, h: 1, bast: 1 },
+          'Sabah bütün köyün odunu yarılmıştı. Kolların tutmadı ama içinin sesi kesildi.',
         ],
       ],
     },
@@ -508,18 +508,18 @@ const KARSILA = {
       c: [
         [
           'Duvarı baştan başa yaz',
-          { h: 3, k: 1, s: 2, o: 1, bast: 1 },
-          'Sabah köylü duvarın önünde toplandı. Okuma bilen yoktu. Hepsi anladı.',
+          { h: 3, k: 2, s: 3, o: 1, bast: 1 },
+          'Sabah köylü duvarın önünde toplandı. Okuma bilen yoktu; herkes anladı, kadı da.',
         ],
         [
           'Meydanda konuş, durma',
           ['dil', 8],
-          { h: 3, y: 2, k: 1, bast: 1 },
+          { h: 3, y: 1, k: 2, s: 1, bast: 1 },
           'İkindiden yatsıya. Sesin bitince bir çocuk son cümleni tamamladı.',
-          { h: 1, k: 3, bast: 1 },
-          'Bir süre sonra yalnız keçi kaldı. Keçi iyi dinleyicidir.',
+          { h: 1, k: 3, s: 2, bast: 1 },
+          'Bir süre sonra yalnız keçi ve kâtip kaldı.',
         ],
-        ['Hepsini suya yaz', { h: 2, s: -1, bast: 1 }, 'Parmağınla ırmağa. Her kelime olduğu gibi gitti. Rahatladın.'],
+        ['Hepsini suya yaz', { h: 2, r: -1, s: -1, bast: 1 }, 'Parmağınla ırmağa. Aç karnına yazdın, rahatladın.'],
       ],
     },
   ];

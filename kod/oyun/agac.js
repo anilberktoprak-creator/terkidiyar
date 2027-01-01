@@ -24,7 +24,7 @@ function agacAc(id) {
   agacCiz();
   const y = o.querySelector('.dugum.secili') || o.querySelector('[data-kapa]');
   y?.focus({ preventScroll: true });
-  if (y && EN() < 620) y.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (y && EN() < 620) window.GORUN?.(y, { block: 'nearest', inline: 'center' });
 }
 function agacKapa() {
   const o = $('agac');
@@ -67,6 +67,23 @@ function agacCiz() {
         `<button role="tab" data-agsek="${i}" aria-selected="${i === (agOz() ? 'oz' : 'ortak')}">${ad}</button>`,
     )
     .join('');
+  const baglar = [];
+  for (const id of IDL) {
+    if (!AGYOL[id]) continue;
+    const u = agDurum(id);
+    if (u !== 'acik' && u !== 'hazir') continue;
+    const pt = AGYOL[id].split(' ').map(q => q.split(',').map(Number));
+    if (pt.length < 2) continue;
+    const d = 'M' + pt.map(q => q.join(' ')).join('L'),
+      a = AGAC[id],
+      m = pt[Math.floor(pt.length * 0.72)];
+    baglar.push(
+      `<path d="${d}" class="${u === 'acik' ? 'bag-acik' : 'bag-hazir'}" style="--t:${DAL[a[3]][1]}"/>` +
+        (u === 'acik' && m
+          ? `<circle cx="${m[0]}" cy="${m[1]}" r="7" class="bag-yaprak" style="--t:${DAL[a[3]][2]}"/>`
+          : ''),
+    );
+  }
   H.innerHTML =
     `<svg class="agys" viewBox="0 0 1500 960" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="agyg"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="agym" maskUnits="userSpaceOnUse" x="0" y="0" width="1500" height="960">${IDL.filter(
       Y,
@@ -77,7 +94,7 @@ function agacCiz() {
       )
       .join(
         '',
-      )}</mask></defs><image href="${agResim('_yesil')}" width="1500" height="960" preserveAspectRatio="none" mask="url(#agym)"/><g id="ag-oz"></g></svg>` +
+      )}</mask></defs><image href="${agResim('_yesil')}" width="1500" height="960" preserveAspectRatio="none" mask="url(#agym)"/><g id="ag-bag">${baglar.join('')}</g><g id="ag-oz"></g></svg>` +
     IDL.map(id => {
       const a = AGAC[id],
         u = agDurum(id);
@@ -125,7 +142,7 @@ async function agacAn(id, eski) {
     oz = $('ag-oz');
   $('ag-bil').querySelector('.ana')?.setAttribute('disabled', '');
   try {
-    if (EN() < 960) d.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+    if (EN() < 960) window.GORUN?.(d, { block: 'center', inline: 'center', smooth: 1 });
     if (eski) {
       const y = H.querySelector(`[data-y="${eski}"]`),
         e = H.querySelector(`[data-dal="${eski}"]`);

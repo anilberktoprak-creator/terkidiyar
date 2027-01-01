@@ -16,7 +16,7 @@
       'Hayvanlar ve dağlar seni tanır, akıllılar tanımaz.',
       { cezbe: 3, cesaret: 1, dil: 1 },
       { h: 1 },
-      'Hâl 1 fazla',
+      'Hâl 1 fazla. Kınanma 4 ve üstündeyken Cezbe zarları 1 kolaylaşır, Hâl yürüyüşte yarı hızda solar',
     ],
     gazi: [
       'Gazi',
@@ -44,7 +44,7 @@
       'Boynuzun sesi üç dağdan duyulur. Susunca için daralır.',
       { cezbe: 2, cesaret: 2, dil: 1 },
       { is: 2, h: 1, A: 1 },
-      'İsyan 2, Hâl 1, Adak 1 fazla başlar. Nefir üflemesi Şüphe çekmez, durakta gönül kazandırır',
+      'İsyan 2, Hâl 1, Adak 1 fazla başlar. Nefir üflemesi Şüphe çekmez, Hâl +1 ve durakta gönül kazandırır',
     ],
     baci: [
       'Rum bacısı',

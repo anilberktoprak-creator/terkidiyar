@@ -442,7 +442,7 @@
       'Minarede leylekler toplanmış, bir tanesini ortaya almışlar, gagalarını takırdatıyorlar. Köylü: “Mahkeme,” diyor. “Biri yolda ötekini bırakmış.” Kadı da aşağıdan bakıyor, not alıyor.',
       [
         [
-          'Sanık leyleğe avukat ol',
+          'Sanık leyleğe vekil ol',
           ['dil', 8],
           { h: 2, k: 2, y: 1 },
           'Kollarını çırptın, takırdadın. Heyet uzun düşündü, ortadakine bir çöp uzattılar. Yuvaya konacak yer var demek.',
@@ -576,7 +576,7 @@
           { s: -3, k: 1 },
           'Dört sayfa yazdırdın. Dördünde de kendisi vardı. Kâğıdı katladı, adresini unuttu.',
           { s: 2 },
-          'Yazdı, hem de güzel yazdı. Kadı ilk defa bir raporu sonuna kadar okudu.',
+          'Yazdı, hem de güzel yazdı. Kadı ilk defa bir arzı sonuna kadar okudu.',
         ],
         [
           'Koş',

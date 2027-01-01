@@ -386,6 +386,10 @@
       e: (s.e || []).filter(n => typeof ESYALAR !== 'undefined' && ESYALAR[n]?.[0]),
       yama: s.yama || {},
       cile: s.cile || [],
+      dost: D,
+      gez: (s.gez || [s.bol]).map(b => BOLGE[b]?.ad).filter(Boolean),
+      yapiS: yp,
+      adim: s.adim || 0,
       son: s.son,
       sonad: (typeof SONLAR !== 'undefined' && SONLAR[s.son]?.[0]) || '',
       don: s.don || 0,
@@ -451,8 +455,38 @@
           })
           .join('')}</div>`
       : '';
+  const esyaMin = n => {
+    const e = typeof ESYALAR !== 'undefined' && ESYALAR[n];
+    return e?.[3] ? `<svg viewBox="0 0 48 48" aria-hidden="true">${e[3]}</svg>` : '';
+  };
+  const ciltCiz = k => {
+    const es = (Array.isArray(k.tk) && k.tk.length ? k.tk : Array.isArray(k.e) ? k.e : []).slice(0, 6),
+      gez = Array.isArray(k.gez) && k.gez.length ? k.gez : [...new Set((k.bab || []).map(b => b.ad).filter(Boolean))],
+      dost = Array.isArray(k.dost) ? k.dost : [],
+      sicil = yazi(k.kadi) && k.kadi[0] ? k.kadi[0] : '';
+    if (!es.length && !gez.length && !dost.length && !sicil) return '';
+    return `<div class="mn-cilt">${
+      gez.length
+        ? `<div class="mn-iz"><b>Yol izi</b><span>${gez.map(g => `<em>${esc(g)}</em>`).join('<i>→</i>')}</span></div>`
+        : ''
+    }${
+      es.length
+        ? `<div class="mn-esya"><b>Kuşandıkları</b><span>${es
+            .map(n => {
+              const ym = k.yama?.[n] && window.MIRAS?.YAMALAR?.[k.yama[n]];
+              return `<u title="${esc(n)}${ym ? ' · ' + ym.ad : ''}">${esyaMin(n)}<b>${esc(n)}${ym ? ` <em>(${esc(ym.ad)})</em>` : ''}</b></u>`;
+            })
+            .join('')}</span></div>`
+        : ''
+    }${
+      dost.length
+        ? `<div class="mn-dost"><b>Yoldaşlar</b><span>${dost.map(d => `<em>${esc(d)}</em>`).join('')}</span></div>`
+        : ''
+    }${sicil ? `<blockquote class="mn-sicil">“${esc(sicil)}”</blockquote>` : ''}</div>`;
+  };
   const kitapCiz =
     k => `<article class="mn-kitap"><div class="mn-bas">${yuz(k)}<div><small>Menâkıb-ı</small><h2>${esc(k.ad)}</h2><p>${esc(KIM[k.tip] || 'Derviş')}, ${k.y0 === k.y1 ? k.y0 : k.y0 + '–' + k.y1}${k.don ? `, ${k.don + 1}. donunda` : ''}. ${esc(k.sonad)}</p>${cileRozet(k)}</div></div>
+${ciltCiz(k)}
 <p class="mn-ilk">Bu kitap, ${esc(k.ad)} adıyla bilinen bir dervişin yolunu anlatır. Yazan orada değilmiş, orada olanlardan dinlemiş, onlar da yarısını unutmuş. Kalan yarısı aşağıdadır.</p>
 ${
   k.bab.length
@@ -525,7 +559,7 @@ ${
       b.lastElementChild.textContent = q.hidden ? 'Kadı’nın defterine bak' : 'Defteri kapat';
       if (!q.hidden) {
         window.SES?.efekt('kart');
-        q.scrollIntoView({ block: 'nearest', behavior: window.AZ ? 'auto' : 'smooth' });
+        window.GORUN?.(q, { block: 'nearest', smooth: 1 });
       }
     } else if (d === 'emanet') {
       const b = ev.target.closest('button'),

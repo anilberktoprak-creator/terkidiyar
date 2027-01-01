@@ -50,9 +50,22 @@
     'Sırlı çan':
       'Haydarî ve Câmî dervişlerinin yürüdükçe ses çıkarsın diye kuşaklarına ya da ayak bileklerine küçük ziller ve çanlar taktığı XVI. yüzyıl kaynaklarında aktarılır.',
     'Harâbî’nin kâğıdı':
-      'Edib Harâbî (1853–1917), Bektaşi edebiyatının en ünlü şairlerindendir; 1519’da henüz doğmamış olması oyundaki küçük zaman ters köşesidir.',
+      'Edib Harâbî (1853–1916/17), Bektaşi edebiyatının en ünlü şairlerindendir; 1519’da henüz doğmamış olması oyundaki küçük zaman ters köşesidir.',
     'Yol lokması':
       'Alevi-Bektaşi geleneğinde paylaşılan her yiyeceğe “lokma” denir; tek bir lokmanın bile toplulukla bölüşülmesi rıza ve eşitlik ilkesinin temelidir.',
+    'Kızıl taç':
+      'On iki dilimli kızıl başlık (Tâc-ı Haydarî), Safevî ve Anadolu Kızılbaş-Türkmen topluluklarının 16. yüzyıl başındaki en tanınan simgesiydi.',
+    'Ahi şeddi':
+      'Ahilik geleneğinde çıraktan ustalığa geçen zanaatkârın beline törenle bağlanan kuşak; dürüst iş, helal kazanç ve esnaf dayanışmasının yeminiydi.',
+    'Teber davulu':
+      'Abdal ve mehter geleneğinde yürüyüşe ve meydan çağrısına ritim veren derili davul; topluluğu tek adımda birleştirirdi.',
+    'Sof hırka':
+      'Ankara’nın tiftik keçisi yününden dokunan ince ve parlak sof kumaşı, 16. yüzyılda Anadolu’nun en değerli dokumaları arasındaydı.',
+    Kudüm:
+      'Mevlevî semasının ve tekke musikisinin temel ritim sazı olan çift küçük davul; bir yüzü bakır gövdeli, zahme denilen ince çubuklarla çalınır.',
+    Ney: 'Kamıştan oyulan, özellikle Mevlevî ve Anadolu tasavvuf geleneğinde ayrılık ve hasretin sesi sayılan üflemeli saz.',
+    'Tahtacı baltası':
+      'Toros ve Akdeniz ormanlarında geçimini ağaç işçiliğiyle sağlayan Alevi-Türkmen Tahtacı obalarının hem ekmek teknesi hem kimlik nişanı.',
   };
 
   const TIP_SIRASI = ['meczup', 'gazi', 'hurufi', 'sair', 'nefirci', 'baci', 'ayici'],
@@ -187,10 +200,10 @@
     }
   }
 
-  // ——— HAFİF PARÇACIK TUVALİ (yalnız levha açıkken ve AZ kapalıyken döner) ———
+  // ——— HAFİF PARÇACIK TUVALİ (yalnız levha açıkken, AZ ve HAFIF kapalıyken döner) ———
   function parBasla(renk, tip) {
     parDur();
-    if (window.AZ || !kok) return;
+    if (window.AZ || window.HAFIF || !kok) return;
     const cv = kok.querySelector('.lv-par');
     if (!cv) return;
     const g = cv.getContext('2d');
@@ -351,11 +364,13 @@
           sn = typeof SONLAR !== 'undefined' && SONLAR[id];
         if (!sn || !window.SONSAHNE?.var?.(id)) return;
         ses('pir');
+        window.MUZIKYER?.sonCal?.(id);
         const eskiO = document.activeElement;
         window.SONSAHNE.ac(
           id,
           { tip: secTip, tk: [], ad: TIP_AD[secTip] || 'Derviş', baslik: sn[0], yazi: yerel(sn[1]) },
           () => {
+            window.MUZIKYER?.sonBitir?.();
             eskiO?.isConnected && eskiO.focus({ preventScroll: true });
           },
         );
@@ -418,7 +433,8 @@
       kukla?.oyna?.(DERVIS_JEST[jestNo++ % DERVIS_JEST.length]);
       fisilda(`${TIP_AD[secTip]} üstünde böyle durur.`);
     } else if (ne === 'esya') {
-      ses('akce');
+      const oge = liste[sira];
+      window.SES?.esyaSesi ? window.SES.esyaSesi(oge?.ad) : ses('akce');
       patlat('#ffe08a');
     } else if (ne === 'dus') {
       ses('dus');
@@ -543,8 +559,9 @@
       bilgiHtml = `<span class="lv-etiket">${esc(TIP_AD[tip] || 'Derviş')} · ${oge.yil}${oge.sonad ? ' · ' + esc(oge.sonad) : ''}</span><h3>${esc(oge.esya)}${y ? ` <small>(${esc(y.ad)})</small>` : ''}</h3><p class="lv-altbas">${esc(oge.ad)} tarafından tekke rafına bırakıldı.</p>${e ? `<p class="lv-kural">${esc(e[1])}${y ? ` · ${esc(y.arti)}, ${esc(y.yuk)}` : ''}</p><p class="lv-metin">${esc(e[2])}</p>` : ''}${y ? `<p class="lv-ipnot"><b>${esc(y.ad)}:</b> “${esc(y.soz)}”</p>` : ''}${tarihBlok(tNot, 'Kültür ve tarih notu')}`;
     }
 
-    const cok = liste.length > 1;
-    kok.innerHTML = `<div class="lv-kutu lv-${tur}" style="--lv:${vurgu}">
+    const cok = liste.length > 1,
+      zatenAcik = !!kok.querySelector('.lv-kutu');
+    kok.innerHTML = `<div class="lv-kutu lv-${tur}${zatenAcik ? ' lv-gecis' : ''}" style="--lv:${vurgu}">
 <div class="lv-ust">
   <span class="lv-sayac">${esc(katAd)} <b>${sira + 1}/${liste.length}</b></span>
   <div class="lv-gec">${cok ? '<button type="button" data-lv="on" aria-label="Önceki">‹ Önceki</button><button type="button" data-lv="son" aria-label="Sonraki">Sonraki ›</button>' : ''}<button type="button" class="lv-kapa" data-lv="kapat">Kapat</button></div>
@@ -600,6 +617,7 @@
   function kapat() {
     if (!acik || !kok) return;
     acik = 0;
+    ses('tik');
     kuklaTemiz();
     parDur();
     clearTimeout(fisilSaat);

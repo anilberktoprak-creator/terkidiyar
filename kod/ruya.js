@@ -211,10 +211,10 @@
       'd_hesap',
       'Uğuldayan bir meydan',
       'Hesap günü',
-      'Bütün yaratılmışlar bir meydanda. Kimsenin ayıbı yüzüne vurulmuyor, herkes muradını alıyor, defterler kapanıyor. Yalnız bir köşede kavuklu biri tek başına bekliyor. “Hepsi bağışlandı,” diyorlar, “bir şu rüşvet yiyen kadının işi müşkül kaldı.”',
+      'Bütün yaratılmışlar bir meydanda. Kimsenin ayıbı yüzüne vurulmuyor, herkes muradını alıyor, defterler kapanıyor. Yalnız bir köşede kavuklu biri tek başına bekliyor. “Hepsi bağışlandı,” diyorlar, “bir şu rüşvet yiyen kadı efendinin işi müşkül kaldı.”',
       [
         [
-          'Kadının yanına otur',
+          'Kadı efendinin yanına otur',
           { h: 1, iz: 'kadi' },
           '“Kaç para almıştın?” dedin. Saymaya başladı. Sayarken ağladı. Uyanınca Tokat kadısı da aynı düşü görmüş olacak.',
         ],
@@ -460,12 +460,12 @@
           'Çıngırak gibi değildi. Uzaktan yürüyen kalabalık gibiydi.',
         ],
       ],
-      'Diş kolyesi bu oyunda Anıl’ın bilgisiyle yer alıyor, kaynağı daha sonra eklenecek. Sahne kurmacadır.',
+      'Diş kolyesi oyuna yapımcısının isteğiyle girdi; okunan makalelerde doğrulanmadı. Bir abdal anlatısı olarak okuyun.',
     ),
   );
   OZEL.kadi_tovbe = w(
     'kadi_tovbe',
-    'Kadının tacı',
+    'Kadı efendinin tacı',
     'Kadı seni kapıda karşılıyor, ayakta. Muhafız yok, kâtip yok. Kavuğunu çıkarıp masaya koyuyor, yanına mührü, yanına bir kese. “Dün gece bir düş gördüm,” diyor. “Bir meydanda yalnız kalmıştım.” Sana usturayı uzatıyor.',
     [
       [

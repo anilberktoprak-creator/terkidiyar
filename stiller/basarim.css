@@ -38,6 +38,21 @@
   font-size: 17px;
   line-height: 1.1;
 }
+#makam .b-cileler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 5px;
+}
+#makam .b-cileler span {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 3px 8px;
+  background: var(--cr, #8e1d16);
+  color: #fff6dc;
+  border: 1px solid #e0a92e88;
+}
 #makam .b-kapat {
   justify-self: end;
   background: #b5352a;
@@ -321,13 +336,15 @@ html:not(.az) #makam li:nth-child(3n + 1) .b-alev {
 #bhaber {
   position: fixed;
   z-index: 60;
-  left: 50%;
-  top: max(12px, env(safe-area-inset-top));
-  width: min(430px, calc(100vw - 24px));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: auto;
+  top: auto;
+  width: min(390px, calc(100vw - 24px));
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 50px minmax(0, 1fr);
-  gap: 13px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
   align-items: center;
   background: #1a1440;
   color: #f6e6c8;
@@ -338,11 +355,11 @@ html:not(.az) #makam li:nth-child(3n + 1) .b-alev {
   padding: 9px 18px 10px 14px;
   pointer-events: none;
   visibility: hidden;
-  transform: translate(-50%, -140%);
+  transform: translateY(150%);
 }
 #bhaber .b-cerag {
-  width: 50px;
-  height: 58px;
+  width: 48px;
+  height: 54px;
 }
 #bhaber small {
   display: block;
@@ -362,13 +379,13 @@ html:not(.az) #makam li:nth-child(3n + 1) .b-alev {
 }
 #bhaber.var {
   visibility: visible;
-  transform: translate(-50%, 0);
-  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  transform: translateY(0);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15);
 }
 #bhaber.git {
   visibility: visible;
-  transform: translate(-50%, -140%);
-  transition: transform 0.4s ease-in;
+  transform: translateY(150%);
+  transition: transform 0.38s ease-in;
 }
 .az #bhaber.var,
 .az #bhaber.git {

@@ -133,7 +133,11 @@ function deyisAc() {
         c = uygula(DEYIS.etki(L, yer));
       if (OZ('sair', 2)) c.push(...uygula({ fz: 3, r: 1 }));
       if (tak('Kırık kopuz')) c.push(...uygula({ h: 1 }).map(x => ['Kırık kopuz: ' + x[0], 0]));
-      if (kok2('sair')) c.push(...uygula({ r: -1 }).map(x => ['Yanık tel: ' + x[0], 1]));
+      if (kok2('sair')) {
+        c.push(...uygula({ h: 1 }).map(x => ['Yanık tel: ' + x[0], 0]));
+        if (!kez('yaniktel', 1)) c.push(...uygula({ r: -1 }).map(x => ['Yanık tel: ' + x[0], 1]));
+        kezSay('yaniktel');
+      }
       const harc = kok2('sair') ? L.slice(0, 2) : L;
       S.diz = S.diz.filter(i => !harc.includes(i));
       S.dey = [d.join(' / '), ...(S.dey || [])].slice(0, 12);
@@ -253,8 +257,9 @@ function basla_sec(i, b) {
   beklet(620, () => sec(i));
 }
 const tipNe = () => {
-  const t = TIP[S.tip];
-  return `<b>${t[0]}.</b> ${t[1]}<br>Cezbe ${t[2].cezbe}, Cesaret ${t[2].cesaret}, Dil ${t[2].dil}. ${t[4]}.`;
+  const t = TIP[S.tip],
+    k2 = window.MIRAS?.acikKok2?.() ? window.MIRAS.kok2(S.tip) : null;
+  return `<b>${t[0]}.</b> ${t[1]}<br>Cezbe ${t[2].cezbe}, Cesaret ${t[2].cesaret}, Dil ${t[2].dil}. ${t[4]}.${k2 ? `<br><small><b>İkinci kök (8 çerağ):</b> ${k2[0]} — ${k2[1]}.</small>` : ''}`;
 };
 const HAK = () => (Y('sofra4') ? 3 : 2) + (kok('nefirci') && S.yapt.includes('nefir') ? 1 : 0),
   ortakV = () =>

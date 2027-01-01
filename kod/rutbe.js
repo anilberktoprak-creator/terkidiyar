@@ -406,7 +406,7 @@ const MADEN = ['#a9b3ba', '#d98a4a', '#e4ebef', '#ffcf3f', '#ff6a4d'],
           { A: 4, k: 2, s: -2 },
           'Çavuş şaşkınlıktan yarısını peşin verdi. Kalanını almaya dönmedin.',
           { s: 4 },
-          'Çavuş espriyi anladı, gülmedi.',
+          'Çavuş latifeyi anladı, gülmedi.',
         ],
       ],
     ),
@@ -535,7 +535,7 @@ const MADEN = ['#a9b3ba', '#d98a4a', '#e4ebef', '#ffcf3f', '#ff6a4d'],
       3,
       'rt_ayna',
       'Kendini ziyaret',
-      'Kapında uzun bir kuyruk. Sıkıldın, kılık değiştirip sıraya girdin. Önündeki soruyor: “Sen ilk defa mı geliyorsun?” “Evet,” diyorsun. “Beklentini düşük tut,” diyor.',
+      'Kapında uzun bir kuyruk. Sıkıldın, kılık değiştirip sıraya girdin. Önündeki soruyor: “Sen ilk defa mı geliyorsun?” “Evet,” diyorsun. “Çok şey umma,” diyor.',
       [
         [
           'Sıranı bekle, boş postun önünde eğil',
@@ -936,7 +936,7 @@ Object.assign(SONLAR, {
         [
           'Yanına otur, defteri beraber kapatın',
           { y: 1, h: 1, s: -1 },
-          '“Emekliye ayrılınca ne yapacaksın?” dedin. “Sayılmayacağım,” dedi.',
+          '“Köşeye çekilince ne yapacaksın?” dedin. “Sayılmayacağım,” dedi.',
         ],
         [
           '“Eksik olan sensin” de, elini uzat',
@@ -979,12 +979,12 @@ Object.assign(SONLAR, {
           'Üçüncü gün bey kendi suyunu kendi taşıdı. Kova ağırmış.',
         ],
         [
-          'Kapı kapı dolaş, moral ver',
+          'Kapı kapı dolaş, yürek ver',
           ['dil', 8],
           { o: 2, y: 2, yak: 1 },
           'Kırk kapı, kırk aynı söz: “Bir gün daha.” Bir hafta sürdü, beyler toprağı bırakıp şehre indi.',
           { s: 2, o: 1 },
-          'Birinci kapıda fark ettin: moral vermeye gelen sen, moral alan sendin.',
+          'Birinci kapıda fark ettin: yürek vermeye gelen sen, yürek alan sendin.',
         ],
         [
           'Bir taş at, sessizliği boz',

@@ -831,7 +831,7 @@
       st.classList.add('sahnesiz');
       h.style.minHeight = '0';
     }
-    kucul(0.85, 0.79);
+    kucul(0.85, 0.85);
     if (tasar()) {
       const z = +o.style.zoom || 1,
         u = scrollY + o.getBoundingClientRect().top;

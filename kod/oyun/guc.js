@@ -96,15 +96,17 @@ const halTaban = () => Math.min(7, 2 + Math.floor(S.mk / 3)),
   solar = (n = S.adim + (prova ? 1 : 0)) =>
     S.h <= halTaban()
       ? 0
-      : MIRAS.cileVar(S, 'sukut') && S.h >= 6
-        ? n % 2 === 0
-          ? 1
-          : 0
-        : S.h >= 9
-          ? Math.min(2, S.h - halTaban())
-          : S.h >= 6 || n % 2 === 0
+      : MIRAS.cileVar(S, 'kitlik') && S.r <= 3
+        ? 0
+        : (MIRAS.cileVar(S, 'sukut') && S.h >= 6) || (S.tip === 'meczup' && S.k >= 4)
+          ? n % 2 === 0
             ? 1
-            : 0;
+            : 0
+          : S.h >= 9
+            ? Math.min(2, S.h - halTaban())
+            : S.h >= 6 || n % 2 === 0
+              ? 1
+              : 0;
 // KALABALIK SOFRA: 7 yoldaşta iki yürüyüşte bir, 10’da her yürüyüşte 1 Rızık fazla gider
 const sofraYuk = (n = S.adim + (prova ? 1 : 0)) => (S.y >= 10 ? 1 : S.y >= 7 ? +(n % 2 === 1) : 0);
 const hamGuc = h => {
@@ -126,7 +128,7 @@ const hamGuc = h => {
   }
   if (h === 'cesaret') {
     g += OZ('gazi', 1) + (OZ('gazi', 2) ? (S.yara || []).length : 0);
-    if (kok2('gazi')) g += S.dost.length >= 2 ? 1 : S.dost.length === 0 ? -1 : 0;
+    if (kok2('gazi') && S.dost.length >= 2) g += 1;
     if (S.p === 'köpek') g += 1 + Y('sema3');
     if (dostum('durmus')) g += 1;
     if (S.y >= 5) g += 1;
@@ -177,7 +179,8 @@ const hedef = c =>
   (gonul() >= 3 ? 1 : 0) -
   (Y('sath2') && S.k >= 5 ? 1 : 0) -
   (Y('sath3') && S.kon && S.mulk[S.kon] === 'bey' ? 3 : 0) -
-  (kok('ayici') && S.p === 'ayı' && c[1][0] === 'cesaret' ? 2 : 0) +
+  (kok('ayici') && S.p === 'ayı' && c[1][0] === 'cesaret' ? 2 : 0) -
+  (S.tip === 'meczup' && S.k >= 4 && c[1][0] === 'cezbe' ? 1 : 0) +
   (MIRAS.cileVar(S, 'sukut') && c[1][0] === 'dil' ? 1 : 0) +
   (kok2('meczup') && ['kasaba', 'pazar'].includes(KARELER[S.kon][1]) ? 1 : 0);
 const cift = (a, b) => a === b && kok('hurufi'),

@@ -6,7 +6,8 @@ addEventListener('DOMContentLoaded', () => {
   new MutationObserver(() => {
     const don = L.querySelector('[data-m=don]');
     if (!don || L.querySelector('[data-kabuk]')) return;
-    L.querySelector('p.alt').textContent = 'Oyunun olduğu yerde duruyor.';
+    const alt = L.querySelector('p.alt');
+    if (alt) alt.textContent = 'Oyunun olduğu yerde duruyor.';
     const b = document.createElement('button');
     b.className = 'bas';
     b.dataset.kabuk = '1';

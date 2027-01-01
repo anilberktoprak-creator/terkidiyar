@@ -134,7 +134,7 @@
           'Damgalı kütükleri gece köye indirin',
           ['cesaret', 9],
           { K: 4, o: 1, s: 2, G: 2 },
-          'Sabah köyde kırk soba yandı. Donanma bir kürek eksik kaldı.',
+          'Sabah köyde kırk ocak yandı. Donanma bir kürek eksik kaldı.',
           { s: 3, K: 1 },
           'Kütük yuvarlandı, nöbetçi uyandı. Bir tanesini yine de aldınız.',
         ],
@@ -495,7 +495,7 @@
           { y: 2, h: 2, k: 1 },
           'Halayda kimse çirkin değildi, ayaklara bakılıyordu.',
           { k: 2, s: 1 },
-          'Çadırcı zaptiye çağırdı, adam çadırına geri girdi. “Sıcak burası,” dedi.',
+          'Çadırcı kollukçu çağırdı, adam çadırına geri girdi. “Sıcak burası,” dedi.',
         ],
         [
           'Tezgâhları dolaş, takas yap',
@@ -687,7 +687,7 @@
           'Bir saat boyunca kasabada makam yoktu. Sonra biri peştamalına uzandı.',
         ],
         [
-          'Kadının kavuğunu tellağın başına koy',
+          'Kadı efendinin kavuğunu tellağın başına koy',
           ['cesaret', 8],
           { k: 3, s: 1, G: 1 },
           'Tellak üç dava gördü, üçü de adil bitti.',
@@ -760,7 +760,7 @@
           'Yalan yanlış şeyler anlat',
           ['cezbe', 8],
           { s: -3, k: 1 },
-          'Subaşı üç hafta dağda ejderha aradı. Raporunu da yazdı.',
+          'Subaşı üç hafta dağda ejderha aradı. Arzını da yazdı.',
           { s: 3, h: 1 },
           'Hikâye güzeldi ama kâtip aynısını çocukken dinlemiş.',
         ],
@@ -947,7 +947,7 @@
           { h: 1, k: 1, r: 2 },
           'Karar: otlak ortak, boynuz yasak. Taraflar meledi, dava kapandı.',
           { k: 1, h: 1 },
-          'Koyunlar temyize gitti, yani yürüyüp gitti.',
+          'Koyunlar divana çıktı, yani yürüyüp gitti.',
         ],
         [
           'Köpekle beraber havla',
@@ -955,7 +955,7 @@
           { h: 2, k: 1, p: 'köpek' },
           'Köpek davayı bıraktı, peşine takıldı.',
           { h: 1 },
-          'Aksanını beğenmedi.',
+          'Şiveni beğenmedi.',
         ],
         [
           'Çobanın kavalını al, çal',
@@ -1141,7 +1141,7 @@
           { o: 2, k: 1, m: 1 },
           'Güneş indi, gölge köye kadar uzadı. Bekçi hesap yaptı, bütün köy ağanın gölgesindeydi, ya da ağanın gölgesi köylünündü. İstifa etti.',
           { bac: 1, k: 1 },
-          '“Gece tarifesi ayrı,” dedi.',
+          '“Gece ücreti ayrı,” dedi.',
         ],
         [
           'Güneşte dön',
@@ -1694,18 +1694,18 @@
       [
         [
           'O dizeyi oku',
-          { h: 3, k: 2, s: 2, o: 1, bast: 1 },
-          'Düğün sustu. Damat bile dinledi. Bey sofradan kalktı, tek kalkan oydu.',
+          { h: 3, k: 2, s: 3, o: 1, bast: 1 },
+          'Düğün sustu. Damat bile dinledi. Bey sofradan kalktı, giderken kapıdaki adama işaret etti.',
         ],
         [
           'Kâğıda yaz, suya at',
-          { h: 2, s: -1, bast: 1 },
-          'Dize aktı gitti. Aşağıda bir çamaşırcı kadın bulmuş, asmış.',
+          { h: 2, r: -1, s: -1, bast: 1 },
+          'Dize aktı gitti. Aç karnına oturdun; aşağıda bir çamaşırcı kadın bulmuş, asmış.',
         ],
         [
           'Sabaha kadar yaz',
-          { h: 2, r: -1, t: 1, e: 'Mecmua', bast: 1 },
-          'Güneş doğduğunda bir mecmuan vardı, sesin yoktu.',
+          { h: 2, r: -2, t: 1, e: 'Mecmua', bast: 1 },
+          'Güneş doğduğunda bir mecmuan vardı, sesin de azığın da yoktu.',
         ],
       ],
     ),
@@ -1715,18 +1715,18 @@
       [
         [
           'Meydanda üfle',
-          { h: 2, k: 2, s: 2, is: 3, bast: 1 },
-          'Ses kaleye çarptı, geri geldi, bir daha gitti. Kasabada o gün kimse eski işine dönemedi.',
+          { h: 2, k: 2, s: 3, is: 3, bast: 1 },
+          'Ses kaleye çarptı, geri geldi, bir daha gitti. Kasabada o gün kimse eski işine dönemedi, kollukçular da.',
         ],
         [
           'Dağın tepesinde üfle',
-          { h: 4, r: -1, bast: 1 },
-          'Cevap üç dağdan ayrı ayrı geldi. Biri senin sesin değildi.',
+          { h: 3, r: -2, bast: 1 },
+          'Aç karnına tırmandın; cevap üç dağdan ayrı ayrı geldi. Biri senin sesin değildi.',
         ],
         [
           'Bir çocuğa ver, o üflesin',
-          { h: 1, G: 2, y: 1, bast: 1 },
-          'Önce tıss, sonra vızz, sonra dünya. İkiniz de hafifledin.',
+          { h: 1, G: 2, k: 2, bast: 1 },
+          'Önce tıss, sonra vızz, sonra dünya. Anası kulağını çekti ama ikiniz de hafiflediniz.',
         ],
       ],
     ),
@@ -1736,17 +1736,17 @@
       [
         [
           'Kepçeyi masaya vur',
-          { g: 2, o: 2, s: 2, k: 1, bast: 1 },
-          'Ses bir kere çıktı, köyün bütün mutfaklarından yankılandı.',
+          { g: 2, o: 2, s: 3, k: 2, bast: 1 },
+          'Ses bir kere çıktı, köyün bütün mutfaklarından yankılandı; ağanın kâhyası defter açtı.',
         ],
         [
           'Kazanı al, git, sofrasız kalsın',
-          { o: 2, y: 1, h: 1, bast: 1 },
-          'Köyün yarısı kazanın peşinden geldi. Ağa o akşam yalnız yedi, yani yiyemedi.',
+          { o: 2, r: -1, s: 1, h: 1, bast: 1 },
+          'Köyün yarısı kazanın peşinden geldi. Ağa o akşam yalnız yedi, ertesi gün kapıya adam yolladı.',
         ],
         [
           'Irmağa in, bağır',
-          { h: 3, k: 1, bast: 1 },
+          { h: 2, r: -1, k: 1, bast: 1 },
           'Balıklar dağıldı. Karşı kıyıdan bir kadın sesi cevap verdi, aynı perdeden.',
         ],
       ],
@@ -1757,11 +1757,19 @@
       [
         [
           'Ağaca sürtün, böğür',
-          { h: 3, k: 3, s: 1, bast: 1 },
+          { h: 3, k: 3, s: 2, bast: 1 },
           'Ayın “işte” der gibi soludu. Köylüler ikiniz için de kapıları kapattı.',
         ],
-        ['Ormana gir, üç gün çıkma', { h: 3, r: 1, s: -2, bast: 1 }, 'Ne yediğini söylemeyeceksin. Çok iyiydi.'],
-        ['Pazarın ortasında güreş tutun', { k: 2, A: 2, h: 1, bast: 1 }, 'Yenildin. En çok sana güldüler, sen de.'],
+        [
+          'Ormana gir, üç gün çıkma',
+          { h: 2, r: -1, s: -2, bast: 1 },
+          'Üç gün kök ve böğürtlenle geçindin, ama izini kaybettirdin.',
+        ],
+        [
+          'Pazarın ortasında güreş tutun',
+          { k: 2, A: 1, s: 1, h: 1, bast: 1 },
+          'Yenildin. En çok sana güldüler, bekçi de not aldı.',
+        ],
       ],
     ),
   );
@@ -1769,8 +1777,8 @@
   Object.assign(OZEL, {
     kadi2: kt(
       'kadi2',
-      'Kadının ikinci huzuru',
-      'Bu sefer kadının önünde kalın bir dosya. Üstünde senin adın, altında üç ayrı yazım. “Hangisi sensin?” diye soruyor. “Üryan, Uryan, Ürüyen.”',
+      'Kadı efendinin ikinci huzuru',
+      'Bu sefer kadı efendinin önünde kalın bir dosya. Üstünde senin adın, altında üç ayrı yazım. “Hangisi sensin?” diye soruyor. “Üryan, Uryan, Ürüyen.”',
       [
         [
           '“Üçü de, dördüncüyü yazmamışlar”',
@@ -1794,7 +1802,7 @@
           'Süpürdün. Toz her sabah geri geldi, o da uslanmıyordu.',
         ],
         [
-          'Kadının derdini sor',
+          'Kadı efendinin derdini sor',
           ['cezbe', 8],
           { h: 2, y: 1, s: -3 },
           'Kapıyı kapattırdı. Bir saat konuştu. Çıkarken sana değil, yere baktı.',
@@ -1806,7 +1814,7 @@
     ),
     kadi3: kt(
       'kadi3',
-      'Kadının son huzuru',
+      'Kadı efendinin son huzuru',
       'Kadı yaşlanmış, ya da sen öyle görüyorsun. Dosyan masadan taşmış. “Bunu İstanbul’a yollarsam asarlar,” diyor. “Yollamazsam beni sorarlar. Sen söyle, ne yazayım?”',
       [
         [
@@ -1889,7 +1897,7 @@
       dost: '“Sen geçen gün bana bir şey demiştin,” diyor. “Uykum kaçtı, zararını sana yazacaktım, vazgeçtim.”',
       dusman:
         'Terazinin altını çoktan yoklamış, senetleri de koynuna sokmuş. “Buyur,” diyor, “yiyecek kâğıt yok bugün.”',
-      deli: 'Seni müşterilere gösteriyor: “İşte anlattığım derviş.” Reklama çevirmiş.',
+      deli: 'Seni müşterilere gösteriyor: “İşte anlattığım derviş.” Tellala çevirmiş.',
       boyun: '“Ortağım geldi,” diyor. En ağır küfür bu.',
       galip: '“Geçenki borcun duruyor,” diyor. Borcun yoktu. Artık var.',
     },
@@ -1919,7 +1927,7 @@
       dost: '“Bu bizimki,” diyor, sormadan bir kepçe koyuyor.',
       dusman: '“Ateşli şey seni,” diyor, sakin sakin. “Otur, önce ye.”',
       deli: '“Geçen gün yaptığını torunlar üç gün oynadı,” diyor, gülmemeye çalışıyor.',
-      boyun: 'Seni süzüyor. “Zayıflamışsın,” diyor. Kilodan söz etmiyor.',
+      boyun: 'Seni süzüyor. “Zayıflamışsın,” diyor. Etten kemikten söz etmiyor.',
       galip: '“Olmadı mı?” diyor. “Olmaz bazen. Kaşığı ıslat.”',
     },
     coban: {
@@ -2065,7 +2073,7 @@
   );
   H(
     'nefirci',
-    ['subasi', 'm_ambar', 'm_cit'],
+    ['kadi', 'subasi', 'm_ambar', 'm_cit'],
     [
       'Nefiri kulağının dibinde üfle',
       ['cezbe', 8],
@@ -2089,7 +2097,7 @@
   );
   H(
     'ayici',
-    ['subasi', 'm_cit', 'm_kopru', 'kervan'],
+    ['kadi', 'subasi', 'm_cit', 'm_kopru', 'kervan'],
     [
       'Ayını öne al, tasmasız',
       ['cezbe', 7],
@@ -2101,7 +2109,7 @@
   );
   H(
     'meczup',
-    ['subasi', 'm_cit', 'tefeci'],
+    ['kadi', 'subasi', 'm_cit', 'tefeci'],
     [
       'Onu hiç görmemiş gibi içinden geç',
       ['cezbe', 8],
@@ -2247,3 +2255,197 @@ OZEL.sofra = {
     ],
   ],
 };
+
+// 3.0.0 — EK MODÜL 1: 1519 Anadolu’sunun 5 çok katmanlı olay kartı + bağı 4+ olan yoldaşların 4. seçenekleri
+{
+  const ekleKart = (tur, k) => {
+    if (typeof KARTLAR !== 'undefined' && KARTLAR[tur] && !KARTLAR[tur].some(x => x.id === k.id)) KARTLAR[tur].push(k);
+  };
+  ekleKart('pazar', {
+    id: 'kirpik_akce',
+    b: 'Kırpık akçe',
+    x: 'Sarrafın tezgâhında iki kâse akçe: biri parlak, biri kenarı makasla kırpılmış, yarısı yok. Fırıncı köylünün kırpık akçesini geri itiyor: “Eski sultanın akçesi geçmez.” Köylünün kucağında uyuyan çocuk, arkasında sarrafın gümüş terazisi. Sarraf gülümsüyor: “Üç kırpığa bir yeni veririm.”',
+    n: 'Osmanlı’da padişah değişince eski akçeler toplanıp yenilenir (tecdîd-i sikke), bu sırada ayarı düşük ya da kenarı kırpılmış züyûf akçeler çarşıda büyük darlık yaratırdı. Sarraf ve fırıncı kurmacadır.',
+    kd: 'bezirgan,koylu',
+    c: [
+      [
+        'Kırpık akçeyi sarrafın terazisine koy: “Kenarını kim yedi, tartalım”',
+        ['dil', 8],
+        { o: 2, k: 1, G: 1, s: 1 },
+        'Terazi eğildi, sarrafın çekmecesinden bir avuç gümüş kırpığı döküldü. Fırıncı ekmeği akçesiz verdi, sarraf tezgâhı erken topladı.',
+        { s: 2, k: 1 },
+        '“Kalpazan yardakçısı!” diye bağırdı sarraf. Kırpık akçe elinde kaldı, köylü arkandan bakamadı.',
+      ],
+      [
+        'Heybendeki adağı ver, çocuğun ekmeğini al, kırpığı keşkülüne at',
+        { A: -1, r: -1, h: 2, G: 2, t: 1 },
+        'Kırpık akçe keşkülün dibinde çınladı. Fırıncı utanıp iki ekmek verdi; birini yolda başka bir aç buldu.',
+      ],
+      [
+        'Pazarın ortasına otur, akçesiz ekmek değişimi başlat',
+        ['cezbe', 8],
+        { o: 3, is: 1, h: 1 },
+        'Bir kadın üç yumurta koydu, fırıncı bir somun verdi, nalbant bir mıh. Bir ikindi boyunca pazarda gümüşün adı geçmedi.',
+        { k: 2, r: -1 },
+        'Kimse ilk yumurtayı koymadı. Keşkülündeki son cevizi koydun, bir karga kapıp götürdü.',
+      ],
+    ],
+  });
+  ekleKart('yol', {
+    id: 'yasak_ipek',
+    b: 'Yasak ipek, iki mühür',
+    x: 'Kervansarayın avlusu dar. Bir köşede Acem malı ham ipeği saman çuvallarına gizlemiş bir tüccar; yanındaki keçeli adam Erdebil’den gelme bir halife, koynunda köylerin nezir kesesi. Kapıda Osmanlı çavuşu atından iniyor: “İran malı yasaktır, samanları şişleyin!” Üçü de sana bakıyor; senin heyben boş.',
+    n: 'Yavuz Sultan Selim, 1514 Çaldıran Savaşı sonrası İran ipeğinin Osmanlı ülkesine girişini yasaklamış, yasağı delen tüccarların mallarına el koydurmuştur. Aynı yıllarda Safevî halifeleri Anadolu’ya gizlice gelip bağlılarından nezir toplardı. Kervansaray sahnesi kurmacadır.',
+    kd: 'tuccar,sipahi',
+    c: [
+      [
+        'Halifenin kesesini keşkülündeki kuru ekmeğin altına sakla',
+        ['cezbe', 9],
+        { h: 2, y: 1, s: 1, A: 2 },
+        'Çavuş keşkülüne baktı, küflü ekmeği görünce yüzünü buruşturdu. Gece halife keseden bir avuç bıraktı: “Bu Şah’ın değil, yolun payı.”',
+        { s: 3, tf: 2 },
+        'Kuru ekmeğin altından gümüş şıngırdadı. Çavuş “dervişin ekmeği de ses çıkarırmış” diye güldü, adını iki kere yazdı.',
+      ],
+      [
+        '“İpek de vergi de iki tahtın kavgası,” de; samanları hayvanlara dağıt',
+        ['cesaret', 8],
+        { o: 2, g: 1, k: 2, s: -1 },
+        'Develer samanı yedi, ipek çuvalları boş kaldı. Ne çavuş mal buldu ne halife adam buldu. Han ilk defa sessiz uyudu.',
+        { k: 2, r: -1, s: 1 },
+        'Tüccar da kızdı, çavuş da. İki düşman ilk defa seni dışarı atmakta anlaştı.',
+      ],
+      [
+        'Çavuşu kapıda lafa tut, tüccarla halife ahırdan çıksın',
+        ['dil', 8],
+        { s: -2, h: 1, t: 1 },
+        'Çaldıran’dan, kervan yolundan, kırık nallardan konuştun. Çavuş avluya döndüğünde yalnız saman tozu kalmıştı.',
+        { s: 2, tf: 1 },
+        'Çavuş lafın ortasında ahır kapısının gıcırtısını duydu. Senin yüzünü iyice belledi.',
+      ],
+    ],
+  });
+  ekleKart('kasaba', {
+    id: 'taun_kapisi',
+    b: 'Tâûn kapısı ve aktarın tiryakı',
+    x: 'Kasabanın bir mahallesinde kapılara kara bez asılmış: tâûn. Eşraf bağ evlerine çekilmiş. Meydanda ipek kuşaklı bir aktar küçük şişeler satıyor: “Venedik tiryakı! İçene ölüm uğramaz.” Fiyatı bir öküz parası. Kara bezli evlerin birinden çocuk öksürüğü geliyor; kapıda su bırakan yok.',
+    n: '16. yüzyıl başlarında Anadolu ve Rumeli’de veba (tâûn) salgınları sık görülürdü. Salgından kaçmanın caiz olup olmadığı ulema arasında tartışılır, varlıklılar bağ ve yaylalara çekilirdi. Aktar ve mahalle kurmacadır.',
+    kd: 'bezirgan,koylu',
+    c: [
+      [
+        'Kara bezli sokağa gir, su taşı, hastaların alnını sirkeyle sil',
+        { r: -2, s: -1, da: -2, h: 3, G: 3, t: 2 },
+        'Üç gün sokaktan çıkmadın. İki kişi iyileşti, bir ihtiyar elinde can verdi. Çıktığında mahalle seni selamlamadı, yalnız eşiklere sıcak ekmek bıraktı.',
+      ],
+      [
+        'Aktarın şişesini açıp kokla: “İçinde pekmezle sarımsak var!”',
+        ['dil', 8],
+        { o: 2, k: 1, G: 2, A: 1 },
+        'Aktar “sırrımı bozdun” diye kaçtı. Tezgâhtaki sirke ve otları kadınlar bölüştü; ücretsiz ilaç ilk defa işe yaradı.',
+        { k: 2, s: 1 },
+        'Korku akıldan hızlıdır; kalabalık “derviş bizi ilaçtan edecek” diye seni meydandan kovdu.',
+      ],
+      [
+        '“Giren çıkmasın, dışarıdaki girmesin; önce zenginlerin bağı açılsın”',
+        ['cesaret', 9],
+        { o: 3, g: 1, is: 1, s: 2 },
+        'Sağlam yoksullar şehrin dışında çadır kurdu, bağların kuyusundan su çekti. Salgın kırıldığında kasabanın yarısı o bağların yolunu unutmadı.',
+        { s: 3, da: 1 },
+        'Subaşının adamları bağ yolunu tutmuştu. Sözün taş duvara çarptı.',
+      ],
+    ],
+  });
+  ekleKart('koy', {
+    id: 'ciftbozan_suhte',
+    b: 'Çiftbozanın oğlu, aç suhte',
+    x: 'Yol kıyısında iki genç aynı çalı dibinde ateş yakmış. Biri köylü, belinde kırık orak: “Tarlamız üç yıl ekilmedi, sipahi çiftbozan akçesi istiyor.” Öbürü yırtık cübbeli bir medrese talebesi, yani suhte: “İmaretten çorba kesildi, hoca köylere cerre çık dedi. İkimiz de Celâl’in izini arıyoruz.”',
+    n: 'Osmanlı kanunnamelerinde toprağını terk eden köylüden çiftbozan resmi alınırdı. Geçim darlığı çeken medrese öğrencileri (suhte) cer adıyla köyleri dolaşıp erzak toplar, 16. yüzyılda sık sık ayaklanmalara karışırdı. İki genç kurmacadır.',
+    kd: 'koylu,molla',
+    c: [
+      [
+        '“Kılıç arıyorsanız dağa çıkın; ama önce kime vuracağınızı bilin”',
+        ['cesaret', 8],
+        { g: 2, y: 2, is: 2, s: 1 },
+        'Suhte kitabını, köylü kırık orağını sardı. “Sen yürü, biz izinden geliriz” dediler. O akşam iki kişi eksildi defterden.',
+        { s: 2, g: 1 },
+        'Sözün ikisini de ateşledi; daha gece olmadan bir vergi ambarına dalıp yakalandılar. Adın sorguda geçti.',
+      ],
+      [
+        'Suhteye köylünün harf bilmeyen elini, köylüye suhtenin iş bilmeyen elini göster',
+        ['dil', 8],
+        { o: 3, h: 2, G: 1 },
+        'Suhte köylünün tarla kaydındaki hileyi okudu, köylü suhteye kerpiç kesmeyi gösterdi. Dağa çıkmadılar, köye döndüler.',
+        { h: 1, r: -1 },
+        'İkisi de başını salladı, ekmeğini yedi, sabah yine kendi bildikleri yola gitti.',
+      ],
+      [
+        'İkisinin de saçını kaşını al, bölüğüne kat',
+        { r: -2, s: 1, y: 2, h: 1, k: 1 },
+        'Suhtenin cübbesi post oldu, köylünün orağı asa. “Artık ne çiftbozansınız ne suhte,” dedin. “İkiniz de ışıksınız.”',
+      ],
+    ],
+  });
+  ekleKart('ziyaret', {
+    id: 'vakfiye_muhru',
+    b: 'Vakfiye mührü',
+    x: 'Eski bir abdal zaviyesinin eşiğinde yeni bir mütevelli ve iki medrese hocası. Ellerinde taze tuğralı vakfiye: “Burası bundan böyle medrese vakfıdır. Çomak, nefir, semah yasaktır; misafir üç günden fazla kalmayacak.” Zaviyenin ihtiyar dedesi kazanı sırtlamış çıkmak üzere. Köylüler avluda suskun.',
+    n: '16. yüzyılda Osmanlı yönetimi heterodoks bulduğu birçok Kalenderî ve Abdal zaviyesini denetim altına almış, vakıflarını medreselere veya resmî tarikatlara devretmiştir (Ahmet Yaşar Ocak; Ömer Lütfi Barkan). Karşılaşma kurmacadır.',
+    kd: 'molla,seyh',
+    c: [
+      [
+        'Eski vakfiyenin şartını yüksek sesle oku: “Âyende ve revendeye yemek verile”',
+        ['dil', 9],
+        { t: 2, o: 2, G: 2, s: -1 },
+        'Eski vakfiyede “gelenin mezhebi sorulmaya” yazıyordu. Müderris kendi okuduğu kâğıda yenildi; kazan eşikten geri döndü.',
+        { s: 2, t: -1 },
+        '“Eski vakfiye nesholundu” dedi mütevelli. Kapı ihtiyar dedenin ardından ağır ağır kapandı.',
+      ],
+      [
+        'Mütevelliye kazanı göster: “Kitap karnı doyurursa ben de taleben olurum”',
+        ['cezbe', 8],
+        { h: 3, k: 2, t: 1 },
+        'Genç müderrislerden biri cübbesinin kolunu sıvayıp kepçeyi tuttu. O akşam hem ders okundu hem çorba kaynadı.',
+        { k: 2, da: 1 },
+        '“Burası aşevi değil, ilim kapısıdır” dediler. Sen dışarıda kuru ekmek çiğnerken içeriden kalın sesler yükseldi.',
+      ],
+      [
+        'İhtiyar dedenin kazanını sırtla, taşlığa yeni ocak kur',
+        { r: -1, K: 1, h: 2, o: 2, y: 1, s: -1 },
+        'Mütevelliye duvarlar kaldı, size ateş. Akşam köylüler taşlığa odun getirdi; yeni ocağın kapısı yoktu, kilidi de.',
+      ],
+    ],
+  });
+
+  // Bağı 4+ olan yoldaşların kritik kartlarda açtığı 4. seçenekler
+  const dostSec = (id, dost, c) => {
+    const k = Object.values(KARTLAR)
+      .flat()
+      .concat(Object.values(OZEL))
+      .find(x => x && x.id === id);
+    if (k && k.c && !k.c.some(q => q.dost === dost)) k.c.push(Object.assign(c, { dost }));
+  };
+  dostSec('m_ambar', 'durmus', [
+    'Durmuş’a işaret et: “Arka kilidi göster”',
+    { o: 2, r: 2, g: 1, s: 1 },
+    'Durmuş tek omuzda paslı sürgüyü kırdı. “Eski sipahinin ambarı da böyleydi,” dedi, iki çuvalı köylünün eline verdi.',
+  ]);
+  dostSec('imece', 'gulbahar', [
+    'Gülbahar’la kazanı ortaya kur: “Önce yiyelim, sonra kazalım”',
+    { o: 3, r: 1, G: 2, h: 1 },
+    'Gülbahar’ın kepçesi dönünce yandaki iki köyün kadını da geldi. Akşam olmadan kanal bitti.',
+  ]);
+  dostSec('munazara', 'mirza', [
+    'Mirza’ya dön: “Hocanın şerhini kendi kitabından oku”',
+    { t: 2, h: 2, s: -1, fz: 3 },
+    'Mirza gözünü kapayıp üç sayfa ezberden okudu; son satırda hocanın unuttuğu dipnot çıktı. Meclis sustu.',
+  ]);
+  dostSec('tefeci', 'saban', [
+    'Şaban’ı öne sal: “Hesabın aslını o bilir”',
+    { o: 2, A: 2, s: -1 },
+    'Şaban tefecinin defterindeki çift yazılı faizi tek parmakta gösterdi. Tefeci kızardı, senet yarıya indi.',
+  ]);
+  dostSec('ayi', 'ayici', [
+    'Ayıcı’ya dön: “Zincirin dilini o bilir”',
+    { h: 2, y: 1, G: 2, s: -1 },
+    'Ayıcı ıslık çalıp diz çöktü; zincirdeki ayı başını onun omzuna koydu. Halk halkayı açtı, kelepçe çözüldü.',
+  ]);
+}

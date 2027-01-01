@@ -320,6 +320,26 @@
         'd',
         `${B.ad} önde yürümüyordu. Kalabalığın içindeydi, soranlar zor buldu.${dost ? ` Yanında ${dost} vardı.` : ''}`,
       ),
+      ...(B.dost.length
+        ? [
+            h(
+              'd',
+              B.dost
+                .slice(0, 3)
+                .map(ad => {
+                  const v = {
+                    Durmuş: 'Durmuş omzundaki çomağı yere vurdu: “Kapı açılmazsa menteşesi var.”',
+                    Gülbahar: 'Gülbahar bakır kazanı yokladı: “İstanbul’da da acıkan bulunur.”',
+                    Mirza: 'Mirza defterine son satırı düşüp güldü: “Bakalım bizim adımız nereye yazılacak.”',
+                    Şaban: 'Şaban surlara baktı: “Bu kapıdan vergisiz geçersek ömrümce anlatırım.”',
+                    Ayıcı: 'Ayıcı ayısının kulağına eğildi: “Sıra saray meydanına geldi, utanma.”',
+                  }[ad];
+                  return v || `${ad} başını eğip yürüyüşe katıldı.`;
+                })
+                .join(' '),
+            ),
+          ]
+        : []),
       h('d', 'Yol uzundu. Bir akşam ateşin başında sordular: “Kapıya nasıl varalım?”'),
       {
         sec: [

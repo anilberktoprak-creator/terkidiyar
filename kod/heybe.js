@@ -130,8 +130,11 @@ window.HEYBE_KUR = O => {
   function bas(d) {
     if (!izin()) return;
     if (d.cik) cikar(d.cik);
-    else if (dolu(yeri(d.tak))) yerYok(d.tak);
-    else koy(d.tak);
+    else if (dolu(yeri(d.tak))) {
+      const U = ustundeki(yeri(d.tak));
+      if (U.length === 1) koy(d.tak, U[0]);
+      else yerYok(d.tak);
+    } else koy(d.tak);
   }
 
   // SÜRÜKLEME
@@ -187,7 +190,9 @@ window.HEYBE_KUR = O => {
       const t = T;
       t.sx = t.x;
       t.sy = t.y;
+      t.b.classList.add('tutuyor');
       t.tut = setTimeout(() => {
+        t.b.classList.remove('tutuyor');
         if (T === t && !t.g && kaldir()) {
           navigator.vibrate?.(15);
           goster();
@@ -226,6 +231,7 @@ window.HEYBE_KUR = O => {
       dy = ev.clientY - T.y;
     if (!T.g) {
       if (Math.hypot(dx, dy) < (T.dokun ? 10 : 6)) return;
+      T.b.classList.remove('tutuyor');
       if (T.dokun && Math.abs(dy) > Math.abs(dx)) {
         clearTimeout(T.tut);
         T = null;
@@ -240,8 +246,10 @@ window.HEYBE_KUR = O => {
   }
   function goster() {
     const q = hedefNe(T.sx, T.sy),
-      y = yeri(T.n);
-    T.g.style.transform = `translate(${T.sx + 12}px,${T.sy + 10}px)`;
+      y = yeri(T.n),
+      ox = T.dokun ? -Math.min(90, T.sx - 12) : 12,
+      oy = T.dokun ? -62 : 10;
+    T.g.style.transform = `translate(${Math.max(8, T.sx + ox)}px,${Math.max(8, T.sy + oy)}px)`;
     T.g.dataset.is = q[0];
     T.g.querySelector('em').textContent =
       q[1] || (T.takili ? 'Heybeye sürükle' : YERLER[y][0] + (dolu(y) ? ' yer dolu' : ' yer boş'));
@@ -251,12 +259,15 @@ window.HEYBE_KUR = O => {
       T.isik = q[3];
     }
   }
-  // Kenara yaklaşınca pencere kendi kayar
-  function kaydir() {
+  // Kenara yaklaşınca pencere kendi kayar (90/120 Hz ekranlarda sabit hız için zaman farkıyla)
+  function kaydir(z) {
     if (!T?.g) return;
+    const dt = T.kz ? Math.min(48, z - T.kz) : 16;
+    T.kz = z;
     const k = pencere().querySelector('.dkutu'),
       r = k.getBoundingClientRect(),
-      v = T.sy < r.top + 44 ? -8 : T.sy > r.bottom - 44 ? 8 : 0;
+      hiz = (460 * dt) / 1000,
+      v = T.sy < r.top + 48 ? -hiz : T.sy > r.bottom - 48 ? hiz : 0;
     if (v) {
       const o = k.scrollTop;
       k.scrollTop += v;
@@ -268,6 +279,7 @@ window.HEYBE_KUR = O => {
     const t = T;
     T = null;
     clearTimeout(t?.tut);
+    t?.b?.classList.remove('tutuyor');
     if (!t?.g) return;
     cancelAnimationFrame(t.saat);
     yut = 1;

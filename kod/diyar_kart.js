@@ -142,7 +142,7 @@
       '+asker',
     );
     kadi(
-      'Sobalı mahkeme',
+      'Ocaklı mahkeme',
       'Sivas kadısı mahkemeyi ocağın dibinde kuruyor. Davacılar ısınmak için dava uyduruyor, sıra kapıdan taşmış. Sıra sende. “Senin davan ne?” diyor kadı, “Yoksa sen de mi üşüdün?”',
       [
         [
@@ -293,7 +293,7 @@
       'Çarşıda bir kardan adam: kavuk, kürk, elinde defter. Çocuklar paşayı yapmış, çok da benzemiş. Asker önünde nöbet tutuyor; yıksa hakaret, yıkmasa hakaret. Güneş de yavaş yavaş çıkıyor.',
       [
         [
-          '“Bekleyin, kendisi istifa eder”',
+          '“Bekleyin, kendisi görevi bırakır”',
           ['dil', 8],
           { k: 1, o: 2, s: -1 },
           'Öğlene kavuk, ikindiye baş gitti. Asker selam durmaya devam etti, neye olduğunu kendi de bilmiyordu.',
@@ -319,7 +319,7 @@
     yer(
       3,
       [10, 13, 21],
-      'Dağın postacısı',
+      'Dağın karcısı',
       'Yolda, sırtında bir çuval karla inen bir adam var. “Şehre kar götürüyorum,” diyor. “Beyin şerbeti için.” Çuval damlıyor, arkasında ıslak bir çizgi. Şehre kaç avuç varır, o da bilmiyor.',
       [
         [
@@ -730,7 +730,7 @@
           'Vurdu, kolunu indirdi, seninkini tuttu.',
         ],
         [
-          'Mührü patatese değil, pilava batır',
+          'Mührü şalgama değil, pilava batır',
           ['cesaret', 9],
           { g: 2, is: 2, k: 1, s: 1 },
           'Bin top sofun üstünde pirinç taneleri kaldı. Güvercinler o gün bütün vergiyi yedi.',

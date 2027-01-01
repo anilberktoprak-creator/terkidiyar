@@ -21,7 +21,7 @@
     };
   new MutationObserver(izle).observe(document.body, { childList: true });
   izle();
-  setInterval(bak, 1000);
+  addEventListener('visibilitychange', bak);
   // Düş haritasının resmi açılışta oyunun dosyalarıyla yarışmasın, onlar bitince insin
   const yuklu = () => setTimeout(() => kok.classList.add('yuklu'), 1500);
   if (document.readyState === 'complete') yuklu();

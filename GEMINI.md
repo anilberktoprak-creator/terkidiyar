@@ -140,11 +140,9 @@ Pages denemelerin bitmesini beklemez, bu yüzden denemeler PR'da yeşil olmadan 
 - Yüklü uygulamalar yeni sürümü sitedeki `windows/surum.json` ve `android/surum.json` dosyalarından öğrenir. Yerlerini ve `ad` alanını koru.
 
 **Bilinen ufak hatalar**
-- `kod/oyun/guc.js`, Marifet açıklaması "İlk iki yılda yakalanırsan" diyor. Doğrusu **ilk dört yıl** (1519-1522, `hatira.js` içinde `KACISSIZ: 1523`). Yalnız yazı yanlış, kural doğru.
 - Taşbaskı temasında `dene:ekran` bazen yarıda kapanıyor. Test tarayıcısı kapanıyor, nedeni bulunamadı.
 - Oyun bitiş ekranı bazı boylarda hâlâ kaydırma isteyebilir.
 
 **Kalanlar**
 - Tokat'ın kendine ait müziği ve isyan olaylarının özel müziği yok. Köpek, kurt, ayı sesleri ile gece, dere, deniz, çarşı ortam sesleri de eksik.
-- Kabak nargile sesleri kulakla kontrol edilmedi. iPhone Safari'de deneme yapılmadı, 2.0.0'ın gerçek Android telefonda denendiğine dair kayıt yok.
-- `gorseller/intro_*.webp` (18 dosya) kodda kullanılmıyor.
+- Kabak nargile sesleri kulakla kontrol edilmedi. iPhone Safari'de deneme yapılmadı, gerçek Android telefonda denendiğine dair kayıt yok.

@@ -11,6 +11,15 @@ const kurDurum = d => {
     al: gv.al && typeof gv.al === 'object' && !Array.isArray(gv.al) ? { ...gv.al } : {},
     bit: Array.isArray(gv.bit) ? [...gv.bit] : [],
   };
+  v.yama =
+    d.yama && typeof d.yama === 'object' && !Array.isArray(d.yama)
+      ? Object.fromEntries(Object.entries(d.yama).filter(([k, y]) => ESYALAR[k] && MIRAS?.YAMALAR?.[y]))
+      : {};
+  v.cile = Array.isArray(d.cile) ? d.cile.filter(c => !!MIRAS?.CILE_MAP?.[c]) : [];
+  v.tk = Array.isArray(d.tk) ? d.tk.filter(n => typeof n === 'string' && !!ESYALAR[n]) : [];
+  v.dost = Array.isArray(d.dost) ? d.dost.filter(q => q && typeof q === 'object' && DOST_[q.id]) : [];
+  v.emanet =
+    d.emanet && typeof d.emanet === 'object' && !Array.isArray(d.emanet) && ESYALAR[d.emanet.esya] ? d.emanet : null;
   return v;
 };
 const uygunMu_ = s =>

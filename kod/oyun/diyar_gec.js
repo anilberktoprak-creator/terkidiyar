@@ -24,7 +24,7 @@ function anadoluAc(id) {
   anadoluCiz();
   const y = o.querySelector('.anyer.secili');
   y?.focus({ preventScroll: true });
-  if (y && EN() < 620) y.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (y && EN() < 620) window.GORUN?.(y, { block: 'nearest', inline: 'center' });
 }
 const anadoluKapa = () => {
   const o = $('anadolu');
@@ -60,12 +60,32 @@ function anadoluCiz() {
   const B = BOLGE[anSec],
     ac = diyarAcik(anSec),
     bu = anSec === S.bol,
+    gezdi = S.gez.includes(anSec),
     P = PIR.find(k => k.bol === anSec) || HEPSI.p_savi,
     bit = S.gv.bit.includes(B.ana),
     kim = Object.values(BOLGE).filter(b => b.kom.includes(anSec)),
-    kp = gecitte();
+    kp = gecitte(),
+    kay = bu ? { mulk: S.mulk, yapi: S.yapi } : S.bolge?.[anSec] || { mulk: {}, yapi: {} },
+    ortS = Object.values(kay.mulk || {}).filter(x => x === 'ortak').length,
+    beyS = Object.values(kay.mulk || {}).filter(x => x === 'bey').length,
+    ypS = Object.keys(kay.yapi || {}).length,
+    sof = !!S.sofra?.[anSec],
+    harAd = (B.har || 'gorseller/harita.webp').replace(/^gorseller\/|\.webp$/g, ''),
+    onizRozet = !ac
+      ? '<span>Kapalı diyar</span>'
+      : gezdi
+        ? [
+            sof ? '<span class="sof">✦ Büyük Sofra</span>' : '',
+            ortS ? `<span>${ortS} ortak yer</span>` : '',
+            beyS ? `<span>${beyS} bey yeri</span>` : '',
+            ypS ? `<span>${ypS} yapı</span>` : '',
+            bit ? '<span class="tam">✓ Ana iş tamam</span>' : '',
+          ]
+            .filter(Boolean)
+            .join('') || '<span>Yolun düştü</span>'
+        : '<span>Keşfedilmeyi bekler</span>';
   $('an-bil').innerHTML =
-    `<div class="anpir"><svg viewBox="40 -84 220 300" aria-hidden="true">${pirSvg(P.pir[1], { bas: 1 })}</svg></div><h2>${B.ad}</h2><p>${B.tan}</p><p class="ankur"><b>Buranın kuralı</b> ${B.kural}</p><p class="anzor"><b>Zorluk</b> ${[0, 1, 2, 3].map(i => `<i class="${i <= Math.min(3, zorN(B)) ? 'dolu' : ''}"></i>`).join('')} ${zorN(B) ? `Zarlar ${zorN(B)} zor, Şüphe ${Math.min(3, zorN(B))}’${NIN[Math.min(3, zorN(B))]} altına inmez` : 'Zarlar olağan'}, ${B.bey} yer beyin</p><div class="antop">${B.top.map(t => `<span style="--t:${TOPLULUK[t][3]}">${TOPLULUK[t][0]} <i>${'●'.repeat(Math.min(elE(), S.top?.[t] || 0))}${'○'.repeat(Math.max(0, elE() - (S.top?.[t] || 0)))}</i></span>`).join('')}</div><p><b>Ana iş</b> ${bit ? GOREV[B.ana].ad + ', bitti' : ac ? GOREV[B.ana].ad : 'Oraya varınca öğrenirsin'}. <b>Pir</b> ${P.pir[0]}</p>${bu ? '<p class="annot">Şimdi buradasın.</p>' : !ac ? `<p class="annot kil">Kilitli. Önce ${kim.map(b => b.ad + ' diyarının ana işini, “' + GOREV[b.ana].ad + '”').join(' ya da ')} bitir.</p>` : kp ? `<button class="ana" data-git="${anSec}">${S.gez.includes(anSec) ? 'Geri dön' : 'Yola düş'}: ${B.ad}<small>${S.gez.includes(anSec) ? (Y('seferB') ? 'Azığın yeter' : 'Yol 2 Rızık götürür') : varisYaz(B) || 'Yola çık'}</small></button>` : taze() ? '<p class="annot">Yol açık. Ama daha yeni geldin, önce biraz yürü.</p>' : `<p class="annot">Yol açık. Çıkmak için ${adi(0)} ya da ${adi(DIYAR().gecit)} durağında ol.</p>`}`;
+    `<div class="an-oniz ${ac ? (gezdi ? 'gez' : 'acik') : 'kilitli'}" style="background-image:url(${RESIM(harAd)})"><div class="an-oniz-iz">${onizRozet}</div></div><div class="anpir"><svg viewBox="40 -84 220 300" aria-hidden="true">${pirSvg(P.pir[1], { bas: 1 })}</svg></div><h2>${B.ad}</h2><p>${B.tan}</p><p class="ankur"><b>Buranın kuralı</b> ${B.kural}</p><p class="anzor"><b>Zorluk</b> ${[0, 1, 2, 3].map(i => `<i class="${i <= Math.min(3, zorN(B)) ? 'dolu' : ''}"></i>`).join('')} ${zorN(B) ? `Zarlar ${zorN(B)} zor, Şüphe ${Math.min(3, zorN(B))}’${NIN[Math.min(3, zorN(B))]} altına inmez` : 'Zarlar olağan'}, ${B.bey} yer beyin</p><div class="antop">${B.top.map(t => `<span style="--t:${TOPLULUK[t][3]}">${TOPLULUK[t][0]} <i>${'●'.repeat(Math.min(elE(), S.top?.[t] || 0))}${'○'.repeat(Math.max(0, elE() - (S.top?.[t] || 0)))}</i></span>`).join('')}</div><p><b>Ana iş</b> ${bit ? GOREV[B.ana].ad + ', bitti' : ac ? GOREV[B.ana].ad : 'Oraya varınca öğrenirsin'}. <b>Pir</b> ${P.pir[0]}</p>${bu ? '<p class="annot">Şimdi buradasın.</p>' : !ac ? `<p class="annot kil">Kilitli. Önce ${kim.map(b => b.ad + ' diyarının ana işini, “' + GOREV[b.ana].ad + '”').join(' ya da ')} bitir.</p>` : kp ? `<button class="ana" data-git="${anSec}">${S.gez.includes(anSec) ? 'Geri dön' : 'Yola düş'}: ${B.ad}<small>${S.gez.includes(anSec) ? (Y('seferB') ? 'Azığın yeter' : 'Yol 2 Rızık götürür') : varisYaz(B) || 'Yola çık'}</small></button>` : taze() ? '<p class="annot">Yol açık. Ama daha yeni geldin, önce biraz yürü.</p>' : `<p class="annot">Yol açık. Çıkmak için ${adi(0)} ya da ${adi(DIYAR().gecit)} durağında ol.</p>`}`;
 }
 function yilDon() {
   Object.assign(S, {
@@ -124,7 +144,12 @@ function bolGec(id) {
   if (!gecitte() || !diyarAcik(id) || id === S.bol) return;
   const ilk = !S.gez.includes(id),
     B = BOLGE[id],
-    eskiAd = DIYAR().ad;
+    eskiBol = S.bol,
+    eskiAd = DIYAR().ad,
+    eskiBey = Object.values(S.mulk || {}).filter(x => x === 'bey').length,
+    eskiOrt = Object.values(S.mulk || {}).filter(x => x === 'ortak').length,
+    eskiSofra = !!S.sofra?.[eskiBol],
+    eskiYapi = Object.keys(S.yapi || {}).length;
   S.bolge[S.bol] = { mulk: S.mulk, yapi: S.yapi, gon: S.gon, yedi: {}, hed: {} };
   const b = S.bolge[id] || { mulk: {}, yapi: {}, gon: {}, yedi: {}, hed: {} };
   Object.assign(S, b);
@@ -156,17 +181,44 @@ function bolGec(id) {
     r: Y('seferB') ? S.r : Math.max(1, S.r - 2),
     ...(ilk ? ilkVaris(B) : {}),
   });
+  if (MIRAS.cileVar(S, 'gurbet') && ilk) {
+    S.nf = Math.min(NFM(), (S.nf || 0) + 1);
+    S.r = Math.min(10, S.r + 1);
+  }
+  if (MIRAS.cileVar(S, 'teftis')) S.nf = Math.min(NFM(), (S.nf || 0) + 1);
   if (S.pir) S.pir.d = 0;
   delete S.iz.kadi;
   if (ilk) S.gez = [...S.gez, id];
   bolgeKur(id);
   mezat(ilk ? B.bey : kural('dersim') ? 1 : 2);
   S.gun.unshift(`${S.yil}: ${eskiAd} geride kaldı, ${B.ad} diyarına vardın`);
-  S.not = ilk
-    ? ''
-    : `Geri döndün, ${Y('seferB') ? 'azığın yetti' : 'yol 2 Rızık götürdü'}. Kurdukların yerinde, beyler de boş durmamış.`;
+  // 3.0.0: Diyar sonu kısa Menakıbname özeti + diyarlar arası siyasi yankı
+  const ozet = `Menakıbname (${eskiAd}): ${
+    eskiSofra
+      ? 'Büyük sofra kuruldu, namın komşu diyara ulaştı.'
+      : eskiOrt >= 3
+        ? `${eskiOrt} ortak yer ve ${eskiYapi} yapı bıraktın.`
+        : eskiBey >= 5
+          ? `Ardında ${eskiBey} bey karesi kaldı; yolda kaçaklar seni sordu.`
+          : 'Yolun izi rüzgâra karıştı, adımın sürdü.'
+  }`;
+  let yanki = '';
+  if (ilk && eskiSofra) {
+    S.tef = Math.min(TEFM(), (S.tef || 0) + 2);
+    S.h = Math.min(10, S.h + 1);
+    yanki = ' Önceki diyarın sofrası buraya haber saldı: Hâl +1, Teftiş +2.';
+  } else if (ilk && eskiBey >= 6) {
+    S.o = (S.o || 0) + 1;
+    yanki = ' Beyden kaçanlar adını duydu: Ortaklık +1.';
+  }
   S.not = (
-    S.not +
+    ozet +
+    yanki +
+    (ilk
+      ? MIRAS.cileVar(S, 'gurbet')
+        ? ' Gurbet hafifliği: Nefes +1, Rızık +1.'
+        : ''
+      : ` Geri döndün, ${Y('seferB') ? 'azığın yetti' : 'yol 2 Rızık götürdü'}. Kurdukların yerinde, beyler de boş durmamış.`) +
     SARAY.haber(S) +
     (S.zrl !== 0 && S.zrl !== 2 && S.yil === HATIRA.KACISSIZ && !S.znd
       ? ' Adın artık defterde: bundan sonra yakalanırsan kaleden çıkış yok.'

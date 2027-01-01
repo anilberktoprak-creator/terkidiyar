@@ -1828,7 +1828,7 @@ button:active:not(:disabled) {
 }
 /* işlemeli zemin */
 body {
-  background: #0e4b52 url(../gorseller/desen_1.svg) 50% 0/620px;
+  background: #0e4b52;
 }
 header {
   position: relative;

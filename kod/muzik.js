@@ -1,18 +1,20 @@
-// MÜZİK YERİNİ BİLİR: olay neyse çalan odur. Oyuncu çalardan parça seçerse üç dakika karışmaz
+// MÜZİK YERİNİ BİLİR: olay neyse çalan odur. Oyuncu çalardan parça seçerse üç dakika karışmaz (büyük geçişler hariç)
 {
   const KIM_ = ['kadi', 'emin', 'subasi', 'bekci', 'kahya'];
+  const AGIR_SON = ['zindan', 'aclik', 'fena', 'molla'];
   let simdi = '',
     bas = 0,
     bos = 0,
     sonG = -1e9,
     eski = -1,
-    yurt = null;
+    yurt = null,
+    sonEski = -1;
   const G = document.getElementById('giris');
   const diyarin = b => SES.parcalar.find(p => p.bol === b && (!SES.uygun || SES.uygun(p.ad)))?.ad || '';
+  const bul = a => SES.parcalar.findIndex(p => p.ad === a);
   // dönen: hangi parça, ne kadar öncelikli
   function gerekli(S) {
-    if (S.f === 'son')
-      return ['zindan', 'aclik', 'fena', 'molla'].includes(S.son) ? 'Yol burada bitti' : S.son ? 'Menzil' : '';
+    if (S.f === 'son') return AGIR_SON.includes(S.son) ? 'Yol burada bitti' : S.son ? 'Menzil' : '';
     if (S.ruya) return 'Heyhat';
     if (S.f === 'semah') return 'Halka zikri';
     if (S.zn) return 'Taş oda';
@@ -25,6 +27,21 @@
   window.MUZIKYER = {
     gerekli,
     hal: () => simdi,
+    // Yol Külliyatı'nda büyük son sahnesi yeniden izlenirken uygun müziği geçici çalar, kapanınca eski parçaya döner
+    sonCal(id) {
+      const ad = AGIR_SON.includes(id) ? 'Yol burada bitti' : 'Menzil',
+        i = bul(ad);
+      if (i < 0 || SES.hal().dur) return;
+      sonEski = SES.hal().parca;
+      if (sonEski !== i) SES.sec(i, 1);
+    },
+    sonBitir() {
+      if (sonEski >= 0) {
+        const hedef = sonEski;
+        sonEski = -1;
+        if (!SES.hal().dur && SES.hal().parca !== hedef) SES.sec(hedef, 1);
+      }
+    },
     // karışık çalarken mevsime ve diyara uyan parça öne geçer
     oner() {
       const S = window.OYUN?.durum?.();
@@ -55,6 +72,7 @@
     kapS = S.s;
     if (vur && t - kapT > 15000) {
       kapT = t;
+      SES.egil?.(0.38, 1800);
       SES.efekt('kapi');
     }
   }, 250);
@@ -65,24 +83,40 @@
       window.INTRO?.acikMi() ||
       window.FINAL?.acikMi() ||
       window.EGITIM?.acikMi() ||
+      window.LEVHA?.acikMi?.() ||
       document.hidden
     ) {
       simdi = '';
+      SES.gerilim?.(0, false);
+      SES.yanki?.(0);
       return;
     }
-    const h = SES.hal(),
-      t = performance.now(),
-      bul = a => SES.parcalar.findIndex(p => p.ad === a);
+    const S = OYUN.durum(),
+      h = SES.hal(),
+      t = performance.now();
     if (h.dur || SES.durum() !== 'running') return;
+    const k = S.f === 'kart' ? OYUN.bilgi(S.kart) : null,
+      yakin = !!(k && (/^(teftis|hf_)/.test(S.kart) || KIM_.includes(k.kim)));
+    SES.gerilim?.(S.s || 0, yakin);
+    SES.yanki?.(S.ruya || k?.pir ? 0.3 : (S.h || 0) >= 7 ? ((S.h || 0) - 6) * 0.06 : 0);
     if (simdi && h.parca !== bul(simdi)) simdi = '';
-    const g = gerekli(OYUN.durum()),
-      hafif = g === 'Kapıda biri var';
-    if (g && g !== simdi && (!hafif || (!simdi && t - sonG > 45000)) && t - SES.elle() > 180000) {
+    const g = gerekli(S),
+      hafif = g === 'Kapıda biri var',
+      buyuk = !!g && !hafif && g !== 'Teber düğünü';
+    if (g && g !== simdi && (!hafif || (!simdi && t - sonG > 45000)) && (buyuk || t - SES.elle() > 180000)) {
       if (!simdi) eski = h.parca;
       simdi = g;
       bas = t;
       bos = 0;
-      if (h.parca !== bul(g)) SES.gir(bul(g));
+      const gi = bul(g);
+      if (gi >= 0 && h.parca !== gi) {
+        if (g === 'Taş oda' || g === 'Yol burada bitti') {
+          SES.egil?.(0.08, 1100);
+          setTimeout(() => {
+            if (simdi === g && !SES.hal().dur) SES.gir(gi);
+          }, 950);
+        } else SES.gir(gi);
+      }
     } else if (simdi) {
       if (g === simdi) bos = 0;
       else bos ||= t;
@@ -94,12 +128,12 @@
         SES.don(ayni ? 0 : eski);
       }
     } else {
-      // yeni bir diyara varınca oranın müziği girer
-      const b = OYUN.durum().bol,
+      // yeni bir diyara varınca oranın müziği girer (karışık kapalıyken de elle yakın zamanda değiştirilmediyse)
+      const b = S.bol,
         i = bul(diyarin(b));
       if (b !== yurt) {
         yurt = b;
-        if (i >= 0 && i !== h.parca && h.sirayla && t - SES.elle() > 180000) SES.gir(i);
+        if (i >= 0 && i !== h.parca && t - SES.elle() > 180000) SES.gir(i);
       }
     }
   }, 700);

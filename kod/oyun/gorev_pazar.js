@@ -270,8 +270,13 @@ const tezBedel = n => {
 };
 const tezgah = () => {
   const L = Object.keys(TEZGAH).filter(n => !S.e.includes(n) && MIRAS.acikEsya(n)),
-    h = S.d * 5 + S.kon + (S.don || 0) * 3;
-  return L.map((n, i) => [(i * 7 + h * 3) % 11, n])
+    h = S.d * 5 + S.kon + (S.don || 0) * 3,
+    karma = n => {
+      let x = h * 31 + 17;
+      for (let i = 0; i < n.length; i++) x = (x * 33 + n.charCodeAt(i)) % 997;
+      return x - (MIRAS.SIR_ESYA?.[n] ? 180 : 0);
+    };
+  return L.map(n => [karma(n), n])
     .sort((a, b) => a[0] - b[0])
     .slice(0, Y('sath4') ? 4 : 3)
     .map(q => q[1]);

@@ -115,8 +115,8 @@ body:has(#levha:not([hidden])) #sonsahne {
   gap: 8px;
 }
 .lv-gec button {
-  min-height: 38px;
-  padding: 4px 14px;
+  min-height: 40px;
+  padding: 6px 14px;
   border-radius: 3px 14px;
   border: 1.5px solid #e0a92e70;
   background: #232757;
@@ -568,14 +568,14 @@ body:has(#levha:not([hidden])) #sonsahne {
   opacity: 0.8;
 }
 .lv-soz button {
-  min-height: 0;
-  padding: 4px 10px;
+  min-height: 38px;
+  padding: 6px 12px;
   border-radius: 3px 10px;
   border: 1.5px solid #1f4e8c;
   background: #fff9ec;
   color: #1f4e8c;
   font:
-    700 14px/1.1 Alegreya,
+    700 14.5px/1.15 Alegreya,
     serif;
   cursor: pointer;
 }
@@ -583,14 +583,26 @@ body:has(#levha:not([hidden])) #sonsahne {
   background: #1f4e8c;
   color: #fff;
 }
+.lv-modbar button,
+.lv-tipbar button {
+  min-height: 38px;
+  padding: 6px 12px;
+}
+.lv-fisil {
+  white-space: normal;
+  max-width: min(92%, 340px);
+  text-align: center;
+}
 
-/* Hareket azaltılmışsa tüm levha animasyonları sakinleşir */
+/* Hareket azaltılmışsa veya hafif modda tüm sürekli levha animasyonları sakinleşir */
 html.az .lv-kutu,
 html.az .lv-pir-nur,
 html.az .lv-halka,
 html.az .lv-buyuk-ik,
 html.az .lv-sah.canlan .lv-buyuk-ik,
-html.hafif .lv-halka {
+html.hafif .lv-halka,
+html.hafif .lv-pir-nur,
+html.hafif .lv-buyuk-ik {
   animation: none !important;
 }
 

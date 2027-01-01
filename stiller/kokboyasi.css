@@ -9,7 +9,20 @@ html.t-kokboyasi {
   background: #22405a url(../gorseller/kp_duvar.webp) 0 0/240px;
 }
 /* YAZMA BORDÜRÜ: haritanın kenarındaki damgalı şerit bütün büyük kutularda aynıdır */
-html.t-kokboyasi :is(.yaprak .kutu, .ankutu, .dkutu, .i-kutu, .kitap, #giris .g-dede, .eg-liste > div) {
+html.t-kokboyasi
+  :is(
+    .yaprak .kutu,
+    .ankutu,
+    .dkutu,
+    .i-kutu,
+    .kitap,
+    #giris .g-dede,
+    .eg-liste > div,
+    .lv-kutu,
+    .kl-bol,
+    .dykutu,
+    #muzik .mz-kutu
+  ) {
   border: 0 solid #0000;
   border-image: url(../gorseller/kp_bordur.webp) 56 / 12px / 0 round;
   border-radius: 0;
@@ -98,4 +111,29 @@ html.t-kokboyasi #sonsahne h2 {
   padding: 2px 26px 8px;
   background: #2b1b13e6;
   outline: 2px solid #c78d2e;
+}
+/* 3.0.0: Kökboyası Perde #levha ve 2.1 el işi cilası */
+html.t-kokboyasi #levha .lv-pir .lv-sah {
+  background: radial-gradient(circle at 50% 44%, #2a557a 0%, #16304a 66%, #0f1d2e 100%) !important;
+}
+html.t-kokboyasi #levha .lv-dus .lv-sah {
+  background: radial-gradient(circle at 50% 40%, #4e2d52 0%, #24162d 66%, #140d1a 100%) !important;
+}
+html.t-kokboyasi #levha .lv-cile .lv-sah {
+  background: radial-gradient(circle at 50% 44%, #6e261c 0%, #341310 68%, #1c0b0a 100%) !important;
+}
+html.t-kokboyasi .cile-sec:has(input:checked),
+html.t-kokboyasi .isle-esya button.secili,
+html.t-kokboyasi .emanet-liste label:has(input:checked) {
+  background: #f0d7a2;
+  border: 2px solid #a62c22;
+}
+html.t-kokboyasi .kl-sek button[aria-selected="true"] {
+  background: #a62c22;
+  color: #f8ecd0;
+  border-color: #c78d2e;
+}
+html.tel.t-kokboyasi :is(.lv-kutu, .kl-bol, .dykutu) {
+  border-image: none !important;
+  box-shadow: 0 0 0 3px #5a2a1c !important;
 }

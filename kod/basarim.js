@@ -213,6 +213,7 @@
     hb.className = '';
     void hb.offsetWidth;
     hb.className = 'var';
+    window.SES?.egil?.(0.45, 2200);
     setTimeout(() => window.SES?.efekt('cerag'), 350);
     setTimeout(() => {
       hb.className = 'git';
@@ -268,7 +269,9 @@
     kok.style.setProperty('--ust', K[1]);
     kok.style.setProperty('--alt', K[2]);
     kok.dataset.k = kp;
-    kok.innerHTML = `<div class="b-ust"><div class="b-ad"><h2>Kırk Makam</h2><p>${n === 40 ? 'Kırk çerağ da yandı.' : `${n} / 40 çerağ yandı`}</p></div><div class="b-kapilar" role="tablist" aria-label="Dört kapı">${KAPI4.map((q, i) => `<button role="tab" data-kapi="${i}" aria-selected="${i === kp}" class="${kacY(i) === 10 ? 'dolu' : ''}" style="--r:${q[3]}"><b>${q[0]}</b><small>${kacY(i)} / 10</small></button>`).join('')}</div><button class="b-kapat">Kapat</button></div>
+    const cileBit = (window.MIRAS?.cileListe?.() || []).filter(q => q.bitti);
+    const cileYazi = cileBit.length ? ` · ${cileBit.length}/${window.MIRAS.CILELER.length} çile mührü` : '';
+    kok.innerHTML = `<div class="b-ust"><div class="b-ad"><h2>Kırk Makam</h2><p>${n === 40 ? 'Kırk çerağ da yandı.' : `${n} / 40 çerağ yandı`}${cileYazi}</p>${cileBit.length ? `<div class="b-cileler">${cileBit.map(q => `<span style="--cr:${q.r}">${q.muhur}</span>`).join('')}</div>` : ''}</div><div class="b-kapilar" role="tablist" aria-label="Dört kapı">${KAPI4.map((q, i) => `<button role="tab" data-kapi="${i}" aria-selected="${i === kp}" class="${kacY(i) === 10 ? 'dolu' : ''}" style="--r:${q[3]}"><b>${q[0]}</b><small>${kacY(i)} / 10</small></button>`).join('')}</div><button class="b-kapat">Kapat</button></div>
 <div class="b-sahne"><div class="b-isin" aria-hidden="true"></div>${kp === 3 ? '<img class="b-nur" src="' + RESIM('makam_nur') + '" width="1000" height="1040" alt="Merdivenin sonunda, yüzü nurdan ibaret, dizinde Zülfikar’la oturan Hazreti Ali"><svg class="b-parla" viewBox="0 0 1000 1040" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><radialGradient id="bparla"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".3" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient><circle cx="500" cy="300" r="330" fill="url(#bparla)"/></svg>' : `<button class="b-gec" data-kapi="${kp + 1}" aria-label="${KAPI4[kp + 1][0]} kapısına geç">${tacKapi(kp)}<span>${KAPI4[kp + 1][0]} kapısı</span></button>`}</div>
 <ol reversed start="${kp * 10 + 10}" class="${yon ? (yon > 0 ? 'cik' : 'in') : ''}">${D.map((m, i) => {
       const v = !!H.a[m.k],
