@@ -9,6 +9,7 @@ const ADRES = 'celalname://oyun/',
     html: 'text/html; charset=utf-8',
     js: 'text/javascript; charset=utf-8',
     css: 'text/css; charset=utf-8',
+    json: 'application/json; charset=utf-8',
     webmanifest: 'application/manifest+json',
     webp: 'image/webp',
     png: 'image/png',
@@ -28,7 +29,8 @@ let pencere = null;
 async function ver(istek) {
   try {
     const u = new URL(istek.url),
-      yol = path.join(OYUN, decodeURIComponent(u.pathname));
+      pn = !u.pathname || u.pathname === '/' ? '/index.html' : decodeURIComponent(u.pathname),
+      yol = path.join(OYUN, pn);
     if (u.host !== 'oyun' || !yol.startsWith(OYUN + path.sep)) return new Response(null, { status: 403 });
     return new Response(await fs.promises.readFile(yol), {
       headers: { 'content-type': TUR[path.extname(yol).slice(1)] || 'application/octet-stream' },
@@ -38,7 +40,7 @@ async function ver(istek) {
   }
 }
 const disari = url => {
-  if (/^https:\/\//.test(url)) shell.openExternal(url);
+  if (/^https?:\/\//.test(url)) shell.openExternal(url);
 };
 
 function ac() {
@@ -73,7 +75,9 @@ function ac() {
     e.preventDefault();
     w.executeJavaScript("document.getElementById('tamdugme')?.click()", true).catch(() => {});
   });
-  w.session.setPermissionRequestHandler((_, izin, cevap) => cevap(izin === 'fullscreen'));
+  w.session.setPermissionRequestHandler((_, izin, cevap) =>
+    cevap(izin === 'fullscreen' || izin === 'clipboard-sanitized-write'),
+  );
   w.on('render-process-gone', (_, d) => {
     if (d.reason === 'clean-exit') return;
     dialog.showErrorBox('Celâlname', 'Oyun beklenmedik biçimde durdu, yeniden açılıyor. Kaydın duruyor.');

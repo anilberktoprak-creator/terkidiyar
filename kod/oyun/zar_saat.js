@@ -159,7 +159,7 @@ function at() {
   $('olay')
     .querySelectorAll('button')
     .forEach(b => (b.disabled = true));
-  if (EN() < 620) $('tahta').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  if (EN() < 620) window.GORUN?.($('tahta'), { block: 'center' });
   setTimeout(() => zk.remove(), 1950);
   beklet(1950, () => {
     zk.remove();

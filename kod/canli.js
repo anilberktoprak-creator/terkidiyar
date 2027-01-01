@@ -364,7 +364,12 @@
               if (!d.isConnected) return;
               const r = s.getBoundingClientRect();
               toz(r.left + r.width / 2, r.top + r.height / 2, [9, 6, 4, 2][n], [90, 64, 40, 24][n]);
-              if (n && n < 3) window.SES?.efekt(n === 1 ? 'tikir' : 'tikir2');
+              if (n && n < 3) {
+                window.SES?.zarSesi
+                  ? window.SES.zarSesi(window.TEMA || '', n)
+                  : window.SES?.efekt(n === 1 ? 'tikir' : 'tikir2');
+                if (window.TEL && !AZ && i === 0) navigator.vibrate?.(n === 1 ? 14 : 8);
+              }
             },
             i * 85 + v * 1380,
           ),

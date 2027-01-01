@@ -60,7 +60,7 @@
       S = window.OYUN?.durum() || {};
     } catch (e) {}
     return [
-      `Celâlname ${window.SURUM}${window.UYGULAMA ? ' (uygulama)' : ''}`,
+      `Celâlname ${window.SURUM}${window.UYGULAMA ? ' (Android)' : location.protocol === 'celalname:' ? ' (Windows)' : ''}`,
       `Yer: ${['bol', 'kon', 'd', 'yil', 'adim', 'f', 'kart', 'tip', 'zrl'].map(a => a + '=' + S[a]).join(' ')}`,
       `Cihaz: ${navigator.userAgent}, ${innerWidth}x${innerHeight}`,
       ...L.map(h => `${h.t} sn: ${h.m}\n${h.s}`),
@@ -137,7 +137,8 @@
           yenile(1);
         },
         kenar() {
-          yaz(KENAR, localStorage.getItem(K));
+          const ham = localStorage.getItem(K) || '';
+          if (ham.length < 120000) yaz(KENAR, ham);
           localStorage.removeItem(K);
           yenile(0);
         },
@@ -154,7 +155,7 @@
     if (yazilmadi++) return;
     setTimeout(() => {
       if (kutu || !yazilmadi || !window.GIRIS) return void (yazilmadi = 0);
-      const nerede = window.UYGULAMA ? 'Telefon' : 'Tarayıcı';
+      const nerede = window.UYGULAMA ? 'Telefon' : location.protocol === 'celalname:' ? 'Uygulama' : 'Tarayıcı';
       pencere(
         `<h2 id="h-bas">Kaydın yazılamıyor</h2><p id="h-soz">${nerede} oyunu kaydetmeye izin vermiyor. Yeri dolmuş ya da izni kapalı olabilir. Oynamayı sürdürebilirsin, ama oyunu kapatırsan son adımların kaybolur. Kapatmadan önce kaydını dosyaya indir.</p><div class="h-tus"><button class="bas" data-h="indir">Kaydı dosyaya indir</button><button data-h="kapat">Kapat, oyuna dön</button></div><p class="h-alt" role="status">Dosyayı sonra da indirebilirsin: ana menüde “Kaydet”, orada “Dosya olarak indir”.</p>`,
         {
@@ -179,7 +180,7 @@
     } catch (e) {}
     const ok = oku(K);
     if (!ham || ham === 'null' || (ok?.f && (!window.OYUN || window.OYUN.uygunMu(ok))) || kutu || !window.GIRIS) return;
-    yaz(OKUNMAYAN, ham);
+    if (ham.length < 120000) yaz(OKUNMAYAN, ham);
     const d = [durak[1], durak[0]].map(d => {
         try {
           return JSON.parse(d.s);
@@ -201,7 +202,7 @@
       },
     );
   }
-  addEventListener('load', okunmayan);
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', okunmayan) : okunmayan();
   function oldu(e, m) {
     m = String(m || e?.message || e).slice(0, 300);
     L.unshift({ m, s: String(e?.stack || '').slice(0, 900), t: Math.round(performance.now() / 1000) });

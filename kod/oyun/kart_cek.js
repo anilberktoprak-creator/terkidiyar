@@ -28,6 +28,7 @@ function cek(tur) {
     Math.min(6, GOR[k.id] || 0) * 1.1 +
     Math.random() * 1.6 -
     (k.yer || k.bol ? 1.2 : 0) -
+    (k.sir && !S.gk[k.id] ? 3.5 : 0) -
     (!S.gk[k.id] && k.c.some(c => c.yara && acikMi(c)) ? 2 : 0); // yaranın açtığı kapı biraz öne gelir
   const kp = k => {
     if (S.hep) return 0;

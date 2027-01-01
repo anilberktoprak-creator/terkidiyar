@@ -92,7 +92,7 @@
     o(
       'sv_banaz',
       'Daha asılmamış olan',
-      'Banaz’da bir çocuk değirmen taşına oturmuş, olmayan bir sazı çalıyor. “Büyüyünce asılacakmışım,” diyor, hava durumundan söz eder gibi. “Öyle bir türkü duydum, benim ağzımdandı.”',
+      'Banaz’da bir çocuk değirmen taşına oturmuş, olmayan bir sazı çalıyor. “Büyüyünce asılacakmışım,” diyor, yarınki yağmurdan söz eder gibi. “Öyle bir türkü duydum, benim ağzımdandı.”',
       'Pir Sultan Abdal’ın Banaz’da yaşadığı ve Sivas’ta Hızır Paşa’ya astırıldığı anlatılır. Yaşadığı yüzyıl kesin değildir. Çocuk, zamanın karıştığı bir oyun hayalidir.',
       [
         ['“O türküyü söyleme öyleyse”', { h: 2 }, 'Baktı. “Söylemezsem kim olurum?” dedi. Sustun. Değirmen döndü.'],
@@ -271,7 +271,7 @@
     );
     p(
       'p_pirsultan',
-      ['Pir Sultan Abdal', { deri: '#d59a6c', sakal: '#2b1526', tac: '#c22f25' }],
+      ['Pir Sultan Abdal', { deri: '#d59a6c', sakal: '#2b1526', tac: '#c22f25', cubbe: '#4d3629' }],
       'Boynunda ip olan',
       'Işığın içinden bir adam iniyor. Boynunda ip, elinde saz, ipi kemer gibi beline dolamış. “Ben senden sonrayım,” diyor, “ama asıldığımdan beri vakit bende durmuyor. Sana atılan taşlar değer mi?”',
       'Pir Sultan Abdal’ın kesin yaşadığı tarih bilinmez; 16. ya da 17. yüzyıl denir. Asılırken herkesin attığı taşın değil, dostunun attığı gülün canını yaktığı anlatılır. Buraya tayy-i zamanla gelir.',
@@ -1286,7 +1286,7 @@
       [9, 22, 18],
       'sg_ulak',
       'Şikâyet arzı',
-      'Yolda bir ulak, çantasında kadının arzı. Okuyor, sıkılmış: “Işıklar namaz kılmaz, oruç tutmaz, tekkede saz çalar, gelene geçene ekmek verirler.” Durup soruyor: “Son cümle niye suç?”',
+      'Yolda bir ulak, çantasında kadı efendinin arzı. Okuyor, sıkılmış: “Işıklar namaz kılmaz, oruç tutmaz, tekkede saz çalar, gelene geçene ekmek verirler.” Durup soruyor: “Son cümle niye suç?”',
       'Seyyid Gazi ışıkları hakkında 16. yüzyıl boyunca kadıların şikâyet yazıları gönderdiği bilinir. Bu ulak kurmacadır.',
       [
         [
@@ -2393,7 +2393,7 @@
       'Fırat’ın bu yöresi 1516’ya kadar Memlûk topraklarının kuzey ucuydu. Tulumlu kelek bölgenin eski taşıtıdır. Kelekçi kurmacadır.',
       [
         [
-          'Irmağın ortasında dur, çayını orada iç',
+          'Irmağın ortasında dur, tasını orada doldur',
           { k: 1, h: 2, s: -1 },
           'Çay değildi, ılık suydu. Tam ortada, hiçbir deftere yazılmadan bir ikindi geçti.',
         ],
@@ -3615,4 +3615,63 @@
     null,
     { r: 1, n: 1 },
   ];
+
+  // Dış diyar yaralı kapıları: taşınan yara büyük illerde yeni bir eşik açar (seçenek sona eklenir, sıra bozulmaz)
+  const dkBul = id => {
+    for (const L of Object.values(KARTLAR)) {
+      const k = L.find(q => q.id === id);
+      if (k) return k;
+    }
+  };
+  const DKAPI = [
+    [
+      'cunun',
+      'an_hisar',
+      'Ters heykelle kahkahaya tutuş',
+      { h: 2, k: 2 },
+      'İki ters, bir düz etti. Bekçi başını çevirip baktı, ilk kez ikiniz de ona doğru göründünüz.',
+      'Ankara Hisarı’nda ters bir heykelle gülüşmüş; bekçi o gece sura düz çıkamamış.',
+    ],
+    [
+      'damga',
+      'sg_ulak',
+      'Kolundaki demir izini arzın yanına koy',
+      { s: -2, tf: -2, h: 1 },
+      'Ulak mührü tanıdı, kâğıda baktı, koluna baktı. “Bunun hükmü zaten yazılmış,” dedi, arzı ikiye katlayıp cebine indirdi.',
+      'Seyyid Gazi yolunda ulağa zindan damgasını göstermiş; arz o gün İstanbul’a eksik varmış.',
+    ],
+    [
+      'ofke',
+      'dr_bey',
+      'Yumruğunu sofranın ortasına koy, açma',
+      { g: 2, is: 1, tf: -2 },
+      'Bey yumruğa baktı, babasını düşündü. “Sende de mi kapanmıyor?” dedi. Sofra o akşam pek sessiz dağıldı.',
+      'Pertek sofrasında yumruğunu masaya koymuş; bey o yıl dağ defterini kapatmış.',
+    ],
+    [
+      'ses',
+      'el_yanar',
+      'Kulağındaki hû’yu taşın alevine üfle',
+      { h: 3, n: 1 },
+      'Alev bir an ikiye ayrıldı, sonra tek sesle uğuldadı. Çamaşır seren kadın kulak kabarttı: “İlk defa türkü söylüyor.”',
+      'Yanartaş’ta kulağındaki sesi ateşe üflemiş; taş o gece türkü tutmuş.',
+    ],
+    [
+      'ayak',
+      'at_corba',
+      'Aksak ayağını yere vur, kazanı o usulle döv',
+      { o: 2, r: 2, h: 1 },
+      'Bir uzun, bir aksak. Kırk kol senin aksaklığına uydu. Sabah harisa her yılkinden yumuşak çıktı.',
+      'Musa Dağı’nda harisayı aksak adımın usulüyle dövmüş; kırk kişi bir aksaklığa uymuş.',
+    ],
+  ];
+  for (const [y, id, ad, e, t, m] of DKAPI) {
+    const k = dkBul(id);
+    if (!k) continue;
+    const c = [ad, e, t];
+    c.yara = y;
+    c.kos = S => !!S.yara?.includes(y);
+    k.c.push(c);
+    if (window.MENAKIB?.cumleler) window.MENAKIB.cumleler['yk:' + id] = m;
+  }
 }

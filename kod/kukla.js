@@ -368,7 +368,7 @@
         else sakla(e).setAttribute('clip-path', 'url(#kabkes)');
       }
       const c = renk || '#8f5530',
-        ciplak = !!G.querySelector('.bacak path[d^="M112 400Q104"]');
+        ciplak = !!G.querySelector('.bacak [data-yalin]');
       this.BG = document.createElementNS(NS, 'g');
       this.BG.setAttribute('transform', 'translate(150 0) scale(.84 1) translate(-150 0)');
       this.BG.innerHTML = `<path d="M84 300Q10 330 22 378q40 34 128 14 88 20 128-14 12-48-62-78z" fill="${c}" ${cz()}/><path d="M60 372q60-34 150 6M240 372q-50-30-104-8" fill="none" stroke="${koyu(c, 0.4)}" stroke-width="3.500"/>${ciplak ? CORAP(this.ten, 'none') : CORAP()}`;

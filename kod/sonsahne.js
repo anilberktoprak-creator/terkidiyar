@@ -310,10 +310,11 @@
     }
     g.globalAlpha = 1;
   }
+  let azCiz = 0;
   function don(z) {
     if (!acik) return;
     requestAnimationFrame(don);
-    if (z - son < 30) return;
+    if (z - son < (AZ ? 120 : 30)) return;
     const d = son ? Math.min(0.1, (z - son) / 1000) : 0.03;
     son = z;
     if (document.hidden) return;
@@ -321,8 +322,13 @@
     const h = olay.filter(o => o[0] <= t);
     olay = olay.filter(o => o[0] > t);
     h.forEach(o => o[1]());
-    if (!AZ) for (const k of kisi) k.tik(d);
-    resim(d);
+    if (!AZ) {
+      for (const k of kisi) k.tik(d);
+      resim(d);
+    } else if (!azCiz || h.length) {
+      azCiz = 1;
+      resim(d);
+    }
   }
 
   // oturan derviş ve eşyalar
@@ -529,7 +535,13 @@
       atesYak(812, 706, 1.05);
       h.j('kalp', 0.6);
       d.j('kalp', 1.2);
-      const m = P('gulbahar', 460, 700, 0.68, { yon: 1 });
+      const m = P(
+        B.dost?.includes?.('Gülbahar') || B.dost?.includes?.('gulbahar') ? 'gulbahar' : 'ihtiyar',
+        460,
+        700,
+        0.68,
+        { yon: 1 },
+      );
       m.j('bak');
       return [
         0,
@@ -1013,6 +1025,98 @@
           gul = 0.05;
           ses('sema');
           d.j('gul', 0.8);
+        },
+      ];
+    },
+    // Tahtı terk: keşkül tahtın üstünde kalır, derviş kapıdan çıkıp ufka yürür
+    terk() {
+      zemin('sahne_saray_oda');
+      const TAHT = (x, y) =>
+        `<g transform="translate(${x} ${y})" ${cz(4)}><path d="M-86 0v-184q0-34 86-40 86 6 86 40V0z" fill="#b88424"/><path d="M-66-14v-154q0-22 66-26 66 4 66 26v154z" fill="#8e1d16"/><rect x="-98" y="-76" width="196" height="44" rx="10" fill="#d9a13b"/><rect x="-78" y="-68" width="156" height="24" rx="8" fill="#c22f25"/><path d="M-92-186l18-28 18 28M74-186l-18-28-18 28M-18-218l18-32 18 32" fill="#ffd24a"/></g>`;
+      const KESKUL = (x, y) =>
+        `<g transform="translate(${x} ${y})" ${cz(3.5)}><path d="M-42 0q-6-26 42-28 48 2 42 28z" fill="#9a5c2d"/><path d="M-32-12q32-10 64 0" fill="none" stroke="#ffd24a" stroke-width="3"/><path d="M-36-18q36-32 72 0" fill="none" stroke="#c9932e" stroke-width="3"/></g>`;
+      koy(TAHT(1060, 744));
+      const d = P('dervis', 520, 740, 0.78, { yon: 1 }),
+        v = P('katip', 1320, 736, 0.72),
+        a = P('asker', 1480, 736, 0.72);
+      v.j('selam', 0.6);
+      return [
+        0,
+        () => {
+          d.yuru(930, 145);
+          d.j('dusun', 2.6);
+        },
+        () => {
+          d.j('kalp');
+          sonra(0.7, () => {
+            belir(koy(KESKUL(1060, 676)), 0.6);
+            ses('tik');
+            v.j('sor', 0.8);
+          });
+        },
+        () => {
+          d.bak(-1).yuru(-160, 145);
+          sonra(1.8, () => {
+            for (const k of [v, a]) k.sol(0, 1.2);
+          });
+        },
+        () => {
+          temizle();
+          zemin('canli_yol', 1.8);
+          sac(28, () => ({
+            ...YAGAN(3),
+            r: '#ffe08a',
+            vx: ar(40, 110),
+            vy: ar(-18, -4),
+            b: ar(1.5, 3.2),
+            y: ar(280, 760),
+            w: 7,
+          }));
+          const e = P('dervis', 360, 720, 0.76, { yon: 1 });
+          e.yuru(1260, 120);
+          sonra(2.2, () => ses('nefir'));
+        },
+      ];
+    },
+    // Tahta oturan: yedinci gün defter açılır, kapıda kaşsız bir derviş belirir
+    taht() {
+      zemin('sahne_saray_oda');
+      const TAHT = (x, y) =>
+        `<g transform="translate(${x} ${y})" ${cz(4)}><path d="M-86 0v-184q0-34 86-40 86 6 86 40V0z" fill="#b88424"/><path d="M-66-14v-154q0-22 66-26 66 4 66 26v154z" fill="#16345e"/><rect x="-98" y="-76" width="196" height="44" rx="10" fill="#d9a13b"/><rect x="-78" y="-68" width="156" height="24" rx="8" fill="#8e1d16"/></g>`;
+      koy(TAHT(1060, 744));
+      const d = P('dervis', 1050, 740, 0.8),
+        k1 = P('katip', 1660, 736, 0.72),
+        a1 = P('asker', 1420, 736, 0.72);
+      d.j('dusun', 0.6);
+      return [
+        0,
+        () => {
+          k1.yuru(1280, 150);
+          for (let i = 0; i < 3; i++)
+            sonra(0.4 + i * 0.35, () => {
+              belir(koy(DEFTERYIGIN(860 + (i % 2) * 14, 756 - i * 56)), 0.5);
+              ses('tik');
+            });
+          d.j('goster', 1.4);
+        },
+        () => {
+          const y = P('abdal', -140, 742, 0.78, { yon: 1 });
+          y.yuru(540, 155);
+          a1.j('kiz', 1.8);
+          d.bak(-1).j('sor', 2.4);
+        },
+        () => {
+          for (const k of kisi) if (k.tip === 'abdal') k.j('selam').soz(0.2);
+          d.j('kalp', 1.2);
+          sac(18, () => ({
+            ...YAGAN(3),
+            r: '#2a1a18',
+            vx: ar(-20, 20),
+            vy: ar(10, 34),
+            b: ar(2, 4),
+            y: ar(180, 560),
+            w: 8,
+          }));
         },
       ];
     },

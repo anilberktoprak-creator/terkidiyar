@@ -4,11 +4,14 @@ const DUSMK = 9,
   uykuVar = () => S.mk >= DUSMK && S.h >= 3 && S.ruyad !== S.d;
 function kapilar() {
   const g = (S.dusg ??= []),
-    R_ = KARTLAR.ruya.filter(k => !k.bol || k.bol === S.bol),
+    R_ = KARTLAR.ruya.filter(k => (!k.bol || k.bol === S.bol) && (!k.ayna || k.ayna(S))),
     L = R_.filter(k => !g.includes(k.id) && (k.id !== 'd_torba' || S.e.includes('Fitne torbası'))),
     t = L.filter(k => k.id === 'd_torba'),
-    o = L.filter(k => k.id !== 'd_torba').sort((a, b) => (b.bol ? 1 : 0) - (a.bol ? 1 : 0) || Math.random() - 0.5);
-  const c = [...t, ...o].slice(0, 3);
+    ay = L.filter(k => k.ayna),
+    o = L.filter(k => k.id !== 'd_torba' && !k.ayna).sort(
+      (a, b) => (b.bol ? 1 : 0) - (a.bol ? 1 : 0) || Math.random() - 0.5,
+    );
+  const c = [...t, ...ay, ...o].slice(0, 3);
   if (c.length < 3) {
     const son = g.slice(-6),
       E = R_.filter(k => g.includes(k.id) && k.id !== 'd_torba' && !son.includes(k.id)).sort(() => Math.random() - 0.5);

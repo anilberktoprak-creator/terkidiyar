@@ -269,5 +269,134 @@ html.t-tasbaski .cile-sec:has(input:checked),
 html.t-tasbaski .isle-esya button.secili,
 html.t-tasbaski .emanet-liste label:has(input:checked) {
   background: #ebd8a6;
-  border: 2px solid var(--al);
+  border: 2px solid var(--kirmizi);
+}
+/* 3.0.0: Taşbaskı Heybe yeşil/kırmızı kuralı, yaralı kapı, olasılık rozeti ve #levha kurtarması */
+html.t-tasbaski .dacik .uygun,
+html.t-tasbaski .dheybe button.uygun {
+  background: #d5e2bd !important;
+  border: 1.5px solid #2e5e2e !important;
+  box-shadow: inset 0 0 0 1px #2e5e2e55 !important;
+}
+html.t-tasbaski .dacik .dolu,
+html.t-tasbaski .dheybe button.dolu {
+  background: #ecc7ba !important;
+  border: 1.5px solid #a32c1c !important;
+  box-shadow: inset 0 0 0 1px #a32c1c55 !important;
+}
+html.t-tasbaski .dyer.acikyer button,
+html.t-tasbaski .dheybe.acikyer {
+  box-shadow: 0 0 0 2.5px #2e5e2e !important;
+}
+html.t-tasbaski .dyer.degisir button {
+  box-shadow: 0 0 0 2.5px #b36b1a !important;
+}
+html.t-tasbaski .dyer.ustunde button,
+html.t-tasbaski .dfig.ustunde {
+  box-shadow: 0 0 0 3px var(--kirmizi) !important;
+}
+html.t-tasbaski .dtut {
+  background: #f7ebcd !important;
+  border: 2px solid var(--mur) !important;
+  box-shadow: 0 8px 22px #18151255 !important;
+}
+html.t-tasbaski .dtut[data-is="koy"] {
+  background: #d5e2bd !important;
+  border-color: #2e5e2e !important;
+}
+html.t-tasbaski .dtut[data-is="yanlis"],
+html.t-tasbaski .dtut[data-is="dolu"],
+html.t-tasbaski .dtut[data-is="sinir"] {
+  background: #ecc7ba !important;
+  border-color: #a32c1c !important;
+}
+html.t-tasbaski #olay .sec button.yarali {
+  border-color: var(--kirmizi) !important;
+  box-shadow: inset 0 0 0 2px var(--kirmizi) !important;
+}
+html.t-tasbaski .sec .o {
+  background: #d5e2bd !important;
+  color: #1f441f !important;
+  border: 1px solid #2e5e2e66;
+}
+html.t-tasbaski .sec .o.orta {
+  background: #ebd8a6 !important;
+  color: #4a3512 !important;
+  border-color: #8f671e66;
+}
+html.t-tasbaski .sec .o.az {
+  background: #ecc7ba !important;
+  color: #7a1d14 !important;
+  border-color: #a32c1c66;
+}
+html.t-tasbaski #zar .zyuz {
+  filter: drop-shadow(0 3px 4px #18151266) !important;
+}
+html.t-tasbaski .zarlar.zsah {
+  background: #1815126e !important;
+}
+html.t-tasbaski .dyer button:hover,
+html.t-tasbaski .dheybe button:hover {
+  background: #e3d0a0 !important;
+}
+/* 3.0.0: #levha Taşbaskı el işi gravür sahnesi */
+html.t-tasbaski #levha {
+  background: #181512cc !important;
+}
+html.t-tasbaski #levha .lv-kutu {
+  background: #efe0bc !important;
+  border: 2px solid var(--mur) !important;
+  border-radius: 2px !important;
+  box-shadow:
+    0 0 0 4px #e5d4ae,
+    0 0 0 6px var(--mur),
+    0 18px 46px #181512aa !important;
+}
+html.t-tasbaski #levha .lv-ust {
+  background: #231d18 !important;
+  border-bottom: 2px solid var(--mur) !important;
+}
+html.t-tasbaski #levha .lv-sayac,
+html.t-tasbaski #levha .lv-ust small,
+html.t-tasbaski #levha .lv-ust span {
+  color: #f3dfb1 !important;
+}
+html.t-tasbaski #levha .lv-gec button {
+  background: #362e27 !important;
+  color: #f7ebcd !important;
+  border: 1.5px solid #c4963d !important;
+}
+html.t-tasbaski #levha .lv-gec button:hover:not(:disabled) {
+  background: #c4963d !important;
+  color: #181512 !important;
+}
+html.t-tasbaski #levha .lv-sah {
+  background: radial-gradient(circle at 50% 42%, #3a3128 0%, #231d18 68%, #15120f 100%) !important;
+  border-right: 2px solid var(--mur) !important;
+}
+html.t-tasbaski #levha .lv-pir .lv-sah {
+  background: radial-gradient(circle at 50% 44%, #354c5c 0%, #1d2932 66%, #13181d 100%) !important;
+}
+html.t-tasbaski #levha .lv-dus .lv-sah {
+  background: radial-gradient(circle at 50% 40%, #44384e 0%, #231c2a 66%, #151118 100%) !important;
+}
+html.t-tasbaski #levha .lv-cile .lv-sah {
+  background: radial-gradient(circle at 50% 44%, #5c2820 0%, #2a1512 68%, #170d0b 100%) !important;
+}
+html.t-tasbaski #levha .lv-bilgi {
+  background: #efe0bc !important;
+  color: var(--mur) !important;
+}
+html.t-tasbaski #levha .lv-izle-btn {
+  background: var(--kirmizi) !important;
+  color: #f7ebcd !important;
+}
+html.t-tasbaski #levha .lv-izle-btn:hover {
+  background: #8e2317 !important;
+}
+html.t-tasbaski #levha .lv-soz button:hover,
+html.t-tasbaski #levha .lv-modbar button:hover,
+html.t-tasbaski #levha .lv-tipbar button:hover {
+  background: #dcc078 !important;
+  color: var(--mur) !important;
 }

@@ -1,5 +1,21 @@
 // Ekran genişliği: telefon yan çevrilse de telefon düzeninde kalır, bu yüzden genişlik soruları 390 üzerinden cevaplanır
 const EN = () => (window.TEL ? 390 : innerWidth);
+// 3.0.0: Merkezî ve koşullu kaydırma yardımcısı (mobilde ve klavye açıkken zıplamayı önler)
+window.GORUN = (e, o = {}) => {
+  if (!e || !e.isConnected) return;
+  const r = e.getBoundingClientRect(),
+    pay = o.pay ?? 56,
+    icinde = r.top >= pay && r.bottom <= innerHeight - pay && r.left >= 0 && r.right <= innerWidth;
+  if (icinde && !o.zorla) return;
+  const yumusak = o.smooth && !window.AZ && !window.TEL && EN() >= 620;
+  try {
+    e.scrollIntoView({
+      block: o.block || 'nearest',
+      inline: o.inline || 'nearest',
+      behavior: yumusak ? 'smooth' : 'auto',
+    });
+  } catch (err) {}
+};
 // Stil dosyalarındaki genişlik koşulları da telefonda 390 üzerinden bir kez çözülür; yön, yükseklik ve ötekiler olduğu gibi kalır
 if (window.TEL) {
   const coz = m => {

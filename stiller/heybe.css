@@ -5,6 +5,14 @@
   -webkit-user-select: none;
   touch-action: pan-y;
 }
+.dyer button.tutuyor,
+.dheybe button.tutuyor {
+  transform: scale(0.97);
+  box-shadow: 0 0 0 2.5px #e0a92e !important;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
 .dyer {
   border-radius: 3px 13px;
   transition: opacity 0.15s;

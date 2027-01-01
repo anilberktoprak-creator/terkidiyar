@@ -5,9 +5,7 @@ $('olay').addEventListener('input', ev => {
   if (ev.target.name === 'zrl') {
     S.zrl = +ev.target.value;
     ev.target.closest('.kapisec').nextElementSibling.innerHTML = zorNe();
-    ev.target
-      .closest('.kapisec')
-      .nextElementSibling.scrollIntoView({ block: 'nearest', behavior: AZ ? 'auto' : 'smooth' });
+    window.GORUN?.(ev.target.closest('.kapisec').nextElementSibling, { block: 'nearest', smooth: 1 });
     ses('kart');
   }
   if (ev.target.name === 'tip') {

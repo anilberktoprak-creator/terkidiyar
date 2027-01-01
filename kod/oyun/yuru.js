@@ -215,7 +215,7 @@ function yuru(n) {
   $('olay')
     .querySelectorAll('button')
     .forEach(b => (b.disabled = true));
-  if (EN() < 620) $('tahta').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  if (EN() < 620) window.GORUN?.($('tahta'), { block: 'center' });
   const son = () => {
       if (nob === tur) {
         tasKoy(hedef_ % 24);

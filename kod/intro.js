@@ -281,7 +281,7 @@
       if (!acik || window.SOZLUK_?.acikMi()) return;
       if (ev.key === 'Escape') {
         ev.stopImmediatePropagation();
-        if (gorulmus()) kapat();
+        if (gorulmus() || !$('i-atla').hidden) kapat();
       } else if (ev.key === 'ArrowLeft') {
         kok.classList.remove('soru');
         geri();
@@ -310,8 +310,15 @@
       n = m = 0;
       kok.hidden = false;
       kok.classList.remove('cik', 'soru');
-      // Hikâyeyi ilk kez gören toptan atlayamaz: izler ya da tıklayarak ilerler
-      $('i-atla').hidden = !gorulmus();
+      // İlk kez gören de 2 saniye sonra isterse hikâyeyi geçebilir
+      const atla = $('i-atla');
+      atla.textContent = gorulmus() ? 'Atla' : 'Hikâyeyi geç';
+      atla.hidden = !gorulmus();
+      if (!gorulmus()) {
+        setTimeout(() => {
+          if (acik) atla.hidden = false;
+        }, 2000);
+      }
       sahne.innerHTML = '';
       goster(1);
       kok.focus({ preventScroll: true });

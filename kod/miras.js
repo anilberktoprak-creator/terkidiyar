@@ -24,7 +24,7 @@
       muhur: 'Kıtlık mührü',
       soz: 'Ambarlar boş, kazan küçük.',
       yuk: 'Rızık 4 başlar; devir sofrası 1 Rızık verir, tezgâh 1 Adak pahalıdır.',
-      tat: 'Ortak yerler ve aşevi tam doyurur.',
+      tat: 'Az lokma gözü açar: Rızık 3 ve altındayken yürüyüşte Hâl solmaz.',
       r: '#9c5221',
       ik: `<circle cx="24" cy="24" r="18" fill="#9c5221" ${cK}/><path d="M13 24q11 6 22 0-2 11-11 11T13 24z" fill="#f3dfb0" ${cK}/><path d="M18 17l12-6" stroke="#f6e6c8" stroke-width="2.600" stroke-linecap="round"/>`,
     },
@@ -44,7 +44,7 @@
       muhur: 'Defter mührü',
       soz: 'Defterler taze, atlılar yolda.',
       yuk: 'Her diyarda Şüphe tabanı 1 yüksek, Teftiş 2 adım çabuk dolar.',
-      tat: 'İz silmek ve yapı kurmak yolu kurtarır.',
+      tat: 'Sıkı gözetim gözünü açar: yola çıkarken ve her yeni devirde +1 Nefes kazanırsın.',
       r: '#b5352a',
       ik: `<circle cx="24" cy="24" r="18" fill="#b5352a" ${cK}/><path d="M14 14h20v20H14z" fill="#f6e6c8" ${cK}/><path d="M18 20h12M18 25h9M18 30h11" stroke="#2a1a18" stroke-width="2"/>`,
     },
@@ -54,7 +54,7 @@
       muhur: 'Tek don mührü',
       soz: 'Bu can bir kere yürür.',
       yuk: 'Açlık kurtuluşu, kaleden kaçış ve başka donda doğma kapalıdır.',
-      tat: 'Her karar tek ömrün ağırlığını taşır.',
+      tat: 'Tek ömür derin işler: tutan her zarda +1 fazla Feyz kazanırsın.',
       r: '#6a4b9e',
       ik: `<circle cx="24" cy="24" r="18" fill="#6a4b9e" ${cK}/><path d="M24 10l9 14-9 14-9-14z" fill="#f3cf6a" ${cK}/><circle cx="24" cy="24" r="3.500" fill="#2a1a18"/>`,
     },
@@ -64,7 +64,7 @@
       muhur: 'Gurbet mührü',
       soz: 'Gönül zor ısınır, kalabalık dağılır.',
       yuk: 'En fazla 2 adlı yoldaş katılır; her devir dönüşünde Şüphe 1 fazla artar.',
-      tat: 'Yalnız dervişin ve tekkenin ağırlığı öne çıkar.',
+      tat: 'Gurbet yolcuyu hafifletir: her yeni diyara geçişte +1 Nefes ve +1 Rızık bulursun.',
       r: '#3d5a58',
       ik: `<circle cx="24" cy="24" r="18" fill="#3d5a58" ${cK}/><path d="M11 32l8-13 6 8 4-6 8 11z" fill="#f3dfb0" ${cK}/>`,
     },
@@ -239,7 +239,7 @@
     ],
     sair: [
       'Yanık tel',
-      'Deyiş söyleyince 1 dize kulağında kalır; ama her deyiş 1 Rızık götürür',
+      'Deyiş söyleyince 1 dize kulağında kalır ve +1 Hâl gelir; aynı devirde ikinci deyiş 1 Rızık götürür',
       'İki dize yetti, üçüncüyü rüzgâr söyledi.',
       'kok',
       500,
@@ -250,7 +250,7 @@
     ],
     nefirci: [
       'Kısık boynuz',
-      'Siste ya da gece nefir üflemek Teftiş −1 ve Hâl +1 verir; gündüz nefir İsyan getirmez',
+      'Siste ya da gece nefir üflemek Teftiş −1 ve Hâl +1 verir; gündüz nefir İsyan getirir ama Şüphe +1 çeker',
       'Gece üflenen boruyu yalnız uyanıklar duyar.',
       'kok',
       500,
@@ -261,7 +261,7 @@
     ],
     baci: [
       'Kül ocağı',
-      'Ortak yere uğrayınca 1 Adak da gelir (devirde 1); bey toprağında bac 1 artar',
+      'Ortak yere uğrayınca 1 Adak da gelir (devirde 1) ve dilenmeden +1 Gönül doğar; bey toprağında bac 1 artar',
       'Ortak ateşin külü bile bereketlidir.',
       'kok',
       500,
@@ -386,7 +386,7 @@
       id: 'miras_deyis',
       ozl: 1,
       b: 'Kendi sözün karşına çıktı',
-      x: 'Han kapısında genç bir âşık bağlamasını tıngırdatıyor. Kulak kesildin: söylediği senin eski deyişin — “{deyis}”. Bitirince kalabalık başını salladı; biri “Bunu {ad} söylemiş derler” dedi.',
+      x: 'Han kapısında genç bir âşık bağlamasını tıngırdatıyor. Kulak kesildin: söylediği senin eski deyişin — “{deyis}”. Bitirince kalabalık başını salladı; biri “Bunu {ben} söylemiş derler” dedi.',
       n: 'Kurmacadır. Anadolu’da gezgin dervişlerin ve âşıkların deyişleri kendilerinden önce başka diyarlara ulaşırdı.',
       c: [
         [
@@ -450,6 +450,9 @@
   const cerag = () => window.BASARIM?.say?.() || 0;
   const acikEsya = n => !SIR_ESYA[n] || cerag() >= SIR_ESYA[n].cerag;
   const acikKok2 = () => cerag() >= 8;
+  const cileAcik = () => cerag() >= 10 || (window.BASARIM?.hafiza?.()?.son?.length || 0) >= 1 || M.cile.length > 0;
+  const AGIR_EMANET = ['Yol icazeti', 'Sof hırka', 'Munzur suyu', 'Kızıl taç', 'Teslim taşı', 'Müttekâ'];
+  const emanetBedel = esya => (AGIR_EMANET.includes(esya) ? { s: 2, r: -1 } : { s: 1, r: -1 });
 
   const emanetler = () => M.emanet.filter(x => typeof ESYALAR !== 'undefined' && ESYALAR[x.esya]?.[0]);
   function emanetBirak(k) {
@@ -559,6 +562,7 @@
           ...(KARTLAR.vahdet || []),
           ...(KARTLAR.ruya2 || []).filter(k => !/^d_uyan/.test(k.id)),
           ...(KARTLAR.ozruya || []),
+          ...(window.FASIL?.dusler?.() || []),
         ]
       : [];
 
@@ -580,7 +584,8 @@
     acik = 0,
     sek = 'sir',
     donus = null,
-    odak = null;
+    odak = null,
+    silOnay = '';
 
   function kokKur() {
     if (kok || typeof document === 'undefined' || !document.createElement) return;
@@ -597,11 +602,19 @@
       const d = b.dataset;
       if (d.emsil) {
         window.SES?.efekt?.('tik');
+        if (silOnay !== d.emsil) {
+          silOnay = d.emsil;
+          b.textContent = 'Emin misin?';
+          b.classList.add('onayla');
+          return;
+        }
+        silOnay = '';
         M.emanet = M.emanet.filter(x => x.id !== d.emsil);
         yaz();
         ciz();
         return;
       }
+      silOnay = '';
       if (d.lvtur) {
         levhaAc(d.lvtur, d.lvid);
         return;
@@ -810,6 +823,8 @@
     cerag,
     acikEsya,
     acikKok2,
+    cileAcik,
+    emanetBedel,
     kok2: tip => KOK2[tip] || KOK2.meczup,
     emanetler,
     emanetBirak,

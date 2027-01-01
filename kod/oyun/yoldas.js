@@ -20,7 +20,11 @@ function dostAyril(id, ne) {
   }
   return c;
 }
-const acikMi = c => (!c.kos || c.kos(S)) && (!c.tip || c.tip === S.tip) && (!c.yol || rut(...c.yol));
+const acikMi = c =>
+  (!c.kos || c.kos(S)) &&
+  (!c.tip || c.tip === S.tip) &&
+  (!c.yol || rut(...c.yol)) &&
+  (!c.dost || (dostum(c.dost)?.b || 0) >= 4);
 const uslu = e => (e.s < 0 && (e.h < 0 || e.k < 0)) || (e.r > 0 && e.h < 0);
 const kazanc = c => (Array.isArray(c[1]) ? c[2] : c[1]);
 function deger(id, c) {

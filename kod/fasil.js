@@ -1622,6 +1622,16 @@
         .map(q => q[1])
         .join(''),
     kusMu: k => !!k?.rs?.includes('kus'),
+    dusler: () =>
+      Object.entries(MNK).map(([id, m]) => ({
+        id: 'dm_' + id + '1',
+        b: m.ad,
+        kapi: m.kapi || m.ad,
+        x: (OZEL['dm_' + id + '1'] || {}).x || m.ad,
+        n: (OZEL['dm_' + id + '1'] || {}).n || '',
+        c: (OZEL['dm_' + id + '1'] || {}).c || [],
+        dus: 1,
+      })),
     oyna(ad, cb) {
       const k = HEPSI_(S.kart);
       if (ad === 'atis')

@@ -106,6 +106,15 @@ const IPUCU = [
     () => S.f === 'zar' && S.dar >= 3,
     'İçin daralıyor yavrum. Huyuna ters davrandıkça Kabz dolar. Huyuna uygun bir şey yaparsan boşalır.',
   ],
+  [
+    'isle',
+    () =>
+      S.f === 'zar' &&
+      acildi('esya') &&
+      (S.kon === 0 || KARELER[S.kon][1] === 'ziyaret' || ['ocak', 'zaviye'].includes(S.yapi[S.kon])) &&
+      S.tk.some(n => !S.yama?.[n]),
+    'Ocak ya da ziyaret başındasın. “Eşya işle” deyip üstündeki bir eşyaya kalıcı yama ya da mühür vurabilirsin; her yamanın bir gücü, bir de bedeli vardır.',
+  ],
 ];
 let IPG = [];
 try {

@@ -2542,7 +2542,10 @@ body:has(#agac:not([hidden]), #anadolu:not([hidden]), #sozluk:not([hidden])) mai
 /* SON SAHNE */
 @media (min-width: 900px) {
   body:has(#sonsahne:not([hidden])) #bhaber {
-    left: 233px;
+    top: max(16px, env(safe-area-inset-top));
+    left: max(16px, env(safe-area-inset-left));
+    right: auto;
+    bottom: auto;
   }
 }
 #sonsahne h2 {

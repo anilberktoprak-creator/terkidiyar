@@ -576,12 +576,12 @@
         return [];
       }
     },
-    // Yarıdan çoğunu gören için menü artık eğitimi öne çıkarmaz
+    // 1. bölüm (Çekirdek Isınma) bitince menü artık eğitimi zorlamaz; 2-7 isteğe bağlı ustalık bölümüdür
     bitti = i => {
       const L = [...new Set([...oku(), i])];
       try {
         localStorage.setItem('terkidiyar_egitim_bolum', JSON.stringify(L));
-        if (L.length > BOLUM.length / 2) localStorage.setItem('terkidiyar_egitim', '1');
+        if (L.includes(0) || L.length > BOLUM.length / 2) localStorage.setItem('terkidiyar_egitim', '1');
       } catch (e) {}
     };
   let izR = '',
@@ -617,18 +617,24 @@
       yeni !== undefined
         ? sira < 0
           ? 'Hepsi bitti can. Artık yol senin. İstediğin bölüme yine bakabilirsin.'
-          : `“${BOLUM[yeni].ad}” bitti, eyvallah. İstersen sürelim, istersen yola çık, burası kaçmaz.`
+          : yeni === 0
+            ? 'Çekirdek ısınma bitti, eyvallah! Şimdi doğrudan yola çıkabilirsin; 2–7. bölümler isteğe bağlı ustalık rehberidir.'
+            : `“${BOLUM[yeni].ad}” bitti, eyvallah. İstersen sürelim, istersen yola çık, burası kaçmaz.`
         : B.length
           ? sira < 0
             ? 'Hepsini görmüşsün. Neyi unuttuysan ona bak.'
             : 'Hoş geldin. Kaldığın yerden sürelim, ya da istediğin bölümü seç.'
-          : 'Yedi bölüm var, her biri birkaç dakika. Sırayla git derim, ama istediğinden de başlarsın.';
-    lis.innerHTML = `<div class="eg-lkutu"><div class="eg-lust"><div class="eg-yuz" aria-hidden="true">${portreDede()}</div><div><h2>Eğitim</h2><p>${soz}</p></div></div><div class="eg-bol">${BOLUM.map(
+          : '1. bölüm 2 dakikalık çekirdek ısınmadır; onu bitirince doğrudan yola çıkabilirsin. 2–7. bölümler isteğe bağlı ustalık rehberidir.';
+    const ilkMenkibe =
+      yeni === 0
+        ? '<div class="eg-menkibe"><b>İlk Menkıbe Önizlemesi — Çırak Abdal</b><p>“1519 kışında Işıklar zaviyesinden ilk adımını attı. Bir zar, bir semah, bir avuç rızıkla yolun tadına baktı; asıl menkıbe şimdi başlıyor.”</p></div>'
+        : '';
+    lis.innerHTML = `<div class="eg-lkutu"><div class="eg-lust"><div class="eg-yuz" aria-hidden="true">${portreDede()}</div><div><h2>Eğitim</h2><p>${soz}</p></div></div>${ilkMenkibe}<div class="eg-bol">${BOLUM.map(
       (b, i) =>
-        `<button data-b="${i}" class="${B.includes(i) ? 'tamam' : ''}${i === ilk ? ' sira' : ''}"><i style="background-image:url(${RESIM(b.r)})"></i><b>${i + 1}. ${b.ad}</b><small>${b.ne}</small>${B.includes(i) ? '<em>Bitti</em>' : i === ilk ? '<em>Sırada</em>' : ''}</button>`,
+        `<button data-b="${i}" class="${B.includes(i) ? 'tamam' : ''}${i === ilk ? ' sira' : ''}"><i style="background-image:url(${RESIM(b.r)})"></i><b>${i + 1}. ${b.ad}${i === 0 ? ' (Çekirdek)' : ''}</b><small>${b.ne}</small>${B.includes(i) ? '<em>Bitti</em>' : i === ilk ? '<em>Sırada</em>' : ''}</button>`,
     ).join(
       '',
-    )}</div><div class="eg-lalt"><span>${B.length}/${BOLUM.length} bölüm bitti</span><button data-b="cik">Ana menüye dön</button></div></div>`;
+    )}</div><div class="eg-lalt"><span>${B.length}/${BOLUM.length} bölüm bitti</span>${B.includes(0) ? '<button class="bas" data-b="yola">Şimdi gerçek yola çık</button>' : ''}<button data-b="cik">Ana menüye dön</button></div></div>`;
     lis.hidden = false;
     kok.classList.add('listede');
     (lis.querySelector('.sira') || lis.querySelector('button')).focus({ preventScroll: true });
@@ -730,11 +736,7 @@
     kutu.classList.add('gel');
     kok.classList.remove('bekle', 'cekil');
     const e = hedef();
-    if (e) {
-      const r = e.getBoundingClientRect();
-      if (r.top < 70 || r.bottom > innerHeight - 70)
-        e.scrollIntoView({ block: EN() < 860 ? 'center' : 'nearest', inline: 'nearest' });
-    }
+    if (e) window.GORUN?.(e, { block: EN() < 860 ? 'center' : 'nearest', inline: 'nearest' });
     yerles();
     if (!a.y) b.focus({ preventScroll: true });
     else e?.matches('button') && e.focus({ preventScroll: true });
@@ -824,7 +826,10 @@
     const b = ev.target.closest('button');
     if (!b) return;
     if (b.dataset.b === 'cik') bitir(1);
-    else if (b.dataset.b) bolumAc(+b.dataset.b);
+    else if (b.dataset.b === 'yola') {
+      bitir(0);
+      OYUN.yeni();
+    } else if (b.dataset.b) bolumAc(+b.dataset.b);
     else if (b.classList.contains('eg-birak')) listeAc();
     else if (hazir && ADIM[n].y) kok.classList.add('cekil');
     else if (hazir) adim(n + 1);

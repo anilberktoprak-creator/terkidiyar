@@ -78,7 +78,7 @@ window.CALAR_KUR = ({ A, uygula, yaz }) => {
       q('.mz-iz i').style.width = SES.hal().oran * 100 + '%';
     }, 500);
     const s = q('.simdi');
-    s?.scrollIntoView({ block: 'nearest' });
+    window.GORUN?.(s, { block: 'nearest' });
     (s || q('[data-c=kapat]')).focus({ preventScroll: true });
   }
   function kapat() {

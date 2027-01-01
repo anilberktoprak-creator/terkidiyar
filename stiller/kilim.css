@@ -8,7 +8,20 @@ html.t-kilim {
   background: #58211a url(../gorseller/kl_duvar.webp) 0 0/240px;
 }
 /* KİLİM BORDÜRÜ: büyük kutuların kenarı */
-html.t-kilim :is(.yaprak .kutu, .ankutu, .dkutu, .i-kutu, .kitap, #giris .g-dede, .eg-liste > div) {
+html.t-kilim
+  :is(
+    .yaprak .kutu,
+    .ankutu,
+    .dkutu,
+    .i-kutu,
+    .kitap,
+    #giris .g-dede,
+    .eg-liste > div,
+    .lv-kutu,
+    .kl-bol,
+    .dykutu,
+    #muzik .mz-kutu
+  ) {
   border: 0 solid #0000;
   border-image: url(../gorseller/kl_bordur.webp) 56 / 12px / 0 round;
   border-radius: 0;
@@ -29,7 +42,7 @@ html.t-kilim #giris .liste :is(button, .satir):not(.temakart) {
   background: #2b4668 !important;
   border-color: #22130f !important;
 }
-html.t-kilim :is(header > button, #giris .liste button:not(.temakart), #olay .secenek > button):not(:focus-visible) {
+html.t-kilim :is(header > button, #giris .liste button:not(.temakart), #olay .sec > button):not(:focus-visible) {
   outline: 1.5px dashed #efe3c899;
   outline-offset: -5px;
 }
@@ -113,4 +126,30 @@ html.t-kilim #sonsahne h2 {
 }
 html.tel.t-kilim #giris .on {
   background: linear-gradient(#161f36e0, #161f36a6 60%, #161f3640) !important;
+}
+/* 3.0.0: Kilim ve Keçe #levha ve 2.1 el işi cilası */
+html.t-kilim #levha .lv-pir .lv-sah {
+  background: radial-gradient(circle at 50% 44%, #2d557e 0%, #172d48 66%, #0f1b2c 100%) !important;
+}
+html.t-kilim #levha .lv-dus .lv-sah {
+  background: radial-gradient(circle at 50% 40%, #4e2d58 0%, #241632 66%, #140d1d 100%) !important;
+}
+html.t-kilim #levha .lv-cile .lv-sah {
+  background: radial-gradient(circle at 50% 44%, #75251d 0%, #381210 68%, #1e0a09 100%) !important;
+}
+html.t-kilim .cile-sec:has(input:checked),
+html.t-kilim .isle-esya button.secili,
+html.t-kilim .emanet-liste label:has(input:checked) {
+  background: #f0d7a2;
+  border: 2px solid #a63b2c;
+}
+html.t-kilim .kl-sek button[aria-selected="true"] {
+  background: #a63b2c;
+  color: #f4e7ca;
+  outline: 1.5px dashed #efe3c899;
+  outline-offset: -4px;
+}
+html.tel.t-kilim :is(.lv-kutu, .kl-bol, .dykutu) {
+  border-image: none !important;
+  box-shadow: 0 0 0 3px #7d2a20 !important;
 }

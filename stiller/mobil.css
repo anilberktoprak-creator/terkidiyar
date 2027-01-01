@@ -671,19 +671,20 @@ main #tahta .kare > span:not(.tas) {
 }
 #mbuyut {
   position: absolute;
-  left: 8px;
-  bottom: 8px;
-  height: 44px;
-  padding: 0 14px 0 10px;
+  right: 8px;
+  top: 8px;
+  height: 40px;
+  padding: 0 13px 0 10px;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   border-radius: 22px;
   background: #0b1a33e8;
   color: #ffd76a;
   box-shadow: 0 0 0 2px #e0a92e;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 14.5px;
+  z-index: 4;
 }
 #mbuyut svg {
   width: 22px;
@@ -1375,18 +1376,24 @@ main .yaprak {
   }
 }
 
-/* başarım haberi: ince bir şerit, ölçülerin altında */
+/* başarım haberi: alt gezinti çubuğunun hemen üstünde, üst şeridi örtmez */
 #bhaber {
-  top: calc(var(--ust) + var(--ust-b) + 8px);
+  top: auto;
+  left: 50%;
+  right: auto;
+  bottom: calc(var(--alt, 58px) + 10px + env(safe-area-inset-bottom));
   width: max-content;
   max-width: calc(100vw - 24px);
   grid-template-columns: 30px auto;
   gap: 10px;
   padding: 5px 18px 6px 10px;
-  transform: translate(-50%, -260%);
+  transform: translate(-50%, 170%);
+}
+#bhaber.var {
+  transform: translate(-50%, 0);
 }
 #bhaber.git {
-  transform: translate(-50%, -260%);
+  transform: translate(-50%, 170%);
 }
 #bhaber .b-cerag {
   width: 28px;
@@ -2208,6 +2215,54 @@ main > .ortaperde {
   }
   #giris .liste.ilktema .temakart:nth-of-type(1) {
     grid-column: 1;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  /* 3.0.0: yatay telefonda #levha yan yana 2 sütun ve Android çentik güvenli boşluğu */
+  #levha {
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  #levha .lv-kutu {
+    height: calc(100dvh - 16px);
+  }
+  #levha .lv-ust {
+    padding: 6px 12px;
+  }
+  #levha .lv-gov {
+    grid-template-columns: minmax(220px, 0.88fr) minmax(0, 1.12fr) !important;
+    grid-template-rows: 1fr !important;
+  }
+  #levha .lv-sah {
+    border-right: 1.5px solid #e0a92e55 !important;
+    border-bottom: 0 !important;
+    padding: 8px 10px;
+  }
+  #levha .lv-fig {
+    width: min(145px, 24vw);
+    height: min(210px, 60dvh);
+  }
+  #levha .lv-esya-btn {
+    width: 132px;
+    height: 132px;
+  }
+  #levha .lv-halka {
+    width: 118px;
+    height: 118px;
+  }
+  #levha .lv-buyuk-ik {
+    width: 92px;
+    height: 92px;
+  }
+  #levha .lv-bilgi {
+    padding: 10px 14px 14px;
+    gap: 6px;
+  }
+  #levha .lv-bilgi h3 {
+    font-size: 22px;
+  }
+  .cile-liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 @media (orientation: landscape) and (max-height: 350px) {

@@ -1440,11 +1440,16 @@
             } catch (x) {}
             e.disconnect();
           },
-          hemen ? 900 : 5000,
+          hemen ? 900 : SAKLA === 0 ? 2200 : 4800,
         );
       }
       hat = c.createGain();
-      hat.gain.value = dur ? 0 : 1;
+      hat.gain.value = dur ? 0 : 0.001;
+      if (!dur) {
+        const simdi = c.currentTime + (hemen ? 0.02 : 0.12);
+        hat.gain.setValueAtTime(0.001, simdi);
+        hat.gain.linearRampToValueAtTime(1, simdi + (hemen ? 0.25 : 1.4));
+      }
       kaynak = null;
       {
         const k = c.createGain();
@@ -1488,6 +1493,9 @@
   let c,
     muz,
     efk,
+    ortG,
+    geril,
+    yankiG,
     no = 0,
     sonraki = 0,
     saat = 0;
@@ -1497,18 +1505,36 @@
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     c = new AC();
+    c.onstatechange = () => {
+      if (!sus && c.state === 'interrupted') kilitAcildi = 0;
+    };
     const ana = c.createDynamicsCompressor();
+    ana.threshold.value = -6;
+    ana.knee.value = 12;
+    ana.ratio.value = 3;
+    ana.attack.value = 0.008;
+    ana.release.value = 0.18;
     ana.connect(c.destination);
     muz = c.createGain();
     kuru = c.createGain();
     efk = c.createGain();
+    ortG = c.createGain();
+    geril = c.createBiquadFilter();
+    geril.type = 'lowpass';
+    geril.frequency.value = 20000;
+    geril.Q.value = 0.8;
+    yankiG = c.createGain();
+    yankiG.gain.value = 0;
     const r = oda(c),
       ig = c.createGain();
     ig.gain.value = 0.5;
-    muz.connect(ana);
+    muz.connect(geril);
     muz.connect(r);
-    kuru.connect(ana);
+    kuru.connect(geril);
+    geril.connect(ana);
+    geril.connect(yankiG).connect(r);
     efk.connect(ana);
+    ortG.connect(efk);
     r.connect(ig).connect(ana);
     ayarla(A);
     // rüzgâr
@@ -1523,7 +1549,7 @@
     g.gain.value = 0.05;
     ruz = c.createGain();
     ruz.gain.value = 0;
-    h.connect(f).connect(g).connect(ruz).connect(efk);
+    h.connect(f).connect(g).connect(ruz).connect(ortG);
     h.start();
     for (const [hz, m, p] of [
       [0.07, 210, f.frequency],
@@ -1558,21 +1584,25 @@
     const onceMuz = A.muzik;
     Object.assign(A, a);
     if (!c) return;
-    muz.gain.setTargetAtTime(A.muzik * 1.35 * KIS, c.currentTime, 0.1);
-    kuru.gain.setTargetAtTime(A.muzik * DOSYAG * KIS, c.currentTime, 0.1);
+    const k = KIS * EGIL;
+    muz.gain.setTargetAtTime(A.muzik * 1.35 * k, c.currentTime, 0.1);
+    kuru.gain.setTargetAtTime(A.muzik * DOSYAG * k, c.currentTime, 0.1);
     efk.gain.setTargetAtTime(A.efekt * 1.1, c.currentTime, 0.1);
     if (onceMuz === 0 && A.muzik > 0 && !dur && !sus && PARCALAR[parca].dosya && !kaynak)
       dosyaCal(PARCALAR[parca], hat, c.currentTime + 0.2);
   }
   let sus = 0,
     kilitAcildi = 0,
+    kilitSes = null,
     elle_ = -1e9,
     KIS = 1,
+    EGIL = 1,
+    egilT = 0,
     havaS = '',
     havaD = null,
     ruz = null;
   const DOSYAG = 1.1;
-  // yağmur, tipi ve fırtına sesi: aynı hışırtı, başka süzgeç
+  // yağmur, tipi, fırtına ve hazır mekan ortamları (gerçek MP3 gelene kadar sıfır 404 ile yumuşak akustik yatak)
   const HAVAS = {
     yagmur: [
       ['highpass', 1500, 0.045],
@@ -1588,6 +1618,19 @@
     ],
     sis: [['bandpass', 240, 0.05]],
     ic: [['lowpass', 420, 0.05]],
+    gece: [
+      ['bandpass', 3400, 0.018],
+      ['lowpass', 280, 0.028],
+    ],
+    dere: [
+      ['bandpass', 1100, 0.038],
+      ['bandpass', 480, 0.032],
+    ],
+    deniz: [['lowpass', 360, 0.06]],
+    carsi: [
+      ['bandpass', 680, 0.032],
+      ['lowpass', 340, 0.028],
+    ],
   };
   // ORTAM KAYITLARI: gerçek yağmur, rüzgâr, ocak ve kır sesi. İlk gerektiğinde iner; inene kadar, inmezse de hep, yukarıdaki hışırtı çalar.
   // [dosya, seviye, dalga]: dalga varsa ses o kadar saniyede bir kabarıp çekilir, kuşlar hep aynı yerde ötmez
@@ -1642,13 +1685,17 @@
     if (K && !ortb[havaS]) ortamYukle(havaS);
     const kayit = K && ortb[havaS]?.b ? ortb[havaS] : null,
       T = HAVAS[havaS];
-    // kayıtlı rüzgâr çalarken ya da kapalı/ocak/menü halindeyken yapay rüzgâr susar
-    ruz?.gain.setTargetAtTime(!havaS || havaS === 'ocak' || havaS === 'ic' || kayit ? 0 : 1, c.currentTime, 0.9);
+    // kayıtlı rüzgâr çalarken ya da kapalı/ocak/menü/gece/dere/deniz/çarşı halindeyken yapay rüzgâr susar
+    ruz?.gain.setTargetAtTime(
+      !havaS || ['ocak', 'ic', 'gece', 'dere', 'deniz', 'carsi'].includes(havaS) || kayit ? 0 : 1,
+      c.currentTime,
+      0.9,
+    );
     if (!kayit && !T) return;
     const v = (havaD = c.createGain());
     v.gain.value = 0;
     v.gain.setTargetAtTime(1, c.currentTime, 0.9);
-    v.connect(efk);
+    v.connect(ortG);
     if (kayit) {
       const h = c.createBufferSource(),
         w = c.createGain();
@@ -1725,14 +1772,19 @@
       if (!kilitAcildi) {
         kilitAcildi = 1;
         try {
-          const a = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');
-          a.setAttribute('playsinline', '');
-          a.play().catch(() => {
+          if (!kilitSes) {
+            kilitSes = new Audio(
+              'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA',
+            );
+            kilitSes.setAttribute('playsinline', '');
+          }
+          kilitSes.play().catch(() => {
             kilitAcildi = 0;
           });
         } catch (e) {}
       }
     },
+    kilitli: () => !c || c.state !== 'running',
     sustur() {
       sus = 1;
       c?.suspend?.().catch?.(() => {});
@@ -1982,6 +2034,123 @@
       if (a === 'kapi') for (let i = 0; i < 3; i++) bendir(c, efk, t + i * 0.24, 1, 0.5);
       if (a === 'dus') nefir(c, efk, t, frek(4), 1.6, 0.1);
       if (a === 'sema') for (let i = 0; i < 5; i++) bendir(c, efk, t + i * 0.5, i % 2 === 0, 0.6);
+      if (a === 'dustu') {
+        bendir(c, efk, t, 1, 0.55);
+        const h = c.createBufferSource(),
+          f = c.createBiquadFilter(),
+          v = c.createGain();
+        h.buffer = hisir(c);
+        f.type = 'lowpass';
+        f.frequency.value = 320;
+        v.gain.setValueAtTime(0.28, t);
+        v.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        h.connect(f).connect(v).connect(efk);
+        h.start(t, Math.random() * 2);
+        h.stop(t + 0.26);
+      }
+      if (a === 'kopek' || a === 'kurt' || a === 'ayi') {
+        const o = c.createOscillator(),
+          v = c.createGain(),
+          f = c.createBiquadFilter();
+        f.type = 'bandpass';
+        o.type = a === 'kurt' ? 'triangle' : 'sawtooth';
+        const bz = a === 'kurt' ? 390 : a === 'ayi' ? 95 : 250;
+        f.frequency.value = bz * 2.2;
+        f.Q.value = a === 'kurt' ? 4 : 2;
+        o.frequency.setValueAtTime(bz * (a === 'kurt' ? 0.85 : 1.15), t);
+        o.frequency.exponentialRampToValueAtTime(bz * (a === 'kurt' ? 1.45 : 0.72), t + (a === 'kurt' ? 0.7 : 0.22));
+        v.gain.setValueAtTime(0.001, t);
+        v.gain.linearRampToValueAtTime(a === 'kurt' ? 0.14 : 0.18, t + 0.06);
+        v.gain.exponentialRampToValueAtTime(0.001, t + (a === 'kurt' ? 1.25 : 0.34));
+        o.connect(f).connect(v).connect(efk);
+        o.start(t);
+        o.stop(t + (a === 'kurt' ? 1.3 : 0.38));
+      }
+    },
+    // Dinamik gerilim süzgeci (Şüphe 6-9 ve devlet görevlisi) ve mistik yankı (Hâl 7-10 / Pir / Rüya)
+    gerilim(s, yakin) {
+      if (!c || !geril) return;
+      const hz = s >= 9 ? 2400 : s >= 8 ? 4200 : s >= 6 || yakin ? 7800 : 20000;
+      geril.frequency.setTargetAtTime(hz, c.currentTime, 0.85);
+    },
+    yanki(v) {
+      if (!c || !yankiG) return;
+      yankiG.gain.setTargetAtTime(Math.max(0, Math.min(0.34, +v || 0)), c.currentTime, 0.7);
+    },
+    // Sinematik eğilme (ducking): önemli anlarda müziği kısa süreliğine geri çeker
+    egil(oran = 0.28, ms = 1200) {
+      EGIL = Math.max(0.05, Math.min(1, oran));
+      ayarla(A);
+      clearTimeout(egilT);
+      if (ms > 0)
+        egilT = setTimeout(() => {
+          EGIL = 1;
+          ayarla(A);
+        }, ms);
+    },
+    // Ritimle Semah vuruş ve kaçış tınısı
+    vurus(tam) {
+      if (!c || c.state !== 'running' || !A.efekt) return;
+      const t = c.currentTime + 0.005;
+      bendir(c, efk, t, 0, tam ? 0.34 : 0.22);
+      if (tam) can(c, efk, t + 0.01, 2240, 0.045);
+    },
+    kacir() {
+      if (!c || c.state !== 'running' || !A.efekt) return;
+      const t = c.currentTime + 0.005;
+      bendir(c, efk, t, 1, 0.16);
+    },
+    // 5 temaya özel zar akustiği (ceviz, taşbaskı, gölge perdesi, keçe, murakka kemik)
+    zarSesi(tm, n) {
+      if (!c || c.state !== 'running' || !A.efekt) return;
+      const a = n === 1 ? 'tikir' : 'tikir2';
+      const prof = {
+        tasbaski: ['highpass', 1450, 1.24, 0.95],
+        kokboyasi: ['bandpass', 880, 0.92, 0.95],
+        kilim: ['lowpass', 920, 0.82, 0.72],
+        murakka: ['highpass', 1850, 1.32, 0.88],
+      }[tm] || ['peaking', 1250, 1.0, 1.0];
+      if (!efb[a]) return SES.efekt(a);
+      const t = c.currentTime + 0.005,
+        q = c.createBufferSource(),
+        f = c.createBiquadFilter(),
+        v = c.createGain();
+      q.buffer = efb[a];
+      q.playbackRate.value = (0.97 + Math.random() * 0.06) * (EFK[a][2] || 1) * prof[2];
+      f.type = prof[0];
+      f.frequency.value = prof[1];
+      if (prof[0] === 'peaking') f.gain.value = 3;
+      v.gain.value = EFK[a][1] * prof[3];
+      q.connect(f).connect(v).connect(efk);
+      q.start(t);
+    },
+    // Yol Külliyatı eşya levhasında malzemeye göre parlatma sesi
+    esyaSesi(ad) {
+      if (!c || c.state !== 'running' || !A.efekt) return;
+      const t = c.currentTime + 0.01,
+        s = String(ad || '').toLocaleLowerCase('tr');
+      if (/teber|halka|kılıç|tas|ibrik|mühür|ayna|mengûş|çan|yüzük|makas/.test(s)) {
+        can(c, efk, t, 2320, 0.05);
+        can(c, efk, t + 0.08, 2860, 0.035);
+      } else if (/hırka|post|kepenek|heybe|külah|kuşak|çanta|şal|cübbe|yam/.test(s)) {
+        const h = c.createBufferSource(),
+          f = c.createBiquadFilter(),
+          v = c.createGain();
+        h.buffer = hisir(c);
+        f.type = 'bandpass';
+        f.frequency.value = 780;
+        v.gain.setValueAtTime(0.001, t);
+        v.gain.linearRampToValueAtTime(0.14, t + 0.05);
+        v.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        h.connect(f).connect(v).connect(efk);
+        h.start(t, Math.random() * 2);
+        h.stop(t + 0.26);
+      } else if (/çerağ|defter|menakıb|kâğıt|kitap|harf/.test(s)) {
+        SES.efekt('kart');
+      } else {
+        bendir(c, efk, t, 0, 0.26);
+        cal(c, efk, frek(4), t + 0.02, 0.12);
+      }
     },
     // müziği kısar, bitince 1 ile geri açılır
     kis(v) {
@@ -2051,6 +2220,13 @@
     if (document.hidden) c.suspend?.().catch?.(() => {});
     else {
       if (c.state === 'interrupted') kilitAcildi = 0;
+      c.resume().catch(() => {});
+    }
+  });
+  addEventListener('pageshow', () => {
+    if (!c || sus || document.hidden) return;
+    if (c.state !== 'running') {
+      kilitAcildi = 0;
       c.resume().catch(() => {});
     }
   });

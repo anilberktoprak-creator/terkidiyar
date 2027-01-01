@@ -2,7 +2,7 @@
 KARTLAR.pazar.push({
   id: 'tefeci',
   b: 'Tefeci-bezirgân',
-  x: 'Köylü tohumluk için borç almış. Harman gelmiş, borç üçe katlanmış. Bezirgân terazinin başında gülümsüyor, arkasında kadının kâtibi: “Hüccet hüccettir.”',
+  x: 'Köylü tohumluk için borç almış. Harman gelmiş, borç üçe katlanmış. Bezirgân terazinin başında gülümsüyor, arkasında kadı efendinin kâtibi: “Hüccet hüccettir.”',
   n: 'Hikmet Kıvılcımlı, Osmanlı çürümesinin merkezine tefeci-bezirgân sermayeyi koyar: üretmeyen, ürüne el koyan ve devleti kendine ortak eden güç.',
   c: [
     [
@@ -463,7 +463,7 @@ Object.assign(SONLAR, {
   ],
   beka: [
     'Bekâ',
-    'Silindin, geri geldin. Artık ne kaçıyordun ne arıyordun. Bir köyde su taşıdın, bir köyde ölü yıkadın, birinde ihtilalin ekmeğini pişirdin. “Hak nerede?” diye soranlara sıradaki işi gösterdin.',
+    'Silindin, geri geldin. Artık ne kaçıyordun ne arıyordun. Bir köyde su taşıdın, bir köyde ölü yıkadın, birinde ayaklanmanın ekmeğini pişirdin. “Hak nerede?” diye soranlara sıradaki işi gösterdin.',
   ],
 });
 SONLAR.kilic[1] =

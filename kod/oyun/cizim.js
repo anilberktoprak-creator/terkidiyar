@@ -192,22 +192,35 @@ function cizim(odak) {
       )
       .join(
         '',
-      )}</div><div id="tipne">${tipNe()}</div><p class="sor"><b>Hangi kapıdan gireceksin?</b></p>${zorSec('zrl')}<details class="cile-kutu"><summary>Çileler ve Tekke Emaneti <small>${
-      (S.cile?.length ? `${S.cile.length} çile seçili` : 'İsteğe bağlı ustalık mühürleri') +
-      (S.emanet ? ` · Emanet: ${esc(S.emanet.esya)}` : '')
-    }</small></summary><div class="cile-liste">${MIRAS.CILELER.map(
-      q =>
-        `<label class="cile-sec"><input type="checkbox" name="cile" value="${q.id}" ${S.cile?.includes(q.id) ? 'checked' : ''}><svg viewBox="0 0 48 48" aria-hidden="true">${q.ik}</svg><span><b>${q.ad}</b>${q.yuk}<small>${q.tat}</small></span></label>`,
-    ).join('')}${(() => {
-      const em = MIRAS.emanetler();
-      if (!em.length) return '';
-      return `</div><div class="emanet-sec"><b>Tekke Emaneti (isteğe bağlı, başlangıçta Şüphe +1, Rızık −1)</b><div class="emanet-liste"><label><input type="radio" name="emanet" value="" ${!S.emanet ? 'checked' : ''}><span>Emanetsiz (saf yol)</span></label>${em
-        .map(x => {
-          const y = MIRAS.YAMALAR[x.yama];
-          return `<label><input type="radio" name="emanet" value="${esc(x.id)}" ${S.emanet?.id === x.id ? 'checked' : ''}><svg viewBox="0 0 48 48" aria-hidden="true">${ESYALAR[x.esya]?.[3] || ''}</svg><span><b>${esc(x.esya)}</b>${y ? ` (${y.ad})` : ''} · ${esc(x.ad)}</span></label>`;
-        })
-        .join('')}</div></div>`;
-    })()}${MIRAS.emanetler().length ? '' : '</div>'}</details><label class="hepac"><input type="checkbox" id="hepac" ${S.hep ? 'checked' : ''}><span><b>Bütün kapılar açık</b><small>Oyunu biliyorsan işaretle. Boş bırakırsan her şey sırası gelince açılır, Muharrem Dede anlatır.</small></span></label><button class="ana" data-a="basla">Yola çık</button>`;
+      )}</div><div id="tipne">${tipNe()}</div><p class="sor"><b>Hangi kapıdan gireceksin?</b></p>${zorSec('zrl')}${(() => {
+      const cAcik = MIRAS.cileAcik?.(),
+        em = MIRAS.emanetler();
+      if (!cAcik && !em.length) return '';
+      return `<details class="cile-kutu"${!cAcik && em.length ? ' open' : ''}><summary>${cAcik ? 'Çileler ve Tekke Emaneti' : 'Tekke Emaneti'} <small>${
+        (cAcik
+          ? S.cile?.length
+            ? `${S.cile.length} çile seçili`
+            : 'İsteğe bağlı ustalık mühürleri'
+          : 'Önceki dervişinden miras') + (S.emanet ? ` · Emanet: ${esc(S.emanet.esya)}` : '')
+      }</small></summary>${
+        cAcik
+          ? `<div class="cile-liste">${MIRAS.CILELER.map(
+              q =>
+                `<label class="cile-sec"><input type="checkbox" name="cile" value="${q.id}" ${S.cile?.includes(q.id) ? 'checked' : ''}><svg viewBox="0 0 48 48" aria-hidden="true">${q.ik}</svg><span><b>${q.ad}</b>${q.yuk}<small>${q.tat}</small></span></label>`,
+            ).join('')}</div>`
+          : ''
+      }${
+        em.length
+          ? `<div class="emanet-sec"><b>Tekke Emaneti (isteğe bağlı; nadir eşya Şüphe +2, diğerleri +1 ve Rızık −1)</b><div class="emanet-liste"><label><input type="radio" name="emanet" value="" ${!S.emanet ? 'checked' : ''}><span>Emanetsiz (saf yol)</span></label>${em
+              .map(x => {
+                const y = MIRAS.YAMALAR[x.yama],
+                  bd = MIRAS.emanetBedel ? MIRAS.emanetBedel(x.esya) : { s: 1, r: -1 };
+                return `<label><input type="radio" name="emanet" value="${esc(x.id)}" ${S.emanet?.id === x.id ? 'checked' : ''}><svg viewBox="0 0 48 48" aria-hidden="true">${ESYALAR[x.esya]?.[3] || ''}</svg><span><b>${esc(x.esya)}</b>${y ? ` (${y.ad})` : ''} · ${esc(x.ad)} <small>Şüphe +${bd.s}, Rızık ${bd.r}</small></span></label>`;
+              })
+              .join('')}</div></div>`
+          : ''
+      }</details>`;
+    })()}<label class="hepac"><input type="checkbox" id="hepac" ${S.hep ? 'checked' : ''}><span><b>Bütün kapılar açık</b><small>Oyunu biliyorsan işaretle. Boş bırakırsan her şey sırası gelince açılır, Muharrem Dede anlatır.</small></span></label><button class="ana" data-a="basla">Yola çık</button>`;
   const ip = yeni ? '' : ipucu(),
     IP = ip ? `<p class="ipucu"><b>Muharrem Dede</b> ${ip}</p>` : '',
     gn = !yeni && S.kon && !S.ruya ? gonul() : 0,
@@ -283,8 +296,11 @@ function cizim(odak) {
             )
             .join('')}</div><div class="yapilar isle-yama">${Object.values(MIRAS.YAMALAR)
             .map(y => {
-              const yet = Object.entries(y.bedel).every(([a, v]) => S.mz[a] >= v);
-              return `<button data-yama="${y.id}" ${yet ? '' : 'disabled'}><svg class="es" viewBox="0 0 48 48" aria-hidden="true">${y.ik || ''}</svg><span>${y.ad}</span><small><b>${y.arti}</b> · ${y.yuk}. ${y.soz}</small><small class="bd">${Object.entries(
+              const yet = Object.entries(y.bedel).every(([a, v]) => S.mz[a] >= v),
+                varZaten = MIRAS.yamaVar(S, y.id),
+                kep = y.id === 'golge' && S.isles === 'Çoban kepeneği',
+                engel = varZaten ? 'Bu yama üstünde zaten var.' : kep ? 'Çoban kepeneğiyle çakışır.' : '';
+              return `<button data-yama="${y.id}" ${yet && !engel ? '' : 'disabled'}><svg class="es" viewBox="0 0 48 48" aria-hidden="true">${y.ik || ''}</svg><span>${y.ad}</span><small><b>${y.arti}</b> · ${y.yuk}. ${engel || y.soz}</small><small class="bd">${Object.entries(
                 y.bedel,
               )
                 .map(([a, v]) => `<i class="${S.mz[a] < v ? 'yok' : ''}">${malCiz(a)}${v}</i>`)
@@ -405,11 +421,13 @@ function cizim(odak) {
           ? ` <em class="oz" style="color:${MADEN[c.yol[1]]}">${RUTBE[c.yol[0]].ad} ${ROMA[c.yol[1]]}</em>`
           : c.tip
             ? ` <em class="oz">${TIP[c.tip][0]}</em>`
-            : c.yara
-              ? ` <em class="yrk">${yaraCiz(c.yara)}${YARA[c.yara][0]}</em>`
-              : c.ara
-                ? ' <em class="oz">Deyiş</em>'
-                : '',
+            : c.dost
+              ? ` ${yuzCiz(c.dost)}<em class="oz">${DOST_[c.dost].kisa}</em>`
+              : c.yara
+                ? ` <em class="yrk">${yaraCiz(c.yara)}${YARA[c.yara][0]}</em>`
+                : c.ara
+                  ? ' <em class="oz">Deyiş</em>'
+                  : '',
       mc = son ? [] : meclis(k),
       yz = i =>
         mc
@@ -462,7 +480,7 @@ function cizim(odak) {
   }
   if (S.f === 'sonuc') {
     const k = HEPSI[S.kart];
-    H = `<p class="yer">${yer}</p><h2>${k.b}</h2>${IP}${S.sonuc.z ? `<p><b>${S.sonuc.y ? 'Oldu, bedelini ödedin.' : S.sonuc.ok ? 'Tuttu.' : 'Tutmadı.'}</b> ${S.sonuc.z}</p>` : ''}<p>${CANLI.belirt(HEPSI[S.kart].bol ? S.sonuc.t : yerel(S.sonuc.t))}</p><ul class="cip">${S.sonuc.c.map(c => `<li class="${c[1] ? 'kotu' : ''}">${c[0]}</li>`).join('')}</ul>${S.sonuc.yara ? yaraKutu(S.sonuc.yara) : ''}${S.sonuc.dz !== undefined ? DEYIS.kutu(S.sonuc.dz) : ''}${S.sonuc.m?.length ? `<div class="tepki">${S.sonuc.m.map(([id, v]) => `<span class="${v < 0 ? 'kt' : 'iy'}">${yuzCiz(id)}${DOST_[id].kisa} ${v > 0 ? 'memnun' : 'küstü'}</span>`).join('')}</div>` : ''}${S.hm ? `<button class="gvb himb" data-agac="1"><svg class="yuz" viewBox="-6 -6 44 44">${AGACIK}</svg><span>${S.hm} Himmetin var<small>Yol ağacından bir dal aç</small></span></button>` : ''}${S.onc && Y('zaman') && S.zmn !== devirK_(S.onc) ? `<button class="yan tayb" data-a="geri">Tayy-i zaman, bu seçimi geri sar <b>devirde bir</b></button>` : ''}<button class="ana" data-a="devam">Devam et</button>${TARIHNOT.ciz(k.n)}${sozBag(k)}`;
+    H = `<p class="yer">${yer}</p><h2>${k.b}</h2>${IP}${S.sonuc.z ? `<p><b>${S.sonuc.y ? 'Oldu, bedelini ödedin.' : S.sonuc.ok ? 'Tuttu.' : 'Tutmadı.'}</b> ${S.sonuc.z}</p>` : ''}<p>${CANLI.belirt(HEPSI[S.kart].bol ? S.sonuc.t : yerel(S.sonuc.t))}</p><ul class="cip">${S.sonuc.c.map(c => `<li class="${c[1] ? 'kotu' : ''}">${c[0]}</li>`).join('')}</ul>${S.sonuc.izBirakti ? '<p class="hat-iz">✦ Bu söz burada kalmadı.</p>' : ''}${S.sonuc.yara ? yaraKutu(S.sonuc.yara) : ''}${S.sonuc.dz !== undefined ? DEYIS.kutu(S.sonuc.dz) : ''}${S.sonuc.m?.length ? `<div class="tepki">${S.sonuc.m.map(([id, v]) => `<span class="${v < 0 ? 'kt' : 'iy'}">${yuzCiz(id)}${DOST_[id].kisa} ${v > 0 ? 'memnun' : 'küstü'}</span>`).join('')}</div>` : ''}${S.hm ? `<button class="gvb himb" data-agac="1"><svg class="yuz" viewBox="-6 -6 44 44">${AGACIK}</svg><span>${S.hm} Himmetin var<small>Yol ağacından bir dal aç</small></span></button>` : ''}${S.onc && Y('zaman') && S.zmn !== devirK_(S.onc) ? `<button class="yan tayb" data-a="geri">Tayy-i zaman, bu seçimi geri sar <b>devirde bir</b></button>` : ''}<button class="ana" data-a="devam">Devam et</button>${TARIHNOT.ciz(k.n)}${sozBag(k)}`;
   }
   if (S.f === 'son') {
     const s = SONLAR[S.son];
@@ -517,18 +535,32 @@ function cizim(odak) {
   }
   if (S.f === 'son') HIKAYEOYNA.kart(o, S.tip, S.tk);
   {
-    // Ocak başında odun çıtırdar; kışın ve gece dışında, açık yolda kır sesi gelir
-    const ic = ['kadi', 'pazar', 'magara', 'ruya', 'zindan', 'ocak', 'saray', 'saray_oda'].includes(yr),
-      ocak = !yeni && !dus && ['tekke', 'ocak'].includes(yr),
+    // Ocak/matbah başında odun çıtırdar; açıkta gece, deniz, dere, çarşı ya da kır ortamı çalar
+    const ic = ['kadi', 'pazar', 'magara', 'ruya', 'zindan', 'ocak', 'matbah', 'saray', 'saray_oda'].includes(yr),
+      ocak = !yeni && !dus && ['tekke', 'ocak', 'matbah'].includes(yr),
+      gece = !yeni && !dus && !ic && S.f !== 'son' && vakit() === 'gece',
+      ozelOrt =
+        !yeni && !dus && S.f !== 'son'
+          ? yr === 'deniz'
+            ? 'deniz'
+            : yr === 'su'
+              ? 'dere'
+              : yr === 'pazar'
+                ? 'carsi'
+                : gece
+                  ? 'gece'
+                  : ''
+          : '',
       kir =
         !yeni &&
         !dus &&
         !ic &&
+        !ozelOrt &&
         S.f !== 'son' &&
         S.d !== 1 &&
         vakit() !== 'gece' &&
         !['deniz', 'makam', 'tunel', 'obruk'].includes(yr);
-    HAVA.kur(yeni || dus ? '' : havaT(), S.d === 1, ic, ocak ? 'ocak' : kir ? 'acik' : '');
+    HAVA.kur(yeni || dus ? '' : havaT(), S.d === 1, ic, ocak ? 'ocak' : ozelOrt || (kir ? 'acik' : ''));
   }
   HAREKET.sahne({
     odak,
@@ -565,8 +597,7 @@ function cizim(odak) {
   }
   if (odak) {
     o.focus({ preventScroll: true });
-    if (EN() < 620)
-      (S.f === 'zar' ? $('olcu') : o).scrollIntoView({ block: 'start', behavior: AZ ? 'auto' : 'smooth' });
+    if (EN() < 620) window.GORUN?.(S.f === 'zar' ? $('olcu') : o, { block: 'start' });
   }
 }
 let sonGor = '';
@@ -575,6 +606,7 @@ const sonIzle = () =>
     tip: S.tip,
     tk: S.tk,
     ad: S.ad,
+    dost: S.dost.map(d => d.id),
     baslik: SONLAR[S.son][0],
     yazi: yerel(SONLAR[S.son][1]).replace(/<[^>]+>/g, ''),
   });

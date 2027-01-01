@@ -585,5 +585,94 @@
     d_maras: `<path d="M10 60V38q-6-6-4-16l8 6h10l8-6q2 10-4 16l14 4q10 2 10 18z" fill="#d9b98a" ${K}/><path d="M50 44q10-6 8-16" stroke="#d9b98a" stroke-width="5" fill="none"/><circle cx="16" cy="34" r="1.800"/><circle cx="24" cy="34" r="1.800"/>`,
     d_antakya: `<path d="M2 48q8-6 15 0t15 0 15 0 15 0v14H2z" fill="#2b93a0" ${K}/><path d="M60 14H26q-8 0-8 6M60 26H34q-8 0-8 6M60 38H44" stroke="#efe4d2" stroke-width="4" fill="none" stroke-linecap="round"/>`,
     d_konya: `<path d="M12 60V34h40v26z" fill="#b9a48a" ${K}/><ellipse cx="32" cy="34" rx="20" ry="7" fill="#2b93a0" ${K}/><path d="M12 34V12h40v22" fill="none" stroke="#8f5530" stroke-width="4"/><path d="M32 12v14" stroke="#ffe3a0" stroke-width="2"/>`,
+    d_murekkep: `<path d="M14 58V22h36v36z" fill="#8a7763" ${K}/><path d="M22 36h20v6H22z" fill="#1e1b24"/><path d="M32 42q-6 8 0 16 6-8 0-16z" fill="#1a1826" ${K}/><circle cx="32" cy="28" r="5" fill="#1a1826" stroke="#ffc46a" stroke-width="2"/>`,
+    d_kulterazi: `<path d="M32 10v46M14 22h36M20 56h24" stroke="#e0a92e" stroke-width="3.5" stroke-linecap="round"/><path d="M14 22l-6 18h12zM50 22l-6 18h12z" fill="#8f5530" ${K}/><circle cx="14" cy="37" r="4" fill="#b8b0aa"/><ellipse cx="50" cy="36" rx="4" ry="2.5" fill="#f3cf6a"/>`,
+    d_yarimiz: `<path d="M2 54q30-10 60 0v8H2z" fill="#c98a4a"/><ellipse cx="22" cy="36" rx="6" ry="11" fill="#4a2a20" ${K}/><ellipse cx="42" cy="26" rx="6" ry="11" fill="#2b1526" ${K}/><path d="M18 46l8 6M38 36l8 6" stroke="#ffc46a" stroke-width="2"/>`,
   });
+
+  // 3.0.0 — EK MODÜL 1: Oyuncunun gerçek kararlarına (zindan, Hesap Günü, yara/küsen yoldaş) ayna tutan 3 simgesel düş
+  d(
+    'd_murekkep',
+    'Siyah su akan bir çeşme',
+    'r_kopru',
+    'Çıkmayan mürekkep',
+    'Çölün ortasında taş bir çeşme, oluğundan su yerine koyu mürekkep akıyor. Başında kâtip değil, başparmağı simsiyah senin sağ elin duruyor. Yıkadıkça ellerin değil, çeşmenin taşı kararıyor. Kuyruktakiler susamış, senin çekilmeni bekliyor.',
+    [
+      [
+        'Kararmış parmağını suya değil, kuma sür',
+        { h: 2, da: -2 },
+        'Kum mürekkebi içti, üstünde bir yol çizgisi kaldı. Utanç silinmedi ama yürünür oldu.',
+      ],
+      [
+        'Siyah sudan avuçlayıp iç',
+        ['cesaret', 8],
+        { h: 3, n: 1, s: -1 },
+        'Acıydı, boğazını yaktı. Ağzını açınca kelimeler değil, suskunluğun çıktı; kuyruktakiler suyu duru buldu.',
+        { h: 1, k: 1 },
+        'Dişlerin karardı. Uyanınca herkes güldüğünde korktu, neye korktuklarını bilmeden.',
+      ],
+      [
+        'Çeşmenin oluğunu kır, suyu toprağa sal',
+        { g: 1, is: 1, h: 1 },
+        'Mürekkep toprağa dağılınca kara buğday bitti. Kuyruktakiler ilk kez kâğıtsız doydu.',
+      ],
+    ],
+    { ayna: S => !!(S.znd || S.mek?.n === 'yol' || (S.men || []).some(m => m === 'zn_cikis:3')) },
+  );
+  d(
+    'd_kulterazi',
+    'Dumanı tüten bir terazi',
+    'r_ates',
+    'İki kefeli kül',
+    'Issız harmanda dev bir terazi. Bir kefesinde bir avuç sıcak kül, öbür kefesinde tek bir buğday tanesi. Kül kefesi aşağıda duruyor. Terazinin kolunda bir serçe oturmuş, sana bakıyor: “Hangisini koysan öbürü kalkıyor. Eksiği sen tamamla.”',
+    [
+      [
+        'Külü üfle, buğday yere insin',
+        ['cezbe', 8],
+        { h: 3, o: 1, n: 1 },
+        'Kül gözüne kaçtı, yaşardı. Yaş düşünce tek buğday çatladı, başak verdi. Terazi boşa düştü.',
+        { h: 1, r: -1 },
+        'Kül kıvılcımlandı, avucunu yaktı. Yine de buğdayı düşürmedin.',
+      ],
+      [
+        'Buğdayı serçeye ver, külün yanında kal',
+        { h: 2, G: 1, t: 1 },
+        'Serçe doyup uçtu. Kül soğuyana kadar yanında oturdun; soğuyunca ağırlığı kalmadı.',
+      ],
+      [
+        'Terazinin direğini çekip devir',
+        { g: 2, k: 1 },
+        'Külle buğday birbirine karıştı. Ayırmak artık ne kadı efendinin işiydi ne senin.',
+      ],
+    ],
+    { ayna: S => !!(S.hgun || (S.men || []).some(m => /^(yanik|geyik:2|isyan_y)/.test(m))) },
+  );
+  d(
+    'd_yarimiz',
+    'Kumda tek başına duran bir kazan ve boş bir kın',
+    'r_yol',
+    'Yarım kalan adım',
+    'Kumda yan yana iki ayak izi gidiyor. Tam tepenin sırtında soldaki iz birden duruyor; yanında bir yük bırakılmış — bazen boş bir kın, bazen isli bir kazan, bazen yarım bir defter. Sağdaki iz tek başına devam etmiş ama her adımda biraz daha derine batmış.',
+    [
+      [
+        'Bırakılan yükü omuzla, iki izi tek iz et',
+        ['cesaret', 8],
+        { h: 3, y: 1, da: -2 },
+        'Ağırdı ama omuzun alıştı. Rüzgâr durdu; ileride biri ateş yakmış, iki tas çorba koymuştu.',
+        { r: -1, h: 1 },
+        'Üç adımda dizin büküldü. Yükü indiremedin, sürükledin; iz derinleşti ama silinmedi.',
+      ],
+      [
+        'Yükün başına bir taş dik, kendi izine dön',
+        { h: 2, n: 1, s: -1 },
+        'Taş küçük, rüzgâr büyüktü. Yine de geri dönen olursa yerini bulacaktı.',
+      ],
+      [
+        'Yükü kumun üstünde aç, ne varsa rüzgâra savur',
+        { h: 2, k: 1, o: 1 },
+        'Kuru ekmek kırıntıları, yarım harfler, paslı bir çivi. Rüzgâr hepsini başka başka köylere götürdü.',
+      ],
+    ],
+    { ayna: S => !!((S.yara && S.yara.length > 0) || (S.men || []).some(m => /^(git|helal):/.test(m))) },
+  );
 }

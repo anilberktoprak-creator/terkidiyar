@@ -1016,6 +1016,97 @@
       ],
       'sipahi',
     ),
+    // Dış diyar ve 1519 yeni olaylarından dönen hatıralar
+    h(
+      'an_ahi',
+      ['an_ahi', [0, 1]],
+      'Bir parmak geniş bez',
+      'Kervansaray kapısında bir bezirgân top bezini açıp ölçüyor, homurdanıyor. “Ankara’dan beri bütün soflar bir parmak enli geliyor,” diyor. Yanındaki çırağın cebinden bir parça ekmek düşüyor, arslan şekli verilmiş.',
+      [
+        [
+          '“Arslanın ölçüsüdür”',
+          { o: 2, h: 1 },
+          'Çırak gülümsedi, bezirgân arşını kırdı. Enli bez o kış iki köyü örttü.',
+        ],
+        [
+          'Ekmekten bir lokma iste',
+          { r: 2, G: 1 },
+          'Çırak yarısını verdi: “Arslanhane’den beri elden ele dolaşır bu.”',
+        ],
+      ],
+      'tuccar',
+    ),
+    h(
+      'sg_ulak',
+      ['sg_ulak', [0, 1]],
+      'Eksik kalan arz',
+      'Menzil hanında bir kâtip kâğıdın yırtık ucuna bakıp kaşını çatıyor. “Seyyid Gazi’den gelen arzın son satırı kopmuş,” diyor. “Yerine bir derviş adı yazılmış, mühürsüz.”',
+      [
+        ['“Son satır ekmekti, yediler”', { o: 2, tf: -2 }, 'Kâtip gülmekten hokkayı devirdi. O arz deftere geçmedi.'],
+        [
+          '“Adı doğru yazılmış mı?”',
+          { k: 1, g: 1, h: 1 },
+          'Harfleri okudu, sana baktı. İkiniz de sustunuz, o kadar yetti.',
+        ],
+      ],
+      'katip',
+    ),
+    h(
+      'dr_duvar',
+      ['dr_duvar', [0, 1]],
+      'Koyduğun taşın haberi',
+      'Dağ yolunda Dersim’den dönen bir yolcu seni kolundan tutuyor. “Muhundu’daki duvara koyduğun taş yok,” diyor. “Geçen hafta fırtınada duvar yine bir karış yürümüş, yalnız senin taşın ileri gitmiş.”',
+      [
+        [
+          '“Taş benden aceleciymiş”',
+          { h: 2, n: 1 },
+          'Yolcu cebinden küçük bir çakıl çıkardı: “Bunu da ben aldım, sende dursun.”',
+        ],
+        ['“Duvar nereye gidiyor?”', { o: 2, y: 1 }, '“Nereye gerekse oraya,” dedi. İkiniz aynı yana yürüyordunuz.'],
+      ],
+      'nine',
+    ),
+    h(
+      'el_yanar',
+      ['el_yanar', [0, 1, 2]],
+      'Sönmeyen çıra',
+      'Konak ateşinin başında bir gemici cebinden kararmış bir taş çıkarıyor. “Yanartaş’tan bir abdalın çorba pişirdiği ocaktan aldım,” diyor. “Kuru değil ama ne zaman üflesem kıvılcım verir.”',
+      [
+        [
+          'Bir nefes de sen üfle',
+          { h: 2, r: 1 },
+          'Ateş büyüdü, konaktakilerin yüzü aydınlandı. Kimse soğuktan şikâyet etmedi.',
+        ],
+        [
+          '“O ateşin silsilesi yoktur”',
+          { k: 1, t: 1, h: 1 },
+          'Gemici başını salladı: “Denizde de silsile soran olmaz.”',
+        ],
+      ],
+      'yolcu',
+    ),
+    h(
+      'at_corba',
+      ['at_corba', [0, 1, 2]],
+      'Aynı tadın kokusu',
+      'Bilinmedik bir köyün girişinde burnuna sabaha kadar dövülmüş buğday kokusu geliyor. Kazan başında bir kadın kepçeyi sana uzatıyor: “Musa Dağı’ndan bir yolcu öğretti. Kimin avucu hangisi bilinmesin diye.”',
+      [
+        ['İlk kepçeyi yolculara dağıt', { o: 2, r: 2 }, 'Kazan dibini görmeden köyün iki ucu aynı sofrada buluştu.'],
+        ['Tokmağı üç kere yere vur', { h: 2, G: 1 }, 'Bir uzun, bir es. Kadın şaşırdı: “Demek o yolcu sendin.”'],
+      ],
+      'nine',
+    ),
+    h(
+      'taun_kapisi',
+      ['taun_kapisi', [0, 1, 2]],
+      'Tebeşirle çizilen iz',
+      'Başka bir kasabanın kapısında bekçiler geçene bakıyor ama kimseyi çevirmiyor. Duvara tebeşirle bir tas çizilmiş. “Geçen ay vebalı mahalleye giren bir abdal çizdi,” diyor biri. “O günden beri kimse kapı kapatmıyor, su taşıyor.”',
+      [
+        ['Tasın yanına bir kaşık çiz', { o: 2, h: 2 }, 'Bekçi tebeşiri cebine sakladı. “Bu da bizden kalsın,” dedi.'],
+        ['“Kimse ölmedi mi?”', { h: 1, y: 1, G: 1 }, '“Ölen oldu,” dedi. “Ama yalnız ölen olmadı.”'],
+      ],
+      'yolcu',
+    ),
   ];
 
   // ——— 4. ÇATIŞAN YOLDAŞLAR ——— cat: iki taraf. İlk seçim birinciden, ikinci seçim ikinciden yana, üçüncüsü barıştırmak

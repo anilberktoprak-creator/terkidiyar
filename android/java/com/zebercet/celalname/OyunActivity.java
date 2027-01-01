@@ -6,6 +6,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.graphics.Insets;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
@@ -28,6 +30,9 @@ import android.widget.FrameLayout;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -50,6 +55,12 @@ public class OyunActivity extends Activity {
   private WebView web;
   private String yazilacak;
   private ValueCallback<Uri[]> secici;
+  private AudioFocusRequest sesOdak;
+  private final AudioManager.OnAudioFocusChangeListener sesDinle =
+      new AudioManager.OnAudioFocusChangeListener() {
+        @Override
+        public void onAudioFocusChange(int f) {}
+      };
 
   @Override
   protected void onCreate(Bundle b) {
@@ -166,8 +177,36 @@ public class OyunActivity extends Activity {
     if (var) tamEkran();
   }
 
+  @SuppressWarnings("deprecation")
+  private void sesOdakAl(boolean al) {
+    AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+    if (am == null) return;
+    if (Build.VERSION.SDK_INT >= 26) {
+      if (al) {
+        if (sesOdak == null)
+          sesOdak =
+              new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                  .setAudioAttributes(
+                      new AudioAttributes.Builder()
+                          .setUsage(AudioAttributes.USAGE_GAME)
+                          .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                          .build())
+                  .setOnAudioFocusChangeListener(sesDinle)
+                  .build();
+        am.requestAudioFocus(sesOdak);
+      } else if (sesOdak != null) {
+        am.abandonAudioFocusRequest(sesOdak);
+      }
+    } else if (al) {
+      am.requestAudioFocus(sesDinle, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN);
+    } else {
+      am.abandonAudioFocus(sesDinle);
+    }
+  }
+
   @Override
   protected void onPause() {
+    sesOdakAl(false);
     if (web != null) web.onPause();
     super.onPause();
   }
@@ -175,6 +214,7 @@ public class OyunActivity extends Activity {
   @Override
   protected void onResume() {
     super.onResume();
+    sesOdakAl(true);
     if (web != null) web.onResume();
   }
 
@@ -219,6 +259,16 @@ public class OyunActivity extends Activity {
     }
     if (is == IS_KAYDET) {
       String hal = "vazgec";
+      File gec = new File(getCacheDir(), "kayit_gecici.json");
+      if (yazilacak == null && gec.exists()) {
+        try (FileInputStream fi = new FileInputStream(gec)) {
+          byte[] buf = new byte[(int) Math.min(gec.length(), 4000000)];
+          int n = fi.read(buf);
+          if (n > 0) yazilacak = new String(buf, 0, n, StandardCharsets.UTF_8);
+        } catch (IOException | RuntimeException e) {
+          yazilacak = null;
+        }
+      }
       if (u != null) {
         hal = "hata";
         if (yazilacak != null)
@@ -230,6 +280,7 @@ public class OyunActivity extends Activity {
           }
       }
       yazilacak = null;
+      if (gec.exists()) gec.delete();
       js("UYGULAMA.kaydetSonuc('" + hal + "')");
     }
   }
@@ -266,6 +317,12 @@ public class OyunActivity extends Activity {
             @Override
             public void run() {
               yazilacak = yazi;
+              try (FileOutputStream fo =
+                  new FileOutputStream(new File(getCacheDir(), "kayit_gecici.json"))) {
+                fo.write(yazi.getBytes(StandardCharsets.UTF_8));
+              } catch (IOException | RuntimeException e) {
+                // önbellek yazılamazsa bellekteki kopya yine durur
+              }
               Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
               i.addCategory(Intent.CATEGORY_OPENABLE);
               i.setType("application/json");

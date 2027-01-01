@@ -21,8 +21,11 @@
     window.SONSAHNE?.acikMi() ||
     window.MENAKIB?.acikMi() ||
     window.MIRAS?.acikMi() ||
+    window.LEVHA?.acikMi() ||
     window.FASIL?.acikMi() ||
-    ['agac', 'anadolu', 'sozluk', 'defterim', 'msay'].some(i => $(i) && !$(i).hidden);
+    ['agac', 'anadolu', 'sozluk', 'defterim', 'msay', 'makam', 'muzik', 'deyis', 'levha'].some(
+      i => $(i) && !$(i).hidden,
+    );
   const A = {
     muzik: 0.6,
     efekt: 0.6,
@@ -152,7 +155,7 @@
           : v && typeof v === 'object'
             ? Object.fromEntries(
                 Object.entries(v)
-                  .filter(([k]) => !/[<>&"]|^__proto__$/.test(k))
+                  .filter(([k]) => !/[<>&"]|^(?:__proto__|constructor|prototype)$/.test(k))
                   .map(([k, q]) => [k, temizle(q)]),
               )
             : v;
@@ -179,6 +182,7 @@
         gorulen: oku('terkidiyar_gorulen'),
         raf: MENAKIB.raf(),
         miras: window.MIRAS?.disa?.(),
+        ayar: { muzik: A.muzik, efekt: A.efekt, canli: A.canli, buyuk: A.buyuk, tema: A.tema || '' },
       });
     dosyaNot = '';
     try {
@@ -244,6 +248,13 @@
     window.MIRAS?.birles?.(q.miras);
     SOZLUK_.birles(q.sozluk);
     TARIHNOT.birles(q.notlar);
+    if (q.ayar && typeof q.ayar === 'object' && !Array.isArray(q.ayar)) {
+      if (Number.isFinite(+q.ayar.muzik)) A.muzik = Math.max(0, Math.min(1, +q.ayar.muzik));
+      if (Number.isFinite(+q.ayar.efekt)) A.efekt = Math.max(0, Math.min(1, +q.ayar.efekt));
+      if (typeof q.ayar.canli === 'boolean') A.canli = q.ayar.canli;
+      if (typeof q.ayar.buyuk === 'boolean') A.buyuk = q.ayar.buyuk;
+      uygula();
+    }
     // Kayıt gözleri: aynısı varsa geçilir, yoksa ilk boş göze girer. Dolu gözün üstüne yazılmaz
     let sigmayan = 0;
     for (const [n, k] of q.gozler) {
@@ -314,7 +325,7 @@
     if (ek === 'dogrudan')
       h = `${dedeSoz('Dur hele can. Bu oyunda zar atmaktan çok iş var: semah, deyiş, düş, yoldaşlar, yapılar, Yol ağacı… Doğrudan girersen bazılarını hiç fark etmeden geçersin. Önce benimle bir ısın.')}<button class="bas" data-m="egitim">Önce eğitime gir</button><button data-m="yenikesin">Yine de doğrudan başla</button><button data-m="ana">Geri</button>`;
     if (ek === 'ana')
-      h = `${ilk ? dedeSoz('Hoş geldin can. İlk kez geliyorsan önce eğitime buyur. Oyunun nesi var nesi yok, orada elinden geçer.') + '<button class="bas g-egitim" data-m="egitim">Eğitim<small>Buradan başla</small></button>' : ''}${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v || ilk ? '' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}${ilk ? '' : '<button data-m="egitim">Eğitim</button>'}<button data-m="yukle">Kaydı yükle</button><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="tema">Temalar</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button><button data-m="kulliyat">Yol Külliyatı ${(() => {
+      h = `${ilk ? dedeSoz('Hoş geldin can. İstersen 2 dakikalık çekirdek ısınmayla başla, istersen doğrudan yola çık.') + '<button class="bas g-egitim" data-m="egitim">Eğitim<small>2 dakikalık ısınma</small></button>' : ''}${v ? `<button class="bas" data-m="devam">Devam et<small>${esc(OYUN.durum().ad)}, ${OYUN.durum().d}. devir</small></button>` : ''}<button class="${v ? '' : ilk ? 'g-yeni-ilk' : 'bas'}" data-m="yeni">${eminlik === 'yeni' ? 'Süren oyun silinsin mi? Bir daha bas' : 'Yeni oyun'}</button>${v ? '<button data-m="kaydet">Kaydet</button>' : ''}${ilk ? '' : '<button data-m="egitim">Eğitim</button>'}<button data-m="yukle">Kaydı yükle</button><div class="g-ayir" aria-hidden="true"><span>Dergâh arşivi ve ayarlar</span></div><button data-m="sozluk">Kalenderi sözlüğü</button><button data-m="hikaye">Hikâyeyi izle</button><button data-m="tema">Temalar</button><button data-m="ayar">Ayarlar</button>${window.YATAY?.ad() ? `<button data-m="yatay">${YATAY.ad()}</button>` : ''}<button data-m="basarim">Kırk Makam ${BASARIM.say()}/40</button><button data-m="kulliyat">Yol Külliyatı ${(() => {
         const [g, t] = window.MIRAS?.ozetSayi?.() || [0, 0];
         return `${g}/${t}`;
       })()}</button>${MENAKIB.raf().length ? `<button data-m="raf">Menakıbname rafı</button>` : ''}<button data-m="himmet">Himmeti üstümüzde olanlar</button><button data-m="cikis">Çıkış</button>`;
@@ -327,15 +338,17 @@
       )}${ek === 'kaydet' ? '<button data-m="indir">Dosya olarak indir<small>Başka bir cihazda sürdürmek ya da saklamak için</small></button>' : gelen ? `<button class="bas" data-m="dosyaac">${v && gelen.oyun ? 'Süren oyunun yerine bunu aç' : 'Bunu aç'}<small>${gelen.oyun ? ozet({ ...gelen.oyun, zaman: gelen.zaman }) : 'Kayıtlar, çerağlar ve menakıbnameler'}</small></button>` : '<button data-m="dosya">Dosyadan aç<small>Başka bir cihazda indirdiğin kayıt</small></button><input id="a-dosya" type="file" accept=".json,application/json" hidden>' + (v ? '' : '<button data-m="indir">Dosya olarak indir<small>Kayıtlar, çerağlar ve menakıbnameler</small></button>')}${dosyaNot ? `<p class="alt" role="status">${dosyaNot}</p>` : ''}<button data-m="ana">Geri</button>`;
     if (ek === 'ayar')
       h = `<h2>Ayarlar</h2><label class="satir">Müzik<input id="a-muzik" type="range" min="0" max="1" step=".05" value="${A.muzik}"></label><label class="satir">Rüzgâr ve efektler<input id="a-efekt" type="range" min="0" max="1" step=".05" value="${A.efekt}"></label><label class="satir">Büyük yazı<input id="a-buyuk" type="checkbox" ${A.buyuk ? 'checked' : ''}></label><label class="satir">Hareketler<input id="a-canli" type="checkbox" ${AZ ? '' : 'checked'}></label><p class="alt">Sürüm ${window.SURUM}</p>${v ? `<button data-m="kapi">Yolun kapısı: ${OYUN.zorAd()}</button>` : ''}<button data-m="ana">Geri</button>`;
-    if (ek === 'tema' || ek === 'ilktema')
-      h = `${ek === 'tema' ? '<h2>Temalar</h2><p class="alt">Oyunun görünüşünü seç. Kurallar ve kayıtların değişmez.</p>' : '<div class="g-dede ilkacik"><p><b role="heading" aria-level="2">Temanı seç</b>Bu oyunu farklı temalarda oynayabilirsin, hangisini istersen onu seç. ' + (INTRO.gorulmus() ? 'Oyunun ve kayıtların olduğu gibi duruyor. ' : '') + 'Fikrin değişirse sonradan ana ekrandaki Temalar bölümünden değiştirebilirsin.</p></div>'}${TEMALAR.map(
+    if (ek === 'tema' || ek === 'ilktema') {
+      const secT = TEMALAR.find(t => t.id === (window.TEMA || '')) || TEMALAR[0];
+      h = `${ek === 'tema' ? '<h2>Temalar</h2><p class="alt">Oyunun görünüşünü seç. Kurallar ve kayıtların değişmez.</p>' : `<div class="g-dede ilkacik"><p><b role="heading" aria-level="2">Temanı seç</b>Bu oyunu beş ayrı görünüşte oynayabilirsin. ${INTRO.gorulmus() ? 'Oyunun ve kayıtların olduğu gibi duruyor. ' : ''}Üstüne gelip önizle, beğendiğini seç.</p></div><div class="ilk-onizle" id="ilk-onizle"><img src="${secT.r}" alt=""><div><b>${secT.ad}</b><small>${secT.ne}</small></div></div>`}${TEMALAR.map(
         t => {
           const s = t.id === (window.TEMA || '');
-          return `<button class="temakart${s ? ' secili' : ''}" data-tema="${t.id}" aria-pressed="${s}"><img src="${t.r}" alt="" width="1000" height="460"><b>${t.ad}</b><small>${s ? 'Şimdi bu açık. ' : ''}${t.ne}</small></button>`;
+          return `<button class="temakart${s ? ' secili' : ''}" data-tema="${t.id}" data-r="${t.r}" data-ad="${t.ad}" data-ne="${t.ne}" aria-pressed="${s}"><img src="${t.r}" alt="" width="1000" height="460"><b>${t.ad}</b><small>${s ? 'Şimdi bu açık. ' : ''}${t.ne}</small></button>`;
         },
       ).join(
         '',
       )}${temaNot ? `<p class="alt" role="status">${temaNot}</p>` : ''}${ek === 'tema' ? '<button data-m="ana">Geri</button>' : '<button class="bas" data-m="ilkdevam">Bununla devam et</button>'}`;
+    }
     if (ek === 'kapi')
       h = `<h2>Yolun kapısı</h2><div class="kapiayar">${OYUN.zorSec('kapi')}</div><button data-m="ayar">Geri</button>`;
     if (ek === 'cikis')
@@ -441,6 +454,28 @@
     esGiris();
     SES.yer('ana');
   };
+  $('liste').addEventListener('pointerover', ev => {
+    const k = ev.target.closest('.temakart[data-r]');
+    const on = $('ilk-onizle');
+    if (!k || !on) return;
+    const im = on.querySelector('img');
+    if (im && im.getAttribute('src') !== k.dataset.r) im.src = k.dataset.r;
+    const b = on.querySelector('b'),
+      s = on.querySelector('small');
+    if (b) b.textContent = k.dataset.ad || '';
+    if (s) s.textContent = k.dataset.ne || '';
+  });
+  $('liste').addEventListener('focusin', ev => {
+    const k = ev.target.closest('.temakart[data-r]');
+    const on = $('ilk-onizle');
+    if (!k || !on) return;
+    const im = on.querySelector('img');
+    if (im && im.getAttribute('src') !== k.dataset.r) im.src = k.dataset.r;
+    const b = on.querySelector('b'),
+      s = on.querySelector('small');
+    if (b) b.textContent = k.dataset.ad || '';
+    if (s) s.textContent = k.dataset.ne || '';
+  });
   $('liste').addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b) return;

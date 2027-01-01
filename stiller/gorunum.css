@@ -2235,6 +2235,50 @@ html.az .gvi {
   color: #8e1d16;
   margin: 0 0 4px;
 }
+/* ANADOLU HARİTASI: keşfedilen diyarın canlı minyatür önizleme şeridi */
+.an-oniz {
+  position: relative;
+  height: 76px;
+  margin: -6px -8px 10px;
+  border-radius: 4px 16px;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid #c9932e;
+  box-shadow: inset 0 -28px 30px #0d1328cc;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 6px 8px;
+}
+.an-oniz.acik {
+  filter: sepia(0.35) saturate(0.85);
+}
+.an-oniz.kilitli {
+  filter: grayscale(1) brightness(0.45) contrast(1.1);
+}
+.an-oniz-iz {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.an-oniz-iz span {
+  padding: 1px 8px;
+  border-radius: 3px 9px;
+  background: #0b1630dd;
+  color: #f6e6c8;
+  border: 1px solid #e0a92e99;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.an-oniz-iz span.sof {
+  background: #8e1d16e6;
+  color: #fff4cf;
+}
+.an-oniz-iz span.tam {
+  background: #1f5a52e6;
+  color: #e9ffef;
+}
 #an-bil p {
   margin: 0 0 8px;
 }
@@ -2670,6 +2714,46 @@ html[data-kor="4"] #tahta .mevk {
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+#ag-bag path {
+  fill: none;
+  stroke-linecap: round;
+}
+#ag-bag .bag-acik {
+  stroke: var(--t, #d4a02e);
+  stroke-width: 9;
+  opacity: 0.78;
+}
+#ag-bag .bag-hazir {
+  stroke: #ffcf4a;
+  stroke-width: 6;
+  stroke-dasharray: 12 10;
+  opacity: 0.78;
+}
+html:not(.az):not(.hafif) #ag-bag .bag-hazir {
+  animation: bagak 2.6s linear infinite;
+}
+@keyframes bagak {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+#ag-bag .bag-kapali {
+  stroke: #2a1a18;
+  stroke-width: 3.5;
+  opacity: 0.16;
+}
+#ag-bag .bag-kuru {
+  stroke: #5a3a2a;
+  stroke-width: 3;
+  stroke-dasharray: 5 9;
+  opacity: 0.22;
+}
+#ag-bag .bag-yaprak {
+  fill: var(--t, #ffd24a);
+  stroke: #2a1a18;
+  stroke-width: 2;
+  opacity: 0.9;
 }
 #ag-oz path {
   fill: none;
@@ -3625,10 +3709,115 @@ html.ortuk :is(header, main, #alt) :is(*, *::before, *::after) {
 html.hafif :is(#kenar, #oruzgar, #havacan) {
   display: none !important;
 }
-html.hafif :is(.goz, .bas2:not(.uflee .bas2), .emhedef, .gvi, .gy-sal, .gy-alev, .b-alev, .cubuk, .c-cubuk u),
+html.hafif
+  :is(
+    .goz,
+    .bas2:not(.uflee .bas2),
+    .emhedef,
+    .gvi,
+    .gy-sal,
+    .gy-alev,
+    .b-alev,
+    .cubuk,
+    .c-cubuk u,
+    .glgs,
+    .rc-b,
+    .rc-i,
+    .rc-a,
+    .rc-dal,
+    .notparla
+  ),
 html.hafif .emhedef:is(::before, ::after),
 html.hafif #dervis:not(.yuruyen) :is(.eteg, .kesk) {
   animation: none !important;
+}
+/* 3.0.0: İlk açılış canlı tema önizlemesi, menü ayrımı, eğitim ilk menkıbe tadımlığı ve levha geçişi */
+.lv-kutu.lv-gecis {
+  animation: none !important;
+}
+#giris .liste .g-ayir {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 2px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #f3cf6acc;
+  text-transform: uppercase;
+}
+#giris .liste .g-ayir::before,
+#giris .liste .g-ayir::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e0a92e55;
+}
+#giris.ilk .liste button.g-yeni-ilk {
+  opacity: 1 !important;
+  filter: none !important;
+  border-color: #e0a92e88;
+}
+#giris .liste.ilktema .ilk-onizle {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(170px, 44%) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 4px 16px;
+  background: #0d1633ee;
+  border: 1.5px solid #e0a92e99;
+  color: #f6e6c8;
+}
+#giris .liste.ilktema .ilk-onizle img {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 3px 10px;
+  border: 1px solid #e0a92e66;
+  display: block;
+}
+#giris .liste.ilktema .ilk-onizle b {
+  display: block;
+  font-family: Rakkas, Alegreya, serif;
+  font-size: 21px;
+  color: #f3cf6a;
+  line-height: 1.1;
+}
+#giris .liste.ilktema .ilk-onizle small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: #f6e6c8dd;
+}
+.eg-menkibe {
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border-radius: 4px 14px;
+  background: #f3e4bf;
+  border: 1.5px dashed #8e1d1688;
+  color: #2a1a18;
+}
+.eg-menkibe b {
+  display: block;
+  font-family: Rakkas, Alegreya, serif;
+  font-size: 18px;
+  color: #8e1d16;
+}
+.eg-menkibe p {
+  margin: 3px 0 0;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.hat-iz {
+  margin: 6px 0 2px;
+  font-size: 14.5px;
+  font-style: italic;
+  color: #8e1d16;
+  letter-spacing: 0.02em;
 }
 
 /* kart sığmazsa hareket.js sigdir sırayla takar */

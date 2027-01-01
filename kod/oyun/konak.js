@@ -29,8 +29,10 @@ function isler() {
         {
           ...(perde('tas') ? {} : { k: 1 }),
           ...(kok('nefirci') ? { n: 1 } : {}),
-          ...(el('abdal') || S.tip === 'nefirci' ? {} : { s: kural('ankara') ? 2 : 1 }),
-          ...(kok2('nefirci') && !gizliNefir ? {} : { is: (S.d === 2 ? 2 : 1) + perde('tas') }),
+          ...(el('abdal') || (S.tip === 'nefirci' && !(kok2('nefirci') && !gizliNefir))
+            ? {}
+            : { s: kural('ankara') ? 2 : 1 }),
+          is: (S.d === 2 ? 2 : 1) + perde('tas'),
           ...(S.tip === 'nefirci' || tak('Boynuzlu külah')
             ? { h: (S.tip === 'nefirci') + tak('Boynuzlu külah') + OZ('nefirci', 1) + (gizliNefir ? 1 : 0) }
             : {}),
@@ -157,6 +159,7 @@ const bedeli = y => {
 function isleUygula(esya, yid) {
   const y = MIRAS.YAMALAR[yid];
   if (!y || !S.tk.includes(esya) || S.yama?.[esya]) return;
+  if (MIRAS.yamaVar(S, yid) || (yid === 'golge' && esya === 'Çoban kepeneği')) return;
   if (!Object.entries(y.bedel).every(([a, v]) => S.mz[a] >= v)) return;
   for (const [a, v] of Object.entries(y.bedel)) S.mz[a] -= v;
   S.yama = { ...(S.yama || {}), [esya]: yid };
@@ -166,7 +169,8 @@ function isleUygula(esya, yid) {
     `${esya} üstüne ${y.ad.toLocaleLowerCase('tr')} vuruldu: ${y.arti} (${y.yuk}). ${c.length ? sonucYaz(c) : ''}`.trim();
   S.gun.unshift(`${esya}: ${y.ad}`);
   S.f = 'zar';
-  ses('tuttu');
+  ses('cerag');
+  setTimeout(() => ses('tuttu'), 140);
   isSonu();
 }
 function insa(id) {
@@ -255,7 +259,7 @@ function eylem(a) {
     ses('tuttu');
   }
   if (a === 'nefir') {
-    ses(a);
+    setTimeout(() => ses(a), 380);
     borula();
   }
   if (a === 'nefir') {
@@ -263,7 +267,8 @@ function eylem(a) {
     S.not = 'Nefir vadiyi doldurdu. ' + yaz();
   }
   if (a === 'dilen') {
-    c = uygula({ r: (zar() > 2 && !rut('g', 1) ? 2 : 1) + dilenEk(), h: S.h > 6 ? -1 : 0 });
+    const rKaz = Math.max(1, (zar() > 2 && !rut('g', 1) ? 2 : 1) + dilenEk());
+    c = uygula({ r: rKaz, h: S.h > 6 ? -1 : 0, ...(kok2('baci') && S.kon ? { G: 1 } : {}) });
     if (ayiEk()) c.push(...uygula({ r: ayiEk() }));
     S.not = 'Keşkülü uzattın. ' + (c.length ? yaz() : 'Heyben zaten dolu.');
   }
@@ -287,7 +292,24 @@ function eylem(a) {
   }
   if (a === 'karis') {
     c = uygula(q[2]);
-    S.not = rast(FISILTI[KARELER[S.kon][1]] || FISILTI.yol) + ' ' + yaz();
+    let ekNot = '';
+    const gk = S.bol + ':' + S.kon;
+    if (gonul() >= 3 && !(S.gonOdul || []).includes(gk)) {
+      S.gonOdul = [...(S.gonOdul || []), gk];
+      const yt = KARELER[S.kon][1],
+        od =
+          yt === 'koy'
+            ? [{ h: 1, r: 1 }, 'Köylü gönülden bir tas sıcak çorba uzattı.']
+            : yt === 'pazar'
+              ? [{ A: 1 }, 'Esnaf gönül hakkı deyip bir avuç adak bıraktı.']
+              : yt === 'kasaba'
+                ? [{ s: -1 }, 'Mahalleli kol kanat gerdi, gözler üzerinden çekildi.']
+                : [{ fz: 2 }, 'Sohbetten bir söz kulağında kaldı.'];
+      c.push(...uygula(od[0]));
+      ekNot = ' ' + od[1];
+    }
+    S.not = rast(FISILTI[KARELER[S.kon][1]] || FISILTI.yol) + ekNot + ' ' + yaz();
+    ses('tik');
   }
   if (a === 'siskar') {
     kezSay('siskar');

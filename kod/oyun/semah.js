@@ -113,6 +113,7 @@ function semahDus(z) {
     void o.offsetWidth;
     o.className = 'dustu';
     KUKLA.is('dustu');
+    setTimeout(() => ses('dustu'), 320);
   }
 }
 // Semah yola bağlanır: üç dönüş yarayı yıkar, dört dönüş kalabalık yerde devirde bir yoldaş getirir

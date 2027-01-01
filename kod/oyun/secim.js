@@ -171,7 +171,14 @@ function sonuclan(k, c, e, t, bedel, zarli) {
   hikYurut(k, k.c.indexOf(c), L);
   window.MENAKIB?.kart(k, k.c.indexOf(c), S.sonuc.ok, e);
   FASIL.secildi(k, k.c.indexOf(c), S.sonuc.ok);
-  if (k.id !== 'niyet') HATIRA.secildi(k, k.c.indexOf(c), e, S.sonuc.ok, L);
+  if (k.id !== 'niyet') {
+    const hOnc = S.hat?.length || 0;
+    HATIRA.secildi(k, k.c.indexOf(c), e, S.sonuc.ok, L);
+    if ((S.hat?.length || 0) > hOnc) S.sonuc.izBirakti = 1;
+  }
+  if (zarli && S.sonuc.ok && MIRAS.cileVar(S, 'tekdon')) {
+    feyz(1, L);
+  }
   if (KARTLAR.onceki.includes(k)) S.onk = null;
   S.gun.unshift(k.b + ': ' + c[0]);
   S.not = '';
@@ -253,6 +260,7 @@ function sonuclan(k, c, e, t, bedel, zarli) {
       ...devirRutbe(),
     );
     if (MIRAS.cileVar(S, 'gurbet')) L.push(...uygula({ s: 1 }).map(x => ['Gurbet çilesi: ' + x[0], 1]));
+    if (MIRAS.cileVar(S, 'teftis')) L.push(...uygula({ n: 1 }).map(x => ['Sıkı teftiş: ' + x[0], 0]));
     const yeniT = acKapi('mulk'),
       m = mezat((kural('dersim') ? 1 : 2) + (yeniT ? GECIKEN : 0));
     if (yeniT) L.push(...uygula({ r: 1 }).map(x => ['Kış bitti, kiler açıldı, ' + x[0], 0]));

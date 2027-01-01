@@ -756,7 +756,7 @@ const OZEL = {
   },
   kadi: {
     id: 'kadi',
-    b: 'Kadının huzuru',
+    b: 'Kadı efendinin huzuru',
     x: '“Namaz kılmazmışsın, kaşını kazırmışsın, beylere yuf çekermişsin. Ne dersin?” Kâtip kalemini hokkaya batırdı.',
     n: 'Belgelerde “ehl-i sünnet mezhebi üzre olmamak” ve “râfızîlik” suçlamaları sıkça geçer; uslanmayı kabul edenler bırakılır, etmeyenler sürülür ya da hapsedilirdi.',
     c: [
@@ -764,7 +764,7 @@ const OZEL = {
         '“Doğrudur. Bir de yazmadıkların var”',
         ['dil', 9],
         { h: 3, k: 2, s: -2, y: 1 },
-        'Saydın. Rüşveti, tartısı bozuk tüccarı, kadının kendi bağını. Kadı davayı aceleyle kapattı.',
+        'Saydın. Rüşveti, tartısı bozuk tüccarı, kadı efendinin kendi bağını. Kadı davayı aceleyle kapattı.',
         { s: 4, h: 1 },
         'Kâtip hepsini yazdı. Eksiksiz.',
       ],
@@ -876,11 +876,11 @@ const SONLAR = {
   ],
   sir: [
     'Sır ve ışık',
-    'Baltalı dervişin ateşine sığındınız. Kaşlar uzadı, ad değişti, söz ocak başına çekildi. Yüzyıllar sonra bir ihtiyar torununa “bizde böyledir” diyecek, nedenini söylemeyecek. Bu son bir tarih iddiası değil, oyunun hayalidir.',
+    'Baltalı dervişin ateşine sığındınız. Kaşlar uzadı, ad değişti, söz ocak başına çekildi. Yüzyıllar sonra bir ihtiyar torununa “bizde böyledir” diyecek, nedenini söylemeyecek.',
   ],
   bektasi: [
     'Başka bir taç',
-    'Bektaşi dergâhının kapısını çaldın. Sana bir taç, bir oda, bir ad verdiler. Hepsi iyiydi. Bazı geceler başını açıp avluda durdun, kimse sormadı. Yolun böyle de sürdü.',
+    'Bektaşi dergâhının kapısını çaldın. Postun katlandı, keşkülü duvara astılar; sana on iki dilimli bir taç, bir oda, bir de usul ad verdiler. Defterlerde adın “ıslah olmuştur” diye geçti, kimse bir daha kapını çalmadı. Ama güz geceleri rüzgâr dağdan inince başını açıp avluda durdun; eski borunun sesini yalnız sen duydun. Anadolu’da yolun en uzun böyle sürdü.',
   ],
   zindan: [
     'Kale',
