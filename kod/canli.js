@@ -178,33 +178,113 @@
       6: 'rotateY(180deg)',
     },
     DON = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
-  // KEMİK ZAR: sarı kemik, kök boyası cetvel, köşede rumi, halkalı kakma göz. Birin yüzü şemse
-  const ZARYUZ = n => {
+  // TEMAYA ÖZEL ZARLAR: her temanın kendi malzemesi, çerçevesi, gözü ve 1 yüzü şemsesi vardır
+  const ZARYUZ = (n, tm = window.TEMA || '') => {
     const Y = { 1: [25, 25], 3: [75, 25], 4: [25, 50], 5: [50, 50], 6: [75, 50], 7: [25, 75], 9: [75, 75] },
-      goz = ([x, y], r = 8.6, b = '#a8281d') =>
-        `<circle cx="${x}" cy="${y}" r="${r}" fill="${b}" stroke="#3a1a12" stroke-width="1.600"/><circle cx="${x}" cy="${y}" r="${r * 0.62}" fill="none" stroke="#f3dfae" stroke-width="1.700"/><circle cx="${x}" cy="${y}" r="${r * 0.24}" fill="#f3dfae"/>`;
-    const kose = [0, 90, 180, 270]
-      .map(
-        a =>
-          `<g transform="rotate(${a} 50 50)"><path d="M8 24V8h16q-3 9-9 9 0 5-7 7z" fill="#1f4e6e" stroke="#3a1a12" stroke-width="1.200"/><circle cx="12.500" cy="12.500" r="1.900" fill="#e0a92e"/></g>`,
-      )
-      .join('');
-    const yil = (r, f, c = 8) =>
-      `<path d="${Array.from({ length: c * 2 }, (_, i) => {
-        const q = i % 2 ? r * 0.68 : r,
-          a = (i * Math.PI) / c - Math.PI / 2;
-        return (i ? 'L' : 'M') + (50 + q * Math.cos(a)).toFixed(1) + ' ' + (50 + q * Math.sin(a)).toFixed(1);
-      }).join('')}z" fill="${f}" stroke="#3a1a12" stroke-width="1.700" stroke-linejoin="round"/>`;
-    const orta =
-      n === 1
-        ? yil(27, '#a8281d') + yil(19, '#e0a92e') + goz([50, 50], 8, '#1f4e6e')
-        : n === 2
-          ? '<path d="M35 65Q46 62 50 50T65 35" fill="none" stroke="#1f4e6e" stroke-width="2.200"/><path d="M44 47q6-6 4-11M56 53q-6 6-4 11" fill="none" stroke="#1f7a45" stroke-width="2"/>'
-          : n === 4
-            ? yil(12, '#e0a92e') + '<circle cx="50" cy="50" r="3" fill="#1f7a45"/>'
+      yil = (r, f, c = 8, st = '#3a1a12', ic = 0.68) =>
+        `<path d="${Array.from({ length: c * 2 }, (_, i) => {
+          const q = i % 2 ? r * ic : r,
+            a = (i * Math.PI) / c - Math.PI / 2;
+          return (i ? 'L' : 'M') + (50 + q * Math.cos(a)).toFixed(1) + ' ' + (50 + q * Math.sin(a)).toFixed(1);
+        }).join('')}z" fill="${f}" stroke="${st}" stroke-width="1.600" stroke-linejoin="round"/>`,
+      don4 = p => [0, 90, 180, 270].map(a => `<g transform="rotate(${a} 50 50)">${p}</g>`).join('');
+
+    // 1. TAŞBASKI: eski kitap gravürü, şimşir/kâğıt zemin, çapraz mürekkep taraması ve baskı gülü
+    if (tm === 'tasbaski') {
+      const goz = ([x, y], r = 8.4, k = 0) =>
+          `<circle cx="${x}" cy="${y}" r="${r}" fill="${k ? '#9a2920' : '#1e1916'}"/><circle cx="${x}" cy="${y}" r="${(r * 0.56).toFixed(1)}" fill="none" stroke="#efe3cb" stroke-width="1.500"/><circle cx="${x}" cy="${y}" r="${(r * 0.22).toFixed(1)}" fill="#efe3cb"/>`,
+        kose = don4(
+          '<path d="M9 22V9h13M13 18l5-5M9 15l6-6" fill="none" stroke="#1e1916" stroke-width="1.300" stroke-linecap="round"/>',
+        ),
+        orta =
+          n === 1
+            ? yil(27, '#1e1916', 12, '#1e1916', 0.72) + yil(18, '#efe3cb', 12, '#1e1916', 0.65) + goz([50, 50], 9.2, 1)
             : n === 6
-              ? '<path d="M50 20v60" stroke="#e0a92e" stroke-width="2"/><path d="M50 32l4 5-4 5-4-5zM50 58l4 5-4 5-4-5z" fill="#1f7a45" stroke="#3a1a12" stroke-width="1"/>'
-              : '';
+              ? '<path d="M50 18v64M46 24h8M46 76h8" stroke="#1e1916" stroke-width="1.400"/>'
+              : n === 4
+                ? '<path d="M50 38l8 12-8 12-8-12z" fill="none" stroke="#1e1916" stroke-width="1.500"/><circle cx="50" cy="50" r="2.200" fill="#9a2920"/>'
+                : '';
+      return `<svg class="zyuz" data-ham="1" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="10" fill="#231d19"/><rect x="2.500" y="2.500" width="95" height="95" rx="8" fill="#efe3cb"/><path d="M6 14h88M6 86h88M14 6v88M86 6v88" stroke="#1e1916" stroke-width=".6" opacity=".18"/><rect x="6" y="6" width="88" height="88" rx="5" fill="none" stroke="#1e1916" stroke-width="2.100"/><rect x="10" y="10" width="80" height="80" rx="3" fill="none" stroke="#1e1916" stroke-width="1" stroke-dasharray="3 2"/>${kose}${orta}${n === 1 ? '' : NK[n].map(k => goz(Y[k], n === 6 ? 7.8 : 8.5, k === 5)).join('')}</svg>`;
+    }
+
+    // 2. KÖKBOYASI PERDE: kehribar deve derisi, Tokat yazması köşebentleri, çivit ve kızıl oyma gözler
+    if (tm === 'kokboyasi') {
+      const goz = ([x, y], r = 8.8, c = '#a3221a') =>
+          `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#4e1914" stroke-width="1.700"/><circle cx="${x}" cy="${y}" r="${(r * 0.56).toFixed(1)}" fill="none" stroke="#f8d88e" stroke-width="1.600"/><circle cx="${x}" cy="${y}" r="${(r * 0.25).toFixed(1)}" fill="#fff2cc"/>`,
+        kose = don4(
+          '<path d="M7 25Q8 8 25 7q-6 7-7 11-4 1-11 7z" fill="#a3221a" stroke="#4e1914" stroke-width="1.200"/><path d="M12 18q3-5 6-6" fill="none" stroke="#f8d88e" stroke-width="1.400"/>',
+        ),
+        orta =
+          n === 1
+            ? yil(28, '#193b5c', 8, '#4e1914', 0.62) +
+              yil(19, '#a3221a', 8, '#f8d88e', 0.68) +
+              goz([50, 50], 7.8, '#193b5c')
+            : n === 2
+              ? '<path d="M34 66q14-4 16-16t16-16" fill="none" stroke="#193b5c" stroke-width="2.400" stroke-linecap="round"/>'
+              : n === 6
+                ? '<path d="M50 18v64" stroke="#a3221a" stroke-width="2" stroke-dasharray="4 3"/>'
+                : '';
+      return `<svg class="zyuz" data-ham="1" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#591c16"/><rect x="2" y="2" width="96" height="96" rx="12" fill="#e6b157"/><rect x="5" y="5" width="90" height="90" rx="10" fill="#f2ca78"/><path d="M10 30q28 8 42-4t38 6M8 70q30-8 46 3t38-5" fill="none" stroke="#c8832c" stroke-width="2" opacity=".45"/><rect x="7" y="7" width="86" height="86" rx="9" fill="none" stroke="#591c16" stroke-width="2.100"/><rect x="11" y="11" width="78" height="78" rx="6" fill="none" stroke="#193b5c" stroke-width="1.300"/>${kose}${orta}${n === 1 ? '' : NK[n].map(k => goz(Y[k], n === 6 ? 8 : 8.8, k === 5 ? '#193b5c' : '#a3221a')).join('')}</svg>`;
+    }
+
+    // 3. KİLİM VE KEÇE: ham yün kenarlı bordo dokuma gövde, dikiş çerçevesi ve baklava kilim gözleri
+    if (tm === 'kilim') {
+      const bak = ([x, y], r = 9.4, ic = '#f5dfa8', dis = '#266d6b') =>
+          `<path d="M${x} ${y - r}L${x + r} ${y} ${x} ${y + r} ${x - r} ${y}z" fill="${dis}" stroke="#2e1714" stroke-width="1.500" stroke-linejoin="round"/><path d="M${x} ${y - r * 0.56}L${x + r * 0.56} ${y} ${x} ${y + r * 0.56} ${x - r * 0.56} ${y}z" fill="${ic}"/>`,
+        kose = don4(
+          '<path d="M9 22v-6h6v-7h7" fill="none" stroke="#f5dfa8" stroke-width="2.400" stroke-linejoin="miter"/>',
+        ),
+        orta =
+          n === 1
+            ? bak([50, 50], 29, '#c9432d', '#f5dfa8') +
+              bak([50, 50], 17, '#f5dfa8', '#1d4d5e') +
+              bak([50, 50], 7, '#f5dfa8', '#c9432d')
+            : n === 6
+              ? '<path d="M50 18v64" stroke="#f5dfa8" stroke-width="1.300" stroke-dasharray="3 3" opacity=".65"/><path d="M50 45l4 5-4 5-4-5z" fill="none" stroke="#f5dfa8" stroke-width="1.400" opacity=".8"/>'
+              : n === 4
+                ? '<path d="M50 40l10 10-10 10-10-10zM50 45l5 5-5 5-5-5z" fill="none" stroke="#f5dfa8" stroke-width="1.300" opacity=".62"/>'
+                : '';
+      return `<svg class="zyuz" data-ham="1" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="12" fill="#3a1c18"/><rect x="2" y="2" width="96" height="96" rx="10" fill="#e6d2ad"/><rect x="6" y="6" width="88" height="88" rx="8" fill="#7d251d"/><path d="M8 22h84M8 36h84M8 50h84M8 64h84M8 78h84" stroke="#5c1812" stroke-width="1.200" opacity=".45"/><rect x="9.500" y="9.500" width="81" height="81" rx="5" fill="none" stroke="#f5dfa8" stroke-width="1.700" stroke-dasharray="5 3.5"/>${kose}${orta}${n === 1 ? '' : NK[n].map(k => bak(Y[k], n === 6 ? 8.4 : 9.4, '#f5dfa8', k === 5 ? '#1d4d5e' : '#2b7c78')).join('')}</svg>`;
+    }
+
+    // 4. MURAKKA: saray albümü fildişi âharlı zemin, lapis ve altın varak cedvel, 12 dilimli şemse
+    if (tm === 'murakka') {
+      const goz = ([x, y], r = 8.4, f = '#193b6e') =>
+          `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#c89428" stroke-width="1.800"/><circle cx="${x}" cy="${y}" r="${(r * 0.42).toFixed(1)}" fill="#faf1dc"/>`,
+        kose = don4(
+          '<path d="M9 23V9h14q-4 7-7 7 0 4-7 7z" fill="#c89428" stroke="#193b6e" stroke-width="1"/><circle cx="13" cy="13" r="1.700" fill="#faf1dc"/>',
+        ),
+        orta =
+          n === 1
+            ? yil(27, '#c89428', 12, '#193b6e', 0.74) +
+              yil(18, '#193b6e', 12, '#faf1dc', 0.7) +
+              goz([50, 50], 7.6, '#9e242a')
+            : n === 2
+              ? '<path d="M35 65Q50 50 65 35" fill="none" stroke="#c89428" stroke-width="1.900"/><circle cx="50" cy="50" r="3.400" fill="#c89428"/>'
+              : n === 4
+                ? yil(11, '#c89428', 8, '#193b6e', 0.65)
+                : n === 6
+                  ? '<path d="M50 18v64" stroke="#c89428" stroke-width="1.500"/><circle cx="50" cy="50" r="3.500" fill="#193b6e" stroke="#c89428" stroke-width="1.200"/>'
+                  : '';
+      return `<svg class="zyuz" data-ham="1" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="13" fill="#16325e"/><rect x="2.500" y="2.500" width="95" height="95" rx="11" fill="#c89428"/><rect x="5" y="5" width="90" height="90" rx="9" fill="#faf1dc"/><rect x="8.500" y="8.500" width="83" height="83" rx="6" fill="none" stroke="#193b6e" stroke-width="1.500"/><rect x="11.500" y="11.500" width="77" height="77" rx="4" fill="none" stroke="#c89428" stroke-width="1.200"/>${kose}${orta}${n === 1 ? '' : NK[n].map(k => goz(Y[k], n === 6 ? 7.8 : 8.5, k === 5 ? '#9e242a' : '#193b6e')).join('')}</svg>`;
+    }
+
+    // 0. NAKIŞ (varsayılan): sarı kemik, kök boyası cetvel, köşede rumi, halkalı kakma göz. Birin yüzü şemse
+    const goz = ([x, y], r = 8.6, b = '#a8281d') =>
+        `<circle cx="${x}" cy="${y}" r="${r}" fill="${b}" stroke="#3a1a12" stroke-width="1.600"/><circle cx="${x}" cy="${y}" r="${r * 0.62}" fill="none" stroke="#f3dfae" stroke-width="1.700"/><circle cx="${x}" cy="${y}" r="${r * 0.24}" fill="#f3dfae"/>`,
+      kose = don4(
+        '<path d="M8 24V8h16q-3 9-9 9 0 5-7 7z" fill="#1f4e6e" stroke="#3a1a12" stroke-width="1.200"/><circle cx="12.500" cy="12.500" r="1.900" fill="#e0a92e"/>',
+      ),
+      orta =
+        n === 1
+          ? yil(27, '#a8281d') + yil(19, '#e0a92e') + goz([50, 50], 8, '#1f4e6e')
+          : n === 2
+            ? '<path d="M35 65Q46 62 50 50T65 35" fill="none" stroke="#1f4e6e" stroke-width="2.200"/><path d="M44 47q6-6 4-11M56 53q-6 6-4 11" fill="none" stroke="#1f7a45" stroke-width="2"/>'
+            : n === 4
+              ? yil(12, '#e0a92e') + '<circle cx="50" cy="50" r="3" fill="#1f7a45"/>'
+              : n === 6
+                ? '<path d="M50 20v60" stroke="#e0a92e" stroke-width="2"/><path d="M50 32l4 5-4 5-4-5zM50 58l4 5-4 5-4-5z" fill="#1f7a45" stroke="#3a1a12" stroke-width="1"/>'
+                : '';
     return `<svg class="zyuz" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="13" fill="#7a5128"/><rect x="1.500" y="1.500" width="97" height="97" rx="12" fill="#ecd9ae"/><path d="M4 40q30-7 52-2t40-5M4 62q26 6 50 1t42 4M10 88q30-5 78 2M12 12q40 6 76-2" fill="none" stroke="#c9a868" stroke-width="1.300" opacity=".75"/><path d="M22 3l5 9-3 7M96 70l-9 4-3 8" fill="none" stroke="#a37c42" stroke-width="1"/><rect x="6" y="6" width="88" height="88" rx="8" fill="none" stroke="#a8281d" stroke-width="1.800"/><rect x="9.500" y="9.500" width="81" height="81" rx="6" fill="none" stroke="#d39a28" stroke-width="1.300"/>${kose}${orta}${n === 1 ? '' : NK[n].map(k => goz(Y[k], n === 6 ? 8 : 8.8, k === 5 ? '#1f4e6e' : '#a8281d')).join('')}</svg>`;
   };
   window.ZARYUZ = ZARYUZ;

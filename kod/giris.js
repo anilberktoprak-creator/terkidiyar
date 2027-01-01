@@ -561,6 +561,7 @@
       BASARIM.acikMi() ||
       MENAKIB.acikMi() ||
       MIRAS.acikMi() ||
+      window.LEVHA?.acikMi?.() ||
       FASIL.acikMi() ||
       window.RITIM?.acikMi?.()
     )
@@ -581,7 +582,9 @@
         CALAR.kapat();
         return true;
       }
-      const ustte = [HATA, INTRO, SOZLUK_, HIMMET, BASARIM, MENAKIB, MIRAS, FASIL].some(k => k.acikMi());
+      const ustte =
+        [HATA, INTRO, SOZLUK_, HIMMET, BASARIM, MENAKIB, MIRAS, FASIL].some(k => k.acikMi()) ||
+        window.LEVHA?.acikMi?.();
       if (!ustte && ek === 'ana' && !$('giris').hidden && !$('giris').classList.contains('kapan')) return false;
       (document.activeElement || document.body).dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),

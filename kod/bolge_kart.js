@@ -2915,10 +2915,7 @@
     );
     p(
       'p_habib',
-      [
-        'Habib-i Neccar',
-        { deri: '#c98a5e', sakal: '#5a3420', nur: 1, cubbe: '#8a5a34', tac: '#f3e6c8', ay: 'yemeni #8f5530' },
-      ],
+      ['Habib-i Neccar', { deri: '#c98a5e', sakal: '#5a3420', cubbe: '#8a5a34', tac: '#f3e6c8', ay: 'yemeni #8f5530' }],
       'Şehrin öbür ucundan koşan',
       'Işık bir marangozun kapısından sızıyor, içeride talaş uçuyor. Adamın elinde rende, boynunda ince bir çizgi. “Üç kişi geldi, doğruyu söyledi, taşa tuttular,” diyor. “Ben şehrin öbür ucundaydım. Koştum. Yetişmedim, ama koştum. Şimdi soruyorlar: niye koştun?”',
       'Yâsîn sûresinde, elçileri yalanlayan şehre “uzak ucundan koşarak gelen” ve öldürülen kişi, gelenekte Antakyalı marangoz Habib sayılır. Kur’an onun “Keşke kavmim bilseydi” dediğini anlatır. Buradaki konuşma kurmacadır.',
@@ -3455,10 +3452,7 @@
     );
     p(
       'p_mevlana',
-      [
-        'Mevlânâ Celâleddin',
-        { deri: '#d9a47c', sakal: '#8a6a4a', nur: 1, cubbe: '#2f6fa8', baslik: 'mevlana', ay: 'mest' },
-      ],
+      ['Mevlânâ Celâleddin', { deri: '#d9a47c', sakal: '#8a6a4a', cubbe: '#2f6fa8', baslik: 'mevlana', ay: 'mest' }],
       'Kapıyı içeriden çalan',
       'Işık dönerek geliyor. Ortasında bir adam, sarığı çözülmüş, bir ucu yerde. Kitapları ıslak, koltuğunun altında damlıyor. “Kırk yıl anlattım,” diyor, “kürsüden aşağı. Sonra yoksul giyimli biri katırımın gemini tuttu, bir şey sordu. O gün bugün cevap veremiyorum, onun yerine dönüyorum.” Sana bakıyor. “Sen de ona benziyorsun. Sor.”',
       'Mevlânâ, 1244’te Şems’le karşılaşana kadar Konya’da ders veren tanınmış bir âlimdi. Şems’in onun katırını durdurup soru sorması ve kitapları suya atması menkıbelerde anlatılır. “Kapıyı içeriden çalıyormuşum” düşüncesi bugün ona yakıştırılan sözlerdendir. Buradaki konuşma kurmacadır.',
