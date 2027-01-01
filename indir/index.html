@@ -191,14 +191,14 @@ a { color: var(--altin); }
 .zikzak { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; margin-bottom: 58px; }
 .zikzak.ters .gorsel-dis { order: 2; }
 .gorsel-dis {
-  position: relative; padding: 8px; border-radius: 6px 26px; width: 100%;
+  display: block; position: relative; padding: 8px; border-radius: 6px 26px; width: 100%;
   background: linear-gradient(145deg, rgba(243, 207, 106, 0.22), rgba(18, 38, 71, 0.85));
   border: 1.5px solid rgba(243, 207, 106, 0.6);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5), inset 0 0 0 3px rgba(7, 19, 38, 0.8);
   cursor: pointer; transition: transform .18s, border-color .18s; text-align: left; font: inherit;
 }
 .gorsel-dis:hover { transform: translateY(-3px); border-color: #ffe89e; }
-.gorsel-dis img { width: 100%; display: block; border-radius: 3px 18px; aspect-ratio: 16 / 10; object-fit: cover; }
+.gorsel-dis img { width: 100%; height: auto; display: block; border-radius: 3px 18px; aspect-ratio: 16 / 9; object-fit: cover; }
 .gorsel-etiket {
   position: absolute; left: 18px; bottom: 18px;
   padding: 5px 12px; border-radius: 3px 12px;
@@ -272,12 +272,13 @@ a { color: var(--altin); }
 /* Oyun İçi Ek Kareler Galerisi */
 .kare-serit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
 .kare-kart {
+  display: flex; flex-direction: column; width: 100%;
   padding: 0; border: 1.5px solid rgba(243, 207, 106, 0.38); border-radius: 4px 18px;
   overflow: hidden; background: rgba(12, 27, 54, 0.9); color: var(--soluk);
   cursor: pointer; text-align: left; font: inherit; transition: transform .15s, border-color .15s;
 }
 .kare-kart:hover { transform: translateY(-2px); border-color: var(--altin); }
-.kare-kart img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.kare-kart img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .kare-kart span { display: block; padding: 10px 14px; font-size: 15px; line-height: 1.38; }
 
 /* Tanıtım Fragmanı Bandı */
@@ -392,10 +393,10 @@ a { color: var(--altin); }
 <header class="ustbar">
   <a class="marka" href="#"><img src="../gorseller/amblem.webp" alt="" width="34" height="34">Celâlname <small data-surum-kisa>2.1.2</small></a>
   <nav class="baglar" aria-label="Sayfa bölümleri">
+    <a href="#fragman">Fragman</a>
     <a href="#yolculuk">Yolculuk</a>
     <a href="#derinlik">2.1 Derinliği</a>
     <a href="#gorunus">5 Görünüş</a>
-    <a href="#fragman">Fragman</a>
     <a href="#kur">İndir &amp; Kur</a>
   </nav>
   <div class="ust-eylem">
@@ -442,6 +443,21 @@ a { color: var(--altin); }
     <span><b>16</b> Farklı Son</span><span class="yildiz" aria-hidden="true">✦</span>
     <span><b>5</b> Tema</span><span class="yildiz" aria-hidden="true">✦</span>
     <span><b>194</b> Külliyat Kaydı</span>
+  </div>
+</section>
+
+<section class="bolum" id="fragman">
+  <div class="fragman-kutu">
+    <div>
+      <span class="ust-etiket">Tanıtım Fragmanı</span>
+      <h2>Yolculuğu üç dakikada gör</h2>
+      <p>Spoiler vermeden beş görünüşü, yedi dervişi, haritayı, meclisleri, atışmayı ve özel bölümleri oyunun müzikleriyle izle.</p>
+      <a class="cta ana" href="https://www.youtube.com/watch?v=t99rNN8HbL8" target="_blank" rel="noopener" style="min-width:210px;padding:11px 22px"><b>YouTube’da izle</b><span>Celâlname tanıtım fragmanı</span></a>
+    </div>
+    <div class="video-cerceve" id="v-kutu">
+      <img src="onizleme.jpg" alt="Celâlname tanıtım fragmanı kapağı" width="1200" height="630" loading="lazy">
+      <button type="button" class="oynat" id="v-oynat" aria-label="Fragmanı sayfa içinde oynat">▶</button>
+    </div>
   </div>
 </section>
 
@@ -532,21 +548,6 @@ a { color: var(--altin); }
     <button type="button" class="kare-kart" data-buyut="oyundan-6-kilim-kirsehir.webp" data-not="Kırşehir’de düğün, Kilim ve Keçe temasıyla."><img src="oyundan-6-kilim-kirsehir.webp" alt="Kilim ve Keçe temasında Kırşehir haritası ve bir düğün olayı" width="1600" height="900" loading="lazy"><span>Kırşehir’de düğün, Kilim ve Keçe temasıyla.</span></button>
     <button type="button" class="kare-kart" data-buyut="oyundan-7-murakka-antakya.webp" data-not="Antakya’da su dolabı, Murakka temasıyla. Kartın altındaki tarih notu açık."><img src="oyundan-7-murakka-antakya.webp" alt="Murakka temasında Antakya haritası ve altında tarih notu açık bir olay" width="1600" height="900" loading="lazy"><span>Antakya’da su dolabı ve tarih notu, Murakka temasıyla.</span></button>
     <button type="button" class="kare-kart" data-buyut="oyundan-8-temalar.webp" data-not="Görünüşü ana menüdeki Temalar bölümünden istediğin zaman seçersin."><img src="oyundan-8-temalar.webp" alt="Ana menüde beş temanın seçildiği ekran" width="1600" height="900" loading="lazy"><span>Ana menüdeki Temalar ekranından anında geçiş.</span></button>
-  </div>
-</section>
-
-<section class="bolum" id="fragman">
-  <div class="fragman-kutu">
-    <div>
-      <span class="ust-etiket">Tanıtım Fragmanı</span>
-      <h2>Yolculuğu üç dakikada gör</h2>
-      <p>Spoiler vermeden beş görünüşü, yedi dervişi, haritayı, meclisleri, atışmayı ve özel bölümleri oyunun müzikleriyle izle.</p>
-      <a class="cta ana" href="https://www.youtube.com/watch?v=t99rNN8HbL8" target="_blank" rel="noopener" style="min-width:210px;padding:11px 22px"><b>YouTube’da izle</b><span>Celâlname tanıtım fragmanı</span></a>
-    </div>
-    <div class="video-cerceve" id="v-kutu">
-      <img src="onizleme.jpg" alt="Celâlname tanıtım fragmanı kapağı" width="1200" height="630" loading="lazy">
-      <button type="button" class="oynat" id="v-oynat" aria-label="Fragmanı sayfa içinde oynat">▶</button>
-    </div>
   </div>
 </section>
 
