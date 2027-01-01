@@ -42,7 +42,10 @@ window.CALAR_KUR = ({ A, uygula, yaz }) => {
     A.sirayla = h.sirayla;
     A.duruk = h.dur;
     yaz('terkidiyar_ayar', A);
-    C.querySelector('.c-ad span').textContent = q('.mz-bilgi b').textContent = p.ad;
+    const kilit = !h.dur && A.muzik > 0 && window.SES?.kilitli?.();
+    C.querySelector('.c-ad span').textContent = kilit ? 'Sesi açmak için dokun' : p.ad;
+    q('.mz-bilgi b').textContent = p.ad;
+    C.classList.toggle('kilitli', !!kilit);
     q('.mz-bilgi em').textContent = p.ne;
     for (const e of hepsi('.c-cubuk')) e.classList.toggle('dur', !!h.dur);
     for (const d of hepsi('[data-c=dur]')) {

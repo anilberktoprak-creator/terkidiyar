@@ -1098,7 +1098,8 @@
             await bekle(2);
           }
         } else {
-          if ((m[0] === 's' && A.s?.tip === 'kopek') || (m[0] === 'g' && A.g?.tip === 'ayi')) ses('bos');
+          if (m[0] === 's' && A.s?.tip === 'kopek') ses('kopek');
+          else if (m[0] === 'g' && A.g?.tip === 'ayi') ses('ayi');
           await konus(A[m[0]], m[1]);
           await bekle(0.22);
         }

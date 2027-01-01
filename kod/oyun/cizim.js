@@ -522,13 +522,14 @@ function cizim(odak) {
                 `<button data-a="don" data-t="${t}">${kilikBas(t)}<b>${TIP[t][0]}</b><small>Gâh ${DON_SOZ[t]}</small></button>`,
             )
             .join('')}</div></div>`
-    }${{ terk: 1, taht: 1 }[S.son] ? TARIHNOT.ciz(FINAL.not) : ''}<button class="ana" data-a="yeni">Baştan başla</button>`;
+    }${{ terk: 1, taht: 1 }[S.son] ? TARIHNOT.ciz(FINAL.not) : S.son === 'sir' ? TARIHNOT.ciz('Kalenderî ve Melâmî geleneğinde sırrını gizleyip halk içine karışma izleğinden esinlenmiştir. Bu son bir tarih iddiası değil, oyunun kendi anlatısıdır.') : ''}<button class="ana" data-a="yeni">Baştan başla</button>`;
   }
   if (kaldi) H = `<div class="kaldik" role="status"><i aria-hidden="true">${portreDede()}</i><p>${kaldi}</p></div>` + H;
   o.innerHTML = H;
   o.classList.remove('gel', 'cevir', 'git', 'sars', 'hepsi');
   o.classList.toggle('esikli', S.f === 'kart' && !!HEPSI[S.kart]?.esik);
   o.classList.toggle('pirli', S.f === 'kart' && !!HEPSI[S.kart]?.pir);
+  if (odak && S.f === 'kart' && HEPSI[S.kart]?.pir) window.SES?.egil?.(0.38, 2200);
   if (odak && !CANLI.az) {
     void o.offsetWidth;
     o.classList.add(S.f === 'sonuc' ? 'cevir' : 'gel');

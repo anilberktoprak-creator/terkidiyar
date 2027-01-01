@@ -1507,6 +1507,7 @@
     c = new AC();
     c.onstatechange = () => {
       if (!sus && c.state === 'interrupted') kilitAcildi = 0;
+      haber();
     };
     const ana = c.createDynamicsCompressor();
     ana.threshold.value = -6;

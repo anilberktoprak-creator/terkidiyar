@@ -38,6 +38,21 @@
   font-size: 17px;
   line-height: 1.1;
 }
+#makam .b-cileler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 5px;
+}
+#makam .b-cileler span {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 3px 8px;
+  background: var(--cr, #8e1d16);
+  color: #fff6dc;
+  border: 1px solid #e0a92e88;
+}
 #makam .b-kapat {
   justify-self: end;
   background: #b5352a;

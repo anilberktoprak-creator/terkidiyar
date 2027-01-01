@@ -330,18 +330,25 @@ function eylem(a) {
   if (a === 'topla') {
     c = uygula(q[2]);
     S.not = 'Heyben ağırlaştı. ' + (yaz() || 'Yerin kalmamış.');
+    ses('tik');
   }
   if (a === 'oz') {
     c = uygula(q[2]);
     S.not = (rast(OZIS[S.tip][2]) + ' ' + yaz()).trim();
-    if (OZIS[S.tip][3] === 'nefir') {
-      ses('nefir');
+    if (S.tip === 'meczup') {
+      ses('kurt');
+    } else if (S.tip === 'ayici') {
+      ses('ayi');
+      setTimeout(() => ses('tuttu'), 220);
+    } else if (OZIS[S.tip][3] === 'nefir') {
+      setTimeout(() => ses('nefir'), 380);
       borula();
     } else ses('tuttu');
   }
   if (a === 'ortak') {
     c = uygula(q[2]);
     S.not = `${adi(S.kon)} artık kimsenin değil, herkesin. ` + sonucYaz(c.filter(x => !/ortak$/.test(x[0])));
+    ses('tuttu');
     gorevVar(S.kon);
   }
   if (a === 'karis') HATIRA.say('halk');

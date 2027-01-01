@@ -72,6 +72,7 @@
     kapS = S.s;
     if (vur && t - kapT > 15000) {
       kapT = t;
+      SES.egil?.(0.38, 1800);
       SES.efekt('kapi');
     }
   }, 250);

@@ -1694,18 +1694,18 @@
       [
         [
           'O dizeyi oku',
-          { h: 3, k: 2, s: 2, o: 1, bast: 1 },
-          'Düğün sustu. Damat bile dinledi. Bey sofradan kalktı, tek kalkan oydu.',
+          { h: 3, k: 2, s: 3, o: 1, bast: 1 },
+          'Düğün sustu. Damat bile dinledi. Bey sofradan kalktı, giderken kapıdaki adama işaret etti.',
         ],
         [
           'Kâğıda yaz, suya at',
-          { h: 2, s: -1, bast: 1 },
-          'Dize aktı gitti. Aşağıda bir çamaşırcı kadın bulmuş, asmış.',
+          { h: 2, r: -1, s: -1, bast: 1 },
+          'Dize aktı gitti. Aç karnına oturdun; aşağıda bir çamaşırcı kadın bulmuş, asmış.',
         ],
         [
           'Sabaha kadar yaz',
-          { h: 2, r: -1, t: 1, e: 'Mecmua', bast: 1 },
-          'Güneş doğduğunda bir mecmuan vardı, sesin yoktu.',
+          { h: 2, r: -2, t: 1, e: 'Mecmua', bast: 1 },
+          'Güneş doğduğunda bir mecmuan vardı, sesin de azığın da yoktu.',
         ],
       ],
     ),
@@ -1715,18 +1715,18 @@
       [
         [
           'Meydanda üfle',
-          { h: 2, k: 2, s: 2, is: 3, bast: 1 },
-          'Ses kaleye çarptı, geri geldi, bir daha gitti. Kasabada o gün kimse eski işine dönemedi.',
+          { h: 2, k: 2, s: 3, is: 3, bast: 1 },
+          'Ses kaleye çarptı, geri geldi, bir daha gitti. Kasabada o gün kimse eski işine dönemedi, kollukçular da.',
         ],
         [
           'Dağın tepesinde üfle',
-          { h: 4, r: -1, bast: 1 },
-          'Cevap üç dağdan ayrı ayrı geldi. Biri senin sesin değildi.',
+          { h: 3, r: -2, bast: 1 },
+          'Aç karnına tırmandın; cevap üç dağdan ayrı ayrı geldi. Biri senin sesin değildi.',
         ],
         [
           'Bir çocuğa ver, o üflesin',
-          { h: 1, G: 2, y: 1, bast: 1 },
-          'Önce tıss, sonra vızz, sonra dünya. İkiniz de hafifledin.',
+          { h: 1, G: 2, k: 2, bast: 1 },
+          'Önce tıss, sonra vızz, sonra dünya. Anası kulağını çekti ama ikiniz de hafiflediniz.',
         ],
       ],
     ),
@@ -1736,17 +1736,17 @@
       [
         [
           'Kepçeyi masaya vur',
-          { g: 2, o: 2, s: 2, k: 1, bast: 1 },
-          'Ses bir kere çıktı, köyün bütün mutfaklarından yankılandı.',
+          { g: 2, o: 2, s: 3, k: 2, bast: 1 },
+          'Ses bir kere çıktı, köyün bütün mutfaklarından yankılandı; ağanın kâhyası defter açtı.',
         ],
         [
           'Kazanı al, git, sofrasız kalsın',
-          { o: 2, y: 1, h: 1, bast: 1 },
-          'Köyün yarısı kazanın peşinden geldi. Ağa o akşam yalnız yedi, yani yiyemedi.',
+          { o: 2, r: -1, s: 1, h: 1, bast: 1 },
+          'Köyün yarısı kazanın peşinden geldi. Ağa o akşam yalnız yedi, ertesi gün kapıya adam yolladı.',
         ],
         [
           'Irmağa in, bağır',
-          { h: 3, k: 1, bast: 1 },
+          { h: 2, r: -1, k: 1, bast: 1 },
           'Balıklar dağıldı. Karşı kıyıdan bir kadın sesi cevap verdi, aynı perdeden.',
         ],
       ],
@@ -1757,11 +1757,19 @@
       [
         [
           'Ağaca sürtün, böğür',
-          { h: 3, k: 3, s: 1, bast: 1 },
+          { h: 3, k: 3, s: 2, bast: 1 },
           'Ayın “işte” der gibi soludu. Köylüler ikiniz için de kapıları kapattı.',
         ],
-        ['Ormana gir, üç gün çıkma', { h: 3, r: 1, s: -2, bast: 1 }, 'Ne yediğini söylemeyeceksin. Çok iyiydi.'],
-        ['Pazarın ortasında güreş tutun', { k: 2, A: 2, h: 1, bast: 1 }, 'Yenildin. En çok sana güldüler, sen de.'],
+        [
+          'Ormana gir, üç gün çıkma',
+          { h: 2, r: -1, s: -2, bast: 1 },
+          'Üç gün kök ve böğürtlenle geçindin, ama izini kaybettirdin.',
+        ],
+        [
+          'Pazarın ortasında güreş tutun',
+          { k: 2, A: 1, s: 1, h: 1, bast: 1 },
+          'Yenildin. En çok sana güldüler, bekçi de not aldı.',
+        ],
       ],
     ),
   );
